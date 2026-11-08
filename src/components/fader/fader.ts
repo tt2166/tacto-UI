@@ -3,7 +3,7 @@ import { applyBase, h, scaleOf, span, svg } from '../../core/dom.js';
 import { ensureFilters } from '../../core/filters.js';
 import { clamp, decimalsOf, fromFraction, roundTo, snapTo, toFraction } from '../../core/math.js';
 import { onDrag } from '../../core/pointer.js';
-import { controlSound, travelSound } from '../../core/sound/control-sound.js';
+import { controlSound, GRAIN_NOTCHES, travelSound } from '../../core/sound/control-sound.js';
 import type { ChangeSource, ControlOptions, TactoControl } from '../../core/types.js';
 
 export type FaderVariant = 'dish' | 'grip' | 'level';
@@ -83,7 +83,7 @@ export function createFader(options: FaderOptions = {}): FaderControl {
   const core = createCore<number>(el, normalise(options.value ?? fromFraction(0.5, min, max)), options.onChange);
   let fraction = toFraction(core.value, min, max);
   const sound = controlSound(options.sound);
-  const travel = travelSound(sound, fraction, variant === 'level' ? { notches: LEVEL_TICKS, voice: 'detent', gain: -3 } : { notches: 3, voice: 'detent', gain: -4 });
+  const travel = travelSound(sound, fraction, { notches: GRAIN_NOTCHES, voice: 'grain' });
 
   const paint = (): void => {
     el.style.setProperty('--tacto-fader-p', fraction.toFixed(4));
@@ -130,7 +130,6 @@ export function createFader(options: FaderOptions = {}): FaderControl {
       const grabCentre = knobBox.left + geometry.grab * scaleOf(el);
       if (knob.contains(event.target as Node)) {
         grabOffset = event.clientX - grabCentre;
-        sound.play('fader-touch');
         el.dataset.dragging = '';
       } else {
         grabOffset = 0;

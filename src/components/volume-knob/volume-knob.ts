@@ -1,7 +1,7 @@
 import { createCore, exposeControl } from '../../core/control.js';
 import { applyBase, h, svg } from '../../core/dom.js';
 import { clamp, wrapDegrees } from '../../core/math.js';
-import { controlSound, travelSound } from '../../core/sound/control-sound.js';
+import { controlSound, GRAIN_NOTCHES, travelSound } from '../../core/sound/control-sound.js';
 import type { ChangeSource, ControlOptions, SetOptions, TactoControl } from '../../core/types.js';
 import { buildDome } from '../knob/dome.js';
 
@@ -41,7 +41,6 @@ const DEAD_ZONE = 4;
 const BEND_WINDOW = 60;
 const ARC_PATH = 'M 21.679 118.172 C -4.928 91.534 -4.928 48.344 21.679 21.705 C 48.286 -4.933 91.424 -4.933 118.031 21.705 C 144.637 48.344 144.637 91.534 118.031 118.172';
 const GLIDE_MS = 560;
-const VOLUME_GRAINS = 31;
 const ARC_LENGTH = 321.3;
 
 export function createVolumeKnob(options: VolumeKnobOptions = {}): VolumeKnobControl {
@@ -69,7 +68,7 @@ export function createVolumeKnob(options: VolumeKnobOptions = {}): VolumeKnobCon
   const core = createCore<number>(el, quantise(options.value ?? min), options.onChange);
   let fraction = (core.value - min) / (max - min || 1);
   const sound = controlSound(options.sound);
-  const travel = travelSound(sound, fraction, { notches: VOLUME_GRAINS, voice: 'grain' });
+  const travel = travelSound(sound, fraction, { notches: GRAIN_NOTCHES, voice: 'grain' });
   let arcLength = 0;
   let hideTimer = 0;
   let gesture: Gesture | null = null;

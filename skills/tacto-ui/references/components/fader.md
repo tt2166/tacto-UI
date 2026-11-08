@@ -34,4 +34,4 @@ Control: `value`, `set(value, { silent })`, `setDisabled`, `onChange`, `destroy`
 
 Events: `onChange(value, { source, committed })` and a bubbling `tacto-change` event. While dragging, `committed` is `false`; release, keys and `set` send `committed: true`. Keys: arrows, Shift + arrows, PageUp/PageDown, Home, End. Role `slider`, horizontal.
 
-Sound: `fader-touch` when a finger lands on the cap. `detent` at the centre notch (`dish`, `grip`) or at each of the 11 marks (`level`), pitched by value. `stop` at either end. Each key step plays a `detent`. The slide itself is silent. Pass `sound: false` to mute it; see `../sound.md`.
+Sound: the volume knob's feel. `grain` at 31 points along the travel, pitched by value, and `stop` at either end. Each key step plays a `grain`. Pass `sound: false` to mute it; see `../sound.md`.

@@ -28,4 +28,4 @@ const pan = createSynthKnob({ min: -5, max: 5, marks: 11, decimals: 0 });
 
 Needs `knob/knob.css` and `synth-knob/synth-knob.css`.
 
-Sound: `grain` every 9 degrees, pitched by value; `stop` at the ends. Pass `sound: false` to mute it; see `../sound.md`.
+Sound: the volume knob's feel. `grain` at 31 points across the sweep, pitched by value, and `stop` at the ends. Pass `sound: false` to mute it; see `../sound.md`.

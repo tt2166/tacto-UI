@@ -3,6 +3,8 @@ import type { SoundName } from './voices.js';
 
 export const VALUE_PITCH_RANGE = 3;
 
+export const GRAIN_NOTCHES = 31;
+
 export interface ControlSound {
   play(name: SoundName, options?: PlayOptions): void;
   playAt(name: SoundName, fraction: number, options?: PlayOptions): void;

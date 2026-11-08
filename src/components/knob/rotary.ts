@@ -3,7 +3,7 @@ import { applyBase, h, svg } from '../../core/dom.js';
 import { clamp, wrapDegrees } from '../../core/math.js';
 import { easeInOutCubic, tween, type Tween } from '../../core/motion.js';
 import { angleFromCentre, distanceFromCentre, onDrag } from '../../core/pointer.js';
-import { controlSound, travelSound } from '../../core/sound/control-sound.js';
+import { controlSound, GRAIN_NOTCHES, travelSound } from '../../core/sound/control-sound.js';
 import type { ChangeSource, ControlOptions, SetOptions, TactoControl } from '../../core/types.js';
 
 export const KNOB_BOX = 140;
@@ -49,8 +49,6 @@ export interface RotaryHandle {
   render(options: SetOptions): void;
   normalise(value: number): number;
 }
-
-const GRAIN_DEGREES = 9;
 
 const radians = (degrees: number): number => (degrees * Math.PI) / 180;
 
@@ -108,7 +106,7 @@ export function attachRotary(el: HTMLElement, core: ControlCore<number>, config:
 
   let fraction = fractionOf(core.value);
   const sound = controlSound(config.sound);
-  const travel = travelSound(sound, fraction, { notches: steps > 1 ? steps : Math.round(span / GRAIN_DEGREES) + 1, voice: steps > 1 ? 'detent' : 'grain' });
+  const travel = travelSound(sound, fraction, { notches: steps > 1 ? steps : GRAIN_NOTCHES, voice: 'grain' });
   let shownAngle: number | null = null;
   let glide: Tween | null = null;
   let glideTarget: number | null = null;

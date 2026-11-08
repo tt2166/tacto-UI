@@ -62,12 +62,12 @@ Loudness is the target at full volume (K-weighted, active part only). The kit's 
 | `latch-on` / `latch-off` | -21 / -22 | switch-b 1.1× / 0.92× | latching key |
 | `mode-latch` | -22 | switch-b 1.05× | spare (the mode switch now uses the play button's voices) |
 | `stop` | -24 | knob 0.85×, more body: a firmer last detent | end of travel on every ranged control |
-| `detent` | -25 | knob | stepped knobs, dial, steppers' repeats, fader notches |
-| `ratchet` | -26 | knob 1.12× | encoder |
+| `detent` | -25 | knob | steppers' repeats |
+| `ratchet` | -26 | knob 1.12× | spare (the encoder now uses `grain`) |
 | `ruler-major` / `ruler-tick` | -26 / -31 | knob 0.95× / grain 1.2× | ruler (glides tick down as they slow) |
 | `wheel` | -27 | grain 0.9× | thumbwheel |
-| `fader-touch` | -30 | fader | grabbing a fader cap |
-| `grain` | -34 | grain | continuous knobs, volume knob |
+| `fader-touch` | -30 | fader | spare (faders now match the volume knob) |
+| `grain` | -34 | grain | every dial and fader: 31 points across the travel (`GRAIN_NOTCHES`), or each step of a stepped dial |
 
 ## Using it
 

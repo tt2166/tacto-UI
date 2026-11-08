@@ -3,7 +3,7 @@ import { applyBase, h } from '../../core/dom.js';
 import { clamp, wrapDegrees } from '../../core/math.js';
 import { easeOutCubic, tween, type Tween } from '../../core/motion.js';
 import { angleFromCentre, onDrag } from '../../core/pointer.js';
-import { controlSound, travelSound } from '../../core/sound/control-sound.js';
+import { controlSound, GRAIN_NOTCHES, travelSound } from '../../core/sound/control-sound.js';
 import type { ChangeSource, ControlOptions, SetOptions, TactoControl } from '../../core/types.js';
 import { buildDome } from '../knob/dome.js';
 
@@ -36,7 +36,7 @@ export function createEncoder(options: EncoderOptions = {}): EncoderControl {
   let angle = (core.value - min) * degreesPerStep - 150;
   const fractionOf = (value: number): number => (max === min ? 0 : (value - min) / (max - min));
   const sound = controlSound(options.sound);
-  const travel = travelSound(sound, fractionOf(core.value), { notches: max - min + 1, voice: 'ratchet' });
+  const travel = travelSound(sound, fractionOf(core.value), { notches: Math.min(GRAIN_NOTCHES, max - min + 1), voice: 'grain' });
   let remainder = 0;
   let nudge: Tween | null = null;
 
