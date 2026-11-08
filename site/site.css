@@ -96,3 +96,4 @@ h2{margin:0;font-size:24px;letter-spacing:-.02em;font-weight:600}
   .panel{padding:26px 18px}
   .slot{min-height:120px}
 }
+@media (min-width:961px){.slot>.tacto-scale{transform:scale(calc(var(--tacto-s) * 1.18))}}

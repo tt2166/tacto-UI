@@ -4,3 +4,18 @@ export { tween, easeInOutCubic, easeOutCubic, prefersReducedMotion } from './cor
 export { ensureFilters, FILTER } from './core/filters.js';
 export { setTheme, setAccent, setSize, onThemeChange, readToken, resolveColor, ACCENTS, SIZES, THEME_EVENT, type TactoTheme, type TactoAccent, type TactoSize } from './core/theme.js';
 export { createSwitch, type SwitchOptions, type SwitchControl, type SwitchVariant } from './components/switch/switch.js';
+export { createSlideSwitch, type SlideSwitchOptions, type SlideSwitchControl, type SlidePosition } from './components/slide-switch/slide-switch.js';
+export { createRocker, type RockerOptions, type RockerControl, type RockerVariant } from './components/rocker/rocker.js';
+export { createRockerStepper, stepperRange, type RockerStepperOptions, type RockerStepperControl, type StepperOptions, type StepperRange } from './components/rocker-stepper/rocker-stepper.js';
+export { createKeyStepper, type KeyStepperOptions, type KeyStepperControl } from './components/key-stepper/key-stepper.js';
+export { createModeSwitch, MODE_ICONS, type ModeSwitchOptions, type ModeSwitchControl, type ModeSwitchItem, type ModeIconName } from './components/mode-switch/mode-switch.js';
+export { createPlayButton, type PlayButtonOptions, type PlayButtonControl } from './components/play-button/play-button.js';
+export { createFader, FADER_GEOMETRY, type FaderOptions, type FaderControl, type FaderVariant } from './components/fader/fader.js';
+export { createThumbwheel, type ThumbwheelOptions, type ThumbwheelControl } from './components/thumbwheel/thumbwheel.js';
+export { createRuler, type RulerOptions, type RulerControl } from './components/ruler/ruler.js';
+export { createKey, KEY_ICONS, type KeyOptions, type KeyControl, type KeyVariant, type KeyMode } from './components/key/key.js';
+export { createRotary, attachRotary, KNOB_BOX, type RotaryOptions, type RotaryConfig, type RotaryHandle, type RotaryMark, type RotaryScaleContext, type RotaryMarkLighting } from './components/knob/rotary.js';
+export { createVolumeKnob, type VolumeKnobOptions, type VolumeKnobControl } from './components/volume-knob/volume-knob.js';
+export { createEncoder, type EncoderOptions, type EncoderControl } from './components/encoder/encoder.js';
+export { createDial, formatDegrees, type DialOptions, type DialControl } from './components/dial/dial.js';
+export { createSynthKnob, type SynthKnobOptions, type SynthKnobControl } from './components/synth-knob/synth-knob.js';

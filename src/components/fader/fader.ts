@@ -13,7 +13,7 @@ export interface FaderOptions extends ControlOptions<number> {
   readonly max?: number;
   readonly step?: number;
   readonly keyStep?: number;
-  readonly formatValue?: (value: number) => string;
+  readonly format?: (value: number) => string;
 }
 
 export type FaderControl = TactoControl<number> & { fraction(): number };
@@ -71,7 +71,7 @@ export function createFader(options: FaderOptions = {}): FaderControl {
   const keyStep = options.keyStep ?? Math.max(step, (max - min) / 50);
   const decimals = decimalsOf(step);
   const geometry = FADER_GEOMETRY[variant];
-  const format = options.formatValue ?? ((value: number) => String(roundTo(value, decimals)));
+  const format = options.format ?? ((value: number) => String(roundTo(value, decimals)));
 
   const el = h('div', undefined, { role: 'slider', tabindex: 0, 'aria-valuemin': min, 'aria-valuemax': max, 'aria-orientation': 'horizontal' });
   applyBase(el, 'tacto-fader', { label: options.label ?? 'Fader', className: options.className });

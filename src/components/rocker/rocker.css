@@ -29,4 +29,4 @@
 .tacto-rocker[data-variant="square"] .tacto-rocker__paddle,.tacto-rocker[data-variant="square"] .tacto-rocker__face{border-radius:calc(11px - var(--tacto-bevel-ring-w) - var(--tacto-keyline-w))}
 .tacto-rocker[data-disabled]{opacity:.5}
 .tacto-rocker[data-disabled] .tacto-rocker__paddle{cursor:default}
-@media (prefers-reduced-motion:reduce){.tacto-rocker *,.tacto-rocker *::before{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.tacto-rocker.tacto-rocker *,.tacto-rocker.tacto-rocker *::before{transition:none}}

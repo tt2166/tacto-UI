@@ -25,7 +25,7 @@ volume.set(70);
 | `keyStep` | `number` | `max(step, range / 50)` | arrow-key step; Shift and PageUp/PageDown move a tenth of the range |
 | `value` | `number` | middle of the range | |
 | `label` | `string` | `'Fader'` | `aria-label` |
-| `formatValue` | `(value) => string` | the number | `aria-valuetext` |
+| `format` | `(value) => string` | the number | `aria-valuetext` |
 | `disabled`, `className`, `onChange` | | | as every control |
 
 Sizes: `dish` 279 × 40px, `grip` 230 × 40px, `level` 230 × 40px plus the tick scale 10px below (inside 58px). Scale them with `.tacto-scale` or a transform.

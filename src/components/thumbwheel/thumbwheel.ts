@@ -9,7 +9,7 @@ import type { ChangeSource, ControlOptions, TactoControl } from '../../core/type
 export interface ThumbwheelOptions extends ControlOptions<number> {
   readonly min?: number;
   readonly max?: number;
-  readonly formatValue?: (value: number) => string;
+  readonly format?: (value: number) => string;
 }
 
 export type ThumbwheelControl = TactoControl<number> & { redraw(): void };
@@ -55,7 +55,7 @@ function readColours(el: Element): WheelColours {
 export function createThumbwheel(options: ThumbwheelOptions = {}): ThumbwheelControl {
   const min = options.min ?? 0;
   const max = options.max ?? 100;
-  const format = options.formatValue ?? ((value: number) => String(value));
+  const format = options.format ?? ((value: number) => String(value));
 
   const el = h('div', undefined, { role: 'slider', tabindex: 0, 'aria-valuemin': min, 'aria-valuemax': max, 'aria-orientation': 'vertical' });
   applyBase(el, 'tacto-thumbwheel', { label: options.label ?? 'Thumbwheel', className: options.className });

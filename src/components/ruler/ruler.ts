@@ -12,7 +12,7 @@ export interface RulerOptions extends ControlOptions<number> {
   readonly unit?: string;
   readonly majorEvery?: number;
   readonly midEvery?: number;
-  readonly formatValue?: (value: number) => string;
+  readonly format?: (value: number) => string;
 }
 
 export type RulerControl = TactoControl<number> & { redraw(): void };
@@ -30,7 +30,7 @@ export function createRuler(options: RulerOptions = {}): RulerControl {
   const majorEvery = options.majorEvery ?? 10;
   const midEvery = options.midEvery ?? 5;
   const unit = options.unit ?? '';
-  const format = options.formatValue ?? ((value: number) => value.toFixed(decimals) + (unit ? ` ${unit}` : ''));
+  const format = options.format ?? ((value: number) => value.toFixed(decimals) + (unit ? ` ${unit}` : ''));
 
   const el = h('div', undefined, { role: 'slider', tabindex: 0, 'aria-valuemin': min, 'aria-valuemax': max, 'aria-orientation': 'horizontal' });
   applyBase(el, 'tacto-ruler', { label: options.label ?? 'Ruler', className: options.className });

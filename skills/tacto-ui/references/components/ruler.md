@@ -18,7 +18,7 @@ toolbar.append(length.el);
 | `majorEvery`, `midEvery` | `number` | `10`, `5` | tick rhythm, in units |
 | `value` | `number` | a quarter of the range | |
 | `label` | `string` | `'Ruler'` | `aria-label` |
-| `formatValue` | `(value) => string` | `value.toFixed(decimals) + unit` | `aria-valuetext` |
+| `format` | `(value) => string` | `value.toFixed(decimals) + unit` | `aria-valuetext` |
 | `disabled`, `className`, `onChange` | | | as every control |
 
 The value is continuous (not snapped); round it in `onChange` if you need whole units. Control: `value`, `set`, `setDisabled`, `onChange`, `destroy`, plus `redraw()`.

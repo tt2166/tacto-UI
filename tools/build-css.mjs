@@ -7,7 +7,9 @@ const src = join(root, 'src');
 function componentSheets() {
   const dir = join(src, 'components');
   const sheets = [];
-  for (const folder of readdirSync(dir).sort()) {
+  const shared = ['knob'];
+  const folders = readdirSync(dir).sort((a, b) => (shared.includes(b) ? 1 : 0) - (shared.includes(a) ? 1 : 0) || a.localeCompare(b));
+  for (const folder of folders) {
     const path = join(dir, folder);
     if (!statSync(path).isDirectory()) continue;
     for (const file of readdirSync(path).sort()) if (file.endsWith('.css')) sheets.push(join(path, file));

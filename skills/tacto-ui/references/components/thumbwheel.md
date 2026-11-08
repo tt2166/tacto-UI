@@ -14,7 +14,7 @@ sidebar.append(zoom.el);
 | `min`, `max` | `number` | `0`, `100` | whole numbers; one per rib |
 | `value` | `number` | middle | |
 | `label` | `string` | `'Thumbwheel'` | `aria-label` |
-| `formatValue` | `(value) => string` | the number | `aria-valuetext` |
+| `format` | `(value) => string` | the number | `aria-valuetext` |
 | `disabled`, `className`, `onChange` | | | as every control |
 
 Size: 36 × 130px. Colours come from the tokens (`--tacto-grey-150`, `--tacto-grey-300`, `--tacto-highlight`, `--tacto-shadow-rgb`, `--tacto-shadow-k`); the canvas redraws on `setTheme`/`setAccent`/`setSize`, on a change to `data-tacto-theme`, `data-tacto-accent` or `data-tacto-size` on `<html>`, and on resize. Call `redraw()` after changing tokens any other way.
