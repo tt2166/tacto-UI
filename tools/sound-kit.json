@@ -335,8 +335,7 @@
    "pitch": 1.05,
    "params": {},
    "seeds": [
-    1,
-    2
+    1
    ],
    "maxMs": 60,
    "loudness": -22
@@ -366,30 +365,30 @@
    "loudness": -22
   },
   "switch-on": {
-   "recipe": "click",
-   "character": "switch",
-   "pitch": 1.06,
-   "params": {},
+   "sound": "swish/soft",
+   "dur": 0.28,
+   "apex": 0.09,
+   "resample": 1.06,
+   "trim": false,
    "seeds": [
     1,
-    2,
-    3
+    2
    ],
-   "maxMs": 50,
-   "loudness": -19
+   "maxMs": 220,
+   "loudness": -21
   },
   "switch-off": {
-   "recipe": "click",
-   "character": "switch",
-   "pitch": 0.94,
-   "params": {},
+   "sound": "swish/soft",
+   "dur": 0.28,
+   "apex": 0.09,
+   "resample": 0.92,
+   "trim": false,
    "seeds": [
     4,
-    5,
-    6
+    5
    ],
-   "maxMs": 50,
-   "loudness": -19.5
+   "maxMs": 235,
+   "loudness": -21.5
   },
   "rocker-on": {
    "recipe": "click",
@@ -399,8 +398,7 @@
     "body": 0.5
    },
    "seeds": [
-    1,
-    2
+    1
    ],
    "maxMs": 60,
    "loudness": -18
@@ -413,8 +411,7 @@
     "body": 0.5
    },
    "seeds": [
-    3,
-    4
+    3
    ],
    "maxMs": 60,
    "loudness": -18.5
@@ -438,9 +435,7 @@
    "pitch": 1.12,
    "params": {},
    "seeds": [
-    4,
-    5,
-    6
+    4
    ],
    "maxMs": 60,
    "loudness": -26
@@ -512,16 +507,17 @@
    "loudness": -24
   },
   "slide-detent": {
-   "recipe": "click",
-   "character": "switch-b",
-   "pitch": 0.8,
-   "params": {},
+   "sound": "swish/soft",
+   "dur": 0.2,
+   "apex": 0.07,
+   "resample": 1.0,
+   "trim": false,
    "seeds": [
-    5,
-    6
+    7,
+    8
    ],
-   "maxMs": 70,
-   "loudness": -20
+   "maxMs": 170,
+   "loudness": -22
   },
   "fader-touch": {
    "recipe": "click",
@@ -529,9 +525,7 @@
    "pitch": 1.0,
    "params": {},
    "seeds": [
-    4,
-    5,
-    6
+    4
    ],
    "maxMs": 60,
    "loudness": -30

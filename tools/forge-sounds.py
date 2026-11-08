@@ -46,6 +46,16 @@ def trim(x, max_ms):
     return x
 
 
+def shape_whole(x, max_ms):
+    above = np.where(envelope_db(x, 5) > -50)[0]
+    start = max(0, above[0] - int(0.002 * RENDER_RATE)) if len(above) else 0
+    x = x[start:start + int(max_ms / 1000 * RENDER_RATE)].copy()
+    fade = min(len(x) // 4, int(0.02 * RENDER_RATE))
+    x[-fade:] *= np.cos(np.linspace(0, np.pi / 2, fade)) ** 2
+    x[:48] *= np.sin(np.linspace(0, np.pi / 2, 48)) ** 2
+    return x
+
+
 def loudness(x):
     high = signal.iirfilter(2, 1500 / (RENDER_RATE / 2), btype='high', ftype='butter')
     low_cut = signal.iirfilter(2, 38 / (RENDER_RATE / 2), btype='high', ftype='butter')
@@ -82,8 +92,12 @@ def render_key(spec, entry, seed):
 
 def render_take(spec, entry, seed):
     if 'sound' in entry:
-        take, _ = bank.render(entry['sound'], seed=seed, checks=False)
-        return np.asarray(take, np.float64)
+        take, _ = bank.render(entry['sound'], seed=seed, dur=entry.get('dur'), apex=entry.get('apex'), checks=False)
+        take = mono(np.asarray(take, np.float64))
+        rate = entry.get('resample')
+        if rate:
+            take = signal.resample_poly(take, 1000, int(round(1000 * rate)))
+        return take
     if entry.get('recipe') == 'keypress':
         return render_key(spec, entry, seed)
     params = dict(click.DEFAULTS)
@@ -101,7 +115,8 @@ def main():
     for voice, entry in spec['voices'].items():
         takes = []
         for seed in entry['seeds']:
-            x = trim(mono(render_take(spec, entry, seed)), entry['maxMs'])
+            raw = mono(render_take(spec, entry, seed))
+            x = trim(raw, entry['maxMs']) if entry.get('trim', True) else shape_whole(raw, entry['maxMs'])
             if entry.get('soften'):
                 drive = float(entry['soften'])
                 x = np.tanh(drive * x / np.abs(x).max()) / np.tanh(drive)

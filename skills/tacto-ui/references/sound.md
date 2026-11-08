@@ -57,8 +57,8 @@ Loudness is the target at full volume (K-weighted, active part only). The kit's 
 | `key-down` / `key-up` | -17 / -26 | thock press / release | key, steppers' release |
 | `mode-down` | -18 | thock-enter press | key stepper (±0.7 st by direction) |
 | `rocker-on` / `rocker-off` | -18 / -18.5 | switch 0.9× / 0.82×, more body | spare (the rocker now uses the play button's voices) |
-| `switch-on` / `switch-off` | -19 / -19.5 | switch 1.06× / 0.94× | switch |
-| `slide-detent` | -20 | switch-b 0.8× | slide switch (pitched by position) |
+| `switch-on` / `switch-off` | -21 / -21.5 | Earshot `swish/soft`, 0.28 s with its peak at 90 ms, resampled 1.06× / 0.92× | switch (every variant) |
+| `slide-detent` | -22 | Earshot `swish/soft`, 0.2 s with its peak at 70 ms | slide switch (pitched by position) |
 | `latch-on` / `latch-off` | -21 / -22 | switch-b 1.1× / 0.92× | latching key |
 | `mode-latch` | -22 | switch-b 1.05× | spare (the mode switch now uses the play button's voices) |
 | `stop` | -24 | knob 0.85×, more body: a firmer last detent | end of travel on every ranged control |
@@ -100,7 +100,7 @@ The kit's source is `tools/sound-kit.json`:
 
 `python3 tools/forge-sounds.py` renders it with Earshot (`pip install git+https://github.com/Leonxlnx/earshot`; only numpy and scipy are needed for this). It trims each take to its first contact, sets its gain to the loudness target, and writes `src/core/sound/kit.ts`. Never edit that file by hand.
 
-A voice can also name a sound from Earshot's bank (`"sound": "toggle/on"`) instead of a character.
+A voice can also name a sound from Earshot's bank instead of a character. The switches do: `"sound": "swish/soft"`, with `dur` and `apex` aimed at the knob's travel, `resample` to raise or lower it, and `"trim": false` so a swoosh keeps its rise.
 
 To retune a character toward a reference, measure the reference first. Take its band shares (60–250 Hz, 0.25–1 kHz, 1–4 kHz, 4–8 kHz, 8–16 kHz), the times to fall 20, 30 and 40 dB, and its brightness. Then search the click recipe's parameters to match. The Drams characters were found by a 500-render random search on those numbers.
 

@@ -104,8 +104,8 @@ const VOICE_NOTES: Readonly<Record<SoundName, string>> = {
   'key-up': 'The key springing back.',
   'latch-on': 'A latching key catching down.',
   'latch-off': 'The latch letting go.',
-  'switch-on': 'A toggle snapping on.',
-  'switch-off': 'A toggle snapping off.',
+  'switch-on': 'A soft swoosh as a switch flicks on.',
+  'switch-off': 'A lower swoosh as it flicks off.',
   'rocker-on': 'A heavier paddle rocking on.',
   'rocker-off': 'The paddle rocking off.',
   'button-down': 'The transport, mode and rocker keys, lower and fuller.',
@@ -119,7 +119,7 @@ const VOICE_NOTES: Readonly<Record<SoundName, string>> = {
   'ruler-tick': 'A minor mark on the ruler.',
   'ruler-major': 'A major mark.',
   stop: 'The end of travel.',
-  'slide-detent': 'A slide switch dragged into its seat.',
+  'slide-detent': 'A short swoosh into the next stop.',
   'fader-touch': 'A finger landing on a fader cap.',
 };
 
