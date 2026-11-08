@@ -108,7 +108,7 @@ const VOICE_NOTES: Readonly<Record<SoundName, string>> = {
   'switch-off': 'A toggle snapping off.',
   'rocker-on': 'A heavier paddle rocking on.',
   'rocker-off': 'The paddle rocking off.',
-  'button-down': 'The transport and mode keys, lower and fuller.',
+  'button-down': 'The transport, mode and rocker keys, lower and fuller.',
   'button-up': 'Its release.',
   'mode-down': 'A stepper key pressed.',
   'mode-latch': 'A small latch catching.',

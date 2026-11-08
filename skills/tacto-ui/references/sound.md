@@ -53,10 +53,10 @@ Loudness is the target at full volume (K-weighted, active part only). The kit's 
 
 | Voice | Loudness | Character | Used by |
 |---|---|---|---|
-| `button-down` / `button-up` | -16.5 / -26 | thock-space press / release | play button, mode switch |
+| `button-down` / `button-up` | -16.5 / -26 | thock-space press / release | play button, mode switch, rocker, rocker stepper |
 | `key-down` / `key-up` | -17 / -26 | thock press / release | key, steppers' release |
-| `mode-down` | -18 | thock-enter press | steppers (±0.7 st by direction) |
-| `rocker-on` / `rocker-off` | -18 / -18.5 | switch 0.9× / 0.82×, more body | rocker |
+| `mode-down` | -18 | thock-enter press | key stepper (±0.7 st by direction) |
+| `rocker-on` / `rocker-off` | -18 / -18.5 | switch 0.9× / 0.82×, more body | spare (the rocker now uses the play button's voices) |
 | `switch-on` / `switch-off` | -19 / -19.5 | switch 1.06× / 0.94× | switch |
 | `slide-detent` | -20 | switch-b 0.8× | slide switch (pitched by position) |
 | `latch-on` / `latch-off` | -21 / -22 | switch-b 1.1× / 0.92× | latching key |
