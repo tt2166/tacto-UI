@@ -21,4 +21,4 @@ panel.append(octave.el);
 Extra API: `increment()`, `decrement()`, `up`, `down` (the two buttons). Keyboard: `role="group"`; Space/Enter press the focused key (repeat while held), Arrow Up/Down step and move focus to that key.
 Events: `tacto-change` per step (`source: 'pointer' | 'keyboard' | 'api'`). Styling hooks: keys carry `data-key="up|down"` and `data-state="pressed|idle"`; root `data-state="min|mid|max"`.
 
-Sound: the play button's voices. `button-down` on the press (0.7 semitones up for up, down for down), `detent` on each repeat and each arrow key, pitched by the value, `stop` once at the end of the range, `button-up` on the release. Pass `sound: false` to mute it; see `../sound.md`.
+Sound: a simple click like an old iPod button. `tap-down` on the press (0.7 semitones up for up or plus, down for down or minus) and on each repeat and arrow key, pitched by the value; `stop` once at the end of the range; a lighter `tap-up` on the release. Pass `sound: false` to mute it; see `../sound.md`.

@@ -104,6 +104,8 @@ const VOICE_NOTES: Readonly<Record<SoundName, string>> = {
   'key-up': 'The key springing back.',
   'latch-on': 'A latching key catching down.',
   'latch-off': 'The latch letting go.',
+  'tap-down': 'A tiny dry click, like an old iPod button.',
+  'tap-up': 'Its lighter release.',
   'switch-leave': 'The light click of a switch leaving its notch.',
   'switch-on': 'The deeper landing as a switch arrives on.',
   'switch-off': 'The same landing, a touch lower, arriving off.',

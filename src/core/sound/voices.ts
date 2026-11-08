@@ -178,6 +178,18 @@ export const VOICES = {
     contacts: [{ at: 0, level: 1 }],
     finish: finish({ highpass: 90, lowpass: 7500, deharshDb: 2, saturateDb: 2, releaseMs: 12 }),
   },
+  'tap-down': {
+    loudness: -22, lengthMs: 26,
+    shape: shape({ pitch: 3000, bright: 0.35, snapMs: 0.3, tone: 0.12, partials: 1, tinkMs: 1.5, body: 0.06, bodyHz: 950, bodyMs: 2, grit: 0.12, gritMs: 2 }),
+    contacts: [{ at: 0, level: 1 }],
+    finish: finish({ highpass: 450, lowpass: 9000, deharshDb: 3, releaseMs: 4, room: 0 }),
+  },
+  'tap-up': {
+    loudness: -30, lengthMs: 24,
+    shape: shape({ pitch: 3450, bright: 0.35, snapMs: 0.25, tone: 0.12, partials: 1, tinkMs: 1.5, body: 0.04, bodyHz: 1000, bodyMs: 2, grit: 0.1, gritMs: 2 }),
+    contacts: [{ at: 0, level: 1 }],
+    finish: finish({ highpass: 500, lowpass: 9000, deharshDb: 3, releaseMs: 4, room: 0 }),
+  },
   'switch-leave': {
     loudness: -27, lengthMs: 30,
     shape: shape({ pitch: 1500, bright: 0.2, snapMs: 0.4, tone: 0.05, body: 0.12, bodyHz: 420, bodyMs: 2.5, grit: 0.2, gritMs: 3 }),

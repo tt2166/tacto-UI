@@ -78,11 +78,11 @@ export function createRockerStepper(options: RockerStepperOptions = {}): RockerS
       return;
     }
     pressedAtLimit = false;
-    if (repeated || source === 'keyboard') sound.playAt('detent', (core.value - range.min) / span);
+    if (repeated || source === 'keyboard') sound.playAt('tap-down', (core.value - range.min) / span);
   };
   const keySounds = (direction: 1 | -1) => ({
-    onPress: () => { pressedAtLimit = false; sound.play('button-down', { pitch: direction * 0.7 }); },
-    onRelease: () => sound.play('button-up', { pitch: direction * 0.7 }),
+    onPress: () => { pressedAtLimit = false; sound.play('tap-down', { pitch: direction * 0.7 }); },
+    onRelease: () => sound.play('tap-up', { pitch: direction * 0.7 }),
   });
 
   const upRepeat = pressRepeat(up, { isDisabled: () => core.disabled, step: (repeated) => stepWithSound(1, 'pointer', repeated), ...keySounds(1) });

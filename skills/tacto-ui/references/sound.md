@@ -53,17 +53,18 @@ Loudness is the target at full volume (K-weighted, active part only). The kit's 
 
 | Voice | Loudness | Character | Used by |
 |---|---|---|---|
-| `button-down` / `button-up` | -16.5 / -26 | thock-space press / release | play button, mode switch, rocker, rocker stepper |
+| `button-down` / `button-up` | -16.5 / -26 | thock-space press / release | play button, mode switch, rocker |
 | `key-down` / `key-up` | -17 / -26 | thock press / release | key, steppers' release |
-| `mode-down` | -18 | thock-enter press | key stepper (±0.7 st by direction) |
+| `mode-down` | -18 | thock-enter press | spare |
 | `rocker-on` / `rocker-off` | -18 / -18.5 | switch 0.9× / 0.82×, more body | spare (the rocker now uses the play button's voices) |
+| `tap-down` / `tap-up` | -22 / -30 | ipod: a tiny dry click, 22 ms long, falling 20 dB in 3 ms, almost nothing under 250 Hz / 1.15× | rocker stepper, key stepper: press (±0.7 st by direction), each repeat and arrow key (pitched by value), release |
 | `switch-leave` | -27 | switch 0.9×, light | switch and slide switch: the knob leaving its notch, at the flick |
 | `switch-on` / `switch-off` | -20 / -20.5 | switch 0.62× / 0.57×, heavy body (deep landing) | switch (every variant): the knob arriving, timed to the animation |
 | `slide-detent` | -21 | switch 0.62×, heavy body | slide switch: the knob arriving at a stop, pitched by position |
 | `latch-on` / `latch-off` | -21 / -22 | switch-b 1.1× / 0.92× | latching key |
 | `mode-latch` | -22 | switch-b 1.05× | spare (the mode switch now uses the play button's voices) |
 | `stop` | -24 | knob 0.85×, more body: a firmer last detent | end of travel on every ranged control |
-| `detent` | -25 | knob | steppers' repeats |
+| `detent` | -25 | knob | spare |
 | `ratchet` | -26 | knob 1.12× | spare (the encoder now uses `grain`) |
 | `ruler-major` / `ruler-tick` | -26 / -31 | knob 0.95× / grain 1.2× | ruler (glides tick down as they slow) |
 | `wheel` | -27 | grain 0.9× | thumbwheel |
