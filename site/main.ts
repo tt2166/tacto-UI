@@ -100,15 +100,15 @@ function mountHero(): void {
 }
 
 const VOICE_NOTES: Readonly<Record<SoundName, string>> = {
-  'key-down': 'A Cream switch bottoming out.',
-  'key-up': 'The Cream switch springing back.',
+  'key-down': 'A key bottoming out.',
+  'key-up': 'The key springing back.',
   'latch-on': 'A latching key catching down.',
   'latch-off': 'The latch letting go.',
   'switch-on': 'A toggle snapping on.',
   'switch-off': 'A toggle snapping off.',
   'rocker-on': 'A heavier paddle rocking on.',
   'rocker-off': 'The paddle rocking off.',
-  'button-down': 'The transport key: a Cream space bar.',
+  'button-down': 'The transport key, lower and fuller.',
   'button-up': 'Its release.',
   'mode-down': 'A mode key pressed.',
   'mode-latch': 'It catches and the last key pops up.',

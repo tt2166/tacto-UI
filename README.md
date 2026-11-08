@@ -65,7 +65,7 @@ Each one's options and events are in `skills/tacto-ui/references/components/`.
 
 ## Sound
 
-Every control has a voice. Keys press and release, toggles snap, detents tick and climb in pitch with the value, and travel ends in a soft knock. The sounds are recordings: NovelKeys Cream switches from [kbsim](https://github.com/tplai/kbsim) (MIT), and switches, ticks and knocks from [Kenney](https://kenney.nl) (CC0). They are trimmed and loudness-matched, and built into the bundle (about 275 KB), so nothing is fetched and nothing plays before the user's first touch. A synthesised kit, after [Earshot](https://github.com/Leonxlnx/earshot), stays as a fallback: `setSound({ kit: 'synth' })`.
+Every control has a voice. Keys press and release, toggles snap, detents tick and climb in pitch with the value, and travel ends in a soft knock. Every sound is made in code with [Earshot](https://github.com/Leonxlnx/earshot)'s forge, tuned to the measured profiles of the Drams components' switch and knob sounds: short, dry and mid-focused. The kit is rendered offline (`tools/sound-kit.json`, then `python3 tools/forge-sounds.py`) and built into the bundle (about 200 KB), so nothing is fetched and nothing plays before the user's first touch. A runtime synth stays as a fallback: `setSound({ kit: 'synth' })`.
 
 ```ts
 import { createKey, setSound, playSound } from 'tacto-ui';
@@ -75,7 +75,7 @@ createKey({ label: 'Rec', sound: false });
 playSound('latch-on');
 ```
 
-`skills/tacto-ui/references/sound.md` has the rules, every voice with its source and loudness, and how to change the kit (`src/sounds/`, then `node tools/build-sounds.mjs`).
+`skills/tacto-ui/references/sound.md` has the rules, every voice with its character and loudness, and how to retune the kit.
 
 ## Theme, accent, size
 
@@ -117,4 +117,4 @@ Code has no comments, by the same rule as The Offcut. Explanations live in the s
 
 ## Licence
 
-MIT. Geist and Geist Mono: SIL Open Font Licence 1.1 (`src/fonts/`). Sounds: Kenney (CC0) and kbsim (MIT, © Thomas Lai), see `src/sounds/LICENSES.md`.
+MIT. Geist and Geist Mono: SIL Open Font Licence 1.1 (`src/fonts/`).

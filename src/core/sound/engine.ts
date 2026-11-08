@@ -1,8 +1,8 @@
 import { dbToGain } from './dsp.js';
-import { KIT_SAMPLE_RATE, RECORDED_KIT } from './kit.js';
+import { EARSHOT_KIT, KIT_SAMPLE_RATE } from './kit.js';
 import { renderVoice, SOUND_NAMES, type SoundName } from './voices.js';
 
-export type SoundKit = 'recorded' | 'synth';
+export type SoundKit = 'earshot' | 'synth';
 
 export interface SoundSettings {
   readonly enabled: boolean;
@@ -42,13 +42,13 @@ interface AudioSessionLike {
 
 type AudioContextConstructor = new (options?: AudioContextOptions) => AudioContext;
 
-let settings: SoundSettings = { enabled: true, volume: 0.8, kit: 'recorded' };
+let settings: SoundSettings = { enabled: true, volume: 0.8, kit: 'earshot' };
 let context: AudioContext | null = null;
 let master: GainNode | null = null;
 let armed = false;
 let warmed = false;
 let primed = false;
-let kitInUse: SoundKit = 'recorded';
+let kitInUse: SoundKit = 'earshot';
 const takes = new Map<SoundName, AudioBuffer[]>();
 const lastTake = new Map<SoundName, number>();
 const lastPlayed = new Map<SoundName, number>();
@@ -112,7 +112,7 @@ function takesOf(audio: AudioContext, name: SoundName): AudioBuffer[] {
   if (!pool) {
     const recorded = samples.get(name);
     if (recorded && recorded.takes.length) pool = recorded.takes.map((take) => bufferOf(audio, take));
-    else if (settings.kit === 'recorded') pool = RECORDED_KIT[name].takes.map((take) => bufferOf(audio, { sampleRate: KIT_SAMPLE_RATE, data: decodeTake(take) }));
+    else if (settings.kit === 'earshot') pool = EARSHOT_KIT[name].takes.map((take) => bufferOf(audio, { sampleRate: KIT_SAMPLE_RATE, data: decodeTake(take) }));
     else pool = [renderTake(audio, name, 0)];
     takes.set(name, pool);
   }
@@ -132,7 +132,7 @@ function decodeTake(base64: string): Float32Array {
 function gainOf(name: SoundName): number {
   const recorded = samples.get(name);
   if (recorded) return recorded.gain ?? 0;
-  return settings.kit === 'recorded' ? RECORDED_KIT[name].gain : 0;
+  return settings.kit === 'earshot' ? EARSHOT_KIT[name].gain : 0;
 }
 
 export function setVoiceSamples(name: SoundName, voice: VoiceSamples | null): void {
@@ -154,7 +154,7 @@ function fillPools(audio: AudioContext): void {
     while (pending.length && performance.now() - started < 6) {
       const [name, take] = pending.shift()!;
       if (samples.has(name)) continue;
-      if (settings.kit === 'recorded') {
+      if (settings.kit === 'earshot') {
         if (!takes.has(name)) takesOf(audio, name);
         continue;
       }
