@@ -32,6 +32,7 @@ let context: AudioContext | null = null;
 let master: GainNode | null = null;
 let armed = false;
 let warmed = false;
+let primed = false;
 const takes = new Map<SoundName, AudioBuffer[]>();
 const lastTake = new Map<SoundName, number>();
 const lastPlayed = new Map<SoundName, number>();
@@ -121,11 +122,25 @@ function pickTake(name: SoundName, pool: ReadonlyArray<AudioBuffer>): AudioBuffe
   return pool[index]!;
 }
 
+function primeOutput(audio: AudioContext): void {
+  if (primed) return;
+  try {
+    const silence = audio.createBufferSource();
+    silence.buffer = audio.createBuffer(1, 1, audio.sampleRate);
+    silence.connect(audio.destination);
+    silence.start(0);
+    primed = true;
+  } catch (error) {
+    noteSoundError(error);
+  }
+}
+
 function unlock(): void {
   if (!settings.enabled) return;
   const audio = ensureContext();
   if (!audio) return;
   resume(audio);
+  primeOutput(audio);
   if (!warmed) {
     warmed = true;
     fillPools(audio);
@@ -136,7 +151,7 @@ export function armSound(): void {
   if (armed || typeof document === 'undefined') return;
   armed = true;
   const options: AddEventListenerOptions = { capture: true, passive: true };
-  ['pointerdown', 'keydown', 'touchend'].forEach((type) => document.addEventListener(type, unlock, options));
+  ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach((type) => document.addEventListener(type, unlock, options));
 }
 
 export function playSound(name: SoundName, options: PlayOptions = {}): void {

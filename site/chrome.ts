@@ -1,4 +1,4 @@
-import { ACCENTS, setAccent, setSize, setSound, setTheme, type TactoAccent, type TactoSize, type TactoTheme } from '../src/index.js';
+import { ACCENTS, playSound, setAccent, setSize, setSound, setTheme, type TactoAccent, type TactoSize, type TactoTheme } from '../src/index.js';
 
 const STORE_KEY = 'tacto-site';
 
@@ -50,6 +50,7 @@ export function mountChrome(): void {
       prefs.sound = !prefs.sound;
       soundToggle.setAttribute('aria-pressed', String(prefs.sound));
       setSound({ enabled: prefs.sound });
+      if (prefs.sound) playSound('latch-on');
       writePrefs(prefs);
     });
   }
