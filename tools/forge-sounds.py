@@ -8,7 +8,7 @@ from scipy import signal
 
 try:
     from earshot.forge import bank, dsp
-    from earshot.forge.recipes import click
+    from earshot.forge.recipes import click, keypress
 except ImportError:
     sys.exit('tools/forge-sounds.py needs earshot: pip install git+https://github.com/Leonxlnx/earshot')
 
@@ -63,10 +63,24 @@ def encode(x, rate):
     return base64.b64encode(pcm.tobytes()).decode()
 
 
+def render_key(spec, entry, seed):
+    params = dict(bank.get(entry['base'])['params'])
+    params.update(spec['characters'].get(entry.get('character', ''), {}))
+    params.update(entry.get('params', {}))
+    full = mono(np.asarray(keypress.render(params, dsp.rng(seed)), np.float64))
+    press = mono(np.asarray(keypress.render({**params, 'up_lvl': 0.0}, dsp.rng(seed)), np.float64))
+    if entry['part'] == 'press':
+        return press
+    length = min(len(full), len(press))
+    return full[:length] - press[:length]
+
+
 def render_take(spec, entry, seed):
     if 'sound' in entry:
         take, _ = bank.render(entry['sound'], seed=seed, checks=False)
         return np.asarray(take, np.float64)
+    if entry.get('recipe') == 'keypress':
+        return render_key(spec, entry, seed)
     params = dict(click.DEFAULTS)
     params.update(spec['characters'][entry['character']])
     params.update(entry.get('params', {}))
@@ -86,7 +100,7 @@ def main():
             takes.append(x * (PEAK_CEILING / np.abs(x).max()))
         gain = min(1.0, entry['loudness'] - float(np.mean([loudness(x) for x in takes])))
         encoded = '\n'.join(f"    '{encode(x, rate)}'," for x in takes)
-        source_name = entry.get('sound') or f"{entry['recipe']}:{entry['character']}"
+        source_name = entry.get('sound') or f"{entry['recipe']}:{entry.get('character') or entry.get('key') or entry.get('base')}"
         lines.append(f"  '{voice}': {{ sound: '{source_name}', gain: {gain:.1f}, takes: [\n{encoded}\n  ] }},")
         print(f'{voice:13s} {source_name:24s} {len(takes)} takes, gain {gain:+.1f} dB')
     source = f"""import type {{ SoundName }} from './voices.js';
