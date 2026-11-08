@@ -5,13 +5,14 @@ Every Tacto control has a voice, and every voice is made in code. Nothing is rec
 ## The rules
 
 1. **Every sound has a visible cause, at a loudness that matches the cause.** A key bottoming out is the loudest thing on the panel. A detent ticks. A smooth pot only whispers. A fader sliding makes no sound at all, because continuous motion is carried by the eye. Its notches, its end stops and the finger landing on the cap do make sounds.
-2. **One family.** Every voice is the same click recipe, with five characters measured from Drams:
+2. **One family.** Every voice is the same click recipe. The characters measured from Drams are:
    - **switch**: a dry "tuk" between 250 Hz and 4 kHz that falls 20 dB in about 3 ms.
    - **switch-b**: a brighter latch, falling in about 6 ms.
    - **knob**: a woody tick near 1 to 1.6 kHz, falling in about 10 ms.
    - **grain**: a dark tick near 0.6 to 1 kHz.
    - **fader**: a soft low-mid touch.
    - **key**: a bright press near 4 kHz.
+   - **cream-press**, **cream-release**, **cream-space**, **cream-space-release** and **cream-enter**: the keys. Each is fitted to the measured profile of a NovelKeys Cream switch: a thock under 250 Hz, a dip at 250 Hz to 1 kHz, a clack at 1 to 8 kHz, and a 20 to 60 ms case tail. The profiles come from kbsim's recordings; the recordings themselves are not used.
 
    Voices move only the pitch and body of their character. A different source for every control is the fastest way to sound cheap.
 3. **Press and release.** Keys sound on the press (`pointerdown`), not on `click`. The release is the same character, 15 % higher and quieter.
@@ -29,15 +30,15 @@ Loudness is the target at full volume (K-weighted, active part only). The kit's 
 
 | Voice | Loudness | Character | Used by |
 |---|---|---|---|
-| `button-down` / `button-up` | -16.5 / -23 | key, 0.8× pitch with more body / key | play button |
-| `key-down` / `key-up` | -17 / -23 | key / key 1.15× | key, steppers' release |
-| `mode-down` | -18 | key 0.9× | mode switch, steppers (±0.7 st by direction) |
+| `button-down` / `button-up` | -16.5 / -23 | cream-space / cream-space-release | play button |
+| `key-down` / `key-up` | -17 / -23 | cream-press / cream-release | key, steppers' release |
+| `mode-down` | -18 | cream-enter | mode switch, steppers (±0.7 st by direction) |
 | `rocker-on` / `rocker-off` | -18 / -18.5 | switch 0.9× / 0.82×, more body | rocker |
 | `switch-on` / `switch-off` | -19 / -19.5 | switch 1.06× / 0.94× | switch |
 | `slide-detent` | -20 | switch-b 0.8× | slide switch (pitched by position) |
 | `latch-on` / `latch-off` | -21 / -22 | switch-b 1.1× / 0.92× | latching key |
 | `mode-latch` | -22 | switch-b 1.05× | mode switch |
-| `stop` | -22 | fader 0.7× | end of travel on every ranged control |
+| `stop` | -24 | knob 0.85×, more body: a firmer last detent | end of travel on every ranged control |
 | `detent` | -25 | knob | stepped knobs, dial, steppers' repeats, fader notches |
 | `ratchet` | -26 | knob 1.12× | encoder |
 | `ruler-major` / `ruler-tick` | -26 / -31 | knob 0.95× / grain 1.2× | ruler (glides tick down as they slow) |
