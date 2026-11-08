@@ -20,4 +20,4 @@ panel.append(power.el);
 Extra API: `toggle()`, `paddle` (the `role="switch"` button). Keyboard on the paddle: Space/Enter toggle, Arrow Up turns on, Arrow Down turns off.
 Events: `tacto-change` on the root. Styling hooks: root `data-state="on|off"`, `data-variant`.
 
-Sound: `rocker-on` / `rocker-off`: a heavier two-contact paddle. Arrow keys sound too; `toggle()` and `set()` are silent. Pass `sound: false` to mute it; see `../sound.md`.
+Sound: `rocker-on` / `rocker-off`: a heavier paddle. Arrow keys sound too; `toggle()` and `set()` are silent. Pass `sound: false` to mute it; see `../sound.md`.

@@ -5,7 +5,7 @@ Tacto UI is a library of tactile hardware controls for the web, framework-free T
 ## Rules
 - No comments in code (TypeScript or CSS). Clear names instead. Explanations go in `skills/tacto-ui/references/` and the README. The Offcut enforces this on its own sources, and its copies of these files must pass.
 - No runtime dependencies, ever. Dev dependencies stay pinned to The Offcut's versions (`typescript`, `vite`).
-- Nothing fetched from outside: fonts are vendored in `src/fonts/` with their licences; no CDN, no font links.
+- Nothing fetched from outside: fonts are vendored in `src/fonts/` and sounds in `src/sounds/`, each with their licences; no CDN, no font links. `src/core/sound/kit.ts` is generated from `src/sounds/` by `node tools/build-sounds.mjs`; never edit it by hand.
 - Strict TypeScript, no `any`. Every component exports `createX(options): XControl` and its option and control types.
 - Only tokens: components read `--tacto-*` custom properties from `src/styles/tokens.css`, never raw colours, except the theme-independent white/black used inside a token's own definition. A new value that more than one control needs becomes a token.
 - Every control sounds through `controlSound(options.sound)`, from the one palette in `src/core/sound/voices.ts`, following `skills/tacto-ui/references/sound.md`. Only user sources sound.

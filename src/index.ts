@@ -3,7 +3,7 @@ export { clamp, snapTo, roundTo } from './core/math.js';
 export { tween, easeInOutCubic, easeOutCubic, prefersReducedMotion } from './core/motion.js';
 export { ensureFilters, FILTER } from './core/filters.js';
 export { setTheme, setAccent, setSize, onThemeChange, readToken, resolveColor, ACCENTS, SIZES, THEME_EVENT, type TactoTheme, type TactoAccent, type TactoSize } from './core/theme.js';
-export { setSound, getSound, onSoundChange, playSound, armSound, setVoiceSamples, SOUND_EVENT, type SampleTake, type VoiceSamples, type SoundSettings, type PlayOptions, type SoundChangeHandler } from './core/sound/engine.js';
+export { setSound, getSound, onSoundChange, playSound, armSound, setVoiceSamples, SOUND_EVENT, type SampleTake, type VoiceSamples, type SoundKit, type SoundSettings, type PlayOptions, type SoundChangeHandler } from './core/sound/engine.js';
 export { VOICES, SOUND_NAMES, renderVoice, type SoundName, type VoiceRecipe, type ContactShape, type VoiceContact, type VoiceFinish } from './core/sound/voices.js';
 export { controlSound, travelSound, pitchForFraction, type ControlSound, type TravelSound, type TravelSoundOptions } from './core/sound/control-sound.js';
 export { createSwitch, type SwitchOptions, type SwitchControl, type SwitchVariant } from './components/switch/switch.js';

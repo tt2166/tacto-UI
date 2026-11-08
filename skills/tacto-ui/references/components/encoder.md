@@ -28,4 +28,4 @@ const enc = createEncoder({ value: 40, min: 0, max: 100, degreesPerStep: 3 });
 
 Needs `knob/knob.css` and `encoder/encoder.css`.
 
-Sound: `ratchet` (a double tick) on every step, pitched by value; `stop` when the count reaches `min` or `max`. Pass `sound: false` to mute it; see `../sound.md`.
+Sound: `ratchet` on every step, pitched by value; `stop` when the count reaches `min` or `max`. Pass `sound: false` to mute it; see `../sound.md`.

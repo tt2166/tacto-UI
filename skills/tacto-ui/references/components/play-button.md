@@ -18,4 +18,4 @@ panel.append(transport.el);
 Extra API: `toggle()`. It is a native `<button>` with `aria-pressed`; Space/Enter press it.
 Events: `tacto-change` on each toggle. Styling hooks: `data-state="playing|paused"`, `data-held` while pressed.
 
-Sound: `button-down` on the press (the deepest voice on the panel), `button-up` on the release, a little higher when it starts playing and lower when it pauses. Pass `sound: false` to mute it; see `../sound.md`.
+Sound: `button-down` on the press (a space-bar switch, the heaviest voice on the panel), `button-up` on the release, a little higher when it starts playing and lower when it pauses. Pass `sound: false` to mute it; see `../sound.md`.
