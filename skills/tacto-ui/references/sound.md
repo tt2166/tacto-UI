@@ -12,11 +12,11 @@ Every Tacto control has a voice, and every voice is made in code. Nothing is rec
    - **grain**: a dark tick near 0.6 to 1 kHz.
    - **fader**: a soft low-mid touch.
    - **key**: a bright press near 4 kHz.
-   - **key-clunk**, **space-clunk** and **enter-clunk**: the keys. These come from Earshot's modelled mechanical key (`keypress`: the bottom-out, the cap, the case body, the low thock, the room and the spring release), not the click recipe. Its parameters were searched for a clunk that carries on small speakers:
-     - band shares of about -4, -7, -9, -16 and -24 dB across 60–250 Hz, 0.25–1 kHz, 1–4 kHz, 4–8 kHz and 8–16 kHz;
-     - a fall of 20 dB in about 12 ms and of 30 dB in about 40 ms.
+   - **ruby-press** and **ruby-release**: the keys. They are fitted to the measured profile of a "Ruby Thock" keyboard sound the user chose as the reference:
+     - **press:** almost nothing below 250 Hz (-42 dB), the body at 0.25–4 kHz (-7 and -1 dB), little above 4 kHz (-20 and -25 dB); it falls 20 dB in 12 ms, with a soft ring that lasts to about 80 ms;
+     - **release:** about 125 ms after the press in the reference, 14 dB quieter, with the same mid character.
 
-     Each voice renders the press with the release silenced (`part: "press"`). The release is the difference between the full render and the press (`part: "release"`), so it is the same key's own top-out.
+     The fit is within about 2 dB per band, and no audio from the reference is used. `forge-sounds.py` can also render Earshot's modelled mechanical key (`"recipe": "keypress"`, with `part: "press"` or `"release"`) for a deeper, thockier key.
 
    Voices move only the pitch and body of their character. A different source for every control is the fastest way to sound cheap.
 3. **Press and release.** Keys sound on the press (`pointerdown`), not on `click`. The release is the same character, 15 % higher and quieter.
@@ -34,9 +34,9 @@ Loudness is the target at full volume (K-weighted, active part only). The kit's 
 
 | Voice | Loudness | Character | Used by |
 |---|---|---|---|
-| `button-down` / `button-up` | -16.5 / -23 | space-clunk press / release | play button |
-| `key-down` / `key-up` | -17 / -23 | key-clunk press / release | key, steppers' release |
-| `mode-down` | -18 | enter-clunk press | mode switch, steppers (±0.7 st by direction) |
+| `button-down` / `button-up` | -16.5 / -28 | ruby-press 0.85× / ruby-release 0.9× | play button |
+| `key-down` / `key-up` | -17 / -28 | ruby-press / ruby-release | key, steppers' release |
+| `mode-down` | -18 | ruby-press 0.95× | mode switch, steppers (±0.7 st by direction) |
 | `rocker-on` / `rocker-off` | -18 / -18.5 | switch 0.9× / 0.82×, more body | rocker |
 | `switch-on` / `switch-off` | -19 / -19.5 | switch 1.06× / 0.94× | switch |
 | `slide-detent` | -20 | switch-b 0.8× | slide switch (pitched by position) |
