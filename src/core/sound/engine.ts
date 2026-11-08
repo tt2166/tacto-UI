@@ -12,6 +12,16 @@ export interface PlayOptions {
   readonly delay?: number;
 }
 
+export interface SampleTake {
+  readonly sampleRate: number;
+  readonly data: Float32Array;
+}
+
+export interface VoiceSamples {
+  readonly takes: ReadonlyArray<SampleTake>;
+  readonly gain?: number;
+}
+
 export type SoundChangeHandler = (settings: SoundSettings) => void;
 
 export const SOUND_EVENT = 'tacto-sound';
@@ -37,6 +47,7 @@ const takes = new Map<SoundName, AudioBuffer[]>();
 const lastTake = new Map<SoundName, number>();
 const lastPlayed = new Map<SoundName, number>();
 const handlers = new Set<SoundChangeHandler>();
+const samples = new Map<SoundName, VoiceSamples>();
 
 function noteSoundError(error: unknown): void {
   if (typeof console !== 'undefined') console.warn('tacto-ui: sound', error);
@@ -84,13 +95,27 @@ function renderTake(audio: AudioContext, name: SoundName, take: number): AudioBu
   return buffer;
 }
 
+function bufferOf(audio: AudioContext, take: SampleTake): AudioBuffer {
+  const buffer = audio.createBuffer(1, take.data.length, take.sampleRate);
+  buffer.getChannelData(0).set(take.data);
+  return buffer;
+}
+
 function takesOf(audio: AudioContext, name: SoundName): AudioBuffer[] {
   let pool = takes.get(name);
   if (!pool) {
-    pool = [renderTake(audio, name, 0)];
+    const recorded = samples.get(name);
+    pool = recorded && recorded.takes.length ? recorded.takes.map((take) => bufferOf(audio, take)) : [renderTake(audio, name, 0)];
     takes.set(name, pool);
   }
   return pool;
+}
+
+export function setVoiceSamples(name: SoundName, voice: VoiceSamples | null): void {
+  if (voice && voice.takes.length) samples.set(name, voice);
+  else samples.delete(name);
+  takes.delete(name);
+  lastTake.delete(name);
 }
 
 function fillPools(audio: AudioContext): void {
@@ -104,6 +129,7 @@ function fillPools(audio: AudioContext): void {
     const started = performance.now();
     while (pending.length && performance.now() - started < 6) {
       const [name, take] = pending.shift()!;
+      if (samples.has(name)) continue;
       const pool = takes.get(name) ?? [];
       if (pool.length <= take) pool.push(renderTake(audio, name, take));
       takes.set(name, pool);
@@ -169,7 +195,7 @@ export function playSound(name: SoundName, options: PlayOptions = {}): void {
     source.buffer = pickTake(name, takesOf(audio, name));
     source.playbackRate.value = 2 ** ((options.pitch ?? 0) / 12);
     const gain = audio.createGain();
-    gain.gain.value = dbToGain((options.gain ?? 0) + crowding + LEVEL_JITTER_DB * (Math.random() - 0.5));
+    gain.gain.value = dbToGain((options.gain ?? 0) + (samples.get(name)?.gain ?? 0) + crowding + LEVEL_JITTER_DB * (Math.random() - 0.5));
     source.connect(gain);
     gain.connect(master);
     source.addEventListener('ended', () => { source.disconnect(); gain.disconnect(); });
