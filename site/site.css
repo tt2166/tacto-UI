@@ -7,7 +7,7 @@ code{font-family:var(--tacto-f-mono);font-size:.88em}
 button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid var(--tacto-accent);outline-offset:2px}
 
-.nav{position:sticky;top:0;z-index:10;max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:24px;padding:16px 0;
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:24px;padding:16px 0;
   background:color-mix(in srgb,var(--tacto-bg-page) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;letter-spacing:-.01em}
 .brand-mark{width:18px;height:18px;border-radius:50%;background:var(--tacto-body-rim);box-shadow:var(--tacto-shadow-raised);position:relative}
