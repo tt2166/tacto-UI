@@ -1,5 +1,6 @@
 :root{
   color-scheme: light;
+  --tacto-filter-well-slide:url(#tacto-well-slide);
   --tacto-red-500:#E5372A;
   --tacto-orange-500:#FF611A;
   --tacto-purple-500:#9B5CFF;
@@ -132,6 +133,7 @@
   --tacto-grey-900:#111111;
   --tacto-shade-rgb:0 0 0;
   --tacto-shadow-k:2;
+  --tacto-filter-well-slide:url(#tacto-well-slide-dark);
   --tacto-highlight:rgb(255 255 255 / .15);
   --tacto-text:var(--tacto-ink-100);
   --tacto-text-mute:var(--tacto-ink-300);
@@ -167,6 +169,7 @@
   --tacto-grey-900:#111111;
   --tacto-shade-rgb:0 0 0;
   --tacto-shadow-k:2;
+  --tacto-filter-well-slide:url(#tacto-well-slide-dark);
   --tacto-highlight:rgb(255 255 255 / .15);
   --tacto-text:var(--tacto-ink-100);
   --tacto-text-mute:var(--tacto-ink-300);
@@ -198,6 +201,7 @@
 [data-tacto-size="large"]{--tacto-s:1}
 [data-tacto-theme="light"]{
   color-scheme: light;
+  --tacto-filter-well-slide:url(#tacto-well-slide);
   --tacto-red-500:#E5372A;
   --tacto-orange-500:#FF611A;
   --tacto-purple-500:#9B5CFF;

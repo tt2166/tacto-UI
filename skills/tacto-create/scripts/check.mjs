@@ -26,8 +26,11 @@ for (const file of files) {
     if (isCss && /#[0-9a-fA-F]{3,8}\b/.test(line)) note(file, at, 'raw hex colour: use a --tacto-* token');
     if (isCss && /rgba?\((?!var\(--tacto-shadow-rgb\)|var\(--tacto-shade-rgb\)|255 255 255 \/)/.test(line)) note(file, at, 'raw rgb colour: use --tacto-shadow-rgb through the curve, or a token');
     if (isCss && /rgb\(var\(--tacto-shadow-rgb\) \/ (?!calc\()/.test(line) && !/--tacto-sunk-deep|--tacto-cast-deep/.test(line)) note(file, at, 'shadow alpha not on the material curve (use calc(X * k / (1 + X * (k - 1))))');
-    if (isCss && /var\(--(?!tacto-)[a-z]/.test(line) && !/var\(--(a|lx|ly|p|i|n|s|fit|drop|lift|wall|h|kw|pitch|t|v|sw)\b/.test(line)) note(file, at, 'custom property without the --tacto- prefix');
+    if (isCss && /var\(--(?!tacto-)[a-z]/.test(line) && !/var\(--(a|lx|ly|ca|sa|p|i|n|s|fit|drop|lift|wall|h|kw|pitch|t|v|sw)\b/.test(line)) note(file, at, 'custom property without the --tacto- prefix');
     if (!isCss && /:\s*any\b|<any>|as any\b/.test(line)) note(file, at, 'any type');
+    if (isCss && /:active\b/.test(line)) note(file, at, ':active does not fire for touches in iOS Safari: set data-pressed with trackPress() and style that');
+    if (isCss && /transition:[^;}]*\bfilter\b/.test(line)) note(file, at, 'animated filter: mobile WebKit flickers or drops it; animate a box-shadow on its own layer');
+    if (/flood-color[^;"]*var\(/.test(line)) note(file, at, 'custom property inside an SVG filter primitive: it can resolve to black in WebKit; use fixed flood-color and flood-opacity with a light and a dark filter');
   });
 }
 

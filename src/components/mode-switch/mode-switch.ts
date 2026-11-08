@@ -1,5 +1,6 @@
 import { createCore, exposeControl } from '../../core/control.js';
 import { applyBase, h, span, svgFromMarkup } from '../../core/dom.js';
+import { trackPress } from '../../core/pointer.js';
 import type { ChangeSource, ControlOptions, TactoControl } from '../../core/types.js';
 
 export interface ModeSwitchItem {
@@ -38,7 +39,7 @@ export function createModeSwitch(options: ModeSwitchOptions): ModeSwitchControl 
     if (item.icon) cap.append(svgFromMarkup('0 0 17 17', item.icon, 'tacto-mode-switch__icon'));
     const lamp = h('i', 'tacto-mode-switch__lamp', { 'aria-hidden': 'true' });
     cap.append(span('tacto-mode-switch__text', [item.label]), lamp);
-    const key = h('button', 'tacto-mode-switch__key', { type: 'button', role: 'radio', 'data-value': item.value }, [span('tacto-mode-switch__wall'), cap]);
+    const key = h('button', 'tacto-mode-switch__key', { type: 'button', role: 'radio', 'data-value': item.value }, [span('tacto-mode-switch__shadow'), span('tacto-mode-switch__wall'), cap]);
     return key;
   });
   el.append(...keys);
@@ -83,7 +84,9 @@ export function createModeSwitch(options: ModeSwitchOptions): ModeSwitchControl 
     pick(next, 'keyboard', true);
   };
   el.addEventListener('keydown', onKey);
+  const pressTrackers = keys.map((key) => trackPress(key));
   core.addCleanup(() => {
+    pressTrackers.forEach((stopTracking) => stopTracking());
     keys.forEach((key, index) => key.removeEventListener('click', clickHandlers[index]!));
     el.removeEventListener('keydown', onKey);
   });

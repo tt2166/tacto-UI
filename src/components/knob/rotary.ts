@@ -113,6 +113,8 @@ export function attachRotary(el: HTMLElement, core: ControlCore<number>, config:
     el.style.setProperty('--a', `${angle}deg`);
     el.style.setProperty('--lx', (Math.cos(r) + Math.sin(r)).toFixed(3));
     el.style.setProperty('--ly', (Math.cos(r) - Math.sin(r)).toFixed(3));
+    el.style.setProperty('--ca', Math.cos(r).toFixed(4));
+    el.style.setProperty('--sa', Math.sin(r).toFixed(4));
   };
 
   const sameAngle = (a: number, b: number): boolean => {

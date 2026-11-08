@@ -10,11 +10,14 @@
   box-shadow:inset 1px 1.5px 1px color-mix(in srgb,var(--tacto-highlight) 95%,transparent),inset -1px -1.5px 2px rgb(var(--tacto-shadow-rgb) / calc(.07 * var(--tacto-shadow-k) / (1 + .07 * (var(--tacto-shadow-k) - 1)))),
              0 0 0 1px rgb(var(--tacto-shadow-rgb) / calc(.38 * var(--tacto-shadow-k) / (1 + .38 * (var(--tacto-shadow-k) - 1)))),.5px 1px 0 1px rgb(var(--tacto-shadow-rgb) / calc(.14 * var(--tacto-shadow-k) / (1 + .14 * (var(--tacto-shadow-k) - 1)))),
              0 5px 9px -2px rgb(var(--tacto-shadow-rgb) / calc(.12 * var(--tacto-shadow-k) / (1 + .12 * (var(--tacto-shadow-k) - 1)))),3px 12px 18px rgb(var(--tacto-shadow-rgb) / calc(.07 * var(--tacto-shadow-k) / (1 + .07 * (var(--tacto-shadow-k) - 1))))}
-.tacto-dial__cast{position:absolute;inset:0;pointer-events:none;
-  filter:drop-shadow(.5px 1px .5px rgb(var(--tacto-shadow-rgb) / calc(.22 * var(--tacto-shadow-k) / (1 + .22 * (var(--tacto-shadow-k) - 1))))) drop-shadow(2px 3px 2px rgb(var(--tacto-shadow-rgb) / calc(.16 * var(--tacto-shadow-k) / (1 + .16 * (var(--tacto-shadow-k) - 1))))) drop-shadow(4px 6.5px 5px rgb(var(--tacto-shadow-rgb) / calc(.1 * var(--tacto-shadow-k) / (1 + .1 * (var(--tacto-shadow-k) - 1))))) drop-shadow(7px 11px 9px rgb(var(--tacto-shadow-rgb) / calc(.06 * var(--tacto-shadow-k) / (1 + .06 * (var(--tacto-shadow-k) - 1)))))}
+.tacto-dial__cast{position:absolute;inset:0;pointer-events:none}
 .tacto-dial__blade{position:absolute;left:50%;top:50%;width:20px;height:99px;margin:-49.5px 0 0 -10px;border-radius:3.5px;
   background:linear-gradient(calc(var(--tacto-light-angle) - var(--a)),var(--tacto-grey-0) 0%,var(--tacto-grey-250) 100%);
-  box-shadow:inset calc(var(--lx) * 1px) calc(var(--ly) * 1px) 0 color-mix(in srgb,var(--tacto-highlight) 90%,transparent),inset calc(var(--lx) * -1px) calc(var(--ly) * -1.5px) 1.5px rgb(var(--tacto-shadow-rgb) / calc(.12 * var(--tacto-shadow-k) / (1 + .12 * (var(--tacto-shadow-k) - 1))))}
+  box-shadow:inset calc(var(--lx) * 1px) calc(var(--ly) * 1px) 0 color-mix(in srgb,var(--tacto-highlight) 90%,transparent),inset calc(var(--lx) * -1px) calc(var(--ly) * -1.5px) 1.5px rgb(var(--tacto-shadow-rgb) / calc(.12 * var(--tacto-shadow-k) / (1 + .12 * (var(--tacto-shadow-k) - 1)))),
+             calc((var(--ca) * 0.5 + var(--sa) * 1.0) * 1px) calc((var(--ca) * 1.0 - var(--sa) * 0.5) * 1px) 0.5px rgb(var(--tacto-shadow-rgb) / calc(.22 * var(--tacto-shadow-k) / (1 + .22 * (var(--tacto-shadow-k) - 1)))),
+             calc((var(--ca) * 2.0 + var(--sa) * 3.0) * 1px) calc((var(--ca) * 3.0 - var(--sa) * 2.0) * 1px) 2.0px rgb(var(--tacto-shadow-rgb) / calc(.16 * var(--tacto-shadow-k) / (1 + .16 * (var(--tacto-shadow-k) - 1)))),
+             calc((var(--ca) * 4.0 + var(--sa) * 6.5) * 1px) calc((var(--ca) * 6.5 - var(--sa) * 4.0) * 1px) 5.0px rgb(var(--tacto-shadow-rgb) / calc(.1 * var(--tacto-shadow-k) / (1 + .1 * (var(--tacto-shadow-k) - 1)))),
+             calc((var(--ca) * 7.0 + var(--sa) * 11.0) * 1px) calc((var(--ca) * 11.0 - var(--sa) * 7.0) * 1px) 9.0px rgb(var(--tacto-shadow-rgb) / calc(.06 * var(--tacto-shadow-k) / (1 + .06 * (var(--tacto-shadow-k) - 1))))}
 .tacto-dial__blade::before{content:"";position:absolute;inset:1px;border-radius:2.5px;
   background:linear-gradient(calc(var(--tacto-light-angle) - var(--a)),var(--tacto-grey-100) 0%,var(--tacto-grey-200) 100%)}
 .tacto-dial__marker{position:absolute;left:50%;top:0;z-index:1;width:3px;height:12px;margin-left:-1.5px;border-radius:0 0 1.5px 1.5px;background:var(--tacto-accent);

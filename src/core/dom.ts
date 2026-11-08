@@ -33,6 +33,11 @@ export function applyBase(el: HTMLElement, blockClass: string, options: { readon
   el.classList.add('tacto', blockClass);
   if (options.className) el.classList.add(...options.className.split(/\s+/).filter(Boolean));
   if (options.label) el.setAttribute('aria-label', options.label);
+  el.addEventListener('contextmenu', preventContextMenu);
+}
+
+function preventContextMenu(event: Event): void {
+  event.preventDefault();
 }
 
 export function setState(el: Element, state: string): void {

@@ -77,3 +77,36 @@ export function holdToRepeat(button: HTMLElement, step: (fast: boolean) => void,
 function reportPointerError(error: unknown): void {
   if (typeof console !== 'undefined') console.warn('tacto-ui: pointer capture failed', error);
 }
+
+export function trackPress(el: HTMLElement, onPress?: (pressed: boolean) => void): () => void {
+  let pointerId: number | null = null;
+  const set = (pressed: boolean): void => {
+    if (el.hasAttribute('data-pressed') === pressed) return;
+    el.toggleAttribute('data-pressed', pressed);
+    onPress?.(pressed);
+  };
+  const down = (event: PointerEvent): void => {
+    if (event.button > 0 || (el as HTMLButtonElement).disabled) return;
+    pointerId = event.pointerId;
+    set(true);
+  };
+  const up = (event: PointerEvent): void => {
+    if (event.pointerId !== pointerId) return;
+    pointerId = null;
+    set(false);
+  };
+  const reset = (): void => { pointerId = null; set(false); };
+  el.addEventListener('pointerdown', down);
+  el.addEventListener('pointerup', up);
+  el.addEventListener('pointercancel', up);
+  el.addEventListener('pointerleave', up);
+  el.addEventListener('blur', reset);
+  return () => {
+    el.removeEventListener('pointerdown', down);
+    el.removeEventListener('pointerup', up);
+    el.removeEventListener('pointercancel', up);
+    el.removeEventListener('pointerleave', up);
+    el.removeEventListener('blur', reset);
+  };
+}
+

@@ -1,4 +1,4 @@
-.tacto-knob{position:relative;width:140px;height:140px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;--a:0deg;--lx:1;--ly:1;border-radius:50%;outline:none}
+.tacto-knob{position:relative;width:140px;height:140px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;--a:0deg;--lx:1;--ca:1;--sa:0;--ly:1;border-radius:50%;outline:none}
 .tacto-knob[data-turning]{cursor:grabbing}
 .tacto-knob[data-disabled]{cursor:default;opacity:.5}
 .tacto-knob:focus{outline:none}

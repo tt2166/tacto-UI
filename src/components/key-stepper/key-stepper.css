@@ -1,7 +1,7 @@
 .tacto-key-stepper{position:relative;width:100px;height:100px}
 .tacto-key-stepper__well{position:absolute;inset:0;width:100px;height:100px;overflow:visible;pointer-events:none}
 .tacto-key-stepper__well line{fill:none;stroke-linecap:round}
-.tacto-key-stepper__floor{stroke:var(--tacto-track);stroke-width:40;filter:url(#tacto-well-slide)}
+.tacto-key-stepper__floor{stroke:var(--tacto-track);stroke-width:40;filter:var(--tacto-filter-well-slide)}
 .tacto-key-stepper__key{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border:0;padding:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;
   background:var(--tacto-body-rim);transition:box-shadow .16s var(--tacto-ease),transform .16s var(--tacto-ease);
   box-shadow:inset 1px 1px 0 color-mix(in srgb,var(--tacto-highlight) 90%,transparent),inset -1px -1.5px 1.5px rgb(var(--tacto-shadow-rgb) / calc(.12 * var(--tacto-shadow-k) / (1 + .12 * (var(--tacto-shadow-k) - 1)))),
