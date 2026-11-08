@@ -57,8 +57,8 @@ Loudness is the target at full volume (K-weighted, active part only). The kit's 
 | `key-down` / `key-up` | -17 / -26 | thock press / release | key, steppers' release |
 | `mode-down` | -18 | thock-enter press | key stepper (±0.7 st by direction) |
 | `rocker-on` / `rocker-off` | -18 / -18.5 | switch 0.9× / 0.82×, more body | spare (the rocker now uses the play button's voices) |
-| `switch-on` / `switch-off` | -21 / -21.5 | wood slide, tone 1.08× / 0.92× | switch (every variant) |
-| `slide-detent` | -22 | wood slide, 0.16 s | slide switch (pitched by position) |
+| `switch-on` / `switch-off` | -21 / -21.5 | iPhone-style micro toggle, second contact 1.05× / 0.94× | switch (every variant) |
+| `slide-detent` | -22 | iPhone-style micro toggle | slide switch (pitched by position) |
 | `latch-on` / `latch-off` | -21 / -22 | switch-b 1.1× / 0.92× | latching key |
 | `mode-latch` | -22 | switch-b 1.05× | spare (the mode switch now uses the play button's voices) |
 | `stop` | -24 | knob 0.85×, more body: a firmer last detent | end of travel on every ranged control |
@@ -102,12 +102,11 @@ The kit's source is `tools/sound-kit.json`:
 
 A voice can also name a sound from Earshot's bank instead of a character (`"sound": "swish/soft"`). It takes `dur` and `apex` to aim it, `resample` to raise or lower it, and `"trim": false` to keep a slow rise.
 
-The switches use the **wood slide** (`"recipe": "slide"`, defined under `slides` in the kit). It is something pushed fast across a wooden surface, built from Earshot's DSP:
-- **friction:** pink noise plus stick-slip grains, the surface catching about 600 times a second at full speed, under a velocity envelope that peaks 55 ms in;
-- **wood:** the friction is filtered through a cloud of 18 damped wooden modes at 220 Hz–2.2 kHz, mixed with a 0.4–3 kHz rub, and low-passed at 3.8 kHz;
-- **landing:** a faint wooden knock as the knob lands.
+The switches use Earshot's toggle recipe (`"recipe": "toggle"`, based on the bank's `toggle/micro`), tuned toward a phone's ring/silent switch: a tiny slider snapping between two detents.
+- **Two contacts, 14 ms apart:** the slider leaving one notch, then landing in the other. They are nearly the same level, with the second slightly higher in pitch for on and lower for off.
+- **Dry and tight:** almost no room, a 7.5 kHz top, and a fall of 40 dB in about 13 ms. There is no friction between the contacts.
 
-Earlier swishes from the bank sounded cartoony, because an air whoosh is a pitched sweep; a slide over wood is broadband friction.
+Two earlier tries were rejected: an air swish, which sounded cartoony, and a slide across wood, which sounded nothing like a switch. `forge-sounds.py` still has the slide recipe (`"recipe": "slide"`) if a drawer or tray ever needs one.
 
 To retune a character toward a reference, measure the reference first. Take its band shares (60–250 Hz, 0.25–1 kHz, 1–4 kHz, 4–8 kHz, 8–16 kHz), the times to fall 20, 30 and 40 dB, and its brightness. Then search the click recipe's parameters to match. The Drams characters were found by a 500-render random search on those numbers.
 

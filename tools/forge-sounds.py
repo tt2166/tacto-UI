@@ -8,7 +8,7 @@ from scipy import signal
 
 try:
     from earshot.forge import bank, dsp
-    from earshot.forge.recipes import click, keypress
+    from earshot.forge.recipes import click, keypress, toggle
 except ImportError:
     sys.exit('tools/forge-sounds.py needs earshot: pip install git+https://github.com/Leonxlnx/earshot')
 
@@ -125,7 +125,15 @@ def render_slide(params, seed):
     return x
 
 
+def render_toggle(entry, seed):
+    params = dict(bank.get(entry['base'])['params'])
+    params.update(entry.get('params', {}))
+    return np.asarray(toggle.render(params, dsp.rng(seed)), np.float64)
+
+
 def render_take(spec, entry, seed):
+    if entry.get('recipe') == 'toggle':
+        return render_toggle(entry, seed)
     if entry.get('recipe') == 'slide':
         params = dict(spec['slides'][entry['slide']])
         params.update(entry.get('params', {}))

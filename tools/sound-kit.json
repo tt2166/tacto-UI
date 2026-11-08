@@ -365,33 +365,67 @@
    "loudness": -22
   },
   "switch-on": {
-   "recipe": "slide",
-   "slide": "wood",
+   "recipe": "toggle",
+   "base": "toggle/micro",
    "params": {
-    "tone": 1.08
+    "gap": 0.014,
+    "a_lvl": 1.25,
+    "pitch": 3200,
+    "bright": 0.5,
+    "snap_ms": 0.25,
+    "tone": 0.08,
+    "body": 0.05,
+    "body_f": 950,
+    "body_ms": 3,
+    "grit": 0.35,
+    "grit_ms": 2.5,
+    "room": 0.02,
+    "verb": 0.04,
+    "rt": 0.07,
+    "lp": 7500,
+    "sat": 3.0,
+    "tail": 0.05,
+    "release_ms": 12,
+    "dir": 1.05
    },
-   "trim": false,
    "seeds": [
     1,
     2,
     3
    ],
-   "maxMs": 200,
+   "maxMs": 80,
    "loudness": -21
   },
   "switch-off": {
-   "recipe": "slide",
-   "slide": "wood",
+   "recipe": "toggle",
+   "base": "toggle/micro",
    "params": {
-    "tone": 0.92
+    "gap": 0.014,
+    "a_lvl": 1.25,
+    "pitch": 3200,
+    "bright": 0.5,
+    "snap_ms": 0.25,
+    "tone": 0.08,
+    "body": 0.05,
+    "body_f": 950,
+    "body_ms": 3,
+    "grit": 0.35,
+    "grit_ms": 2.5,
+    "room": 0.02,
+    "verb": 0.04,
+    "rt": 0.07,
+    "lp": 7500,
+    "sat": 3.0,
+    "tail": 0.05,
+    "release_ms": 12,
+    "dir": 0.94
    },
-   "trim": false,
    "seeds": [
     4,
     5,
     6
    ],
-   "maxMs": 200,
+   "maxMs": 80,
    "loudness": -21.5
   },
   "rocker-on": {
@@ -511,20 +545,34 @@
    "loudness": -24
   },
   "slide-detent": {
-   "recipe": "slide",
-   "slide": "wood",
+   "recipe": "toggle",
+   "base": "toggle/micro",
    "params": {
-    "tone": 1.0,
-    "seconds": 0.16,
-    "peak": 0.045,
-    "land_at": 0.12
+    "gap": 0.014,
+    "a_lvl": 1.25,
+    "pitch": 3200,
+    "bright": 0.5,
+    "snap_ms": 0.25,
+    "tone": 0.08,
+    "body": 0.05,
+    "body_f": 950,
+    "body_ms": 3,
+    "grit": 0.35,
+    "grit_ms": 2.5,
+    "room": 0.02,
+    "verb": 0.04,
+    "rt": 0.07,
+    "lp": 7500,
+    "sat": 3.0,
+    "tail": 0.05,
+    "release_ms": 12,
+    "dir": 1.0
    },
-   "trim": false,
    "seeds": [
     7,
     8
    ],
-   "maxMs": 160,
+   "maxMs": 80,
    "loudness": -22
   },
   "fader-touch": {
@@ -537,29 +585,6 @@
    ],
    "maxMs": 60,
    "loudness": -30
-  }
- },
- "slides": {
-  "wood": {
-   "seconds": 0.2,
-   "peak": 0.055,
-   "rise": 1.6,
-   "grain_rate": 600,
-   "grain": 0.68,
-   "tone": 1.0,
-   "body_lo": 220,
-   "body_hi": 2200,
-   "modes": 18,
-   "decay_lo": 0.02,
-   "decay_hi": 0.004,
-   "tilt": -3.5,
-   "rub_lo": 400,
-   "rub_hi": 3000,
-   "wood": 0.6,
-   "highpass": 140,
-   "lowpass": 3800,
-   "land": 0.25,
-   "land_at": 0.15
   }
  }
 }

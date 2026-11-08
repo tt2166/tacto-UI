@@ -25,4 +25,4 @@ power.toggle();
 
 Control: the shared `TactoControl<boolean>` plus `toggle()`. The root is a `<button role="switch">` with `aria-checked` and `data-state="on" | "off"`, so Space and Enter work natively.
 
-Sound: something slid fast across a wooden surface, with a faint knock as the knob lands. It is made in code: friction grains through wooden modes (`switch-on` a touch brighter, `switch-off` a touch darker). Pass `sound: false` to mute it; see `../sound.md`.
+Sound: a tiny two-contact snap like a phone's ring/silent switch: the slider leaves one detent and lands in the other 14 ms later (`switch-on` lands slightly higher, `switch-off` slightly lower). Pass `sound: false` to mute it; see `../sound.md`.
