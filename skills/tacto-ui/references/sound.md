@@ -57,8 +57,9 @@ Loudness is the target at full volume (K-weighted, active part only). The kit's 
 | `key-down` / `key-up` | -17 / -26 | thock press / release | key, steppers' release |
 | `mode-down` | -18 | thock-enter press | key stepper (±0.7 st by direction) |
 | `rocker-on` / `rocker-off` | -18 / -18.5 | switch 0.9× / 0.82×, more body | spare (the rocker now uses the play button's voices) |
-| `switch-on` / `switch-off` | -21 / -21.5 | iPhone-style micro toggle, second contact 1.05× / 0.94× | switch (every variant) |
-| `slide-detent` | -22 | iPhone-style micro toggle | slide switch (pitched by position) |
+| `switch-leave` | -27 | switch 0.9×, light | switch and slide switch: the knob leaving its notch, at the flick |
+| `switch-on` / `switch-off` | -20 / -20.5 | switch 0.62× / 0.57×, heavy body (deep landing) | switch (every variant): the knob arriving, timed to the animation |
+| `slide-detent` | -21 | switch 0.62×, heavy body | slide switch: the knob arriving at a stop, pitched by position |
 | `latch-on` / `latch-off` | -21 / -22 | switch-b 1.1× / 0.92× | latching key |
 | `mode-latch` | -22 | switch-b 1.05× | spare (the mode switch now uses the play button's voices) |
 | `stop` | -24 | knob 0.85×, more body: a firmer last detent | end of travel on every ranged control |
@@ -102,11 +103,15 @@ The kit's source is `tools/sound-kit.json`:
 
 A voice can also name a sound from Earshot's bank instead of a character (`"sound": "swish/soft"`). It takes `dur` and `apex` to aim it, `resample` to raise or lower it, and `"trim": false` to keep a slow rise.
 
-The switches use Earshot's toggle recipe (`"recipe": "toggle"`, based on the bank's `toggle/micro`), tuned toward a phone's ring/silent switch: a tiny slider snapping between two detents.
-- **Two contacts, 14 ms apart:** the slider leaving one notch, then landing in the other. They are nearly the same level, with the second slightly higher in pitch for on and lower for off.
-- **Dry and tight:** almost no room, a 7.5 kHz top, and a fall of 40 dB in about 13 ms. There is no friction between the contacts.
+**Switches are timed to their animation.** A switch makes two sounds, so the sound lands when the eye sees the knob land:
+- **leaving:** a light click (`switch-leave`) at the flick;
+- **landing:** a deep landing (`switch-on` / `switch-off`, low pitch with a heavy body) when the knob arrives.
 
-Two earlier tries were rejected: an air swish, which sounded cartoony, and a slide across wood, which sounded nothing like a switch. `forge-sounds.py` still has the slide recipe (`"recipe": "slide"`) if a drawer or tray ever needs one.
+`landingDelay(part)` reads the moving part's `transition-duration` and multiplies it by the fraction of the spring curve at which the part first reaches its end. For `cubic-bezier(.3,1.35,.45,1)` that is `SPRING_LANDING_FRACTION` = 0.396, which is 178 ms of the switch's 0.45 s. If the curve changes, recompute the fraction.
+
+With reduced motion there is no animation, so only the landing plays, at once. Dragging the slide switch plays the landing straight away at each stop, because the knob follows the finger.
+
+Rejected for switches: an air swish (cartoony), a slide across wood (not a switch), and a high phone-style micro toggle (too high, and not in time with the knob). `forge-sounds.py` keeps the `toggle` and `slide` recipes.
 
 To retune a character toward a reference, measure the reference first. Take its band shares (60–250 Hz, 0.25–1 kHz, 1–4 kHz, 4–8 kHz, 8–16 kHz), the times to fall 20, 30 and 40 dB, and its brightness. Then search the click recipe's parameters to match. The Drams characters were found by a 500-render random search on those numbers.
 

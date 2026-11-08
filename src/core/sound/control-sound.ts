@@ -5,6 +5,15 @@ export const VALUE_PITCH_RANGE = 3;
 
 export const GRAIN_NOTCHES = 31;
 
+export const SPRING_LANDING_FRACTION = 0.396;
+
+export function landingDelay(part: Element, landingFraction = SPRING_LANDING_FRACTION): number {
+  if (typeof window === 'undefined' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return 0;
+  const durations = getComputedStyle(part).transitionDuration.split(',').map((value) => parseFloat(value) * (value.trim().endsWith('ms') ? 1 : 1000));
+  const longest = Math.max(0, ...durations.filter((value) => Number.isFinite(value)));
+  return Math.round(longest * landingFraction);
+}
+
 export interface ControlSound {
   play(name: SoundName, options?: PlayOptions): void;
   playAt(name: SoundName, fraction: number, options?: PlayOptions): void;

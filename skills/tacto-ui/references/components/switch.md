@@ -25,4 +25,4 @@ power.toggle();
 
 Control: the shared `TactoControl<boolean>` plus `toggle()`. The root is a `<button role="switch">` with `aria-checked` and `data-state="on" | "off"`, so Space and Enter work natively.
 
-Sound: a tiny two-contact snap like a phone's ring/silent switch: the slider leaves one detent and lands in the other 14 ms later (`switch-on` lands slightly higher, `switch-off` slightly lower). Pass `sound: false` to mute it; see `../sound.md`.
+Sound: two parts timed to the knob's animation: a light `switch-leave` click at the flick, then a deep landing (`switch-on`, or `switch-off` a touch lower) when the knob arrives, 178 ms into the 0.45 s spring (`landingDelay`). With reduced motion only the landing plays, at once. Pass `sound: false` to mute it; see `../sound.md`.

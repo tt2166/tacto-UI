@@ -1,6 +1,6 @@
 import { createCore, exposeControl } from '../../core/control.js';
 import { applyBase, h, span } from '../../core/dom.js';
-import { controlSound } from '../../core/sound/control-sound.js';
+import { controlSound, landingDelay } from '../../core/sound/control-sound.js';
 import type { ControlOptions, TactoControl } from '../../core/types.js';
 
 export type SwitchVariant = 'track' | 'lamp' | 'ribbed';
@@ -18,7 +18,8 @@ export function createSwitch(options: SwitchOptions = {}): SwitchControl {
   el.dataset.variant = variant;
   const face = span('tacto-switch__face');
   if (variant === 'ribbed') face.append(h('i'), h('i'), h('i'));
-  el.append(span('tacto-switch__track'), span('tacto-switch__knob', [span('tacto-switch__rim'), face]));
+  const knob = span('tacto-switch__knob', [span('tacto-switch__rim'), face]);
+  el.append(span('tacto-switch__track'), knob);
 
   const core = createCore<boolean>(el, !!options.value, options.onChange);
   const sound = controlSound(options.sound);
@@ -30,7 +31,9 @@ export function createSwitch(options: SwitchOptions = {}): SwitchControl {
     if (core.disabled) return;
     core.value = !core.value;
     render();
-    sound.play(core.value ? 'switch-on' : 'switch-off');
+    const landing = landingDelay(knob);
+    if (landing > 0) sound.play('switch-leave');
+    sound.play(core.value ? 'switch-on' : 'switch-off', { delay: landing });
     core.emit('pointer', true);
   };
   el.addEventListener('click', flip);

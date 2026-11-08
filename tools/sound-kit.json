@@ -365,28 +365,16 @@
    "loudness": -22
   },
   "switch-on": {
-   "recipe": "toggle",
-   "base": "toggle/micro",
+   "recipe": "click",
+   "character": "switch",
+   "pitch": 0.62,
    "params": {
-    "gap": 0.014,
-    "a_lvl": 1.25,
-    "pitch": 3200,
-    "bright": 0.5,
-    "snap_ms": 0.25,
-    "tone": 0.08,
-    "body": 0.05,
-    "body_f": 950,
-    "body_ms": 3,
-    "grit": 0.35,
-    "grit_ms": 2.5,
-    "room": 0.02,
-    "verb": 0.04,
-    "rt": 0.07,
-    "lp": 7500,
-    "sat": 3.0,
-    "tail": 0.05,
-    "release_ms": 12,
-    "dir": 1.05
+    "body": 0.45,
+    "body_ms": 6.5,
+    "lp": 6000,
+    "tone": 0.04,
+    "verb": 0.05,
+    "hp": 90
    },
    "seeds": [
     1,
@@ -394,31 +382,19 @@
     3
    ],
    "maxMs": 80,
-   "loudness": -21
+   "loudness": -20
   },
   "switch-off": {
-   "recipe": "toggle",
-   "base": "toggle/micro",
+   "recipe": "click",
+   "character": "switch",
+   "pitch": 0.5704,
    "params": {
-    "gap": 0.014,
-    "a_lvl": 1.25,
-    "pitch": 3200,
-    "bright": 0.5,
-    "snap_ms": 0.25,
-    "tone": 0.08,
-    "body": 0.05,
-    "body_f": 950,
-    "body_ms": 3,
-    "grit": 0.35,
-    "grit_ms": 2.5,
-    "room": 0.02,
-    "verb": 0.04,
-    "rt": 0.07,
-    "lp": 7500,
-    "sat": 3.0,
-    "tail": 0.05,
-    "release_ms": 12,
-    "dir": 0.94
+    "body": 0.45,
+    "body_ms": 6.5,
+    "lp": 6000,
+    "tone": 0.04,
+    "verb": 0.05,
+    "hp": 90
    },
    "seeds": [
     4,
@@ -426,7 +402,7 @@
     6
    ],
    "maxMs": 80,
-   "loudness": -21.5
+   "loudness": -20.5
   },
   "rocker-on": {
    "recipe": "click",
@@ -545,35 +521,23 @@
    "loudness": -24
   },
   "slide-detent": {
-   "recipe": "toggle",
-   "base": "toggle/micro",
+   "recipe": "click",
+   "character": "switch",
+   "pitch": 0.62,
    "params": {
-    "gap": 0.014,
-    "a_lvl": 1.25,
-    "pitch": 3200,
-    "bright": 0.5,
-    "snap_ms": 0.25,
-    "tone": 0.08,
-    "body": 0.05,
-    "body_f": 950,
-    "body_ms": 3,
-    "grit": 0.35,
-    "grit_ms": 2.5,
-    "room": 0.02,
-    "verb": 0.04,
-    "rt": 0.07,
-    "lp": 7500,
-    "sat": 3.0,
-    "tail": 0.05,
-    "release_ms": 12,
-    "dir": 1.0
+    "body": 0.45,
+    "body_ms": 6.5,
+    "lp": 6000,
+    "tone": 0.04,
+    "verb": 0.05,
+    "hp": 90
    },
    "seeds": [
     7,
     8
    ],
    "maxMs": 80,
-   "loudness": -22
+   "loudness": -21
   },
   "fader-touch": {
    "recipe": "click",
@@ -585,6 +549,21 @@
    ],
    "maxMs": 60,
    "loudness": -30
+  },
+  "switch-leave": {
+   "recipe": "click",
+   "character": "switch",
+   "pitch": 0.9,
+   "params": {
+    "body": 0.12,
+    "lp": 6500
+   },
+   "seeds": [
+    1,
+    2
+   ],
+   "maxMs": 60,
+   "loudness": -27
   }
  }
 }
