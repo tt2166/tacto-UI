@@ -12,11 +12,23 @@ Every Tacto control has a voice, and every voice is made in code. Nothing is rec
    - **grain**: a dark tick near 0.6 to 1 kHz.
    - **fader**: a soft low-mid touch.
    - **key**: a bright press near 4 kHz.
-   - **ruby-press** and **ruby-release**: the keys. They are fitted to the measured profile of a "Ruby Thock" keyboard sound the user chose as the reference:
-     - **press:** almost nothing below 250 Hz (-42 dB), the body at 0.25–4 kHz (-7 and -1 dB), little above 4 kHz (-20 and -25 dB); it falls 20 dB in 12 ms, with a soft ring that lasts to about 80 ms;
-     - **release:** about 125 ms after the press in the reference, 14 dB quieter, with the same mid character.
+   - **thock**, **thock-space** and **thock-enter**: the keys. They come from Earshot's physically modelled mechanical key (`"recipe": "keypress"`): the bottom-out contact, the keycap modes, the case body, the low thock, a little room, and the spring's top-out on release. Its parameters were searched toward what measured real keys share, from the Keychron references documented in Earshot's keypress recipe:
+     - **contact:** a short broadband click whose top falls 20 dB within about 2 ms;
+     - **keycap:** modes at 1–1.6 kHz, clamped almost at once;
+     - **body:** a case body at 110–260 Hz, under a low thock that swells 20–35 ms after the hit;
+     - **the dip:** a clear dip at 250–630 Hz.
 
-     The fit is within about 2 dB per band, and no audio from the reference is used. `forge-sounds.py` can also render Earshot's modelled mechanical key (`"recipe": "keypress"`, with `part: "press"` or `"release"`) for a deeper, thockier key.
+     The dip is what separates a thock from a boxy, nasal "tok". A key with its weight at 250 Hz–4 kHz and tonal partials ringing at 1–4 kHz sounds pitched and grating when repeated; that was an earlier version, fitted to a single reference, which was rejected.
+
+     | Band | thock press |
+     |---|---|
+     | 60–250 Hz | -3 |
+     | 250 Hz–1 kHz | -13 |
+     | 1–4 kHz | -8 |
+     | 4–8 kHz | -16 |
+     | 8–16 kHz | -22 |
+
+     The 250–630 Hz box sits at -29 dB and 2–5 kHz at -11.5. It falls 20 dB in 13 ms and 40 dB in about 60 ms. The release is the same key's own top-out: the full render minus the press.
 
    Voices move only the pitch and body of their character. A different source for every control is the fastest way to sound cheap.
 3. **Press and release.** Keys sound on the press (`pointerdown`), not on `click`. The release is the same character, 15 % higher and quieter.
@@ -34,9 +46,9 @@ Loudness is the target at full volume (K-weighted, active part only). The kit's 
 
 | Voice | Loudness | Character | Used by |
 |---|---|---|---|
-| `button-down` / `button-up` | -16.5 / -28 | ruby-press 0.85× / ruby-release 0.9× | play button |
-| `key-down` / `key-up` | -17 / -28 | ruby-press / ruby-release | key, steppers' release |
-| `mode-down` | -18 | ruby-press 0.95× | mode switch, steppers (±0.7 st by direction) |
+| `button-down` / `button-up` | -16.5 / -26 | thock-space press / release | play button |
+| `key-down` / `key-up` | -17 / -26 | thock press / release | key, steppers' release |
+| `mode-down` | -18 | thock-enter press | mode switch, steppers (±0.7 st by direction) |
 | `rocker-on` / `rocker-off` | -18 / -18.5 | switch 0.9× / 0.82×, more body | rocker |
 | `switch-on` / `switch-off` | -19 / -19.5 | switch 1.06× / 0.94× | switch |
 | `slide-detent` | -20 | switch-b 0.8× | slide switch (pitched by position) |

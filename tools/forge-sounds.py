@@ -99,6 +99,9 @@ def main():
         takes = []
         for seed in entry['seeds']:
             x = trim(mono(render_take(spec, entry, seed)), entry['maxMs'])
+            if entry.get('soften'):
+                drive = float(entry['soften'])
+                x = np.tanh(drive * x / np.abs(x).max()) / np.tanh(drive)
             takes.append(x * (PEAK_CEILING / np.abs(x).max()))
         gain = min(1.0, entry['loudness'] - float(np.mean([loudness(x) for x in takes])))
         encoded = '\n'.join(f"    '{encode(x, rate)}'," for x in takes)
