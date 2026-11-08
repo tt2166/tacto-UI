@@ -35,4 +35,3 @@
 .tacto-key[data-variant="round"] .tacto-key__pill{width:var(--tacto-key-circle);height:auto;aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
 .tacto-key[data-mode="latching"][data-state="on"] .tacto-key__pill{box-shadow:var(--tacto-pill-edge),var(--tacto-pill-lift-down)}
 .tacto-key[data-mode="latching"][data-state="on"]:not([data-variant="raised"]) .tacto-key__button{--tacto-key-depth:.6;box-shadow:var(--tacto-key-bevel-down),var(--tacto-key-stand-down)}
-@media (prefers-reduced-motion:reduce){.tacto-key,.tacto-key *{transition:none!important;animation:none!important}}

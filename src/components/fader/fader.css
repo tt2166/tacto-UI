@@ -5,7 +5,7 @@
 .tacto-fader__base{position:absolute;inset:0;border-radius:20px;background:var(--tacto-body);box-shadow:var(--tacto-bevel)}
 .tacto-fader__track{position:absolute;top:calc(20px - var(--tacto-track-h) / 2);height:var(--tacto-track-h);border-radius:var(--tacto-track-h);background:var(--tacto-track)}
 .tacto-fader[data-dragging],.tacto-fader[data-dragging] .tacto-fader__knob{cursor:grabbing}
-.tacto-fader[data-dragging] *{transition-duration:0s!important}
+.tacto-fader[data-dragging] .tacto-fader__knob,.tacto-fader[data-dragging] .tacto-fader__mask i,.tacto-fader[data-dragging] .tacto-fader__fill,.tacto-fader[data-dragging] .tacto-fader__level{transition-duration:0s}
 .tacto-fader[data-dragging] .tacto-fader__grip{transform:scale(1.015)}
 .tacto-fader:focus{outline:none}
 .tacto-fader:focus-visible .tacto-fader__grip{outline:2px solid var(--tacto-accent);outline-offset:4px}
