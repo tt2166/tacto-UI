@@ -21,4 +21,4 @@ Size: 36 × 130px. Colours come from the tokens (`--tacto-grey-150`, `--tacto-gr
 
 Events: `onChange` and `tacto-change`; `committed` is `true` once the wheel has settled on a detent. Pointer drag (vertical), mouse wheel, arrows (Shift for 10), PageUp/PageDown, Home, End. Role `slider`, vertical.
 
-Sound: a subtle, rounded `wheel` tick each time a rib passes the centre, including while it settles, pitched by value; `stop` at the ends. Pass `sound: false` to mute it; see `../sound.md`.
+Sound: the knobs' tick, a touch lower (`wheel`, built on the same grain character), once each time a rib passes the centre, including while it settles, pitched by value; `stop` at the ends. Pass `sound: false` to mute it; see `../sound.md`.

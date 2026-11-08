@@ -118,7 +118,7 @@ const VOICE_NOTES: Readonly<Record<SoundName, string>> = {
   detent: 'One detent on a stepped knob.',
   ratchet: 'An encoder click.',
   grain: 'The faint feel of a smooth pot.',
-  wheel: 'A soft, rounded tick as a thumbwheel rib passes.',
+  wheel: 'The knob tick, a touch lower, per thumbwheel rib.',
   'ruler-tick': 'A minor mark on the ruler.',
   'ruler-major': 'A major mark.',
   stop: 'The end of travel.',

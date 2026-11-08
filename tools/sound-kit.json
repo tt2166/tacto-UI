@@ -495,23 +495,14 @@
   "wheel": {
    "recipe": "click",
    "character": "grain",
-   "pitch": 0.85,
-   "params": {
-    "body": 0.25,
-    "body_f": 480,
-    "body_ms": 3,
-    "snap_ms": 0.6,
-    "tone": 0.05,
-    "lp": 3500,
-    "grit": 0.15,
-    "verb": 0
-   },
+   "pitch": 0.9,
+   "params": {},
    "seeds": [
     4,
     5,
     6
    ],
-   "maxMs": 45,
+   "maxMs": 50,
    "loudness": -33
   },
   "ruler-tick": {

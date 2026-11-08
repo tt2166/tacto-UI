@@ -67,7 +67,7 @@ Loudness is the target at full volume (K-weighted, active part only). The kit's 
 | `detent` | -25 | knob | spare |
 | `ratchet` | -26 | knob 1.12× | spare (the encoder now uses `grain`) |
 | `ruler-major` / `ruler-tick` | -26 / -31 | knob 0.95× / grain 1.2× | ruler (glides tick down as they slow) |
-| `wheel` | -33 | grain 0.85×, rounded (softer contact, small 480 Hz body, low-passed at 3.5 kHz): about 1.1 kHz, gone in about 18 ms | thumbwheel |
+| `wheel` | -33 | grain 0.9×: the knobs' tick, a touch lower and 1 dB up | thumbwheel, one tick per rib |
 | `fader-touch` | -30 | fader | spare (faders now match the volume knob) |
 | `grain` | -34 | grain | every dial and fader: 31 points across the travel (`GRAIN_NOTCHES`), or each step of a stepped dial |
 
