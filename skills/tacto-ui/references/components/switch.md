@@ -25,4 +25,4 @@ power.toggle();
 
 Control: the shared `TactoControl<boolean>` plus `toggle()`. The root is a `<button role="switch">` with `aria-checked` and `data-state="on" | "off"`, so Space and Enter work natively.
 
-Sound: a soft swoosh as the knob travels, made by Earshot (`switch-on` a little higher, `switch-off` a little lower); its peak lands near the knob's fastest point. Pass `sound: false` to mute it; see `../sound.md`.
+Sound: something slid fast across a wooden surface, with a faint knock as the knob lands. It is made in code: friction grains through wooden modes (`switch-on` a touch brighter, `switch-off` a touch darker). Pass `sound: false` to mute it; see `../sound.md`.

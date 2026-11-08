@@ -365,29 +365,33 @@
    "loudness": -22
   },
   "switch-on": {
-   "sound": "swish/soft",
-   "dur": 0.28,
-   "apex": 0.09,
-   "resample": 1.06,
+   "recipe": "slide",
+   "slide": "wood",
+   "params": {
+    "tone": 1.08
+   },
    "trim": false,
    "seeds": [
     1,
-    2
+    2,
+    3
    ],
-   "maxMs": 220,
+   "maxMs": 200,
    "loudness": -21
   },
   "switch-off": {
-   "sound": "swish/soft",
-   "dur": 0.28,
-   "apex": 0.09,
-   "resample": 0.92,
+   "recipe": "slide",
+   "slide": "wood",
+   "params": {
+    "tone": 0.92
+   },
    "trim": false,
    "seeds": [
     4,
-    5
+    5,
+    6
    ],
-   "maxMs": 235,
+   "maxMs": 200,
    "loudness": -21.5
   },
   "rocker-on": {
@@ -507,16 +511,20 @@
    "loudness": -24
   },
   "slide-detent": {
-   "sound": "swish/soft",
-   "dur": 0.2,
-   "apex": 0.07,
-   "resample": 1.0,
+   "recipe": "slide",
+   "slide": "wood",
+   "params": {
+    "tone": 1.0,
+    "seconds": 0.16,
+    "peak": 0.045,
+    "land_at": 0.12
+   },
    "trim": false,
    "seeds": [
     7,
     8
    ],
-   "maxMs": 170,
+   "maxMs": 160,
    "loudness": -22
   },
   "fader-touch": {
@@ -529,6 +537,29 @@
    ],
    "maxMs": 60,
    "loudness": -30
+  }
+ },
+ "slides": {
+  "wood": {
+   "seconds": 0.2,
+   "peak": 0.055,
+   "rise": 1.6,
+   "grain_rate": 600,
+   "grain": 0.68,
+   "tone": 1.0,
+   "body_lo": 220,
+   "body_hi": 2200,
+   "modes": 18,
+   "decay_lo": 0.02,
+   "decay_hi": 0.004,
+   "tilt": -3.5,
+   "rub_lo": 400,
+   "rub_hi": 3000,
+   "wood": 0.6,
+   "highpass": 140,
+   "lowpass": 3800,
+   "land": 0.25,
+   "land_at": 0.15
   }
  }
 }

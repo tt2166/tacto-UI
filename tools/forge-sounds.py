@@ -90,7 +90,46 @@ def render_key(spec, entry, seed):
     return take
 
 
+def render_slide(params, seed):
+    r = dsp.rng(seed)
+    seconds = params['seconds']
+    n = int(seconds * RENDER_RATE)
+    t = np.arange(n) / RENDER_RATE
+    peak = params['peak'] * float(np.exp(0.05 * r.standard_normal()))
+    velocity = (t / peak) ** params['rise'] * np.exp(params['rise'] * (1 - t / peak))
+    rate = params['grain_rate'] * velocity + 1.0
+    catches = r.random(n) < rate / RENDER_RATE
+    grain_shape = np.exp(-np.arange(int(0.0012 * RENDER_RATE)) / (0.00035 * RENDER_RATE))
+    grains = signal.fftconvolve(catches * r.uniform(0.3, 1.0, n), grain_shape)[:n]
+    rub = dsp.noise(seconds, r, 'pink')
+    friction = rub * (1 - params['grain']) + grains / (np.sqrt(np.mean(grains ** 2)) + 1e-12) * params['grain']
+    friction = friction * velocity
+    tone = params['tone']
+    body = dsp.modal_cloud(params['body_lo'] * tone, params['body_hi'] * tone, params['modes'], params['decay_lo'], params['decay_hi'], 0.06, r, tilt=params['tilt'])
+    wood = signal.fftconvolve(friction, body)[:n]
+    wood = wood / (np.sqrt(np.mean(wood ** 2)) + 1e-12)
+    dry = dsp.butter(friction, 'band', (params['rub_lo'] * tone, params['rub_hi'] * tone), order=2)
+    dry = dry / (np.sqrt(np.mean(dry ** 2)) + 1e-12)
+    x = params['wood'] * wood + (1 - params['wood']) * dry
+    x = dsp.butter(x, 'high', params['highpass'], order=2)
+    x = dsp.butter(x, 'low', params['lowpass'] * tone, order=2)
+    x = x * velocity
+    if params.get('land', 0) > 0:
+        knock_body = dsp.modal_cloud(180 * tone, 900 * tone, 8, 0.012, 0.004, 0.05, r, tilt=-4)
+        hit = np.zeros(int(0.003 * RENDER_RATE)); hit[0] = 1.0
+        knock = signal.fftconvolve(hit, knock_body)
+        knock = knock / (np.abs(knock).max() + 1e-12) * np.abs(x).max() * params['land']
+        at = int(params['land_at'] * RENDER_RATE)
+        end = min(n, at + len(knock))
+        x[at:end] += knock[: end - at]
+    return x
+
+
 def render_take(spec, entry, seed):
+    if entry.get('recipe') == 'slide':
+        params = dict(spec['slides'][entry['slide']])
+        params.update(entry.get('params', {}))
+        return render_slide(params, seed)
     if 'sound' in entry:
         take, _ = bank.render(entry['sound'], seed=seed, dur=entry.get('dur'), apex=entry.get('apex'), checks=False)
         take = mono(np.asarray(take, np.float64))
@@ -123,7 +162,7 @@ def main():
             takes.append(x * (PEAK_CEILING / np.abs(x).max()))
         gain = min(1.0, entry['loudness'] - float(np.mean([loudness(x) for x in takes])))
         encoded = '\n'.join(f"    '{encode(x, rate)}'," for x in takes)
-        source_name = entry.get('sound') or f"{entry['recipe']}:{entry.get('character') or entry.get('key') or entry.get('base')}"
+        source_name = entry.get('sound') or f"{entry['recipe']}:{entry.get('character') or entry.get('key') or entry.get('slide') or entry.get('base')}"
         lines.append(f"  '{voice}': {{ sound: '{source_name}', gain: {gain:.1f}, takes: [\n{encoded}\n  ] }},")
         print(f'{voice:13s} {source_name:24s} {len(takes)} takes, gain {gain:+.1f} dB')
     source = f"""import type {{ SoundName }} from './voices.js';
