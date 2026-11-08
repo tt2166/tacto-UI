@@ -3,6 +3,7 @@ import { applyBase, h, scaleOf, span, svg } from '../../core/dom.js';
 import { ensureFilters } from '../../core/filters.js';
 import { clamp, decimalsOf, fromFraction, roundTo, snapTo, toFraction } from '../../core/math.js';
 import { onDrag } from '../../core/pointer.js';
+import { controlSound, travelSound } from '../../core/sound/control-sound.js';
 import type { ChangeSource, ControlOptions, TactoControl } from '../../core/types.js';
 
 export type FaderVariant = 'dish' | 'grip' | 'level';
@@ -81,6 +82,8 @@ export function createFader(options: FaderOptions = {}): FaderControl {
   const normalise = (value: number): number => roundTo(clamp(snapTo(value, step, min), min, max), decimals);
   const core = createCore<number>(el, normalise(options.value ?? fromFraction(0.5, min, max)), options.onChange);
   let fraction = toFraction(core.value, min, max);
+  const sound = controlSound(options.sound);
+  const travel = travelSound(sound, fraction, variant === 'level' ? { notches: LEVEL_TICKS, voice: 'detent', gain: -3 } : { notches: 3, voice: 'detent', gain: -4 });
 
   const paint = (): void => {
     el.style.setProperty('--tacto-fader-p', fraction.toFixed(4));
@@ -91,17 +94,23 @@ export function createFader(options: FaderOptions = {}): FaderControl {
     fraction = toFraction(core.value, min, max);
     paint();
   };
+  const renderQuietly = (): void => {
+    render();
+    travel.move(fraction, false);
+  };
   const moveTo = (nextFraction: number, source: ChangeSource, committed: boolean): void => {
     fraction = clamp(nextFraction, 0, 1);
     const next = normalise(fromFraction(fraction, min, max));
     const changed = next !== core.value;
     core.value = next;
     paint();
+    travel.move(fraction, source !== 'api');
     if (changed || committed) core.emit(source, committed);
   };
   const stepBy = (delta: number): void => {
     core.value = normalise(core.value + delta);
     render();
+    travel.step(fraction);
     core.emit('keyboard', true);
   };
 
@@ -121,6 +130,7 @@ export function createFader(options: FaderOptions = {}): FaderControl {
       const grabCentre = knobBox.left + geometry.grab * scaleOf(el);
       if (knob.contains(event.target as Node)) {
         grabOffset = event.clientX - grabCentre;
+        sound.play('fader-touch');
         el.dataset.dragging = '';
       } else {
         grabOffset = 0;
@@ -163,7 +173,7 @@ export function createFader(options: FaderOptions = {}): FaderControl {
   core.addCleanup(() => el.removeEventListener('keydown', onKey));
   render();
 
-  const control = exposeControl({ el, core, render, normalise }, { fraction: () => fraction });
+  const control = exposeControl({ el, core, render: renderQuietly, normalise }, { fraction: () => fraction });
   if (options.disabled) control.setDisabled(true);
   return control;
 }

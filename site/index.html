@@ -13,11 +13,13 @@
   <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Tacto UI <span class="ver" id="version">v0.1.0</span></a>
   <nav class="links" aria-label="Sections">
     <a href="#components">Components</a>
+    <a href="#sound">Sound</a>
     <a href="#skill">Skill</a>
     <a href="#install">Install</a>
     <a href="https://github.com/tt2166/tacto-ui">GitHub</a>
   </nav>
   <div class="prefs" aria-label="Display">
+    <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="body" d="M3.5 7.8h2.8L10.5 4.5v11l-4.2-3.3H3.5z"/><path class="wave" d="M13.2 7.6a3.4 3.4 0 0 1 0 4.8"/><path class="wave" d="M15.4 5.6a6.2 6.2 0 0 1 0 8.8"/><path class="mute" d="M13.4 7.8l4 4.4M17.4 7.8l-4 4.4"/></svg></button>
     <div class="seg" id="themeSeg" role="radiogroup" aria-label="Theme">
       <button role="radio" data-v="auto" aria-checked="true">Auto</button><button role="radio" data-v="light" aria-checked="false">Light</button><button role="radio" data-v="dark" aria-checked="false">Dark</button>
     </div>
@@ -72,6 +74,14 @@
       </div>
     </div>
     <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="section sound" id="sound">
+    <div class="section-head">
+      <h2>Sound</h2>
+    </div>
+    <p class="sound-lede">Every control has a voice. Keys press and release, toggles make two contacts that rise for on and fall for off, detents tick and climb in pitch with the value, and the end of travel lands with a dull knock. Each sound is synthesised in the browser from a small physical model: a contact transient, a few damped modes, the body's thump and a short room. There are no audio files and nothing is fetched. The whole panel is one material, every sound draws from a pool of takes so a run never machine-guns, and levels are set by loudness so a detent never shouts over a key.</p>
+    <div class="voices" id="voices"></div>
   </section>
 
   <section class="section usage" id="skill">

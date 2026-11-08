@@ -4,6 +4,7 @@ import { clamp, snapTo } from '../../core/math.js';
 import { easeOutCubic, tween, type Tween } from '../../core/motion.js';
 import { onDrag } from '../../core/pointer.js';
 import { onThemeChange, readToken, resolveColor } from '../../core/theme.js';
+import { controlSound, travelSound } from '../../core/sound/control-sound.js';
 import type { ChangeSource, ControlOptions, TactoControl } from '../../core/types.js';
 
 export interface ThumbwheelOptions extends ControlOptions<number> {
@@ -67,6 +68,9 @@ export function createThumbwheel(options: ThumbwheelOptions = {}): ThumbwheelCon
   const normalise = (value: number): number => clamp(Math.round(value), min, max);
   const core = createCore<number>(el, normalise(options.value ?? (min + max) / 2), options.onChange);
   let position = core.value;
+  const fractionOf = (value: number): number => (max === min ? 0 : (value - min) / (max - min));
+  const sound = controlSound(options.sound);
+  const travel = travelSound(sound, fractionOf(position), { notches: max - min + 1, voice: 'wheel' });
   let colours: WheelColours | null = null;
   let radius = 0;
   let degreesPerUnit = 0;
@@ -158,6 +162,7 @@ export function createThumbwheel(options: ThumbwheelOptions = {}): ThumbwheelCon
 
   const moveTo = (next: number, source: ChangeSource, committed: boolean): void => {
     position = clamp(next, min, max);
+    travel.move(fractionOf(position), source !== 'api');
     const value = normalise(position);
     const changed = value !== core.value;
     core.value = value;
@@ -169,7 +174,7 @@ export function createThumbwheel(options: ThumbwheelOptions = {}): ThumbwheelCon
   const settle = (source: ChangeSource): void => {
     settling?.cancel();
     const target = snapTo(position, 1);
-    settling = tween(position, target, SETTLE_MS, (value) => { position = value; paint(); }, easeOutCubic, () => {
+    settling = tween(position, target, SETTLE_MS, (value) => { position = value; travel.move(fractionOf(position), true); paint(); }, easeOutCubic, () => {
       position = target;
       core.value = normalise(target);
       paint();
@@ -252,7 +257,7 @@ export function createThumbwheel(options: ThumbwheelOptions = {}): ThumbwheelCon
   });
   paint();
 
-  const render = (): void => { settling?.cancel(); position = core.value; paint(); };
+  const render = (): void => { settling?.cancel(); position = core.value; travel.move(fractionOf(position), false); paint(); };
   const control = exposeControl({ el, core, render, normalise }, { redraw });
   if (options.disabled) control.setDisabled(true);
   return control;

@@ -1,5 +1,6 @@
 import { createCore, exposeControl } from '../../core/control.js';
 import { applyBase, h, span, svgFromMarkup } from '../../core/dom.js';
+import { controlSound } from '../../core/sound/control-sound.js';
 import type { ChangeSource, ControlOptions, TactoControl } from '../../core/types.js';
 
 export type KeyVariant = 'raised' | 'dished' | 'pill' | 'round';
@@ -56,6 +57,7 @@ export function createKey(options: KeyOptions = {}): KeyControl {
   if (options.level !== undefined) el.dataset.level = String(options.level);
 
   const core = createCore<boolean>(el, !!options.value, options.onChange);
+  const sound = controlSound(options.sound);
   let presses = 0;
   const render = (): void => {
     el.dataset.state = core.value ? 'on' : 'off';
@@ -71,11 +73,14 @@ export function createKey(options: KeyOptions = {}): KeyControl {
   const press = (source: ChangeSource): void => {
     if (core.disabled || el.hasAttribute('data-down')) return;
     setDown(true);
+    sound.play('key-down');
     if (mode === 'momentary') change(true, source, false);
   };
   const release = (source: ChangeSource, completed: boolean): void => {
     if (!el.hasAttribute('data-down')) return;
     setDown(false);
+    if (mode === 'latching' && completed) sound.play(core.value ? 'latch-off' : 'latch-on');
+    else sound.play('key-up');
     if (mode === 'momentary') change(false, source, true);
     else if (completed) change(!core.value, source, true);
     if (completed) {

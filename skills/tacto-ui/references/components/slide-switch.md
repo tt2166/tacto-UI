@@ -21,3 +21,5 @@ panel.append(fan.el);
 
 Keyboard: `role="slider"`, 0–2. Arrow Right/Up and Left/Down step, Home/End jump to the ends, Space/Enter cycle.
 Events: `tacto-change` (bubbles, `detail: { value, source, committed }`) fires once per settled stop. Styling hooks: `data-state="off|on"`, `data-position="0|1|2"`, `data-dragging` while held, marks carry `data-state="on"` at the current stop.
+
+Sound: `slide-detent` (a friction swell into the seat) each time the knob reaches a new stop, pitched by position; dragging across all three stops sounds each one. Pass `sound: false` to mute it; see `../sound.md`.

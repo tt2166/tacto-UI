@@ -2,6 +2,7 @@ import { createCore, exposeControl } from '../../core/control.js';
 import { applyBase, h } from '../../core/dom.js';
 import { clamp, roundTo } from '../../core/math.js';
 import { onThemeChange, readToken } from '../../core/theme.js';
+import { controlSound, travelSound } from '../../core/sound/control-sound.js';
 import type { ChangeSource, ControlOptions, TactoControl } from '../../core/types.js';
 
 export interface RulerOptions extends ControlOptions<number> {
@@ -40,6 +41,9 @@ export function createRuler(options: RulerOptions = {}): RulerControl {
 
   const normalise = (value: number): number => clamp(value, min, max);
   const core = createCore<number>(el, normalise(options.value ?? min + (max - min) / 4), options.onChange);
+  const fractionOf = (value: number): number => (max === min ? 0 : (value - min) / (max - min));
+  const sound = controlSound(options.sound);
+  const travel = travelSound(sound, fractionOf(core.value), { notches: Math.round((max - min) / step) + 1, voice: (index) => (index % majorEvery === 0 ? 'ruler-major' : 'ruler-tick') });
   let width = 0;
   let height = 0;
   let unitPx = UNIT_PX_AT_IOS;
@@ -93,6 +97,8 @@ export function createRuler(options: RulerOptions = {}): RulerControl {
     const next = normalise(value);
     const changed = next !== core.value;
     core.value = next;
+    if (source === 'keyboard') travel.step(fractionOf(next));
+    else travel.move(fractionOf(next), source !== 'api');
     draw();
     if (changed || committed) core.emit(source, committed);
   };
@@ -211,7 +217,7 @@ export function createRuler(options: RulerOptions = {}): RulerControl {
   });
   draw();
 
-  const render = (): void => { stopGlide(); draw(); };
+  const render = (): void => { stopGlide(); travel.move(fractionOf(core.value), false); draw(); };
   const control = exposeControl({ el, core, render, normalise }, { redraw: resize });
   if (options.disabled) control.setDisabled(true);
   return control;

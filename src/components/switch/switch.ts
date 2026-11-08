@@ -1,5 +1,6 @@
 import { createCore, exposeControl } from '../../core/control.js';
 import { applyBase, h, span } from '../../core/dom.js';
+import { controlSound } from '../../core/sound/control-sound.js';
 import type { ControlOptions, TactoControl } from '../../core/types.js';
 
 export type SwitchVariant = 'track' | 'lamp' | 'ribbed';
@@ -20,6 +21,7 @@ export function createSwitch(options: SwitchOptions = {}): SwitchControl {
   el.append(span('tacto-switch__track'), span('tacto-switch__knob', [span('tacto-switch__rim'), face]));
 
   const core = createCore<boolean>(el, !!options.value, options.onChange);
+  const sound = controlSound(options.sound);
   const render = (): void => {
     el.setAttribute('aria-checked', String(core.value));
     el.dataset.state = core.value ? 'on' : 'off';
@@ -28,6 +30,7 @@ export function createSwitch(options: SwitchOptions = {}): SwitchControl {
     if (core.disabled) return;
     core.value = !core.value;
     render();
+    sound.play(core.value ? 'switch-on' : 'switch-off');
     core.emit('pointer', true);
   };
   el.addEventListener('click', flip);

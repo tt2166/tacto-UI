@@ -36,6 +36,7 @@ export function createDial(options: DialOptions = {}): DialControl {
   el.classList.add('tacto-dial');
   const core = createCore<number>(el, options.value ?? Math.max(min, Math.min(max, 0)), options.onChange);
   const rotary = attachRotary(el, core, {
+    sound: options.sound,
     min,
     max,
     startAngle: min,

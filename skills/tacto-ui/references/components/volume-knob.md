@@ -29,3 +29,5 @@ panel.append(volume.el);
 | `label`, `disabled`, `className`, `onChange` | | |
 
 States: `[data-dragging]`, `[data-turning]`, `[data-gliding]`. Needs `knob/knob.css` and `volume-knob/volume-knob.css`.
+
+Sound: `grain` at 31 points along the arc, pitched by value; `stop` at 0 and 100; keys tick on every press. Pass `sound: false` to mute it; see `../sound.md`.

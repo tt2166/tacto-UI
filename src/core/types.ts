@@ -19,6 +19,7 @@ export interface ControlOptions<V> {
   readonly disabled?: boolean;
   readonly className?: string;
   readonly onChange?: ChangeHandler<V>;
+  readonly sound?: boolean;
 }
 
 export interface TactoControl<V> {

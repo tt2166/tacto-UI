@@ -27,3 +27,5 @@ const pan = createSynthKnob({ min: -5, max: 5, marks: 11, decimals: 0 });
 | `label`, `disabled`, `className`, `onChange` | | |
 
 Needs `knob/knob.css` and `synth-knob/synth-knob.css`.
+
+Sound: `grain` every 9 degrees, pitched by value; `stop` at the ends. Pass `sound: false` to mute it; see `../sound.md`.

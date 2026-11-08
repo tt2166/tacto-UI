@@ -1,5 +1,6 @@
 import { createCore, exposeControl } from '../../core/control.js';
 import { applyBase, h, span } from '../../core/dom.js';
+import { controlSound } from '../../core/sound/control-sound.js';
 import type { ChangeSource, ControlOptions, TactoControl } from '../../core/types.js';
 
 export type RockerVariant = 'round' | 'square';
@@ -19,6 +20,7 @@ export function createRocker(options: RockerOptions = {}): RockerControl {
   el.append(h('div', 'tacto-rocker__well', undefined, [paddle]));
 
   const core = createCore<boolean>(el, !!options.value, options.onChange);
+  const sound = controlSound(options.sound);
   const render = (): void => {
     paddle.setAttribute('aria-checked', String(core.value));
     el.dataset.state = core.value ? 'on' : 'off';
@@ -27,6 +29,7 @@ export function createRocker(options: RockerOptions = {}): RockerControl {
     if (core.disabled || value === core.value) return;
     core.value = value;
     render();
+    if (source !== 'api') sound.play(value ? 'rocker-on' : 'rocker-off');
     core.emit(source, true);
   };
   const onClick = (): void => commit(!core.value, 'pointer');

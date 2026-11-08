@@ -20,3 +20,5 @@ sidebar.append(zoom.el);
 Size: 36 × 130px. Colours come from the tokens (`--tacto-grey-150`, `--tacto-grey-300`, `--tacto-highlight`, `--tacto-shadow-rgb`, `--tacto-shadow-k`); the canvas redraws on `setTheme`/`setAccent`/`setSize`, on a change to `data-tacto-theme`, `data-tacto-accent` or `data-tacto-size` on `<html>`, and on resize. Call `redraw()` after changing tokens any other way.
 
 Events: `onChange` and `tacto-change`; `committed` is `true` once the wheel has settled on a detent. Pointer drag (vertical), mouse wheel, arrows (Shift for 10), PageUp/PageDown, Home, End. Role `slider`, vertical.
+
+Sound: `wheel` each time a rib passes the centre, including while it settles, pitched by value; `stop` at the ends. Pass `sound: false` to mute it; see `../sound.md`.

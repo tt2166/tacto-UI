@@ -26,3 +26,5 @@ const quarter = createDial({ min: -90, max: 90, step: 30, figures: [-90, 0, 90] 
 | `label`, `disabled`, `className`, `onChange` | | |
 
 Also exports `formatDegrees`. Needs `knob/knob.css` and `dial/dial.css`.
+
+Sound: `detent` on every step (15 degrees by default), pitched by angle; `stop` at the ends of a partial sweep. Pass `sound: false` to mute it; see `../sound.md`.

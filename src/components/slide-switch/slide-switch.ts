@@ -3,6 +3,7 @@ import { applyBase, h, scaleOf, span, svgFromMarkup } from '../../core/dom.js';
 import { ensureFilters } from '../../core/filters.js';
 import { clamp } from '../../core/math.js';
 import { onDrag } from '../../core/pointer.js';
+import { controlSound } from '../../core/sound/control-sound.js';
 import type { ChangeSource, ControlOptions, TactoControl } from '../../core/types.js';
 
 export type SlidePosition = 0 | 1 | 2;
@@ -42,6 +43,13 @@ export function createSlideSwitch(options: SlideSwitchOptions = {}): SlideSwitch
   el.append(span('tacto-slide-switch__track'), knob, markRow);
 
   const core = createCore<SlidePosition>(el, toPosition(options.value ?? 0), options.onChange);
+  const sound = controlSound(options.sound);
+  let heardPosition: number = core.value;
+  const seat = (position: number): void => {
+    if (position === heardPosition) return;
+    sound.playAt('slide-detent', position / 2);
+    heardPosition = position;
+  };
   const pitch = (): number => parseFloat(getComputedStyle(el).getPropertyValue('--tacto-slide-pitch')) || DEFAULT_PITCH;
 
   const render = (): void => {
@@ -57,6 +65,8 @@ export function createSlideSwitch(options: SlideSwitchOptions = {}): SlideSwitch
   const commit = (value: number, source: ChangeSource): void => {
     const next = toPosition(value);
     const changed = next !== core.value;
+    if (source !== 'api') seat(next);
+    heardPosition = next;
     core.value = next;
     render();
     if (changed) core.emit(source, true);
@@ -91,6 +101,7 @@ export function createSlideSwitch(options: SlideSwitchOptions = {}): SlideSwitch
       if (!dragging) return;
       const travelled = (event.clientX - dragStartX) / scaleOf(el);
       dragPosition = clamp(dragStartPosition + travelled / pitch(), 0, 2);
+      seat(Math.round(dragPosition));
       el.style.setProperty('--tacto-slide-i', dragPosition.toFixed(3));
     },
     end: () => {
@@ -122,7 +133,8 @@ export function createSlideSwitch(options: SlideSwitchOptions = {}): SlideSwitch
   core.addCleanup(() => el.removeEventListener('keydown', onKey));
 
   render();
-  const control = exposeControl({ el, core, render, normalise: (value: SlidePosition) => toPosition(value) });
+  const renderQuietly = (): void => { heardPosition = core.value; render(); };
+  const control = exposeControl({ el, core, render: renderQuietly, normalise: (value: SlidePosition) => toPosition(value) });
   if (options.disabled) control.setDisabled(true);
   return control;
 }

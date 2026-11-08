@@ -27,6 +27,7 @@ feed.set(55, { silent: true });
 - Lengths stay in millimetres inside. Format a control's readout with `lenText`/`lenFig` from `src/platform/units.ts`, not inside Tacto.
 - Never catch a Tacto error silently; route it through `noteError(e, 'area/file: function')`.
 - Each control's `destroy()` removes its listeners; call it when a panel is torn down.
+- Sound is on by default. It's per-device, so keep the player's choice in `localStorage` (not `STORE`) and call `Tacto.setSound({ enabled, volume })` before the panels are built. Give it a setting next to the theme. No audio files are involved, so `npm run test:offline` is unaffected.
 
 ## Or copy the source
 For a single control, copy `src/components/<name>/` and the `src/core/` files it imports into The Offcut's `src/` as ES modules, and list them in `src/index.html` where they must load. They are strict TypeScript with no comments, so `npm run check` accepts them as they are.

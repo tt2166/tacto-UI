@@ -24,3 +24,5 @@ power.toggle();
 | `onChange` | `(on, detail) => void` | | `detail.source` is `'pointer'` for clicks and keys (it's a native button) |
 
 Control: the shared `TactoControl<boolean>` plus `toggle()`. The root is a `<button role="switch">` with `aria-checked` and `data-state="on" | "off"`, so Space and Enter work natively.
+
+Sound: `switch-on` when it flips on (two contacts, the second rising) and `switch-off` when it flips off (falling). Pass `sound: false` to mute it; see `../sound.md`.

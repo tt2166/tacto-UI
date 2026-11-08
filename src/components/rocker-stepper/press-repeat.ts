@@ -5,7 +5,9 @@ export interface PressRepeat {
 
 export interface PressRepeatOptions {
   readonly isDisabled: () => boolean;
-  readonly step: () => void;
+  readonly step: (repeated: boolean) => void;
+  readonly onPress?: () => void;
+  readonly onRelease?: () => void;
   readonly delayMs?: number;
   readonly everyMs?: number;
 }
@@ -19,18 +21,21 @@ export function pressRepeat(button: HTMLButtonElement, options: PressRepeatOptio
   let repeatTimer = 0;
 
   const stop = (): void => {
+    const wasPressed = button.dataset.state === 'pressed';
     window.clearTimeout(delayTimer);
     window.clearInterval(repeatTimer);
     delayTimer = 0;
     repeatTimer = 0;
     button.dataset.state = 'idle';
+    if (wasPressed) options.onRelease?.();
   };
   const start = (): void => {
     if (options.isDisabled()) return;
     stop();
     button.dataset.state = 'pressed';
-    options.step();
-    delayTimer = window.setTimeout(() => { repeatTimer = window.setInterval(options.step, everyMs); }, delayMs);
+    options.onPress?.();
+    options.step(false);
+    delayTimer = window.setTimeout(() => { repeatTimer = window.setInterval(() => options.step(true), everyMs); }, delayMs);
   };
   const onPointerDown = (event: PointerEvent): void => {
     if (event.button !== 0) return;

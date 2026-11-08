@@ -8,11 +8,12 @@ Tacto UI is a library of tactile hardware controls for the web, framework-free T
 - Nothing fetched from outside: fonts are vendored in `src/fonts/` with their licences; no CDN, no font links.
 - Strict TypeScript, no `any`. Every component exports `createX(options): XControl` and its option and control types.
 - Only tokens: components read `--tacto-*` custom properties from `src/styles/tokens.css`, never raw colours, except the theme-independent white/black used inside a token's own definition. A new value that more than one control needs becomes a token.
+- Every control sounds through `controlSound(options.sound)`, from the one palette in `src/core/sound/voices.ts`, following `skills/tacto-ui/references/sound.md`. Only user sources sound.
 - One light, from the top-left. Follow the lighting rules in `skills/tacto-ui/references/lighting.md`. Shading that must stay true while a part turns sits on a non-rotating layer, or is counter-rotated (`--lx`, `--ly`, `calc(var(--tacto-light-angle) - var(--a))`).
 - Class names are BEM under `tacto-<block>`: `.tacto-fader__cap`. State goes on `data-state`, look on `data-variant`, never on extra class names.
 
 ## Layout
-- `src/core/`: the control contract (`types.ts`, `control.ts`), DOM and SVG helpers, pointer and motion, theme, shared SVG filters.
+- `src/core/`: the control contract (`types.ts`, `control.ts`), DOM and SVG helpers, pointer and motion, theme, shared SVG filters, and `sound/` (DSP, voice recipes, the Web Audio engine, `controlSound`/`travelSound`).
 - `src/components/<name>/<name>.ts` and `<name>.css`: one folder per component.
 - `src/styles/`: `tokens.css`, `base.css`, `fonts.css`; `src/tacto.css` imports the lot.
 - `site/`: the index page (hero, install, bento grid of every component), built from the library itself.

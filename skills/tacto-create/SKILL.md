@@ -15,15 +15,17 @@ Offer two or three one-line concepts of the physical object (what it is, how it 
 - `src/components/<name>/<name>.css`: BEM classes under `.tacto-<name>`, state on `data-state`, look on `data-variant`. Only `--tacto-*` tokens. Write every new shadow through the material curve (see tokens.md). A value two controls need becomes a token in `src/styles/tokens.css`, in light and both dark blocks.
 - Interaction: the right role (`switch`, `slider`, `radiogroup`, `button`), an `aria-label`, keyboard (Space/Enter, arrows, Home/End), pointer drag with capture, `onChange(value, { source, committed })`.
 - Motion: press fast, release springy; stepped values click mark to mark; glides re-render lighting every frame.
+- Sound: give it a voice from the palette in `src/core/sound/voices.ts`, following `../tacto-ui/references/sound.md`. Create it with `controlSound(options.sound)` and call `sound.play(...)` on the physical events: the press on `pointerdown`, the release, a latch. Use `travelSound(...)` for anything with notches and end stops, so values tick and pitch with position. Only user sources sound, never `api`. If no voice fits, add a recipe made from the same contact model and material, with a loudness that ranks it below the key it belongs to.
 - No comments in TypeScript or CSS (The Offcut rejects them). Names carry the meaning.
 - Export it from `src/index.ts` and add a tile to `site/main.ts`.
 
 ## 3. Check it
 1. `node skills/tacto-create/scripts/check.mjs src/components/<name>`: fails on comments, raw colours, untokenised shadows, `!important`, and a missing export.
 2. `npm run check` (strict TypeScript) and `npm run build`.
-3. Look at it: `npm run dev`, then screenshot the tile in light and dark (and turned or pressed). Check each rule in lighting.md, especially that nothing's light turns with a rotating part, shadows fall down-right, and cuts shade their top-left walls.
+3. Listen by measuring: `node skills/tacto-create/scripts/render-sounds.mjs --voice <name>` writes WAVs at playback level. Check loudness, decay, brightness and band shares against the norms in sound.md (`earshot measure` if Earshot is installed), and say in the hand-over that a person still has to listen on a phone and on headphones.
+4. Look at it: `npm run dev`, then screenshot the tile in light and dark (and turned or pressed). Check each rule in lighting.md, especially that nothing's light turns with a rotating part, shadows fall down-right, and cuts shade their top-left walls.
 
 ## 4. Hand over
-Give the component's name, what object it is, which lighting rules it leans on, its API, and anything you could not verify (for example, how it feels on touch).
+Give the component's name, what object it is, which lighting rules it leans on, its voices, its API, and anything you could not verify (for example, how it feels on touch).
 
 Then write `skills/tacto-ui/references/components/<name>.md` in the same shape as the others.

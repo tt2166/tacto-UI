@@ -1,4 +1,4 @@
-import { ACCENTS, setAccent, setSize, setTheme, type TactoAccent, type TactoSize, type TactoTheme } from '../src/index.js';
+import { ACCENTS, setAccent, setSize, setSound, setTheme, type TactoAccent, type TactoSize, type TactoTheme } from '../src/index.js';
 
 const STORE_KEY = 'tacto-site';
 
@@ -6,9 +6,10 @@ interface SitePrefs {
   theme: TactoTheme;
   accent: TactoAccent;
   size: TactoSize;
+  sound: boolean;
 }
 
-const DEFAULT_PREFS: SitePrefs = { theme: 'auto', accent: 'red', size: 'ios' };
+const DEFAULT_PREFS: SitePrefs = { theme: 'auto', accent: 'red', size: 'ios', sound: true };
 
 function readPrefs(): SitePrefs {
   try {
@@ -40,6 +41,18 @@ export function mountChrome(): void {
   setTheme(prefs.theme);
   setAccent(prefs.accent);
   setSize(prefs.size);
+  setSound({ enabled: prefs.sound });
+
+  const soundToggle = document.getElementById('soundToggle');
+  if (soundToggle) {
+    soundToggle.setAttribute('aria-pressed', String(prefs.sound));
+    soundToggle.addEventListener('click', () => {
+      prefs.sound = !prefs.sound;
+      soundToggle.setAttribute('aria-pressed', String(prefs.sound));
+      setSound({ enabled: prefs.sound });
+      writePrefs(prefs);
+    });
+  }
 
   const themeSeg = document.getElementById('themeSeg');
   if (themeSeg) bindRadioGroup(themeSeg, prefs.theme, (value) => { prefs.theme = value as TactoTheme; setTheme(prefs.theme); writePrefs(prefs); });

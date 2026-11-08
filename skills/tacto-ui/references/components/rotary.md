@@ -44,3 +44,5 @@ Marks get `data-state="off" | "on" | "selected"`; style them under `.tacto-knob_
 
 ## Events
 `onChange(value, { source: 'pointer' | 'keyboard' | 'api', committed })`, and a bubbling `tacto-change` event. During a drag `committed` is false; the release, a key, and an API `set` are committed.
+
+Sound: Stepped (`steps > 1`): `detent` per step. Smooth: `grain` every 9 degrees. Both are pitched by value, with `stop` at the ends of travel. Keys tick on every press, and keep knocking `stop` when pushed past the end. Pass `sound` in the config. Pass `sound: false` to mute it; see `../sound.md`.

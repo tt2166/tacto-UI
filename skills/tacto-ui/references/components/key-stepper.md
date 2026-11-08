@@ -20,3 +20,5 @@ panel.append(zoom.el);
 
 Extra API: `increment()`, `decrement()`, `minus`, `plus`. Needs the shared SVG filters (`ensureFilters()` is called for you). Keyboard: Space/Enter on a key; Arrow Up/Right and Down/Left step and move focus.
 Events: `tacto-change` per step. Styling hooks: `data-key="minus|plus"`, `data-state="pressed|idle"` on keys.
+
+Sound: As the rocker stepper: `mode-down` on the press (pitched by direction), `detent` on repeats and arrow keys (pitched by value), `stop` at the range's ends, `key-up` on the release. Pass `sound: false` to mute it; see `../sound.md`.

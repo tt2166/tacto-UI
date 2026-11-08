@@ -1,7 +1,7 @@
 import {
   createDial, createEncoder, createFader, createKey, createKeyStepper, createModeSwitch, createPlayButton, createRocker,
   createRockerStepper, createRuler, createSlideSwitch, createSwitch, createSynthKnob, createThumbwheel, createVolumeKnob,
-  formatDegrees, KEY_ICONS, MODE_ICONS, type ModeSwitchItem, type TactoControl,
+  formatDegrees, KEY_ICONS, MODE_ICONS, playSound, SOUND_NAMES, type ModeSwitchItem, type SoundName, type TactoControl,
 } from '../src/index.js';
 import { mountChrome } from './chrome.js';
 
@@ -99,7 +99,56 @@ function mountHero(): void {
   place('heroMode', createModeSwitch({ label: 'Mode', items: MODE_ITEMS.slice(0, 4), value: 'saw' }) as TactoControl<unknown>);
 }
 
-const USAGE = `import { createFader, createSwitch, setTheme } from 'tacto-ui';
+const VOICE_NOTES: Readonly<Record<SoundName, string>> = {
+  'key-down': 'A key bottoming out, with a low thock.',
+  'key-up': 'The key springing back.',
+  'latch-on': 'A latching key catching down.',
+  'latch-off': 'The latch letting go.',
+  'switch-on': 'Two contacts, the second rising.',
+  'switch-off': 'Two contacts, the second falling.',
+  'rocker-on': 'A heavier paddle rocking on.',
+  'rocker-off': 'The paddle rocking off.',
+  'button-down': 'The big transport key, deepest press.',
+  'button-up': 'Its release.',
+  'mode-down': 'A mode key pressed.',
+  'mode-latch': 'It catches and the last key pops up.',
+  detent: 'One detent on a stepped knob.',
+  ratchet: 'An encoder click, ball into notch.',
+  grain: 'The fine feel of a smooth pot.',
+  wheel: 'A thumbwheel rib passing.',
+  'ruler-tick': 'A minor mark on the ruler.',
+  'ruler-major': 'A major mark.',
+  stop: 'The end of travel.',
+  'slide-detent': 'A slide switch dragged into its seat.',
+  'fader-touch': 'A finger landing on a fader cap.',
+};
+
+function mountVoices(): void {
+  const board = document.getElementById('voices');
+  if (!board) return;
+  for (const name of SOUND_NAMES) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'voice';
+    const title = document.createElement('b');
+    title.textContent = name;
+    const note = document.createElement('span');
+    note.textContent = VOICE_NOTES[name];
+    button.append(title, note);
+    button.addEventListener('pointerdown', (event) => {
+      if (event.button > 0) return;
+      button.setAttribute('data-pressed', '');
+      playSound(name);
+    });
+    const lift = (): void => button.removeAttribute('data-pressed');
+    button.addEventListener('pointerup', lift);
+    button.addEventListener('pointerleave', lift);
+    button.addEventListener('keydown', (event) => { if ((event.key === ' ' || event.key === 'Enter') && !event.repeat) { event.preventDefault(); playSound(name); } });
+    board.append(button);
+  }
+}
+
+const USAGE = `import { createFader, createSwitch, setSound, setTheme } from 'tacto-ui';
 import 'tacto-ui/tacto.css';
 import 'tacto-ui/tacto-fonts.css';
 
@@ -114,10 +163,12 @@ const level = createFader({
 });
 
 panel.append(power.el, level.el);
-setTheme('auto');`;
+setTheme('auto');
+setSound({ volume: 0.7 });`;
 
 mountChrome();
 mountHero();
+mountVoices();
 const grid = document.getElementById('grid');
 if (grid) grid.append(...TILES.map(renderTile));
 const usage = document.getElementById('usageCode');

@@ -1,6 +1,7 @@
 import { createCore, exposeControl } from '../../core/control.js';
 import { applyBase, h, svgFromMarkup } from '../../core/dom.js';
 import { clamp, decimalsOf, roundTo, snapTo } from '../../core/math.js';
+import { controlSound, travelSound } from '../../core/sound/control-sound.js';
 import type { ChangeSource, ControlOptions, TactoControl } from '../../core/types.js';
 import { pressRepeat } from './press-repeat.js';
 
@@ -48,6 +49,10 @@ export function createRockerStepper(options: RockerStepperOptions = {}): RockerS
   el.append(h('div', 'tacto-rocker-stepper__well', undefined, [up, down]));
 
   const core = createCore<number>(el, range.normalise(options.value ?? range.min + Math.round((range.max - range.min) / 2 / range.step) * range.step), options.onChange);
+  const sound = controlSound(options.sound);
+  const span = range.max - range.min || 1;
+  const travel = travelSound(sound, (core.value - range.min) / span, { notches: Math.round(span / range.step) + 1, voice: 'detent' });
+  let pressedAtLimit = false;
   const render = (): void => {
     const text = format(core.value);
     up.setAttribute('aria-label', `Up, ${text}`);
@@ -55,20 +60,36 @@ export function createRockerStepper(options: RockerStepperOptions = {}): RockerS
     el.dataset.value = String(core.value);
     el.dataset.state = core.value <= range.min ? 'min' : core.value >= range.max ? 'max' : 'mid';
   };
-  const nudge = (direction: 1 | -1, source: ChangeSource): void => {
-    if (core.disabled) return;
+  const nudge = (direction: 1 | -1, source: ChangeSource): boolean => {
+    if (core.disabled) return false;
     const next = range.normalise(core.value + direction * range.step);
-    if (next === core.value) return;
+    if (next === core.value) return false;
     core.value = next;
     render();
+    travel.move((core.value - range.min) / span, false);
     core.emit(source, true);
+    return true;
   };
+  const stepWithSound = (direction: 1 | -1, source: ChangeSource, repeated: boolean): void => {
+    const changed = nudge(direction, source);
+    if (!changed) {
+      if (!pressedAtLimit || source === 'keyboard') travel.bump();
+      pressedAtLimit = true;
+      return;
+    }
+    pressedAtLimit = false;
+    if (repeated || source === 'keyboard') sound.playAt('detent', (core.value - range.min) / span);
+  };
+  const keySounds = (direction: 1 | -1) => ({
+    onPress: () => { pressedAtLimit = false; sound.play('mode-down', { pitch: direction * 0.7 }); },
+    onRelease: () => sound.play('key-up', { pitch: direction * 0.7 }),
+  });
 
-  const upRepeat = pressRepeat(up, { isDisabled: () => core.disabled, step: () => nudge(1, 'pointer') });
-  const downRepeat = pressRepeat(down, { isDisabled: () => core.disabled, step: () => nudge(-1, 'pointer') });
+  const upRepeat = pressRepeat(up, { isDisabled: () => core.disabled, step: (repeated) => stepWithSound(1, 'pointer', repeated), ...keySounds(1) });
+  const downRepeat = pressRepeat(down, { isDisabled: () => core.disabled, step: (repeated) => stepWithSound(-1, 'pointer', repeated), ...keySounds(-1) });
   const onKey = (event: KeyboardEvent): void => {
-    if (event.key === 'ArrowUp') { event.preventDefault(); nudge(1, 'keyboard'); up.focus(); }
-    else if (event.key === 'ArrowDown') { event.preventDefault(); nudge(-1, 'keyboard'); down.focus(); }
+    if (event.key === 'ArrowUp') { event.preventDefault(); stepWithSound(1, 'keyboard', false); up.focus(); }
+    else if (event.key === 'ArrowDown') { event.preventDefault(); stepWithSound(-1, 'keyboard', false); down.focus(); }
   };
   el.addEventListener('keydown', onKey);
   core.addCleanup(() => { upRepeat.destroy(); downRepeat.destroy(); el.removeEventListener('keydown', onKey); });

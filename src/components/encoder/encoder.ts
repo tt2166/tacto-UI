@@ -3,6 +3,7 @@ import { applyBase, h } from '../../core/dom.js';
 import { clamp, wrapDegrees } from '../../core/math.js';
 import { easeOutCubic, tween, type Tween } from '../../core/motion.js';
 import { angleFromCentre, onDrag } from '../../core/pointer.js';
+import { controlSound, travelSound } from '../../core/sound/control-sound.js';
 import type { ChangeSource, ControlOptions, SetOptions, TactoControl } from '../../core/types.js';
 import { buildDome } from '../knob/dome.js';
 
@@ -33,6 +34,9 @@ export function createEncoder(options: EncoderOptions = {}): EncoderControl {
   const normalise = (value: number): number => clamp(Math.round(value), min, max);
   const core = createCore<number>(el, normalise(options.value ?? min + (max - min) * 0.4), options.onChange);
   let angle = (core.value - min) * degreesPerStep - 150;
+  const fractionOf = (value: number): number => (max === min ? 0 : (value - min) / (max - min));
+  const sound = controlSound(options.sound);
+  const travel = travelSound(sound, fractionOf(core.value), { notches: max - min + 1, voice: 'ratchet' });
   let remainder = 0;
   let nudge: Tween | null = null;
 
@@ -50,6 +54,8 @@ export function createEncoder(options: EncoderOptions = {}): EncoderControl {
       remainder -= stepsTurned * degreesPerStep;
       core.value = clamp(core.value + stepsTurned, min, max);
     }
+    if (source === 'keyboard') travel.step(fractionOf(core.value));
+    else travel.move(fractionOf(core.value), source !== 'api');
     if (core.value !== before || committed) core.emit(source, committed);
   };
 
@@ -113,6 +119,7 @@ export function createEncoder(options: EncoderOptions = {}): EncoderControl {
     const degrees = (core.value - shownValue) * degreesPerStep;
     shownValue = core.value;
     remainder = 0;
+    travel.move(fractionOf(core.value), false);
     if (renderOptions.animate && degrees !== 0) {
       nudge?.cancel();
       const from = angle;

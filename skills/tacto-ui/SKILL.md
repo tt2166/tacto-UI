@@ -1,6 +1,6 @@
 ---
 name: tacto-ui
-description: Add Tacto UI controls (switches, rockers, faders, knobs, keys, rulers, mode switches) to an app and wire them up, using the library's typed createX() API, its --tacto-* tokens and its one-light lighting rules. Use when a request mentions Tacto, or asks for a tactile, hardware-style or Dieter Rams-style control in a project that has tacto-ui installed or vendored.
+description: Add Tacto UI controls (switches, rockers, faders, knobs, keys, rulers, mode switches) to an app and wire them up, using the library's typed createX() API, its --tacto-* tokens, its one-light lighting rules and its synthesised control sounds. Use when a request mentions Tacto, or asks for a tactile, hardware-style or Dieter Rams-style control in a project that has tacto-ui installed or vendored.
 ---
 
 # Tacto UI
@@ -39,8 +39,10 @@ setTheme('auto');
 - Controls are sized for a 1:1 stage. To follow the global size (`data-tacto-size`), wrap the element in `<span class="tacto-scale">`.
 - Theme, accent and size are attributes on `<html>`: use `setTheme`, `setAccent`, `setSize` (see `references/tokens.md`).
 - Call `destroy()` when the host is torn down.
+- Every control sounds by itself (press, release, detents, end stops), synthesised in the browser with no audio files. Use `setSound({ enabled, volume })` for the global switch, persist the user's choice in the app, and pass `sound: false` to silence one control. For your own events use `playSound(name)` from the same palette. Read `references/sound.md` before adding or changing any sound.
 
 ## 4. Check
 - The control reads from the top-left light in both light and dark (`references/lighting.md`). Open the page in a browser, toggle `data-tacto-theme`, and look.
 - Keyboard works: Tab reaches it, arrows/Home/End or Space/Enter operate it, and it has an `aria-label`.
+- Sound: operate it with the pointer and the keyboard and confirm the right voice plays once per cause, nothing plays on `set()`, and the app offers a way to turn sound off.
 - Nothing hard-codes a colour or shadow: if a new look is needed, use the `tacto-create` skill instead of styling over a control.

@@ -28,6 +28,7 @@ export function createSynthKnob(options: SynthKnobOptions = {}): SynthKnobContro
   el.classList.add('tacto-synth');
   const core = createCore<number>(el, options.value ?? min + (max - min) * 0.6, options.onChange);
   const rotary = attachRotary(el, core, {
+    sound: options.sound,
     min,
     max,
     startAngle: -half,

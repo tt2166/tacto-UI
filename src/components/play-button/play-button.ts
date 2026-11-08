@@ -1,5 +1,6 @@
 import { createCore, exposeControl } from '../../core/control.js';
 import { applyBase, h, span, svgFromMarkup } from '../../core/dom.js';
+import { controlSound } from '../../core/sound/control-sound.js';
 import type { ChangeSource, ControlOptions, TactoControl } from '../../core/types.js';
 
 export interface PlayButtonOptions extends ControlOptions<boolean> {
@@ -28,6 +29,7 @@ export function createPlayButton(options: PlayButtonOptions = {}): PlayButtonCon
   el.append(span('tacto-play-button__cut'), span('tacto-play-button__cap'), glyph(PLAY_GLYPH, 'tacto-play-button__play'), glyph(PAUSE_GLYPH, 'tacto-play-button__pause'));
 
   const core = createCore<boolean>(el, !!options.value, options.onChange);
+  const sound = controlSound(options.sound);
   const render = (): void => {
     el.setAttribute('aria-pressed', String(core.value));
     el.setAttribute('aria-label', core.value ? pauseLabel : playLabel);
@@ -41,7 +43,11 @@ export function createPlayButton(options: PlayButtonOptions = {}): PlayButtonCon
   };
 
   let keyboardPress = false;
-  const hold = (): void => { if (!core.disabled) el.setAttribute('data-held', ''); };
+  const hold = (): void => {
+    if (core.disabled || el.hasAttribute('data-held')) return;
+    el.setAttribute('data-held', '');
+    sound.play('button-down');
+  };
   const release = (): void => el.removeAttribute('data-held');
   const onPointerDown = (event: PointerEvent): void => { if (event.button === 0) hold(); };
   const onKeyDown = (event: KeyboardEvent): void => { if (ACTIVATION_KEYS.has(event.key) && !event.repeat) { keyboardPress = true; hold(); } };
@@ -49,6 +55,8 @@ export function createPlayButton(options: PlayButtonOptions = {}): PlayButtonCon
   const onClick = (event: MouseEvent): void => {
     const source: ChangeSource = keyboardPress || event.detail === 0 ? 'keyboard' : 'pointer';
     keyboardPress = false;
+    if (core.disabled) return;
+    sound.play('button-up', { pitch: core.value ? -0.8 : 0.8 });
     commit(!core.value, source);
   };
   const releaseEvents = ['pointerup', 'pointerleave', 'pointercancel', 'blur'] as const;

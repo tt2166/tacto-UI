@@ -3,6 +3,7 @@ import { applyBase, h, svg } from '../../core/dom.js';
 import { clamp, wrapDegrees } from '../../core/math.js';
 import { easeInOutCubic, tween, type Tween } from '../../core/motion.js';
 import { angleFromCentre, distanceFromCentre, onDrag } from '../../core/pointer.js';
+import { controlSound, travelSound } from '../../core/sound/control-sound.js';
 import type { ChangeSource, ControlOptions, SetOptions, TactoControl } from '../../core/types.js';
 
 export const KNOB_BOX = 140;
@@ -38,6 +39,7 @@ export interface RotaryConfig {
   readonly decimals?: number;
   readonly scale?: (context: RotaryScaleContext) => ReadonlyArray<RotaryMark>;
   readonly format?: (value: number) => string;
+  readonly sound?: boolean;
 }
 
 export interface RotaryHandle {
@@ -47,6 +49,8 @@ export interface RotaryHandle {
   render(options: SetOptions): void;
   normalise(value: number): number;
 }
+
+const GRAIN_DEGREES = 9;
 
 const radians = (degrees: number): number => (degrees * Math.PI) / 180;
 
@@ -103,6 +107,8 @@ export function attachRotary(el: HTMLElement, core: ControlCore<number>, config:
   if (steps > 1) el.setAttribute('data-stepped', '');
 
   let fraction = fractionOf(core.value);
+  const sound = controlSound(config.sound);
+  const travel = travelSound(sound, fraction, { notches: steps > 1 ? steps : Math.round(span / GRAIN_DEGREES) + 1, voice: steps > 1 ? 'detent' : 'grain' });
   let shownAngle: number | null = null;
   let glide: Tween | null = null;
   let glideTarget: number | null = null;
@@ -162,6 +168,9 @@ export function attachRotary(el: HTMLElement, core: ControlCore<number>, config:
     const before = core.value;
     fraction = clamp(next, 0, 1);
     show(true, animate);
+    const heard = steps > 1 ? snapFraction(fraction) : fraction;
+    if (source === 'keyboard') travel.step(heard);
+    else travel.move(heard, source !== 'api');
     if (core.value !== before || committed) core.emit(source, committed);
   };
 
@@ -230,6 +239,7 @@ export function attachRotary(el: HTMLElement, core: ControlCore<number>, config:
     rotor,
     render: (options) => {
       fraction = fractionOf(core.value);
+      travel.move(fraction, false);
       show(false, !!options.animate);
     },
     normalise: (value) => valueOf(fractionOf(value)),

@@ -33,3 +33,5 @@ Sizes: `dish` 279 × 40px, `grip` 230 × 40px, `level` 230 × 40px plus the tick
 Control: `value`, `set(value, { silent })`, `setDisabled`, `onChange`, `destroy`, plus `fraction()` (0 to 1, where the cap is drawn). `FADER_GEOMETRY` holds each variant's travel, centre and grab point in px.
 
 Events: `onChange(value, { source, committed })` and a bubbling `tacto-change` event. While dragging, `committed` is `false`; release, keys and `set` send `committed: true`. Keys: arrows, Shift + arrows, PageUp/PageDown, Home, End. Role `slider`, horizontal.
+
+Sound: `fader-touch` when a finger lands on the cap. `detent` at the centre notch (`dish`, `grip`) or at each of the 11 marks (`level`), pitched by value. `stop` at either end. Each key step plays a `detent`. The slide itself is silent. Pass `sound: false` to mute it; see `../sound.md`.

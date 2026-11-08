@@ -24,3 +24,5 @@ toolbar.append(length.el);
 The value is continuous (not snapped); round it in `onChange` if you need whole units. Control: `value`, `set`, `setDisabled`, `onChange`, `destroy`, plus `redraw()`.
 
 Events: `onChange` and `tacto-change`. During a drag and the glide `committed` is `false`; `true` when the glide stops, on a key or wheel step, and on `set`. Keys: arrows, Shift + arrows, PageUp/PageDown (one major), Home, End. Mouse wheel and trackpad scroll it. Role `slider`, horizontal.
+
+Sound: `ruler-tick` on each step, `ruler-major` on major marks, pitched by value; a flick ticks down as the glide slows; `stop` at the ends. Pass `sound: false` to mute it; see `../sound.md`.

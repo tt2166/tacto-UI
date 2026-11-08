@@ -63,6 +63,20 @@ interface TactoControl<V> {
 
 Each one's options and events are in `skills/tacto-ui/references/components/`.
 
+## Sound
+
+Every control has a voice: keys press and release, toggles make two contacts that rise for on and fall for off, detents tick and climb in pitch with the value, and travel ends in a dull knock. The sounds are synthesised in the browser from small physical models, after [Earshot](https://github.com/Leonxlnx/earshot)'s forge. There are no audio files, nothing is fetched, and nothing plays before the user's first touch.
+
+```ts
+import { createKey, setSound, playSound } from 'tacto-ui';
+
+setSound({ enabled: true, volume: 0.7 });
+createKey({ label: 'Rec', sound: false });
+playSound('latch-on');
+```
+
+`skills/tacto-ui/references/sound.md` has the rules, every voice with its loudness, and how to measure a new one (`skills/tacto-create/scripts/render-sounds.mjs` writes them as WAVs).
+
 ## Theme, accent, size
 
 ```ts

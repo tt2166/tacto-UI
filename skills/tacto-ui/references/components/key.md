@@ -30,3 +30,5 @@ keypad.append(record.el, volume.el, loop.el);
 Control: `value`, `set`, `setDisabled`, `onChange`, `destroy`, plus `button` (the focusable element), `presses()` and `setLevel(level)`. `KEY_ICONS` has `speaker` and `repeat`.
 
 State attributes on `el`: `data-variant`, `data-mode`, `data-state="on|off"`, `data-down` while held, `data-level`. Events: `onChange` and `tacto-change` (momentary: `true` uncommitted on press, `false` committed on release; latching: the new state, committed). Space and Enter press it like a pointer. A press dragged off the key is cancelled.
+
+Sound: `key-down` on the press, `key-up` on the release. A latching key releases with `latch-on` when it catches and `latch-off` when it lets go. Pass `sound: false` to mute it; see `../sound.md`.
