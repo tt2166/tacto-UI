@@ -1,0 +1,234 @@
+:root{
+  color-scheme: light;
+  --tacto-red-500:#E5372A;
+  --tacto-orange-500:#FF611A;
+  --tacto-purple-500:#9B5CFF;
+  --tacto-green-500:#1FE070;
+  --tacto-blue-500:#1A8CFF;
+  --tacto-grey-0:#FFFFFF;
+  --tacto-grey-50:#F7F7F7;
+  --tacto-grey-100:#F2F2F2;
+  --tacto-grey-150:#EEEEEE;
+  --tacto-grey-200:#E8E8E8;
+  --tacto-grey-250:#E3E3E3;
+  --tacto-grey-300:#CFCFCF;
+  --tacto-grey-400:#BDBDBD;
+  --tacto-grey-600:#999999;
+  --tacto-grey-700:#4E4E4E;
+  --tacto-grey-900:#1A1A1A;
+  --tacto-ink-100:#ECECEC;
+  --tacto-ink-300:#A0A0A0;
+  --tacto-ink-400:#808080;
+  --tacto-ink-500:#666666;
+  --tacto-shadow-rgb:0 0 0;
+  --tacto-shadow-k:1;
+  --tacto-shade-rgb:110 110 110;
+  --tacto-light-angle:135deg;
+  --tacto-keyline-w:2px;
+  --tacto-bevel-ring-w:2.5px;
+  --tacto-keybed-gap:3px;
+  --tacto-key-round:.095;
+  --tacto-key-circle:66%;
+  --tacto-f-ui:"Geist","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --tacto-f-label:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --tacto-f-mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --tacto-ease:cubic-bezier(.44,0,.56,1);
+  --tacto-s:.775;
+}
+:root,[data-tacto-theme],[data-tacto-accent],[data-tacto-size]{
+  --tacto-bg-page:var(--tacto-grey-150);
+  --tacto-bg-surface:var(--tacto-grey-50);
+  --tacto-text:var(--tacto-grey-900);
+  --tacto-text-mute:var(--tacto-grey-600);
+  --tacto-text-faint:var(--tacto-grey-400);
+  --tacto-ink:var(--tacto-grey-600);
+  --tacto-ink-faint:var(--tacto-grey-400);
+  --tacto-scale-mark:var(--tacto-grey-600);
+  --tacto-scale-mark-major:var(--tacto-ink-500);
+  --tacto-scale-figure:var(--tacto-grey-700);
+  --tacto-accent:var(--tacto-red-500);
+  --tacto-keyline:rgb(var(--tacto-shadow-rgb) / calc(.3 * var(--tacto-shadow-k) / (1 + (.3) * (var(--tacto-shadow-k) - 1))));
+  --tacto-recess:inset 0 0 0 1px var(--tacto-keyline),inset 1.5px 1.5px 1.5px rgb(var(--tacto-shadow-rgb) / calc(.14 * var(--tacto-shadow-k) / (1 + (.14) * (var(--tacto-shadow-k) - 1)))),inset -1.5px -1.5px 0 var(--tacto-highlight);
+  --tacto-lip:-.5px -.5px 0 rgb(var(--tacto-shadow-rgb) / calc(.08 * var(--tacto-shadow-k) / (1 + (.08) * (var(--tacto-shadow-k) - 1)))),1px 1px 0 var(--tacto-highlight);
+  --tacto-cast:linear-gradient(rgb(var(--tacto-shadow-rgb) / calc(.26 * var(--tacto-shadow-k) / (1 + (.26) * (var(--tacto-shadow-k) - 1)))),rgb(var(--tacto-shadow-rgb) / calc(.06 * var(--tacto-shadow-k) / (1 + (.06) * (var(--tacto-shadow-k) - 1)))) 5%,transparent 10%), linear-gradient(90deg,rgb(var(--tacto-shadow-rgb) / calc(.14 * var(--tacto-shadow-k) / (1 + (.14) * (var(--tacto-shadow-k) - 1)))),transparent 12%);
+  --tacto-sunk-shallow:var(--tacto-track);
+  --tacto-sunk-mid:linear-gradient(var(--tacto-light-angle),rgb(var(--tacto-shadow-rgb) / calc(.16 * var(--tacto-shadow-k) / (1 + (.16) * (var(--tacto-shadow-k) - 1)))),rgb(var(--tacto-shadow-rgb) / calc(.06 * var(--tacto-shadow-k) / (1 + (.06) * (var(--tacto-shadow-k) - 1))))),var(--tacto-track);
+  --tacto-sunk-deep:rgb(var(--tacto-shadow-rgb) / calc(.5 * var(--tacto-shadow-k) / (1 + (.5) * (var(--tacto-shadow-k) - 1))));
+  --tacto-recess-deep:inset 0 0 0 1px var(--tacto-keyline),inset 1.5px 1.5px 1.5px rgb(var(--tacto-shadow-rgb) / calc(.14 * var(--tacto-shadow-k) / (1 + (.14) * (var(--tacto-shadow-k) - 1)))),inset -1px -1px 0 color-mix(in srgb,var(--tacto-highlight) 22%,transparent);
+  --tacto-cast-deep:linear-gradient(rgb(var(--tacto-shadow-rgb) / calc(.42 * var(--tacto-shadow-k) / (1 + (.42) * (var(--tacto-shadow-k) - 1)))),rgb(var(--tacto-shadow-rgb) / calc(.12 * var(--tacto-shadow-k) / (1 + (.12) * (var(--tacto-shadow-k) - 1)))) 6%,transparent 14%), linear-gradient(90deg,rgb(var(--tacto-shadow-rgb) / calc(.22 * var(--tacto-shadow-k) / (1 + (.22) * (var(--tacto-shadow-k) - 1)))),transparent 16%);
+  --tacto-keyline-tl:color-mix(in srgb,var(--tacto-grey-600) 25%,var(--tacto-grey-400));
+  --tacto-keyline-br:color-mix(in srgb,var(--tacto-grey-600) 50%,var(--tacto-grey-400));
+  --tacto-keyline-border:var(--tacto-keyline-w) solid;
+  --tacto-bevel-ring:var(--tacto-grey-200);
+  --tacto-recess-ring:1.5px 2px 3px -.5px rgb(var(--tacto-shadow-rgb) / calc(.16 * var(--tacto-shadow-k) / (1 + (.16) * (var(--tacto-shadow-k) - 1)))),.5px .75px 1px rgb(var(--tacto-shadow-rgb) / calc(.08 * var(--tacto-shadow-k) / (1 + (.08) * (var(--tacto-shadow-k) - 1)))), 0 0 0 var(--tacto-bevel-ring-w) var(--tacto-bevel-ring), 0 0 1.5px calc(var(--tacto-bevel-ring-w) + .25px) var(--tacto-bevel-ring), -.5px -.5px 0 var(--tacto-bevel-ring-w) rgb(var(--tacto-shadow-rgb) / calc(.08 * var(--tacto-shadow-k) / (1 + (.08) * (var(--tacto-shadow-k) - 1)))),1px 1px 0 var(--tacto-bevel-ring-w) var(--tacto-highlight);
+  --tacto-turn-lit:color-mix(in srgb,var(--tacto-grey-300) 70%,var(--tacto-grey-250));
+  --tacto-turn-mid:color-mix(in srgb,var(--tacto-grey-600) 75%,var(--tacto-grey-400));
+  --tacto-turn-dark:color-mix(in srgb,var(--tacto-grey-600) 86%,var(--tacto-grey-900));
+  --tacto-turn:linear-gradient(90deg,var(--tacto-turn-lit),var(--tacto-turn-mid) 55%,var(--tacto-turn-dark));
+  --tacto-face-tilt:linear-gradient(var(--tacto-grey-150),var(--tacto-grey-200));
+  --tacto-glow-color:color-mix(in srgb,var(--tacto-accent) 40%,transparent);
+  --tacto-glow:0 0 9px -1px var(--tacto-glow-color);
+  --tacto-track:var(--tacto-grey-150);
+  --tacto-track-active:var(--tacto-accent);
+  --tacto-indicator:var(--tacto-accent);
+  --tacto-indicator-off:var(--tacto-grey-250);
+  --tacto-dot-off:var(--tacto-grey-300);
+  --tacto-crest:var(--tacto-highlight);
+  --tacto-lcd:color-mix(in srgb,var(--tacto-grey-250) 65%,var(--tacto-grey-300));
+  --tacto-lcd-ink:var(--tacto-grey-900);
+  --tacto-black-key:linear-gradient(var(--tacto-light-angle),color-mix(in srgb,var(--tacto-grey-600) 70%,var(--tacto-grey-400)),color-mix(in srgb,var(--tacto-grey-600) 55%,var(--tacto-grey-900)));
+  --tacto-keybed:color-mix(in srgb,var(--tacto-grey-900) 55%,var(--tacto-grey-600));
+  --tacto-keybed-inset:inset 1px 1px 1.5px rgb(var(--tacto-shadow-rgb) / calc(.3 * var(--tacto-shadow-k) / (1 + (.3) * (var(--tacto-shadow-k) - 1))));
+  --tacto-key-face:var(--tacto-body);
+  --tacto-key-bevel:inset 1.5px 1.5px 1px color-mix(in srgb,var(--tacto-highlight) 85%,transparent),inset -2px -2.5px 2.5px rgb(var(--tacto-shadow-rgb) / calc(.16 * var(--tacto-shadow-k) / (1 + (.16) * (var(--tacto-shadow-k) - 1))));
+  --tacto-key-bevel-down:inset 1.5px 1.5px 1px color-mix(in srgb,var(--tacto-highlight) 30%,transparent),inset -1.25px -1.5px 2.5px rgb(var(--tacto-shadow-rgb) / calc(.12 * var(--tacto-shadow-k) / (1 + (.12) * (var(--tacto-shadow-k) - 1))));
+  --tacto-key-stand:1px 1.5px 2px rgb(var(--tacto-shadow-rgb) / calc(.2 * var(--tacto-shadow-k) / (1 + (.2) * (var(--tacto-shadow-k) - 1))));
+  --tacto-key-stand-down:.4px .6px 1px rgb(var(--tacto-shadow-rgb) / calc(.2 * var(--tacto-shadow-k) / (1 + (.2) * (var(--tacto-shadow-k) - 1))));
+  --tacto-key-face-dished:linear-gradient(var(--tacto-light-angle),color-mix(in srgb,var(--tacto-grey-0) 30%,var(--tacto-grey-50)),var(--tacto-grey-250));
+  --tacto-dish:linear-gradient(var(--tacto-light-angle),color-mix(in srgb,var(--tacto-grey-300) 45%,var(--tacto-grey-250)) 10%,var(--tacto-grey-50) 92%);
+  --tacto-dish-edge:inset .75px .75px .5px rgb(var(--tacto-shadow-rgb) / calc(.09 * var(--tacto-shadow-k) / (1 + (.09) * (var(--tacto-shadow-k) - 1)))),.5px .5px 0 color-mix(in srgb,var(--tacto-highlight) 70%,transparent);
+  --tacto-pill-face:var(--tacto-grey-200);
+  --tacto-pill-edge:inset .75px .75px 0 color-mix(in srgb,var(--tacto-highlight) 55%,transparent),inset -.75px -.75px 0 rgb(var(--tacto-shadow-rgb) / calc(.05 * var(--tacto-shadow-k) / (1 + (.05) * (var(--tacto-shadow-k) - 1))));
+  --tacto-pill-lift:-4px -4px 9px 1px var(--tacto-highlight),4px 4.5px 9px rgb(var(--tacto-shadow-rgb) / calc(.3 * var(--tacto-shadow-k) / (1 + (.3) * (var(--tacto-shadow-k) - 1))));
+  --tacto-pill-face-dark:color-mix(in srgb,var(--tacto-grey-600) 60%,var(--tacto-grey-900));
+  --tacto-pill-lift-dark:-2px -2px 5px 0 rgb(255 255 255 / .1),3px 3.5px 7px rgb(var(--tacto-shadow-rgb) / calc(.4 * var(--tacto-shadow-k) / (1 + .4 * (var(--tacto-shadow-k) - 1))));
+  --tacto-pill-lift-dark-down:-.5px -.5px 2px 0 rgb(255 255 255 / .06),1px 1.2px 3px rgb(var(--tacto-shadow-rgb) / calc(.3 * var(--tacto-shadow-k) / (1 + .3 * (var(--tacto-shadow-k) - 1))));
+  --tacto-pill-lift-down:-1px -1px 3px 1px var(--tacto-highlight),1px 1.2px 3px rgb(var(--tacto-shadow-rgb) / calc(.18 * var(--tacto-shadow-k) / (1 + (.18) * (var(--tacto-shadow-k) - 1))));
+  --tacto-black-key-bevel:inset 1px 1px .5px color-mix(in srgb,var(--tacto-highlight) 40%,transparent),inset -1.5px -2px 2px rgb(var(--tacto-shadow-rgb) / calc(.22 * var(--tacto-shadow-k) / (1 + (.22) * (var(--tacto-shadow-k) - 1)))),2px 3px 4px rgb(var(--tacto-shadow-rgb) / calc(.3 * var(--tacto-shadow-k) / (1 + (.3) * (var(--tacto-shadow-k) - 1))));
+  --tacto-black-key-bevel-down:inset 1px 1px .5px color-mix(in srgb,var(--tacto-highlight) 15%,transparent),inset -1.5px -2px 2px rgb(var(--tacto-shadow-rgb) / calc(.22 * var(--tacto-shadow-k) / (1 + (.22) * (var(--tacto-shadow-k) - 1)))),.8px 1.2px 2px rgb(var(--tacto-shadow-rgb) / calc(.3 * var(--tacto-shadow-k) / (1 + (.3) * (var(--tacto-shadow-k) - 1))));
+  --tacto-body:var(--tacto-grey-150);
+  --tacto-body-face:linear-gradient(var(--tacto-light-angle),var(--tacto-grey-100) 0%,var(--tacto-grey-200) 100%);
+  --tacto-body-rim:linear-gradient(var(--tacto-light-angle),var(--tacto-grey-0) 0%,var(--tacto-grey-250) 100%);
+  --tacto-edge-outer:linear-gradient(var(--tacto-light-angle),var(--tacto-grey-0) 15%,rgb(var(--tacto-shade-rgb) / .5) 86%);
+  --tacto-edge-inner:linear-gradient(var(--tacto-light-angle),var(--tacto-grey-100) 11%,var(--tacto-grey-300) 88%);
+  --tacto-highlight:var(--tacto-grey-0);
+  --tacto-bevel:inset 1px 1px 1px 0 var(--tacto-highlight),inset -1px -1px 1px 0 rgb(var(--tacto-shadow-rgb) / calc(.15 * var(--tacto-shadow-k) / (1 + (.15) * (var(--tacto-shadow-k) - 1))));
+  --tacto-bevel-deep:inset 3px 3px 2px 0 var(--tacto-highlight),inset -3px -3px 2px 0 rgb(var(--tacto-shadow-rgb) / calc(.3 * var(--tacto-shadow-k) / (1 + (.3) * (var(--tacto-shadow-k) - 1))));
+  --tacto-dot-inset:inset 0 0 1px .4px rgb(var(--tacto-shadow-rgb) / calc(.07 * var(--tacto-shadow-k) / (1 + (.07) * (var(--tacto-shadow-k) - 1))));
+  --tacto-shadow-soft: .3px .3px .2px -.42px rgb(var(--tacto-shadow-rgb) / calc(.027 * var(--tacto-shadow-k) / (1 + (.027) * (var(--tacto-shadow-k) - 1)))),1.14px 1.14px .81px -.83px rgb(var(--tacto-shadow-rgb) / calc(.035 * var(--tacto-shadow-k) / (1 + (.035) * (var(--tacto-shadow-k) - 1)))),5px 5px 3.54px -1.25px rgb(var(--tacto-shadow-rgb) / calc(.075 * var(--tacto-shadow-k) / (1 + (.075) * (var(--tacto-shadow-k) - 1))));
+  --tacto-shadow-handle: .44px .44px .63px -.75px rgb(var(--tacto-shadow-rgb) / calc(.26 * var(--tacto-shadow-k) / (1 + (.26) * (var(--tacto-shadow-k) - 1)))),1.21px 1.21px 1.71px -1.5px rgb(var(--tacto-shadow-rgb) / calc(.247 * var(--tacto-shadow-k) / (1 + (.247) * (var(--tacto-shadow-k) - 1)))),2.66px 2.66px 3.76px -2.25px rgb(var(--tacto-shadow-rgb) / calc(.23 * var(--tacto-shadow-k) / (1 + (.23) * (var(--tacto-shadow-k) - 1)))),5.9px 5.9px 8.35px -3px rgb(var(--tacto-shadow-rgb) / calc(.192 * var(--tacto-shadow-k) / (1 + (.192) * (var(--tacto-shadow-k) - 1)))),15px 15px 21.21px -3.75px rgb(var(--tacto-shadow-rgb) / calc(.086 * var(--tacto-shadow-k) / (1 + (.086) * (var(--tacto-shadow-k) - 1))));
+  --tacto-shadow-knob: .58px .58px 1.15px -.63px rgb(var(--tacto-shadow-rgb) / calc(.2 * var(--tacto-shadow-k) / (1 + (.2) * (var(--tacto-shadow-k) - 1)))),1.49px 1.49px 2.95px -1.25px rgb(var(--tacto-shadow-rgb) / calc(.2 * var(--tacto-shadow-k) / (1 + (.2) * (var(--tacto-shadow-k) - 1)))),2.99px 2.99px 5.92px -1.88px rgb(var(--tacto-shadow-rgb) / calc(.22 * var(--tacto-shadow-k) / (1 + (.22) * (var(--tacto-shadow-k) - 1)))),5.66px 5.66px 11.21px -2.5px rgb(var(--tacto-shadow-rgb) / calc(.2 * var(--tacto-shadow-k) / (1 + (.2) * (var(--tacto-shadow-k) - 1)))),11.26px 11.26px 22.29px -3.13px rgb(var(--tacto-shadow-rgb) / calc(.16 * var(--tacto-shadow-k) / (1 + (.16) * (var(--tacto-shadow-k) - 1)))),24.75px 24.75px 49px -3.75px rgb(var(--tacto-shadow-rgb) / calc(.075 * var(--tacto-shadow-k) / (1 + (.075) * (var(--tacto-shadow-k) - 1))));
+  --tacto-shadow-raised: .5px 1px 1px rgb(var(--tacto-shadow-rgb) / calc(.22 * var(--tacto-shadow-k) / (1 + .22 * (var(--tacto-shadow-k) - 1)))),2px 3px 4px rgb(var(--tacto-shadow-rgb) / calc(.16 * var(--tacto-shadow-k) / (1 + .16 * (var(--tacto-shadow-k) - 1)))),4px 6.5px 10px rgb(var(--tacto-shadow-rgb) / calc(.1 * var(--tacto-shadow-k) / (1 + .1 * (var(--tacto-shadow-k) - 1)))),7px 11px 18px rgb(var(--tacto-shadow-rgb) / calc(.06 * var(--tacto-shadow-k) / (1 + .06 * (var(--tacto-shadow-k) - 1))));
+  --tacto-bevel-crisp:inset 1px 1px 1px color-mix(in srgb,var(--tacto-highlight) 95%,transparent),inset 2px 3px 4px -2px color-mix(in srgb,var(--tacto-highlight) 60%,transparent),inset -1px -1.5px 1.5px rgb(var(--tacto-shadow-rgb) / calc(.13 * var(--tacto-shadow-k) / (1 + .13 * (var(--tacto-shadow-k) - 1)))),inset -2px -3px 5px -2px rgb(var(--tacto-shadow-rgb) / calc(.06 * var(--tacto-shadow-k) / (1 + .06 * (var(--tacto-shadow-k) - 1))));
+  --tacto-shadow-handle-long: .59px .59px .83px -.47px rgb(var(--tacto-shadow-rgb) / calc(.15 * var(--tacto-shadow-k) / (1 + (.15) * (var(--tacto-shadow-k) - 1)))),1.39px 1.39px 1.97px -.94px rgb(var(--tacto-shadow-rgb) / calc(.14 * var(--tacto-shadow-k) / (1 + (.14) * (var(--tacto-shadow-k) - 1)))),2.54px 2.54px 3.59px -1.41px rgb(var(--tacto-shadow-rgb) / calc(.13 * var(--tacto-shadow-k) / (1 + (.13) * (var(--tacto-shadow-k) - 1)))),4.23px 4.23px 5.98px -1.88px rgb(var(--tacto-shadow-rgb) / calc(.12 * var(--tacto-shadow-k) / (1 + (.12) * (var(--tacto-shadow-k) - 1)))),6.82px 6.82px 9.65px -2.34px rgb(var(--tacto-shadow-rgb) / calc(.105 * var(--tacto-shadow-k) / (1 + (.105) * (var(--tacto-shadow-k) - 1)))),11.17px 11.17px 15.8px -2.81px rgb(var(--tacto-shadow-rgb) / calc(.09 * var(--tacto-shadow-k) / (1 + (.09) * (var(--tacto-shadow-k) - 1)))),19.23px 19.23px 27.2px -3.28px rgb(var(--tacto-shadow-rgb) / calc(.065 * var(--tacto-shadow-k) / (1 + (.065) * (var(--tacto-shadow-k) - 1)))),35px 35px 49.5px -3.75px rgb(var(--tacto-shadow-rgb) / calc(.035 * var(--tacto-shadow-k) / (1 + (.035) * (var(--tacto-shadow-k) - 1))));
+  --tacto-shadow-cap: .44px .44px .31px -.25px rgb(var(--tacto-shadow-rgb) / calc(.04 * var(--tacto-shadow-k) / (1 + (.04) * (var(--tacto-shadow-k) - 1)))),1.21px 1.21px .86px -.5px rgb(var(--tacto-shadow-rgb) / calc(.043 * var(--tacto-shadow-k) / (1 + (.043) * (var(--tacto-shadow-k) - 1)))),2.66px 2.66px 1.88px -.75px rgb(var(--tacto-shadow-rgb) / calc(.05 * var(--tacto-shadow-k) / (1 + (.05) * (var(--tacto-shadow-k) - 1)))),5.9px 5.9px 4.17px -1px rgb(var(--tacto-shadow-rgb) / calc(.067 * var(--tacto-shadow-k) / (1 + (.067) * (var(--tacto-shadow-k) - 1)))),15px 15px 10.61px -1.25px rgb(var(--tacto-shadow-rgb) / calc(.114 * var(--tacto-shadow-k) / (1 + (.114) * (var(--tacto-shadow-k) - 1))));
+  --tacto-shadow-cap-low: .44px .44px .31px -.25px rgb(var(--tacto-shadow-rgb) / calc(.04 * var(--tacto-shadow-k) / (1 + (.04) * (var(--tacto-shadow-k) - 1)))),1.1px 1.1px .8px -.5px rgb(var(--tacto-shadow-rgb) / calc(.043 * var(--tacto-shadow-k) / (1 + (.043) * (var(--tacto-shadow-k) - 1)))),2px 2px 1.6px -.75px rgb(var(--tacto-shadow-rgb) / calc(.05 * var(--tacto-shadow-k) / (1 + (.05) * (var(--tacto-shadow-k) - 1)))),3.6px 3.6px 3px -1px rgb(var(--tacto-shadow-rgb) / calc(.06 * var(--tacto-shadow-k) / (1 + (.06) * (var(--tacto-shadow-k) - 1)))),7px 7px 6px -1.25px rgb(var(--tacto-shadow-rgb) / calc(.08 * var(--tacto-shadow-k) / (1 + (.08) * (var(--tacto-shadow-k) - 1))));
+  --tacto-shadow-cap-down: .3px .3px .3px -.25px rgb(var(--tacto-shadow-rgb) / calc(.05 * var(--tacto-shadow-k) / (1 + (.05) * (var(--tacto-shadow-k) - 1)))),.7px .7px .6px -.5px rgb(var(--tacto-shadow-rgb) / calc(.05 * var(--tacto-shadow-k) / (1 + (.05) * (var(--tacto-shadow-k) - 1)))),1.2px 1.2px 1.2px -.75px rgb(var(--tacto-shadow-rgb) / calc(.05 * var(--tacto-shadow-k) / (1 + (.05) * (var(--tacto-shadow-k) - 1)))),2px 2px 2px -1px rgb(var(--tacto-shadow-rgb) / calc(.05 * var(--tacto-shadow-k) / (1 + (.05) * (var(--tacto-shadow-k) - 1)))),3px 3px 3.5px -1.25px rgb(var(--tacto-shadow-rgb) / calc(.05 * var(--tacto-shadow-k) / (1 + (.05) * (var(--tacto-shadow-k) - 1))));
+  --tacto-tile-ring:0 0 0 1px rgb(var(--tacto-shadow-rgb) / calc(.03 * var(--tacto-shadow-k) / (1 + (.03) * (var(--tacto-shadow-k) - 1))));
+}
+:root,[data-tacto-theme],[data-tacto-size]{--tacto-track-h:calc(4px / var(--tacto-s))}
+
+@media (prefers-color-scheme:dark){ :root:not([data-tacto-theme="light"]){
+  color-scheme:dark;
+  --tacto-grey-0:#707070;
+  --tacto-grey-50:#3B3B3B;
+  --tacto-grey-100:#393939;
+  --tacto-grey-150:#363636;
+  --tacto-grey-200:#323232;
+  --tacto-grey-250:#2E2E2E;
+  --tacto-grey-300:#272727;
+  --tacto-grey-400:#212121;
+  --tacto-grey-600:#1A1A1A;
+  --tacto-grey-900:#111111;
+  --tacto-shade-rgb:0 0 0;
+  --tacto-shadow-k:2;
+  --tacto-highlight:rgb(255 255 255 / .15);
+  --tacto-text:var(--tacto-ink-100);
+  --tacto-text-mute:var(--tacto-ink-300);
+  --tacto-text-faint:var(--tacto-ink-500);
+  --tacto-ink:var(--tacto-ink-400);
+  --tacto-ink-faint:var(--tacto-ink-500);
+  --tacto-scale-mark:var(--tacto-ink-400);
+  --tacto-scale-mark-major:var(--tacto-ink-300);
+  --tacto-scale-figure:var(--tacto-ink-300);
+  --tacto-lcd:var(--tacto-grey-600);
+  --tacto-lcd-ink:var(--tacto-ink-100);
+  --tacto-glow-color:color-mix(in srgb,var(--tacto-accent) 55%,transparent);
+  --tacto-crest:rgb(255 255 255 / .07);
+
+  --tacto-turn-lit:#333333;
+  --tacto-turn-mid:#2B2B2B;
+  --tacto-turn-dark:#252525;
+  --tacto-sunk-deep:rgb(var(--tacto-shadow-rgb) / .34);
+  --tacto-cast-deep:linear-gradient(rgb(var(--tacto-shadow-rgb) / .36),rgb(var(--tacto-shadow-rgb) / .1) 6%,transparent 14%),
+              linear-gradient(90deg,rgb(var(--tacto-shadow-rgb) / .18),transparent 16%);
+  } }
+[data-tacto-theme="dark"]{
+  color-scheme:dark;
+  --tacto-grey-0:#707070;
+  --tacto-grey-50:#3B3B3B;
+  --tacto-grey-100:#393939;
+  --tacto-grey-150:#363636;
+  --tacto-grey-200:#323232;
+  --tacto-grey-250:#2E2E2E;
+  --tacto-grey-300:#272727;
+  --tacto-grey-400:#212121;
+  --tacto-grey-600:#1A1A1A;
+  --tacto-grey-900:#111111;
+  --tacto-shade-rgb:0 0 0;
+  --tacto-shadow-k:2;
+  --tacto-highlight:rgb(255 255 255 / .15);
+  --tacto-text:var(--tacto-ink-100);
+  --tacto-text-mute:var(--tacto-ink-300);
+  --tacto-text-faint:var(--tacto-ink-500);
+  --tacto-ink:var(--tacto-ink-400);
+  --tacto-ink-faint:var(--tacto-ink-500);
+  --tacto-scale-mark:var(--tacto-ink-400);
+  --tacto-scale-mark-major:var(--tacto-ink-300);
+  --tacto-scale-figure:var(--tacto-ink-300);
+  --tacto-lcd:var(--tacto-grey-600);
+  --tacto-lcd-ink:var(--tacto-ink-100);
+  --tacto-glow-color:color-mix(in srgb,var(--tacto-accent) 55%,transparent);
+  --tacto-crest:rgb(255 255 255 / .07);
+
+  --tacto-turn-lit:#333333;
+  --tacto-turn-mid:#2B2B2B;
+  --tacto-turn-dark:#252525;
+  --tacto-sunk-deep:rgb(var(--tacto-shadow-rgb) / .34);
+  --tacto-cast-deep:linear-gradient(rgb(var(--tacto-shadow-rgb) / .36),rgb(var(--tacto-shadow-rgb) / .1) 6%,transparent 14%),
+              linear-gradient(90deg,rgb(var(--tacto-shadow-rgb) / .18),transparent 16%);
+}
+
+[data-tacto-accent="orange"]{--tacto-accent:var(--tacto-orange-500)}
+[data-tacto-accent="purple"]{--tacto-accent:var(--tacto-purple-500)}
+[data-tacto-accent="green"]{--tacto-accent:var(--tacto-green-500)}
+[data-tacto-accent="blue"]{--tacto-accent:var(--tacto-blue-500)}
+[data-tacto-size="compact"]{--tacto-s:.65}
+[data-tacto-size="ios"]{--tacto-s:.775}
+[data-tacto-size="large"]{--tacto-s:1}
+[data-tacto-theme="light"]{
+  color-scheme: light;
+  --tacto-red-500:#E5372A;
+  --tacto-orange-500:#FF611A;
+  --tacto-purple-500:#9B5CFF;
+  --tacto-green-500:#1FE070;
+  --tacto-blue-500:#1A8CFF;
+  --tacto-grey-0:#FFFFFF;
+  --tacto-grey-50:#F7F7F7;
+  --tacto-grey-100:#F2F2F2;
+  --tacto-grey-150:#EEEEEE;
+  --tacto-grey-200:#E8E8E8;
+  --tacto-grey-250:#E3E3E3;
+  --tacto-grey-300:#CFCFCF;
+  --tacto-grey-400:#BDBDBD;
+  --tacto-grey-600:#999999;
+  --tacto-grey-700:#4E4E4E;
+  --tacto-grey-900:#1A1A1A;
+  --tacto-ink-100:#ECECEC;
+  --tacto-ink-300:#A0A0A0;
+  --tacto-ink-400:#808080;
+  --tacto-ink-500:#666666;
+  --tacto-shadow-rgb:0 0 0;
+  --tacto-shadow-k:1;
+  --tacto-shade-rgb:110 110 110;
+  --tacto-light-angle:135deg;
+  --tacto-keyline-w:2px;
+  --tacto-bevel-ring-w:2.5px;
+  --tacto-keybed-gap:3px;
+  --tacto-key-round:.095;
+  --tacto-key-circle:66%;
+  --tacto-f-ui:"Geist","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --tacto-f-label:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --tacto-f-mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --tacto-ease:cubic-bezier(.44,0,.56,1);
+}

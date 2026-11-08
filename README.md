@@ -1,1 +1,106 @@
-# tacto-UI
+# Tacto UI
+
+Tactile hardware controls for the web: switches, rockers, faders, knobs, keys, a ruler and a mode switch, all lit by one light from the top-left. Shadows fall the right way, cuts read as cuts, pressed keys sink, and nothing's lighting turns when a knob does.
+
+- **Framework-free TypeScript.** Every control is a typed `createX(options)` that returns its element and a small API. Use it from plain TypeScript, React, Svelte, or a single HTML file.
+- **No dependencies, nothing fetched.** Geist and Geist Mono are bundled under the SIL Open Font Licence.
+- **Only tokens.** Colour, depth and motion come from `--tacto-*` custom properties: light and graphite-dark materials, five accents, three sizes.
+- **Two Claude skills.** `tacto-ui` wires controls into an app; `tacto-create` designs new ones that obey the same light.
+
+## Install
+
+```sh
+npm i github:tt2166/tacto-ui
+```
+
+```ts
+import { createFader, createSwitch, setTheme } from 'tacto-ui';
+import 'tacto-ui/tacto.css';
+import 'tacto-ui/tacto-fonts.css';
+
+const power = createSwitch({ variant: 'lamp', label: 'Power', onChange: (on) => console.log(on) });
+const level = createFader({ variant: 'level', label: 'Level', value: 40 });
+document.querySelector('#panel')!.append(power.el, level.el);
+setTheme('auto');
+```
+
+Without a bundler, load `dist/tacto.iife.js` with a script tag and use the `Tacto` global (`Tacto.createSwitch(...)`).
+
+Every control has the same contract:
+
+```ts
+interface TactoControl<V> {
+  readonly el: HTMLElement;
+  readonly value: V;
+  set(value: V, options?: { silent?: boolean }): void;
+  setDisabled(disabled: boolean): void;
+  onChange(handler: (value: V, detail: { source: 'pointer' | 'keyboard' | 'wheel' | 'api'; committed: boolean }) => void): () => void;
+  destroy(): void;
+}
+```
+
+`committed` is false while a drag is live and true when it settles. Each element also dispatches a bubbling `tacto-change` event with the same detail.
+
+## Components
+
+| Component | Function | Value | Variants |
+|---|---|---|---|
+| Switch | `createSwitch` | `boolean` | `track`, `lamp`, `ribbed` |
+| Slide switch | `createSlideSwitch` | `0 \| 1 \| 2` | |
+| Rocker | `createRocker` | `boolean` | `round`, `square` |
+| Rocker stepper | `createRockerStepper` | `number` | |
+| Key stepper | `createKeyStepper` | `number` | |
+| Mode switch | `createModeSwitch` | `string` | |
+| Play button | `createPlayButton` | `boolean` | |
+| Fader | `createFader` | `number` | `dish`, `grip`, `level` |
+| Thumbwheel | `createThumbwheel` | `number` | |
+| Ruler | `createRuler` | `number` | |
+| Key | `createKey` | `boolean` | `raised`, `dished`, `pill`, `round` |
+| Volume knob | `createVolumeKnob` | `number` | |
+| Encoder | `createEncoder` | `number` | |
+| Dial | `createDial` | `number` (degrees) | |
+| Synth knob | `createSynthKnob` | `number` | |
+
+Each one's options and events are in `skills/tacto-ui/references/components/`.
+
+## Theme, accent, size
+
+```ts
+import { setTheme, setAccent, setSize } from 'tacto-ui';
+setTheme('dark');       // 'auto' | 'light' | 'dark'
+setAccent('green');     // 'red' | 'orange' | 'purple' | 'green' | 'blue'
+setSize('large');       // 'compact' | 'ios' | 'large'
+```
+
+These set `data-tacto-theme`, `data-tacto-accent` and `data-tacto-size` on `<html>` (or on the element you pass). Wrap a control in `<span class="tacto-scale">` for it to follow the size. The lighting rules every control follows are in `skills/tacto-ui/references/lighting.md`, and every token is listed in `skills/tacto-ui/references/tokens.md`.
+
+## Claude skills
+
+```sh
+npx skills add tt2166/tacto-ui
+```
+
+or copy `skills/tacto-ui` and `skills/tacto-create` into your project's `.claude/skills/`.
+
+- **tacto-ui**: picks the right control, wires it with the typed API and tokens, and checks it against the lighting rules.
+- **tacto-create**: designs a new control from an idea or a photo of hardware, builds it to the contract, and runs `skills/tacto-create/scripts/check.mjs` (no comments, no raw colours, shadows on the material curve, exported).
+
+## Use in The Offcut
+
+The Offcut vendors Tacto's script build, types, CSS and Geist Mono like it vendors three.js. Step by step: `skills/tacto-ui/references/offcut.md`.
+
+## Develop
+
+```sh
+npm ci
+npm run dev      # the index page at http://localhost:5174
+npm run check    # strict TypeScript
+npm run build    # dist/ (tacto.js, tacto.iife.js, tacto.css, tacto-fonts.css, types/) and dist-site/
+node skills/tacto-create/scripts/check.mjs
+```
+
+Code has no comments, by the same rule as The Offcut. Explanations live in the skill references.
+
+## Licence
+
+MIT. Geist and Geist Mono: SIL Open Font Licence 1.1 (`src/fonts/`).

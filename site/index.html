@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tacto UI</title>
+<meta name="description" content="Tactile hardware controls for the web. Switches, faders, knobs and keys, lit by one light. Framework-free TypeScript, no dependencies, and a Claude skill to build your own.">
+<link rel="stylesheet" href="../src/tacto.css">
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Tacto UI <span class="ver" id="version">v0.1.0</span></a>
+  <nav class="links" aria-label="Sections">
+    <a href="#components">Components</a>
+    <a href="#skill">Skill</a>
+    <a href="#install">Install</a>
+    <a href="https://github.com/tt2166/tacto-ui">GitHub</a>
+  </nav>
+  <div class="prefs" aria-label="Display">
+    <div class="seg" id="themeSeg" role="radiogroup" aria-label="Theme">
+      <button role="radio" data-v="auto" aria-checked="true">Auto</button><button role="radio" data-v="light" aria-checked="false">Light</button><button role="radio" data-v="dark" aria-checked="false">Dark</button>
+    </div>
+    <div class="swatches" id="accentSeg" role="radiogroup" aria-label="Accent"></div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Tactile controls for the web</p>
+      <h1>Switches, faders and knobs<br>you can almost feel.</h1>
+      <p class="lede">Tacto UI is a small library of hardware-style controls, all lit by one light from the top-left. Shadows fall the right way, recesses read as cuts and pressed keys sink. Framework-free TypeScript with no dependencies, light and dark materials, five accents, and a Claude skill for building your own.</p>
+      <div class="install" id="install">
+        <code><span class="prompt">$</span> <span id="installCmd">npm i github:tt2166/tacto-ui</span></code>
+        <button class="copy" type="button" data-copy="installCmd" aria-label="Copy install command">Copy</button>
+      </div>
+      <div class="cta">
+        <a class="btn primary" href="#components">See the components</a>
+        <a class="btn" href="#skill">Use the Claude skill</a>
+      </div>
+    </div>
+    <div class="hero-panel" aria-label="A panel of Tacto UI controls">
+      <div class="panel">
+        <div class="panel-row">
+          <div class="slot" id="heroSynth"></div>
+          <div class="slot" id="heroDial"></div>
+        </div>
+        <div class="panel-row">
+          <div class="slot wide" id="heroFader"></div>
+          <div class="slot" id="heroSwitch"></div>
+        </div>
+        <div class="panel-row">
+          <div class="slot full" id="heroMode"></div>
+        </div>
+        <span class="screw tl" aria-hidden="true"></span><span class="screw tr" aria-hidden="true"></span><span class="screw bl" aria-hidden="true"></span><span class="screw br" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="principles" aria-label="Principles">
+    <div><h3>One light</h3><p>Every control is lit from the top-left. Raised parts cast shadows down and to the right, cuts are shaded on their top-left walls, and the light never turns when a knob does.</p></div>
+    <div><h3>Only tokens</h3><p>Colour, depth and motion all come from <code>--tacto-*</code> tokens. Swap the accent, switch to graphite, or scale every control from compact to large in one attribute.</p></div>
+    <div><h3>No framework</h3><p>Each control is a typed <code>createX()</code> that returns its element and a small API. Works in plain TypeScript, React, Svelte or a single HTML file.</p></div>
+  </section>
+
+  <section class="section" id="components">
+    <div class="section-head">
+      <h2>Components</h2>
+      <div class="size seg" id="sizeSeg" role="radiogroup" aria-label="Size">
+        <button role="radio" data-v="compact" aria-checked="false">Compact</button><button role="radio" data-v="ios" aria-checked="true">iOS</button><button role="radio" data-v="large" aria-checked="false">Large</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="section usage" id="skill">
+    <div class="usage-col">
+      <h2>Use it</h2>
+      <pre><code id="usageCode"></code></pre>
+    </div>
+    <div class="usage-col">
+      <h2>The Claude skill</h2>
+      <p>The <code>tacto-ui</code> skill teaches Claude the tokens, the lighting rules and every component, so it can wire controls into your app or draw new ones that match.</p>
+      <ol class="steps">
+        <li>Copy <code>skill/tacto-ui</code> from this repo into your project's <code>.claude/skills/</code>.</li>
+        <li>Ask Claude for a control: <em>"add a Tacto fader for the saw's feed rate"</em> or <em>"make a new Tacto toggle with three positions"</em>.</li>
+        <li>Claude reads the references, uses <code>createX()</code> and the tokens, and checks the lighting rules.</li>
+      </ol>
+      <div class="install">
+        <code><span class="prompt">$</span> <span id="skillCmd">cp -r node_modules/tacto-ui/skill/tacto-ui .claude/skills/</span></code>
+        <button class="copy" type="button" data-copy="skillCmd" aria-label="Copy skill install command">Copy</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>MIT licence. Geist and Geist Mono under the SIL Open Font Licence.</span>
+  <span><a href="https://github.com/tt2166/tacto-ui">GitHub</a></span>
+</footer>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>

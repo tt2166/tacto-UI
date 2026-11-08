@@ -1,0 +1,22 @@
+.tacto-synth__skirt,.tacto-synth__skirt-shadow{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;pointer-events:none}
+.tacto-synth__skirt-shadow{box-shadow:.5px 1px 1px rgb(var(--tacto-shadow-rgb) / calc(.18 * var(--tacto-shadow-k) / (1 + .18 * (var(--tacto-shadow-k) - 1)))),2px 3.5px 5px rgb(var(--tacto-shadow-rgb) / calc(.1 * var(--tacto-shadow-k) / (1 + .1 * (var(--tacto-shadow-k) - 1)))),5px 9px 16px rgb(var(--tacto-shadow-rgb) / calc(.07 * var(--tacto-shadow-k) / (1 + .07 * (var(--tacto-shadow-k) - 1))))}
+.tacto-synth__skirt{background:radial-gradient(circle at 50% 50%,transparent 66%,rgb(var(--tacto-shadow-rgb) / calc(.025 * var(--tacto-shadow-k) / (1 + .025 * (var(--tacto-shadow-k) - 1)))) 100%),
+    linear-gradient(var(--tacto-light-angle),color-mix(in srgb,var(--tacto-highlight) 40%,transparent),transparent 48%,rgb(var(--tacto-shadow-rgb) / calc(.06 * var(--tacto-shadow-k) / (1 + .06 * (var(--tacto-shadow-k) - 1))))),var(--tacto-grey-100);
+  box-shadow:inset 1px 1px 0 color-mix(in srgb,var(--tacto-highlight) 85%,transparent),inset -1px -1.5px 1.5px rgb(var(--tacto-shadow-rgb) / calc(.1 * var(--tacto-shadow-k) / (1 + .1 * (var(--tacto-shadow-k) - 1))))}
+.tacto-synth__line{position:absolute;left:50%;top:23px;width:2.5px;height:13px;margin-left:-1.25px;border-radius:0 0 1.25px 1.25px;background:var(--tacto-accent);
+  box-shadow:inset calc(var(--lx) * .4px) calc(var(--ly) * .6px) .5px rgb(var(--tacto-shadow-rgb) / calc(.25 * var(--tacto-shadow-k) / (1 + .25 * (var(--tacto-shadow-k) - 1))))}
+.tacto-synth__cap-cast{position:absolute;inset:0;pointer-events:none;filter:drop-shadow(.4px .8px .5px rgb(var(--tacto-shadow-rgb) / calc(.24 * var(--tacto-shadow-k) / (1 + .24 * (var(--tacto-shadow-k) - 1))))) drop-shadow(2px 3px 3px rgb(var(--tacto-shadow-rgb) / calc(.12 * var(--tacto-shadow-k) / (1 + .12 * (var(--tacto-shadow-k) - 1))))) drop-shadow(4px 7px 9px rgb(var(--tacto-shadow-rgb) / calc(.07 * var(--tacto-shadow-k) / (1 + .07 * (var(--tacto-shadow-k) - 1)))))}
+.tacto-synth__flutes{position:absolute;left:50%;top:50%;width:65px;height:65px;margin:-32.5px 0 0 -32.5px;border-radius:50%;transform:rotate(var(--a));
+  background:repeating-conic-gradient(from -2.5deg,var(--tacto-grey-50) 0deg,var(--tacto-grey-250) 5deg,var(--tacto-grey-50) 10deg);
+  -webkit-mask:radial-gradient(circle,#000 31px,transparent 31.4px),repeating-conic-gradient(from -2.5deg,#000 0deg 2.5deg,transparent 4.5deg 5.5deg,#000 7.5deg 10deg);
+  mask:radial-gradient(circle,#000 31px,transparent 31.4px),repeating-conic-gradient(from -2.5deg,#000 0deg 2.5deg,transparent 4.5deg 5.5deg,#000 7.5deg 10deg);
+  -webkit-mask-composite:source-over;mask-composite:add}
+.tacto-synth__cap-light{position:absolute;left:50%;top:50%;width:63px;height:63px;margin:-31.5px 0 0 -31.5px;border-radius:50%;pointer-events:none;
+  background:linear-gradient(var(--tacto-light-angle),color-mix(in srgb,var(--tacto-highlight) 55%,transparent),transparent 42%,rgb(var(--tacto-shadow-rgb) / calc(.16 * var(--tacto-shadow-k) / (1 + .16 * (var(--tacto-shadow-k) - 1)))))}
+.tacto-synth__top{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 34% 28%,color-mix(in srgb,var(--tacto-highlight) 35%,transparent),transparent 62%),linear-gradient(var(--tacto-light-angle),transparent 50%,rgb(var(--tacto-shadow-rgb) / calc(.03 * var(--tacto-shadow-k) / (1 + .03 * (var(--tacto-shadow-k) - 1))))),var(--tacto-grey-50);
+  box-shadow:inset .8px .8px 0 color-mix(in srgb,var(--tacto-highlight) 100%,transparent),inset -.8px -1px 1px rgb(var(--tacto-shadow-rgb) / calc(.09 * var(--tacto-shadow-k) / (1 + .09 * (var(--tacto-shadow-k) - 1)))),0 0 0 .5px rgb(var(--tacto-shadow-rgb) / calc(.1 * var(--tacto-shadow-k) / (1 + .1 * (var(--tacto-shadow-k) - 1)))),-.5px -.5px 0 .5px color-mix(in srgb,var(--tacto-highlight) 50%,transparent)}
+.tacto-synth .tacto-knob__scale line{stroke-width:1.2;stroke:var(--tacto-scale-mark)}
+.tacto-synth .tacto-knob__scale line[data-state="on"]{stroke:var(--tacto-scale-mark-major)}
+.tacto-synth:focus-visible .tacto-synth__skirt{outline:2px solid var(--tacto-accent);outline-offset:6px}
+.tacto-synth__line{display:block}

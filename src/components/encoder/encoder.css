@@ -1,0 +1,7 @@
+.tacto-encoder{position:relative;width:148px;height:148px;touch-action:none;cursor:grab;--a:0deg;user-select:none;-webkit-user-select:none;border-radius:50%}
+.tacto-encoder[data-turning]{cursor:grabbing}
+.tacto-encoder[data-disabled]{cursor:default;opacity:.5}
+.tacto-encoder .tacto-dome__rotor{transition:none}
+.tacto-encoder__dimple{position:absolute;width:18px;height:18px;top:6px;left:50%;margin-left:-9px;border-radius:50%;transform:rotate(calc(-1 * var(--a)));background:var(--tacto-dish);box-shadow:var(--tacto-dish-edge)}
+.tacto-encoder:focus{outline:none}
+.tacto-encoder:focus-visible{outline:2px solid var(--tacto-accent);outline-offset:6px}

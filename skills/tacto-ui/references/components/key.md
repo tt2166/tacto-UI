@@ -1,0 +1,32 @@
+# Key
+
+`createKey` is a hardware keycap standing in a dark keybed (rule 13). The bed is a softened recess shaded under its top-left lip, its corner concentric with the key's (bed corner = key corner + gap). The cap is bullnosed: its rounded edge is lit top-left and shaded bottom-right, and it casts down-right onto the bed. Pressing moves the cap straight down: the lit edge fades, the shaded edge tightens and the cap shrinks a hair, fast on the way down (70ms) and a little slower on the way up (160ms). Four builds share the 84px square footprint and corner:
+
+- `raised`: a raised round cap on the key, built like the volume knob's cap (crisp rim, an inner bevel ring, a domed face, the dial-cap shadow) carrying a printed accent lamp. Latched on, its throw shortens and the lamp glows and pulses.
+- `dished`: a concave dish in the key, its gradient the reverse of the face round it, with an engraved icon (a speaker by default, with `level` 0 to 3 showing its waves or a mute cross).
+- `pill`: a tall key (2.05 × the width) carrying a raised flat pill, lit round its top-left and casting down-right; pressing draws both in.
+- `round`: the pill made round and set in the square key, with an engraved icon (repeat by default).
+
+```ts
+import { createKey, KEY_ICONS } from 'tacto-ui';
+
+const record = createKey({ variant: 'raised', mode: 'latching', label: 'Record', onChange: (on) => setRecording(on) });
+const volume = createKey({ variant: 'dished', label: 'Volume', level: 2, onPress: (n) => volume.setLevel(n % 4) });
+const loop = createKey({ variant: 'round', label: 'Repeat', icon: KEY_ICONS.repeat });
+keypad.append(record.el, volume.el, loop.el);
+```
+
+| Option | Type | Default | |
+|---|---|---|---|
+| `variant` | `'raised' \| 'dished' \| 'pill' \| 'round'` | `'raised'` | |
+| `mode` | `'momentary' \| 'latching'` | `'momentary'` | momentary: `true` while held; latching: each press toggles (`aria-pressed`) |
+| `icon` | `string` | per variant | SVG markup for a `0 0 26 26` viewBox; give strokes `class="tacto-key__ink"` to engrave them |
+| `level` | `number` | none | dished speaker icon: 0 mute, 1 to 3 waves |
+| `size` | `number` | `84` | key width in px (the bed, corner and icons follow) |
+| `label` | `string` | `'Key'` | `aria-label` of the button |
+| `onPress` | `(presses) => void` | | after each completed press, with the running count |
+| `value`, `disabled`, `className`, `onChange` | | | as every control |
+
+Control: `value`, `set`, `setDisabled`, `onChange`, `destroy`, plus `button` (the focusable element), `presses()` and `setLevel(level)`. `KEY_ICONS` has `speaker` and `repeat`.
+
+State attributes on `el`: `data-variant`, `data-mode`, `data-state="on|off"`, `data-down` while held, `data-level`. Events: `onChange` and `tacto-change` (momentary: `true` uncommitted on press, `false` committed on release; latching: the new state, committed). Space and Enter press it like a pointer. A press dragged off the key is cancelled.

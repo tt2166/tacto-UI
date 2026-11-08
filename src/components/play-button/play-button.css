@@ -1,0 +1,21 @@
+.tacto-play-button{position:relative;width:72px;height:72px;border:0;padding:0;margin:0;background:none;cursor:pointer;border-radius:50%;display:grid;place-items:center;-webkit-tap-highlight-color:transparent;
+  --tacto-play-depth:0;--tacto-play-sink:1.5px}
+.tacto-play-button__cut{position:absolute;inset:calc(var(--tacto-keyline-w) * -1);border-radius:50%;
+  border:var(--tacto-keyline-border);border-color:var(--tacto-keyline-tl) var(--tacto-keyline-br) var(--tacto-keyline-br) var(--tacto-keyline-tl);
+  box-shadow:var(--tacto-recess-ring)}
+.tacto-play-button__cap{position:absolute;inset:0;border-radius:50%;background:var(--tacto-body);
+  box-shadow:inset 1px 1px 0 color-mix(in srgb,var(--tacto-highlight) calc(85% - var(--tacto-play-depth) * 85%),transparent),
+             inset -1px -1px 1px rgb(var(--tacto-shadow-rgb) / calc(.05 * var(--tacto-shadow-k) / (1 + (.05) * (var(--tacto-shadow-k) - 1)))),
+             inset calc(var(--tacto-play-depth) * var(--tacto-play-sink)) calc(var(--tacto-play-depth) * var(--tacto-play-sink)) calc(var(--tacto-play-depth) * 1px) rgb(var(--tacto-shadow-rgb) / calc(calc(var(--tacto-play-depth) * .12) * var(--tacto-shadow-k) / (1 + (calc(var(--tacto-play-depth) * .12)) * (var(--tacto-shadow-k) - 1))));
+  transition:box-shadow .16s var(--tacto-ease)}
+.tacto-play-button[data-held] .tacto-play-button__cap{transition-duration:.07s}
+.tacto-play-button svg{position:relative;display:block;filter:drop-shadow(.5px .5px 0 var(--tacto-highlight))}
+.tacto-play-button__ink{fill:var(--tacto-ink)}
+.tacto-play-button .tacto-play-button__pause{display:none}
+.tacto-play-button[data-state="playing"]{--tacto-play-depth:.5}
+.tacto-play-button[data-held]{--tacto-play-depth:1}
+.tacto-play-button[data-state="playing"] .tacto-play-button__play{display:none}
+.tacto-play-button[data-state="playing"] .tacto-play-button__pause{display:block}
+.tacto-play-button:focus{outline:none}
+.tacto-play-button:focus-visible{outline:2px solid var(--tacto-accent);outline-offset:8px}
+.tacto-play-button[data-disabled]{cursor:default;opacity:.5}

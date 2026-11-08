@@ -1,0 +1,55 @@
+{
+  "name": "tacto-ui",
+  "version": "0.1.0",
+  "description": "Tactile hardware controls for the web: switches, faders, knobs and keys lit by one light. Framework-free TypeScript.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/tacto.js",
+  "module": "./dist/tacto.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/tacto.js"
+    },
+    "./tacto.css": "./dist/tacto.css",
+    "./iife": "./dist/tacto.iife.js",
+    "./src/*": "./src/*",
+    "./tacto-fonts.css": "./dist/tacto-fonts.css"
+  },
+  "files": [
+    "dist",
+    "src",
+    "skills"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tt2166/tacto-ui.git"
+  },
+  "keywords": [
+    "ui",
+    "controls",
+    "skeuomorphic",
+    "knob",
+    "fader",
+    "switch",
+    "dieter rams",
+    "typescript",
+    "vanilla"
+  ],
+  "scripts": {
+    "dev": "node tools/build-css.mjs --entry-only && vite --config vite.site.config.ts",
+    "build": "npm run build:lib && npm run build:types && npm run build:site",
+    "build:lib": "vite build --config vite.lib.config.ts && vite build --config vite.iife.config.ts && node tools/build-css.mjs",
+    "build:types": "tsc -p tsconfig.types.json",
+    "build:site": "node tools/build-css.mjs --entry-only && vite build --config vite.site.config.ts",
+    "check": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "vite": "8.3.5"
+  }
+}

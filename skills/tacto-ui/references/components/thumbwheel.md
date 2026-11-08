@@ -1,0 +1,22 @@
+# Thumbwheel
+
+`createThumbwheel` is a detented thumbwheel: a satin plastic cylinder turning in a crisp cut slot, seen straight on. It is drawn on a canvas one device-pixel row at a time as real geometry: the face shows the arc ±55° of a cylinder, ribs are raised bars every 8px at the centre, so they bunch up towards the slot ends on their own and the body darkens as it curves away. A rib's top face is lit along its top edge and shaded along its bottom (the grip fader's bevel); the side of a rib that faces away from the centre line comes into view above the centre lit, below it in shadow. The slot follows rule 12 (keyline inside a bevel ring) and the cut's top-left lip casts onto the wheel. One value step is one rib: drag up or down and it follows your finger along the cylinder's surface, then settles onto the nearest detent with a short ease-out.
+
+```ts
+import { createThumbwheel } from 'tacto-ui';
+
+const zoom = createThumbwheel({ label: 'Zoom', min: 0, max: 100, value: 50, onChange: (v) => setZoom(v) });
+sidebar.append(zoom.el);
+```
+
+| Option | Type | Default | |
+|---|---|---|---|
+| `min`, `max` | `number` | `0`, `100` | whole numbers; one per rib |
+| `value` | `number` | middle | |
+| `label` | `string` | `'Thumbwheel'` | `aria-label` |
+| `formatValue` | `(value) => string` | the number | `aria-valuetext` |
+| `disabled`, `className`, `onChange` | | | as every control |
+
+Size: 36 × 130px. Colours come from the tokens (`--tacto-grey-150`, `--tacto-grey-300`, `--tacto-highlight`, `--tacto-shadow-rgb`, `--tacto-shadow-k`); the canvas redraws on `setTheme`/`setAccent`/`setSize`, on a change to `data-tacto-theme`, `data-tacto-accent` or `data-tacto-size` on `<html>`, and on resize. Call `redraw()` after changing tokens any other way.
+
+Events: `onChange` and `tacto-change`; `committed` is `true` once the wheel has settled on a detent. Pointer drag (vertical), mouse wheel, arrows (Shift for 10), PageUp/PageDown, Home, End. Role `slider`, vertical.

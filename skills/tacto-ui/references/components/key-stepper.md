@@ -1,0 +1,22 @@
+# Key stepper (`createKeyStepper`)
+
+Plus and minus keys: two round raised keys (the slide switch's knob build: rim gradient, a face 1px inside, lit top-left rim, shaded lower-right, layered throw) standing in one stadium-shaped cut set at 45°. The cut is drawn on the diagonal rather than rotated, with the shared `tacto-well-slide` SVG filter, so its shading still follows the one top-left light. Pressing scales a key to .97 and draws its throw in; holding repeats after 420ms, every 90ms.
+
+```ts
+import { createKeyStepper } from 'tacto-ui';
+
+const zoom = createKeyStepper({ label: 'Zoom', min: 1, max: 8, value: 4 });
+zoom.onChange((value) => view.setZoom(value));
+panel.append(zoom.el);
+```
+
+| Option | Type | Default | |
+|---|---|---|---|
+| `min`, `max`, `step` | `number` | `0`, `10`, `1` | |
+| `value` | `number` | middle of the range | |
+| `format` | `(value) => string` | `String` | used in "Minus, 5" / "Plus, 5" |
+| `label` | `string` | `'Minus and plus keys'` | group name |
+| `disabled`, `className`, `onChange` | | | |
+
+Extra API: `increment()`, `decrement()`, `minus`, `plus`. Needs the shared SVG filters (`ensureFilters()` is called for you). Keyboard: Space/Enter on a key; Arrow Up/Right and Down/Left step and move focus.
+Events: `tacto-change` per step. Styling hooks: `data-key="minus|plus"`, `data-state="pressed|idle"` on keys.

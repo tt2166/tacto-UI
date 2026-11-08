@@ -1,0 +1,47 @@
+# Tokens
+
+All tokens live in `src/styles/tokens.css` (shipped in `dist/tacto.css`) and are prefixed `--tacto-`. Components read only these. Set theme, accent and size with attributes on `<html>` (or one container that holds all three):
+
+| Attribute | Values | Helper |
+|---|---|---|
+| `data-tacto-theme` | `light`, `dark` (absent: follow the system) | `setTheme('auto' \| 'light' \| 'dark', el?)` |
+| `data-tacto-accent` | `orange`, `purple`, `green`, `blue` (absent: red) | `setAccent(...)` |
+| `data-tacto-size` | `compact` (.65), `ios` (.775, default), `large` (1) | `setSize(...)` |
+
+The helpers fire a `tacto-theme` event; canvas-drawn controls redraw on it (`onThemeChange`).
+
+## Primitives
+| Token | Light | Dark (graphite) |
+|---|---|---|
+| `--tacto-grey-0` … `--tacto-grey-900` | white → near-black ladder | graphite ladder, same order: `grey-0` is still the lit edge |
+| `--tacto-ink-100` … `--tacto-ink-500` | light inks for print on dark material | same |
+| `--tacto-red-500`, `orange-500`, `purple-500`, `green-500`, `blue-500` | the five accent primaries | same |
+| `--tacto-shadow-rgb` | `0 0 0`, the one shadow colour | same |
+| `--tacto-shadow-k` | `1` | `2`: shadow strength, applied on a curve |
+| `--tacto-highlight` | white | `rgb(255 255 255 / .15)`, a sheen |
+| `--tacto-s` | size scale, `.775` | same |
+
+## Semantic
+| Group | Tokens |
+|---|---|
+| Surfaces and text | `bg-page`, `bg-surface`, `text`, `text-mute`, `text-faint`, `ink`, `ink-faint` |
+| Accent | `accent`, `track-active`, `indicator`, `glow-color`, `glow` |
+| Tracks and marks | `track`, `track-h`, `indicator-off`, `dot-off`, `dot-inset`, `scale-mark`, `scale-mark-major`, `scale-figure` |
+| Bodies | `body` (flat), `body-face` (domed face), `body-rim` (rim), `edge-outer`, `edge-inner`, `face-tilt` |
+| Light and bevel | `light-angle`, `bevel`, `bevel-crisp`, `bevel-deep`, `crest` |
+| Cuts | `keyline`, `keyline-w`, `keyline-tl`, `keyline-br`, `keyline-border`, `bevel-ring`, `bevel-ring-w`, `recess`, `recess-deep`, `recess-ring`, `lip`, `cast`, `cast-deep`, `sunk-shallow`, `sunk-mid`, `sunk-deep` |
+| Turning faces | `turn-lit`, `turn-mid`, `turn-dark`, `turn` |
+| Elevation | `shadow-soft`, `shadow-knob`, `shadow-raised`, `shadow-handle`, `shadow-handle-long`, `shadow-cap`, `shadow-cap-low`, `shadow-cap-down`, `tile-ring` |
+| Keys | `keybed`, `keybed-gap`, `keybed-inset`, `key-round`, `key-circle`, `key-face`, `key-bevel(-down)`, `key-stand(-down)`, `key-face-dished`, `dish`, `dish-edge`, `pill-face`, `pill-edge`, `pill-lift(-down)`, `pill-face-dark`, `pill-lift-dark(-down)`, `black-key`, `black-key-bevel(-down)` |
+| Display | `lcd`, `lcd-ink` |
+| Type | `f-ui` (Geist), `f-label` (Geist Mono, component labels), `f-mono` (Geist Mono, readouts) |
+| Motion | `ease` |
+
+## Writing a shadow
+Every shadow alpha goes through the material curve so dark mode stays balanced:
+
+```css
+rgb(var(--tacto-shadow-rgb) / calc(.22 * var(--tacto-shadow-k) / (1 + .22 * (var(--tacto-shadow-k) - 1))))
+```
+
+Highlights are `var(--tacto-highlight)` or `color-mix(in srgb, var(--tacto-highlight) 60%, transparent)`.

@@ -1,0 +1,46 @@
+---
+name: tacto-ui
+description: Add Tacto UI controls (switches, rockers, faders, knobs, keys, rulers, mode switches) to an app and wire them up, using the library's typed createX() API, its --tacto-* tokens and its one-light lighting rules. Use when a request mentions Tacto, or asks for a tactile, hardware-style or Dieter Rams-style control in a project that has tacto-ui installed or vendored.
+---
+
+# Tacto UI
+
+Tacto UI is a framework-free TypeScript library of tactile controls lit by one light from the top-left. Every control is `createX(options)` and returns `{ el, value, set, setDisabled, onChange, destroy }` plus a few control-specific methods. Styles come from `tacto.css`; everything visual reads `--tacto-*` tokens.
+
+## 1. Find how the project has it
+- **npm**: `tacto-ui` in `package.json`. Import from `'tacto-ui'` and add `import 'tacto-ui/tacto.css'` (and `'tacto-ui/tacto-fonts.css'` unless the page already loads Geist and Geist Mono).
+- **Vendored script**: a `Tacto` global from `tacto.iife.js` (The Offcut does this). Use `Tacto.createX(...)`. For The Offcut read `references/offcut.md` first: it has rules about comments, dependencies, checksums and units that override defaults here.
+- **Not installed**: install with `npm i github:tt2166/tacto-ui`, or follow `references/offcut.md` for a vendored setup. Ask before adding a dependency if the project's instructions say to.
+
+## 2. Pick the control
+Read the matching file in `references/components/` before writing code: it lists every option and event.
+
+| Need | Control | Value |
+|---|---|---|
+| On/off | `createSwitch` (`track`, `lamp`, `ribbed`), `createRocker` (`round`, `square`) | `boolean` |
+| A few named stops | `createSlideSwitch` (3 stops), `createModeSwitch` (radio keys with icons and lamps) | `0 \| 1 \| 2`, `string` |
+| Step a number up and down | `createRockerStepper`, `createKeyStepper` | `number` |
+| A level along a line | `createFader` (`dish`, `grip`, `level`), `createRuler`, `createThumbwheel` | `number` |
+| A level round a dial | `createVolumeKnob`, `createSynthKnob`, `createDial` (degrees, detents), `createEncoder` (endless) | `number` |
+| A momentary or latching key | `createKey` (`raised`, `dished`, `pill`, `round`), `createPlayButton` | `boolean` |
+
+## 3. Wire it
+```ts
+import { createFader, setTheme } from 'tacto-ui';
+import 'tacto-ui/tacto.css';
+
+const fader = createFader({ variant: 'level', label: 'Volume', min: 0, max: 100, value: 40,
+  onChange: (value, { committed }) => committed ? save(value) : preview(value) });
+host.append(fader.el);
+setTheme('auto');
+```
+- `onChange(value, { source, committed })`: `committed` is false during a live drag. The element also dispatches a bubbling `tacto-change` event with the same detail.
+- `set(value, { silent })` updates without emitting.
+- Controls are sized for a 1:1 stage. To follow the global size (`data-tacto-size`), wrap the element in `<span class="tacto-scale">`.
+- Theme, accent and size are attributes on `<html>`: use `setTheme`, `setAccent`, `setSize` (see `references/tokens.md`).
+- Call `destroy()` when the host is torn down.
+
+## 4. Check
+- The control reads from the top-left light in both light and dark (`references/lighting.md`). Open the page in a browser, toggle `data-tacto-theme`, and look.
+- Keyboard works: Tab reaches it, arrows/Home/End or Space/Enter operate it, and it has an `aria-label`.
+- Nothing hard-codes a colour or shadow: if a new look is needed, use the `tacto-create` skill instead of styling over a control.
