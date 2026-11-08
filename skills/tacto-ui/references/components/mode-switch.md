@@ -30,4 +30,4 @@ bar.append(tool.el);
 Exports `MODE_ICONS` (`arrange`, `saw`, `shape`, `join`, `finish`) and `ModeIconName`. Extra API: `keys` (the radio buttons). Keyboard: `role="radiogroup"` with roving tab stop; arrows move and select (wrapping), Home/End jump.
 Events: `tacto-change` when the latched key changes. Styling hooks: keys carry `data-value` and `data-state="on|off"`; root `data-value`.
 
-Sound: `mode-down` when a key goes down, `mode-latch` when a new mode catches (the old key pops up 24 ms later), `key-up` when you press the key that is already on. Arrow keys play the press and the latch. Pass `sound: false` to mute it; see `../sound.md`.
+Sound: the play button's voices. `button-down` when a key goes down and `button-up` when it comes up, whether it catches a new mode or is the key already on. Arrow keys play both. Pass `sound: false` to mute it; see `../sound.md`.

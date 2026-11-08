@@ -63,9 +63,8 @@ export function createModeSwitch(options: ModeSwitchOptions): ModeSwitchControl 
     const item = items[index];
     if (!item) return;
     const changed = item.value !== core.value;
-    if (source === 'keyboard' && changed) sound.play('mode-down');
-    if (changed) sound.play('mode-latch', { delay: source === 'keyboard' ? 45 : 0 });
-    else if (source === 'pointer') sound.play('key-up');
+    if (source === 'keyboard' && changed) sound.play('button-down');
+    if (changed || source === 'pointer') sound.play('button-up', { delay: source === 'keyboard' ? 45 : 0 });
     core.value = item.value;
     render();
     if (focus) keys[index]!.focus();
@@ -89,7 +88,7 @@ export function createModeSwitch(options: ModeSwitchOptions): ModeSwitchControl 
     pick(next, 'keyboard', true);
   };
   el.addEventListener('keydown', onKey);
-  const pressTrackers = keys.map((key) => trackPress(key, (pressed) => { if (pressed && !core.disabled) sound.play('mode-down'); }));
+  const pressTrackers = keys.map((key) => trackPress(key, (pressed) => { if (pressed && !core.disabled) sound.play('button-down'); }));
   core.addCleanup(() => {
     pressTrackers.forEach((stopTracking) => stopTracking());
     keys.forEach((key, index) => key.removeEventListener('click', clickHandlers[index]!));
