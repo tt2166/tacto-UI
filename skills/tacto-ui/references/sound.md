@@ -30,6 +30,13 @@ Every Tacto control has a voice, and every voice is made in code. Nothing is rec
 
      The 250–630 Hz box sits at -29 dB and 2–5 kHz at -11.5. It falls 20 dB in 13 ms and 40 dB in about 60 ms. The release is the same key's own top-out: the full render minus the press.
 
+     **Muffled.** At the user's request the keys were muffled after that fit:
+     - the keycap modes are 0.72× lower;
+     - the contact's top rattle and click are roughly halved, and there is no spring ping;
+     - a gentle 12 dB/octave low-pass sits at 2.2 kHz (key), 1.8 kHz (space) and 2.4 kHz (Enter), set by `post_lowpass`.
+
+     Brightness falls from about 2.9 kHz to about 1 kHz, and 4–8 kHz from -16 to -37 dB.
+
    Voices move only the pitch and body of their character. A different source for every control is the fastest way to sound cheap.
 3. **Press and release.** Keys sound on the press (`pointerdown`), not on `click`. The release is the same character, 15 % higher and quieter.
 4. **The value is in the pitch.** Detents, ticks and grains are resampled up to ±1.5 semitones across the range (`pitchForFraction`), so you can hear where a knob is. Direction keys sit ±0.7 semitones apart.

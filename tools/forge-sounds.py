@@ -68,12 +68,15 @@ def render_key(spec, entry, seed):
     params.update(spec['characters'].get(entry.get('character', ''), {}))
     params.update(entry.get('params', {}))
     highpass = params.pop('post_highpass', 0)
+    lowpass = params.pop('post_lowpass', 0)
     full = mono(np.asarray(keypress.render(params, dsp.rng(seed)), np.float64))
     press = mono(np.asarray(keypress.render({**params, 'up_lvl': 0.0}, dsp.rng(seed)), np.float64))
     length = min(len(full), len(press))
     take = press if entry['part'] == 'press' else full[:length] - press[:length]
     if highpass:
         take = signal.sosfilt(signal.butter(4, highpass, 'high', fs=RENDER_RATE, output='sos'), take)
+    if lowpass:
+        take = signal.sosfilt(signal.butter(2, lowpass, 'low', fs=RENDER_RATE, output='sos'), take)
     return take
 
 
