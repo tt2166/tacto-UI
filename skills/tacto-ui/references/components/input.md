@@ -2,7 +2,7 @@
 
 `createInput(options): InputControl` — value `string`.
 
-A real `<input>` set in a shallow well cut into the panel: shaded on its top-left wall, lit on its bottom-right. Focus draws a thin accent ring with a soft halo. Text can be selected and pasted as in any field.
+A real `<input>` set in a shallow well cut into the panel: shaded on its top-left wall, lit on its bottom-right. Focus is quiet: the cut deepens, with a fine keyline and a faint neutral halo, and only the caret takes the accent colour. The field clears any page-level focus outline, so the well is the only focus mark. Text can be selected and pasted as in any field.
 
 | Option | Type | Default | |
 |---|---|---|---|

@@ -4,5 +4,6 @@
   font:400 16px/1.2 var(--tacto-f-ui);letter-spacing:-.008em;color:var(--tacto-text);caret-color:var(--tacto-accent);user-select:text;-webkit-user-select:text}
 .tacto-input__field::placeholder{color:var(--tacto-text-faint);opacity:1}
 .tacto-input__field::selection{background:color-mix(in srgb,var(--tacto-accent) 28%,transparent)}
-.tacto-input__well:focus-within{box-shadow:var(--tacto-recess-soft),0 0 0 1.5px var(--tacto-accent),0 0 0 5px color-mix(in srgb,var(--tacto-accent) 18%,transparent)}
+.tacto-input__field:focus,.tacto-input__field:focus-visible{outline:none}
+.tacto-input__well:focus-within{box-shadow:var(--tacto-recess),0 0 0 3px color-mix(in srgb,var(--tacto-text) 9%,transparent)}
 .tacto-input[data-disabled]{opacity:.5}
