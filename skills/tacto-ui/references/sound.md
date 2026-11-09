@@ -56,7 +56,7 @@ Loudness is the target at full volume (K-weighted, active part only). The kit's 
 |---|---|---|---|
 | `button-down` / `button-up` | -18.5 / -26 | thock-space press / release | play button, mode switch, rocker |
 | `key-down` / `key-up` | -18.5 / -26 | thock press / release | key, steppers' release |
-| `tap-down` / `tap-up` | -22 / -30 | ipod: a tiny dry click, 22 ms long, falling 20 dB in 3 ms, almost nothing under 250 Hz / 1.15× | checkbox, radio group, tabs, rocker stepper, key stepper: press (±0.7 st by direction), each repeat and arrow key (pitched by value), release |
+| `tap-down` / `tap-up` | -22 / -30 | ipod: a tiny dry click, 22 ms long, falling 20 dB in 3 ms, almost nothing under 250 Hz / 1.15× | checkbox, radio group, tabs, dropdown, rocker stepper, key stepper: press (±0.7 st by direction), each repeat and arrow key (pitched by value), release |
 | `switch-leave` | -27 | switch 0.9×, light | switch and slide switch: the knob leaving its notch, at the flick |
 | `switch-on` / `switch-off` | -21 / -21.5 | switch 0.62× / 0.57×, heavy body (deep landing) | switch (every variant): the knob arriving, timed to the animation |
 | `slide-detent` | -22 | switch 0.62×, heavy body | slide switch: the knob arriving at a stop, pitched by position |

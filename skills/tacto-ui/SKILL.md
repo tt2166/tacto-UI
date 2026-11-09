@@ -1,6 +1,6 @@
 ---
 name: tacto-ui
-description: Add Tacto UI controls (switches, rockers, faders, knobs, keys, rulers, mode switches, checkboxes, radio groups, tabs, input fields) to an app and wire them up, using the library's typed createX() API, its --tacto-* tokens, its one-light lighting rules and its synthesised control sounds. Use when a request mentions Tacto, or asks for a tactile, hardware-style or Dieter Rams-style control in a project that has tacto-ui installed or vendored.
+description: Add Tacto UI controls (switches, rockers, faders, knobs, keys, rulers, mode switches, checkboxes, radio groups, tabs, dropdowns, input fields) to an app and wire them up, using the library's typed createX() API, its --tacto-* tokens, its one-light lighting rules and its synthesised control sounds. Use when a request mentions Tacto, or asks for a tactile, hardware-style or Dieter Rams-style control in a project that has tacto-ui installed or vendored.
 ---
 
 # Tacto UI
@@ -20,6 +20,7 @@ Read the matching file in `references/components/` before writing code: it lists
 | On/off | `createSwitch` (`track`, `lamp`, `ribbed`), `createRocker` (`round`, `square`) | `boolean` |
 | A few named stops | `createSlideSwitch` (3 stops), `createModeSwitch` (radio keys with icons and lamps) | `0 \| 1 \| 2`, `string` |
 | Switch between views | `createTabs` (the rocker stepper's keys in a row; shows each tab's `panel`) | `string` |
+| Pick one from a longer list | `createDropdown` (a keycap in the pill cut that opens a raised menu) | `string` |
 | Step a number up and down | `createRockerStepper`, `createKeyStepper` | `number` |
 | A level along a line | `createFader` (`dish`, `grip`, `level`), `createRuler`, `createThumbwheel` | `number` |
 | A level round a dial | `createVolumeKnob`, `createSynthKnob`, `createDial` (degrees, detents), `createEncoder` (endless) | `number` |

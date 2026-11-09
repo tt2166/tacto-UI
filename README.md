@@ -1,6 +1,6 @@
 # Tacto UI
 
-Tactile hardware controls for the web: switches, rockers, faders, knobs, keys, a ruler, a mode switch, and the web's standard checkbox, radio group, tabs and input field, all lit by one light from the top-left. Shadows fall the right way, cuts read as cuts, pressed keys sink, and nothing's lighting turns when a knob does.
+Tactile hardware controls for the web: switches, rockers, faders, knobs, keys, a ruler, a mode switch, and the web's standard checkbox, radio group, tabs, dropdown and input field, all lit by one light from the top-left. Shadows fall the right way, cuts read as cuts, pressed keys sink, and nothing's lighting turns when a knob does.
 
 - **Framework-free TypeScript.** Every control is a typed `createX(options)` that returns its element and a small API. Use it from plain TypeScript, React, Svelte, or a single HTML file.
 - **No dependencies, nothing fetched.** Geist and Geist Mono are bundled under the SIL Open Font Licence.
@@ -50,6 +50,7 @@ interface TactoControl<V> {
 | Checkbox | `createCheckbox` | `boolean` | optional `text` label |
 | Radio group | `createRadioGroup` | `string` | `items`, `row` or `column` |
 | Tabs | `createTabs` | `string` | `items`, optional `panel` per tab |
+| Dropdown | `createDropdown` | `string` | `items`; the menu floats above the page |
 | Input field | `createInput` | `string` | a real `<input>` in a well |
 | Rocker | `createRocker` | `boolean` | `round`, `square` |
 | Rocker stepper | `createRockerStepper` | `number` | |
