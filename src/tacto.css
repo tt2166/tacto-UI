@@ -2,13 +2,16 @@
 @import "./styles/tokens.css";
 @import "./styles/base.css";
 @import "./components/knob/knob.css";
+@import "./components/checkbox/checkbox.css";
 @import "./components/dial/dial.css";
 @import "./components/encoder/encoder.css";
 @import "./components/fader/fader.css";
+@import "./components/input/input.css";
 @import "./components/key/key.css";
 @import "./components/key-stepper/key-stepper.css";
 @import "./components/mode-switch/mode-switch.css";
 @import "./components/play-button/play-button.css";
+@import "./components/radio/radio.css";
 @import "./components/rocker/rocker.css";
 @import "./components/rocker-stepper/rocker-stepper.css";
 @import "./components/ruler/ruler.css";

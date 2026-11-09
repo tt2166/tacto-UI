@@ -1,5 +1,5 @@
 import {
-  createDial, createEncoder, createFader, createKey, createKeyStepper, createModeSwitch, createPlayButton, createRocker,
+  createCheckbox, createDial, createEncoder, createFader, createInput, createKey, createKeyStepper, createModeSwitch, createPlayButton, createRadioGroup, createRocker,
   createRockerStepper, createRuler, createSlideSwitch, createSwitch, createSynthKnob, createThumbwheel, createVolumeKnob,
   formatDegrees, KEY_ICONS, MODE_ICONS, playSound, type ModeSwitchItem, type SoundName, type TactoControl,
 } from '../src/index.js';
@@ -41,6 +41,9 @@ const TILES: ReadonlyArray<TileSpec<unknown>> = [
   tile({ code: 'FD1', name: 'Dish fader', size: 'wide', make: () => createFader({ variant: 'dish', label: 'Dish fader', value: 40 }), read: percent }),
   tile({ code: 'FD2', name: 'Grip fader', size: 'wide', make: () => createFader({ variant: 'grip', label: 'Grip fader', value: 55 }), read: percent }),
   tile({ code: 'FD3', name: 'Level fader', size: 'wide', make: () => createFader({ variant: 'level', label: 'Level fader', value: 70 }), read: percent }),
+  tile({ code: 'CB1', name: 'Checkbox', size: 'wide', make: () => createCheckbox({ text: 'Remember me', value: true }), read: (checked: boolean) => (checked ? 'Checked' : 'Unchecked') }),
+  tile({ code: 'RD1', name: 'Radio group', size: 'wide', make: () => createRadioGroup({ label: 'Plan', items: [{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }, { value: 'month', label: 'Month' }], value: 'week' }), read: titleCase }),
+  tile({ code: 'IN1', name: 'Input field', size: 'wide', make: () => createInput({ label: 'Name', placeholder: 'Your name' }), read: (text: string) => (text ? `${text.length} chars` : 'Empty') }),
   tile({ code: 'RK1', name: 'Rocker', make: () => createRocker({ label: 'Rocker' }), read: onOff }),
   tile({ code: 'RK2', name: 'Square rocker', make: () => createRocker({ variant: 'square', label: 'Square rocker' }), read: onOff }),
   tile({ code: 'ST1', name: 'Rocker stepper', make: () => createRockerStepper({ label: 'Rocker stepper', value: 4 }), read: String }),

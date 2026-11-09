@@ -1,6 +1,6 @@
 ---
 name: tacto-ui
-description: Add Tacto UI controls (switches, rockers, faders, knobs, keys, rulers, mode switches) to an app and wire them up, using the library's typed createX() API, its --tacto-* tokens, its one-light lighting rules and its synthesised control sounds. Use when a request mentions Tacto, or asks for a tactile, hardware-style or Dieter Rams-style control in a project that has tacto-ui installed or vendored.
+description: Add Tacto UI controls (switches, rockers, faders, knobs, keys, rulers, mode switches, checkboxes, radio groups, input fields) to an app and wire them up, using the library's typed createX() API, its --tacto-* tokens, its one-light lighting rules and its synthesised control sounds. Use when a request mentions Tacto, or asks for a tactile, hardware-style or Dieter Rams-style control in a project that has tacto-ui installed or vendored.
 ---
 
 # Tacto UI
