@@ -29,13 +29,13 @@ The helpers fire a `tacto-theme` event; canvas-drawn controls redraw on it (`onT
 | Tracks and marks | `track`, `track-h`, `indicator-off`, `dot-off`, `dot-inset`, `scale-mark`, `scale-mark-major`, `scale-figure` |
 | Bodies | `body` (flat), `body-face` (domed face), `body-rim` (rim), `edge-outer`, `edge-inner`, `face-tilt` |
 | Light and bevel | `light-angle`, `bevel`, `bevel-crisp`, `bevel-deep`, `crest` |
-| Cuts | `keyline`, `keyline-w`, `keyline-tl`, `keyline-br`, `keyline-border`, `bevel-ring`, `bevel-ring-w`, `recess`, `recess-deep`, `recess-ring`, `lip`, `cast`, `cast-deep`, `sunk-shallow`, `sunk-mid`, `sunk-deep` |
+| Cuts | `keyline`, `keyline-w`, `keyline-tl`, `keyline-br`, `keyline-border`, `bevel-ring`, `bevel-ring-w`, `recess`, `recess-soft` (a shallow cut with no keyline, for tracks and wells), `recess-deep`, `recess-ring`, `lip`, `cast`, `cast-deep`, `sunk-shallow`, `sunk-mid`, `sunk-deep` |
 | Turning faces | `turn-lit`, `turn-mid`, `turn-dark`, `turn` |
 | Elevation | `shadow-soft`, `shadow-knob`, `shadow-raised`, `shadow-handle`, `shadow-handle-long`, `shadow-cap`, `shadow-cap-low`, `shadow-cap-down`, `tile-ring` |
 | Keys | `keybed`, `keybed-gap`, `keybed-inset`, `key-round`, `key-circle`, `key-face`, `key-bevel(-down)`, `key-stand(-down)`, `key-face-dished`, `dish`, `dish-edge`, `pill-face`, `pill-edge`, `pill-lift(-down)`, `pill-face-dark`, `pill-lift-dark(-down)`, `black-key`, `black-key-bevel(-down)` |
 | Display | `lcd`, `lcd-ink` |
 | Type | `f-ui` (Geist), `f-label` (Geist Mono, component labels), `f-mono` (Geist Mono, readouts) |
-| Motion | `ease` |
+| Motion | `ease` (symmetric, for presses and colour), `ease-out` (settling glides), `spring` (a knob overshooting into place; `landingDelay` assumes this curve) |
 
 ## Writing a shadow
 Every shadow alpha goes through the material curve so dark mode stays balanced:

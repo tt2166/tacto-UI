@@ -6,7 +6,7 @@
              inset -.5px -1.5px 0 color-mix(in srgb,var(--tacto-highlight) 100%,transparent),
              -.5px -.5px 0 rgb(var(--tacto-shadow-rgb) / calc(.04 * var(--tacto-shadow-k) / (1 + .04 * (var(--tacto-shadow-k) - 1)))),
              .5px 1px 0 color-mix(in srgb,var(--tacto-highlight) 85%,transparent)}
-.tacto-slide-switch__knob{position:absolute;width:34px;height:34px;top:3px;left:3px;cursor:grab;z-index:1;transform:translateX(calc(var(--tacto-slide-i) * var(--tacto-slide-pitch)));transition:transform .45s cubic-bezier(.3,1.35,.45,1)}
+.tacto-slide-switch__knob{position:absolute;width:34px;height:34px;top:3px;left:3px;cursor:grab;z-index:1;transform:translateX(calc(var(--tacto-slide-i) * var(--tacto-slide-pitch)));transition:transform .45s var(--tacto-spring)}
 .tacto-slide-switch__rim{position:absolute;inset:0;border-radius:500px;background:var(--tacto-body-rim);
   box-shadow:inset 1px 1px 0 color-mix(in srgb,var(--tacto-highlight) 90%,transparent),inset -1px -1.5px 1.5px rgb(var(--tacto-shadow-rgb) / calc(.12 * var(--tacto-shadow-k) / (1 + .12 * (var(--tacto-shadow-k) - 1)))),
              .5px 1px 1px rgb(var(--tacto-shadow-rgb) / calc(.22 * var(--tacto-shadow-k) / (1 + .22 * (var(--tacto-shadow-k) - 1)))),2px 3px 4px rgb(var(--tacto-shadow-rgb) / calc(.16 * var(--tacto-shadow-k) / (1 + .16 * (var(--tacto-shadow-k) - 1)))),4px 6.5px 10px rgb(var(--tacto-shadow-rgb) / calc(.1 * var(--tacto-shadow-k) / (1 + .1 * (var(--tacto-shadow-k) - 1)))),7px 11px 18px rgb(var(--tacto-shadow-rgb) / calc(.06 * var(--tacto-shadow-k) / (1 + .06 * (var(--tacto-shadow-k) - 1))))}

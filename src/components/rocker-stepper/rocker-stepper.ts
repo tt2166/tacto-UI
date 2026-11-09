@@ -51,7 +51,7 @@ export function createRockerStepper(options: RockerStepperOptions = {}): RockerS
   const core = createCore<number>(el, range.normalise(options.value ?? range.min + Math.round((range.max - range.min) / 2 / range.step) * range.step), options.onChange);
   const sound = controlSound(options.sound);
   const span = range.max - range.min || 1;
-  const travel = travelSound(sound, (core.value - range.min) / span, { notches: Math.round(span / range.step) + 1, voice: 'detent' });
+  const travel = travelSound(sound, (core.value - range.min) / span, { notches: Math.round(span / range.step) + 1, voice: 'tap-down' });
   let pressedAtLimit = false;
   const render = (): void => {
     const text = format(core.value);

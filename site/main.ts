@@ -1,7 +1,7 @@
 import {
   createDial, createEncoder, createFader, createKey, createKeyStepper, createModeSwitch, createPlayButton, createRocker,
   createRockerStepper, createRuler, createSlideSwitch, createSwitch, createSynthKnob, createThumbwheel, createVolumeKnob,
-  formatDegrees, KEY_ICONS, MODE_ICONS, playSound, SOUND_NAMES, type ModeSwitchItem, type SoundName, type TactoControl,
+  formatDegrees, KEY_ICONS, MODE_ICONS, playSound, type ModeSwitchItem, type SoundName, type TactoControl,
 } from '../src/index.js';
 import { mountChrome } from './chrome.js';
 
@@ -99,59 +99,80 @@ function mountHero(): void {
   place('heroMode', createModeSwitch({ label: 'Mode', items: MODE_ITEMS.slice(0, 4), value: 'saw' }) as TactoControl<unknown>);
 }
 
-const VOICE_NOTES: Readonly<Record<SoundName, string>> = {
-  'key-down': 'A key bottoming out.',
-  'key-up': 'The key springing back.',
-  'latch-on': 'A latching key catching down.',
-  'latch-off': 'The latch letting go.',
-  'tap-down': 'A tiny dry click, like an old iPod button.',
-  'tap-up': 'Its lighter release.',
-  'switch-leave': 'The light click of a switch leaving its notch.',
-  'switch-on': 'The deeper landing as a switch arrives on.',
-  'switch-off': 'The same landing, a touch lower, arriving off.',
-  'rocker-on': 'A heavier paddle rocking on.',
-  'rocker-off': 'The paddle rocking off.',
-  'button-down': 'The transport, mode and rocker keys, lower and fuller.',
-  'button-up': 'Its release.',
-  'mode-down': 'A stepper key pressed.',
-  'mode-latch': 'A small latch catching.',
-  detent: 'One detent on a stepped knob.',
-  ratchet: 'An encoder click.',
-  grain: 'The faint feel of a smooth pot.',
-  wheel: 'The knob tick, a touch lower, per thumbwheel rib.',
-  'ruler-tick': 'A minor mark on the ruler.',
-  'ruler-major': 'A major mark.',
-  stop: 'The end of travel.',
-  'slide-detent': 'The landing at the next stop.',
-  'fader-touch': 'A finger landing on a fader cap.',
-};
+interface VoiceCard {
+  readonly name: SoundName;
+  readonly title: string;
+  readonly where: string;
+}
+
+const VOICE_CARDS: ReadonlyArray<VoiceCard> = [
+  { name: 'key-down', title: 'Key press', where: 'Keys' },
+  { name: 'key-up', title: 'Key release', where: 'Keys' },
+  { name: 'latch-on', title: 'Latch', where: 'Latching keys' },
+  { name: 'latch-off', title: 'Unlatch', where: 'Latching keys' },
+  { name: 'button-down', title: 'Button press', where: 'Play, mode switch, rockers' },
+  { name: 'button-up', title: 'Button release', where: 'Play, mode switch, rockers' },
+  { name: 'tap-down', title: 'Tap', where: 'Steppers' },
+  { name: 'tap-up', title: 'Tap release', where: 'Steppers' },
+  { name: 'switch-leave', title: 'Switch leaves', where: 'Switches, at the flick' },
+  { name: 'switch-on', title: 'Switch lands on', where: 'Switches, as the knob arrives' },
+  { name: 'switch-off', title: 'Switch lands off', where: 'Switches, as the knob arrives' },
+  { name: 'slide-detent', title: 'Slide stop', where: 'Slide switch' },
+  { name: 'grain', title: 'Grain', where: 'Knobs, dials and faders' },
+  { name: 'wheel', title: 'Rib', where: 'Thumbwheel' },
+  { name: 'ruler-tick', title: 'Minor mark', where: 'Ruler' },
+  { name: 'ruler-major', title: 'Major mark', where: 'Ruler' },
+  { name: 'stop', title: 'End stop', where: 'End of travel, everywhere' },
+];
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+function playGlyph(): HTMLElement {
+  const holder = document.createElement('span');
+  holder.className = 'play';
+  const icon = document.createElementNS(SVG_NS, 'svg');
+  icon.setAttribute('viewBox', '0 0 10 10');
+  icon.setAttribute('aria-hidden', 'true');
+  const shape = document.createElementNS(SVG_NS, 'path');
+  shape.setAttribute('d', 'M1.5 1v8l7-4z');
+  icon.append(shape);
+  holder.append(icon);
+  return holder;
+}
 
 function mountVoices(): void {
   const board = document.getElementById('voices');
   if (!board) return;
-  for (const name of SOUND_NAMES) {
+  for (const card of VOICE_CARDS) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'voice';
+    const what = document.createElement('span');
+    what.className = 'what';
     const title = document.createElement('b');
-    title.textContent = name;
-    const note = document.createElement('span');
-    note.textContent = VOICE_NOTES[name];
-    button.append(title, note);
+    title.textContent = card.title;
+    const where = document.createElement('span');
+    where.className = 'where';
+    where.textContent = card.where;
+    what.append(title, where);
+    const code = document.createElement('code');
+    code.textContent = card.name;
+    button.append(playGlyph(), what, code);
     button.addEventListener('pointerdown', (event) => {
       if (event.button > 0) return;
       button.setAttribute('data-pressed', '');
-      playSound(name);
+      playSound(card.name);
     });
     const lift = (): void => button.removeAttribute('data-pressed');
     button.addEventListener('pointerup', lift);
     button.addEventListener('pointerleave', lift);
-    button.addEventListener('keydown', (event) => { if ((event.key === ' ' || event.key === 'Enter') && !event.repeat) { event.preventDefault(); playSound(name); } });
+    button.addEventListener('pointercancel', lift);
+    button.addEventListener('keydown', (event) => { if ((event.key === ' ' || event.key === 'Enter') && !event.repeat) { event.preventDefault(); playSound(card.name); } });
     board.append(button);
   }
 }
 
-const USAGE = `import { createFader, createSwitch, setSound, setTheme } from 'tacto-ui';
+const USAGE = `import { createFader, createSwitch, setSound } from 'tacto-ui';
 import 'tacto-ui/tacto.css';
 import 'tacto-ui/tacto-fonts.css';
 
@@ -166,7 +187,6 @@ const level = createFader({
 });
 
 panel.append(power.el, level.el);
-setTheme('auto');
 setSound({ volume: 0.7 });`;
 
 mountChrome();

@@ -117,64 +117,6 @@
    "release_ms": 8.1756,
    "width": 0.0292
   },
-  "fader": {
-   "pitch": 1200.0,
-   "bright": 0.4419,
-   "snap_ms": 0.15,
-   "tone": 0.1028,
-   "partials": 3,
-   "inharm": 2.209,
-   "tink_ms": 5.6141,
-   "body": 0.2415,
-   "body_f": 638.2061,
-   "body_ms": 10.2132,
-   "body_drop": 0.4554,
-   "grit": 0.5868,
-   "grit_ms": 30.0,
-   "rel": 0,
-   "rel_dt": 0.0275,
-   "room": 0.2237,
-   "verb": 0.2121,
-   "rt": 0.04,
-   "hp": 80.0,
-   "lp": 11210.8407,
-   "deharsh": 3.3362,
-   "deharsh_f": 2400.0,
-   "sat": 3.2368,
-   "attack_ms": 0.2031,
-   "length": 0.0347,
-   "release_ms": 8.6052,
-   "width": 0.0309
-  },
-  "key": {
-   "pitch": 3991.5244,
-   "bright": 0.1088,
-   "snap_ms": 0.642,
-   "tone": 0.8751,
-   "partials": 3,
-   "inharm": 2.0353,
-   "tink_ms": 2.2652,
-   "body": 0.5952,
-   "body_f": 379.6976,
-   "body_ms": 3.9991,
-   "body_drop": 0.1706,
-   "grit": 0.2131,
-   "grit_ms": 17.444,
-   "rel": 0,
-   "rel_dt": 0.0896,
-   "room": 0.0,
-   "verb": 0.0293,
-   "rt": 0.35,
-   "hp": 1121.616,
-   "lp": 16886.5015,
-   "deharsh": 4.9819,
-   "deharsh_f": 4142.4974,
-   "sat": 4.0638,
-   "attack_ms": 0.2643,
-   "length": 0.0473,
-   "release_ms": 6.8507,
-   "width": 0.1462
-  },
   "ipod": {
    "pitch": 3000,
    "bright": 0.35,
@@ -324,47 +266,6 @@
    "loudness": -26,
    "soften": 1.8
   },
-  "mode-down": {
-   "recipe": "keypress",
-   "base": "typing_key/thock",
-   "key": "thock-enter",
-   "params": {
-    "cap_f": 720.0,
-    "cap_tau": 0.00251,
-    "case_f": 112.09346,
-    "case_lvl": 0.48088,
-    "mid_f": 249.33117,
-    "mid_lvl": 0.09791,
-    "mid_tau": 0.0159,
-    "thock_f": 105.15721,
-    "thock_lvl": 0.03,
-    "click_lvl": 0.0921,
-    "top_lvl": 0.393,
-    "crack": 0.15,
-    "room_wet": 0.22675,
-    "ping_lvl": 0.0,
-    "post_lowpass": 2400
-   },
-   "part": "press",
-   "seeds": [
-    1,
-    2
-   ],
-   "maxMs": 130,
-   "loudness": -18,
-   "soften": 1.8
-  },
-  "mode-latch": {
-   "recipe": "click",
-   "character": "switch-b",
-   "pitch": 1.05,
-   "params": {},
-   "seeds": [
-    1
-   ],
-   "maxMs": 60,
-   "loudness": -22
-  },
   "latch-on": {
    "recipe": "click",
    "character": "switch-b",
@@ -428,56 +329,6 @@
    ],
    "maxMs": 80,
    "loudness": -20.5
-  },
-  "rocker-on": {
-   "recipe": "click",
-   "character": "switch",
-   "pitch": 0.9,
-   "params": {
-    "body": 0.5
-   },
-   "seeds": [
-    1
-   ],
-   "maxMs": 60,
-   "loudness": -18
-  },
-  "rocker-off": {
-   "recipe": "click",
-   "character": "switch",
-   "pitch": 0.82,
-   "params": {
-    "body": 0.5
-   },
-   "seeds": [
-    3
-   ],
-   "maxMs": 60,
-   "loudness": -18.5
-  },
-  "detent": {
-   "recipe": "click",
-   "character": "knob",
-   "pitch": 1.0,
-   "params": {},
-   "seeds": [
-    1,
-    2,
-    3
-   ],
-   "maxMs": 70,
-   "loudness": -25
-  },
-  "ratchet": {
-   "recipe": "click",
-   "character": "knob",
-   "pitch": 1.12,
-   "params": {},
-   "seeds": [
-    4
-   ],
-   "maxMs": 60,
-   "loudness": -26
   },
   "grain": {
    "recipe": "click",
@@ -563,17 +414,6 @@
    ],
    "maxMs": 80,
    "loudness": -21
-  },
-  "fader-touch": {
-   "recipe": "click",
-   "character": "fader",
-   "pitch": 1.0,
-   "params": {},
-   "seeds": [
-    4
-   ],
-   "maxMs": 60,
-   "loudness": -30
   },
   "switch-leave": {
    "recipe": "click",

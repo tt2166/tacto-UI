@@ -59,7 +59,6 @@ const finish = (overrides: Partial<VoiceFinish>): VoiceFinish => ({ ...PANEL_FIN
 
 const TOGGLE_GAP = 0.042;
 const SUB_THUMP: Partial<ContactShape> = { pitch: 120, body: 0.9, bodyHz: 118, bodyMs: 7, tone: 0, bright: 0, grit: 0, snapMs: 0.2 };
-const ROCKER_GAP = 0.03;
 
 export const VOICES = {
   'key-down': {
@@ -100,18 +99,6 @@ export const VOICES = {
     friction: { from: 0.002, to: TOGGLE_GAP, level: 0.05, centre: 2800 },
     finish: finish({ highpass: 140, lowpass: 11500, deharshDb: 3.5, releaseMs: 10 }),
   },
-  'rocker-on': {
-    loudness: -18, lengthMs: ROCKER_GAP * 1000 + 68,
-    shape: shape({ pitch: 2000, bright: 0.35, snapMs: 0.6, tone: 0.08, body: 0.36, bodyHz: 260, bodyMs: 4.5, bodyDrop: 0.2, grit: 0.26, gritMs: 5 }),
-    contacts: [{ at: 0, level: 0.48 }, { at: ROCKER_GAP, level: 1, shape: { pitch: 2000 * 1.08, bodyHz: 260 * Math.sqrt(1.08) } }],
-    finish: finish({ highpass: 80, lowpass: 9500, room: 0.09, releaseMs: 14 }),
-  },
-  'rocker-off': {
-    loudness: -18.5, lengthMs: ROCKER_GAP * 1000 + 68,
-    shape: shape({ pitch: 2000, bright: 0.3, snapMs: 0.6, tone: 0.08, body: 0.38, bodyHz: 260, bodyMs: 4.5, bodyDrop: 0.2, grit: 0.26, gritMs: 5 }),
-    contacts: [{ at: 0, level: 0.48 }, { at: ROCKER_GAP, level: 1, shape: { pitch: 2000 * 0.92, bodyHz: 260 * Math.sqrt(0.92) } }],
-    finish: finish({ highpass: 80, lowpass: 9200, room: 0.09, releaseMs: 14 }),
-  },
   'button-down': {
     loudness: -16.5, lengthMs: 105,
     shape: shape({ pitch: 1650, bright: 0.36, snapMs: 0.9, tone: 0.06, body: 0.28, bodyHz: 195, bodyMs: 5.5, bodyDrop: 0.25, grit: 0.32, gritMs: 6 }),
@@ -123,30 +110,6 @@ export const VOICES = {
     shape: shape({ pitch: 2100, bright: 0.35, snapMs: 0.45, tone: 0.12, body: 0.28, bodyHz: 240, bodyMs: 3.5, grit: 0.2, gritMs: 3 }),
     contacts: [{ at: 0, level: 1 }],
     finish: finish({ highpass: 100, lowpass: 9500, releaseMs: 10 }),
-  },
-  'mode-down': {
-    loudness: -18, lengthMs: 85,
-    shape: shape({ pitch: 2100, bright: 0.35, snapMs: 0.6, tone: 0.1, body: 0.24, bodyHz: 250, bodyMs: 4, bodyDrop: 0.2, grit: 0.3, gritMs: 4 }),
-    contacts: [{ at: 0, level: 1 }],
-    finish: finish({ highpass: 75, lowpass: 9500, saturateDb: 2, room: 0.08, releaseMs: 12 }),
-  },
-  'mode-latch': {
-    loudness: -22, lengthMs: 75,
-    shape: shape({ pitch: 2500, bright: 0.45, snapMs: 0.4, tone: 0.16, body: 0.2, bodyHz: 440, bodyMs: 3, grit: 0.22, gritMs: 3 }),
-    contacts: [{ at: 0, level: 1 }, { at: 0.024, level: 0.5, shape: { pitch: 2150, body: 0.26, bodyHz: 300 } }],
-    finish: finish({ highpass: 140, lowpass: 11000, deharshDb: 3.5, releaseMs: 10 }),
-  },
-  detent: {
-    loudness: -25, lengthMs: 36,
-    shape: shape({ pitch: 2800, bright: 0.65, snapMs: 0.35, tone: 0.22, tinkMs: 1.9, body: 0.16, bodyHz: 680, bodyMs: 2.5, bodyDrop: 0.1, grit: 0.24, gritMs: 3 }),
-    contacts: [{ at: 0, level: 1 }],
-    finish: finish({ highpass: 260, lowpass: 14000, deharshDb: 4.5, deharshHz: 3500, releaseMs: 6, room: 0.05 }),
-  },
-  ratchet: {
-    loudness: -26, lengthMs: 32,
-    shape: shape({ pitch: 3100, bright: 0.7, snapMs: 0.3, tone: 0.16, tinkMs: 1.6, body: 0.12, bodyHz: 820, bodyMs: 2, grit: 0.26, gritMs: 2.5 }),
-    contacts: [{ at: 0, level: 0.55 }, { at: 0.0065, level: 1, shape: { pitch: 3100 * 1.06 } }],
-    finish: finish({ highpass: 320, lowpass: 14500, deharshDb: 4.5, deharshHz: 3600, releaseMs: 6, room: 0.04 }),
   },
   grain: {
     loudness: -34, lengthMs: 22,
@@ -202,12 +165,6 @@ export const VOICES = {
     contacts: [{ at: 0.034, level: 1 }],
     friction: { from: 0, to: 0.034, level: 0.07, centre: 2900 },
     finish: finish({ highpass: 120, lowpass: 11000, deharshDb: 3.5, releaseMs: 10 }),
-  },
-  'fader-touch': {
-    loudness: -30, lengthMs: 40,
-    shape: shape({ pitch: 2200, bright: 0.2, snapMs: 0.6, tone: 0, body: 0.26, bodyHz: 380, bodyMs: 3, grit: 0.18, gritMs: 3, attackMs: 0.6 }),
-    contacts: [{ at: 0, level: 1 }],
-    finish: finish({ highpass: 160, lowpass: 9000, releaseMs: 10, room: 0.04 }),
   },
 } as const satisfies Record<string, VoiceRecipe>;
 

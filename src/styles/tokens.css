@@ -34,6 +34,8 @@
   --tacto-f-label:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
   --tacto-f-mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
   --tacto-ease:cubic-bezier(.44,0,.56,1);
+  --tacto-ease-out:cubic-bezier(.22,1,.36,1);
+  --tacto-spring:cubic-bezier(.3,1.35,.45,1);
   --tacto-s:.775;
 }
 :root,[data-tacto-theme],[data-tacto-accent],[data-tacto-size]{
@@ -49,6 +51,7 @@
   --tacto-scale-figure:var(--tacto-grey-700);
   --tacto-accent:var(--tacto-red-500);
   --tacto-keyline:rgb(var(--tacto-shadow-rgb) / calc(.3 * var(--tacto-shadow-k) / (1 + (.3) * (var(--tacto-shadow-k) - 1))));
+  --tacto-recess-soft:inset 1px 1.5px 2px rgb(var(--tacto-shadow-rgb) / calc(.1 * var(--tacto-shadow-k) / (1 + (.1) * (var(--tacto-shadow-k) - 1)))),inset 0 0 0 .5px rgb(var(--tacto-shadow-rgb) / calc(.05 * var(--tacto-shadow-k) / (1 + (.05) * (var(--tacto-shadow-k) - 1)))),inset -1px -1px 0 color-mix(in srgb,var(--tacto-highlight) 70%,transparent);
   --tacto-recess:inset 0 0 0 1px var(--tacto-keyline),inset 1.5px 1.5px 1.5px rgb(var(--tacto-shadow-rgb) / calc(.14 * var(--tacto-shadow-k) / (1 + (.14) * (var(--tacto-shadow-k) - 1)))),inset -1.5px -1.5px 0 var(--tacto-highlight);
   --tacto-lip:-.5px -.5px 0 rgb(var(--tacto-shadow-rgb) / calc(.08 * var(--tacto-shadow-k) / (1 + (.08) * (var(--tacto-shadow-k) - 1)))),1px 1px 0 var(--tacto-highlight);
   --tacto-cast:linear-gradient(rgb(var(--tacto-shadow-rgb) / calc(.26 * var(--tacto-shadow-k) / (1 + (.26) * (var(--tacto-shadow-k) - 1)))),rgb(var(--tacto-shadow-rgb) / calc(.06 * var(--tacto-shadow-k) / (1 + (.06) * (var(--tacto-shadow-k) - 1)))) 5%,transparent 10%), linear-gradient(90deg,rgb(var(--tacto-shadow-rgb) / calc(.14 * var(--tacto-shadow-k) / (1 + (.14) * (var(--tacto-shadow-k) - 1)))),transparent 12%);
@@ -235,4 +238,6 @@
   --tacto-f-label:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
   --tacto-f-mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
   --tacto-ease:cubic-bezier(.44,0,.56,1);
+  --tacto-ease-out:cubic-bezier(.22,1,.36,1);
+  --tacto-spring:cubic-bezier(.3,1.35,.45,1);
 }

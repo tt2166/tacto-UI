@@ -10,8 +10,6 @@ Every Tacto control has a voice, and every voice is made in code. Nothing is rec
    - **switch-b**: a brighter latch, falling in about 6 ms.
    - **knob**: a woody tick near 1 to 1.6 kHz, falling in about 10 ms.
    - **grain**: a dark tick near 0.6 to 1 kHz.
-   - **fader**: a soft low-mid touch.
-   - **key**: a bright press near 4 kHz.
    - **thock**, **thock-space** and **thock-enter**: the keys. They come from Earshot's physically modelled mechanical key (`"recipe": "keypress"`): the bottom-out contact, the keycap modes, the case body, the low thock, a little room, and the spring's top-out on release. Its parameters were searched toward what measured real keys share, from the Keychron references documented in Earshot's keypress recipe:
      - **contact:** a short broadband click whose top falls 20 dB within about 2 ms;
      - **keycap:** modes at 1–1.6 kHz, clamped almost at once;
@@ -55,20 +53,14 @@ Loudness is the target at full volume (K-weighted, active part only). The kit's 
 |---|---|---|---|
 | `button-down` / `button-up` | -16.5 / -26 | thock-space press / release | play button, mode switch, rocker |
 | `key-down` / `key-up` | -17 / -26 | thock press / release | key, steppers' release |
-| `mode-down` | -18 | thock-enter press | spare |
-| `rocker-on` / `rocker-off` | -18 / -18.5 | switch 0.9× / 0.82×, more body | spare (the rocker now uses the play button's voices) |
 | `tap-down` / `tap-up` | -22 / -30 | ipod: a tiny dry click, 22 ms long, falling 20 dB in 3 ms, almost nothing under 250 Hz / 1.15× | rocker stepper, key stepper: press (±0.7 st by direction), each repeat and arrow key (pitched by value), release |
 | `switch-leave` | -27 | switch 0.9×, light | switch and slide switch: the knob leaving its notch, at the flick |
 | `switch-on` / `switch-off` | -20 / -20.5 | switch 0.62× / 0.57×, heavy body (deep landing) | switch (every variant): the knob arriving, timed to the animation |
 | `slide-detent` | -21 | switch 0.62×, heavy body | slide switch: the knob arriving at a stop, pitched by position |
 | `latch-on` / `latch-off` | -21 / -22 | switch-b 1.1× / 0.92× | latching key |
-| `mode-latch` | -22 | switch-b 1.05× | spare (the mode switch now uses the play button's voices) |
 | `stop` | -24 | knob 0.85×, more body: a firmer last detent | end of travel on every ranged control |
-| `detent` | -25 | knob | spare |
-| `ratchet` | -26 | knob 1.12× | spare (the encoder now uses `grain`) |
 | `ruler-major` / `ruler-tick` | -26 / -31 | knob 0.95× / grain 1.2× | ruler (glides tick down as they slow) |
 | `wheel` | -33 | grain 0.9×: the knobs' tick, a touch lower and 1 dB up | thumbwheel, one tick per rib |
-| `fader-touch` | -30 | fader | spare (faders now match the volume knob) |
 | `grain` | -34 | grain | every dial and fader: 31 points across the travel (`GRAIN_NOTCHES`), or each step of a stepped dial |
 
 ## Using it
@@ -108,7 +100,7 @@ A voice can also name a sound from Earshot's bank instead of a character (`"soun
 - **leaving:** a light click (`switch-leave`) at the flick;
 - **landing:** a deep landing (`switch-on` / `switch-off`, low pitch with a heavy body) when the knob arrives.
 
-`landingDelay(part)` reads the moving part's `transition-duration` and multiplies it by the fraction of the spring curve at which the part first reaches its end. For `cubic-bezier(.3,1.35,.45,1)` that is `SPRING_LANDING_FRACTION` = 0.396, which is 178 ms of the switch's 0.45 s. If the curve changes, recompute the fraction.
+`landingDelay(part)` reads the moving part's `transition-duration` and multiplies it by the fraction of the spring curve at which the part first reaches its end. For `--tacto-spring` (`cubic-bezier(.3,1.35,.45,1)`) that is `SPRING_LANDING_FRACTION` = 0.396, which is 178 ms of the switch's 0.45 s. If the curve changes, recompute the fraction.
 
 With reduced motion there is no animation, so only the landing plays, at once. Dragging the slide switch plays the landing straight away at each stop, because the knob follows the finger.
 
