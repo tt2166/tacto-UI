@@ -134,7 +134,8 @@
     "crack": 0.1356,
     "room_wet": 0.23044,
     "ping_lvl": 0.0,
-    "post_lowpass": 2200
+    "post_lowpass": 2600,
+    "post_highpass": 140
    },
    "part": "press",
    "seeds": [
@@ -142,8 +143,8 @@
     2,
     3
    ],
-   "maxMs": 140,
-   "loudness": -17,
+   "maxMs": 110,
+   "loudness": -18.5,
    "soften": 1.8
   },
   "key-up": {
@@ -185,26 +186,27 @@
     "cap_f": 720.0,
     "cap_tau": 0.0045,
     "case_f": 106.91637,
-    "case_lvl": 0.8,
+    "case_lvl": 0.35,
     "mid_f": 204.78481,
-    "mid_lvl": 0.25574,
+    "mid_lvl": 0.2046,
     "mid_tau": 0.00911,
     "thock_f": 140.0,
-    "thock_lvl": 0.06137,
+    "thock_lvl": 0.0307,
     "click_lvl": 0.075,
     "top_lvl": 0.135,
     "crack": 0.0954,
     "room_wet": 0.25,
     "ping_lvl": 0.0,
-    "post_lowpass": 1800
+    "post_lowpass": 2400,
+    "post_highpass": 150
    },
    "part": "press",
    "seeds": [
     1,
     2
    ],
-   "maxMs": 150,
-   "loudness": -16.5,
+   "maxMs": 110,
+   "loudness": -18.5,
    "soften": 1.8
   },
   "button-up": {
@@ -280,40 +282,40 @@
    "character": "switch",
    "pitch": 0.62,
    "params": {
-    "body": 0.45,
-    "body_ms": 6.5,
+    "body": 0.28,
+    "body_ms": 5,
     "lp": 6000,
     "tone": 0.04,
     "verb": 0.05,
-    "hp": 90
+    "hp": 170
    },
    "seeds": [
     1,
     2,
     3
    ],
-   "maxMs": 80,
-   "loudness": -20
+   "maxMs": 65,
+   "loudness": -21
   },
   "switch-off": {
    "recipe": "click",
    "character": "switch",
    "pitch": 0.5704,
    "params": {
-    "body": 0.45,
-    "body_ms": 6.5,
+    "body": 0.28,
+    "body_ms": 5,
     "lp": 6000,
     "tone": 0.04,
     "verb": 0.05,
-    "hp": 90
+    "hp": 170
    },
    "seeds": [
     4,
     5,
     6
    ],
-   "maxMs": 80,
-   "loudness": -20.5
+   "maxMs": 65,
+   "loudness": -21.5
   },
   "grain": {
    "recipe": "click",
@@ -391,19 +393,19 @@
    "character": "switch",
    "pitch": 0.62,
    "params": {
-    "body": 0.45,
-    "body_ms": 6.5,
+    "body": 0.28,
+    "body_ms": 5,
     "lp": 6000,
     "tone": 0.04,
     "verb": 0.05,
-    "hp": 90
+    "hp": 170
    },
    "seeds": [
     7,
     8
    ],
-   "maxMs": 80,
-   "loudness": -21
+   "maxMs": 65,
+   "loudness": -22
   },
   "switch-leave": {
    "recipe": "click",

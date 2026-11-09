@@ -1,6 +1,5 @@
 import { createCore, exposeControl } from '../../core/control.js';
 import { applyBase, h, span } from '../../core/dom.js';
-import { trackPress } from '../../core/pointer.js';
 import { controlSound, landingDelay, ROCK_LANDING_FRACTION } from '../../core/sound/control-sound.js';
 import type { ChangeSource, ControlOptions, TactoControl } from '../../core/types.js';
 
@@ -31,8 +30,11 @@ export function createRocker(options: RockerOptions = {}): RockerControl {
     if (core.disabled || value === core.value) return;
     core.value = value;
     render();
-    if (source === 'keyboard') sound.play('button-down');
-    if (source !== 'api') sound.play('button-up', { delay: landingDelay(face, ROCK_LANDING_FRACTION) });
+    if (source !== 'api') {
+      const landing = landingDelay(face, ROCK_LANDING_FRACTION);
+      if (landing > 0) sound.play('switch-leave');
+      sound.play('button-down', { delay: landing });
+    }
     core.emit(source, true);
   };
   const onClick = (event: MouseEvent): void => commit(!core.value, event.detail === 0 ? 'keyboard' : 'pointer');
@@ -42,8 +44,7 @@ export function createRocker(options: RockerOptions = {}): RockerControl {
   };
   paddle.addEventListener('click', onClick);
   paddle.addEventListener('keydown', onKey);
-  const stopTracking = trackPress(paddle, (pressed) => { if (pressed && !core.disabled) sound.play('button-down'); });
-  core.addCleanup(() => { stopTracking(); paddle.removeEventListener('click', onClick); paddle.removeEventListener('keydown', onKey); });
+  core.addCleanup(() => { paddle.removeEventListener('click', onClick); paddle.removeEventListener('keydown', onKey); });
   render();
 
   const control = exposeControl(

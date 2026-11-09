@@ -46,18 +46,20 @@ Every Tacto control has a voice, and every voice is made in code. Nothing is rec
 
 ## Voices
 
+**Weight.** The deep voices (keys, buttons, switch landings) are balanced, not bass-led: the 60–250 Hz, 0.25–1 kHz and 1–4 kHz bands sit within about 3 dB of each other, the low end is high-passed at 140–170 Hz, and they are gone in about 45 ms. An earlier, bass-led version (low band 8–10 dB above the mids, 150 ms long) felt too heavy.
+
 The kit is one family. Every voice but the steppers' tap sits between about 0.8 and 2.8 kHz in brightness, with almost nothing above 8 kHz, and is gone within about 45 ms. The tap is the one deliberate exception, a brighter 4 kHz click. When you add or retune a voice, measure it against that range before anything else.
 
 Loudness is the target at full volume (K-weighted, active part only). The kit's `gain` puts each voice on it.
 
 | Voice | Loudness | Character | Used by |
 |---|---|---|---|
-| `button-down` / `button-up` | -16.5 / -26 | thock-space press / release | play button, mode switch, rocker |
-| `key-down` / `key-up` | -17 / -26 | thock press / release | key, steppers' release |
+| `button-down` / `button-up` | -18.5 / -26 | thock-space press / release | play button, mode switch, rocker |
+| `key-down` / `key-up` | -18.5 / -26 | thock press / release | key, steppers' release |
 | `tap-down` / `tap-up` | -22 / -30 | ipod: a tiny dry click, 22 ms long, falling 20 dB in 3 ms, almost nothing under 250 Hz / 1.15× | rocker stepper, key stepper: press (±0.7 st by direction), each repeat and arrow key (pitched by value), release |
 | `switch-leave` | -27 | switch 0.9×, light | switch and slide switch: the knob leaving its notch, at the flick |
-| `switch-on` / `switch-off` | -20 / -20.5 | switch 0.62× / 0.57×, heavy body (deep landing) | switch (every variant): the knob arriving, timed to the animation |
-| `slide-detent` | -21 | switch 0.62×, heavy body | slide switch: the knob arriving at a stop, pitched by position |
+| `switch-on` / `switch-off` | -21 / -21.5 | switch 0.62× / 0.57×, heavy body (deep landing) | switch (every variant): the knob arriving, timed to the animation |
+| `slide-detent` | -22 | switch 0.62×, heavy body | slide switch: the knob arriving at a stop, pitched by position |
 | `latch-on` / `latch-off` | -21 / -22 | switch 1.05× / 0.88×, small body: a compact catch in the same dark family as the switch landing | latching key |
 | `stop` | -24 | knob 0.85×, more body, low-passed at 4.2 kHz: a firmer last detent | end of travel on every ranged control |
 | `ruler-major` / `ruler-tick` | -26 / -31 | grain 0.82× with a small body / grain 1.2× | ruler (glides tick down as they slow) |
@@ -103,7 +105,7 @@ A sound belongs to the moment the eye sees its cause. Feedback for the finger (a
 
 - **Presses** play on `pointerdown`, with no delay.
 - **Switches** leave at the flick and land when the knob arrives (below).
-- **Rockers** press at once, and the release sound plays when the paddle seats: `landingDelay(face, ROCK_LANDING_FRACTION)`, 0.784 of its 0.32 s rock, 251 ms.
+- **Rockers** move on release, not on press, so nothing plays on the press. On release a light `switch-leave` plays as the paddle starts to rock, and `button-down` when it seats: `landingDelay(face, ROCK_LANDING_FRACTION)`, 0.784 of its 0.32 s rock, 251 ms. A sound that plays before its part moves reads as out of sync, however good the sound is.
 - **Glides tick along the way.** When a click makes a knob or fader glide to a new value, `travel.move(fraction, true, { ms, curve })` spreads up to six ticks along the glide's own easing (`'in-out'` or `'out'`), rising in level, with the last one 2 dB up as the part arrives (or `stop` if it lands on an end). Drags and key steps tick at once, as before.
 - **Reduced motion** removes every delay.
 - **Placement.** `controlSound(options.sound, el)` pans each sound slightly toward where the control sits on screen, at most ±0.2, so a panel has a faint left and right. Pass the control's element.
