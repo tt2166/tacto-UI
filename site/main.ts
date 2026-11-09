@@ -1,6 +1,6 @@
 import {
   createCheckbox, createDial, createEncoder, createFader, createInput, createKey, createKeyStepper, createModeSwitch, createPlayButton, createRadioGroup, createRocker,
-  createRockerStepper, createRuler, createSlideSwitch, createSwitch, createSynthKnob, createThumbwheel, createVolumeKnob,
+  createRockerStepper, createRuler, createSlideSwitch, createSwitch, createSynthKnob, createTabs, createThumbwheel, createVolumeKnob,
   formatDegrees, KEY_ICONS, MODE_ICONS, playSound, type ModeSwitchItem, type SoundName, type TactoControl,
 } from '../src/index.js';
 import { mountChrome } from './chrome.js';
@@ -44,6 +44,8 @@ const TILES: ReadonlyArray<TileSpec<unknown>> = [
   tile({ code: 'CB1', name: 'Checkbox', size: 'wide', make: () => createCheckbox({ text: 'Remember me', value: true }), read: (checked: boolean) => (checked ? 'Checked' : 'Unchecked') }),
   tile({ code: 'RD1', name: 'Radio group', size: 'wide', make: () => createRadioGroup({ label: 'Plan', items: [{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }, { value: 'month', label: 'Month' }], value: 'week' }), read: titleCase }),
   tile({ code: 'IN1', name: 'Input field', size: 'wide', make: () => createInput({ label: 'Name', placeholder: 'Your name' }), read: (text: string) => (text ? `${text.length} chars` : 'Empty') }),
+  tile({ code: 'TB1', name: 'Tabs', size: 'half', make: () => createTabs({ label: 'View', items: [{ value: 'parts', label: 'Parts' }, { value: 'cuts', label: 'Cuts' }, { value: 'notes', label: 'Notes' }], value: 'parts' }), read: titleCase }),
+  tile({ code: 'TB2', name: 'Tabs, four', size: 'half', make: () => createTabs({ label: 'Range', items: [{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }, { value: 'month', label: 'Month' }, { value: 'year', label: 'Year' }], value: 'week' }), read: titleCase }),
   tile({ code: 'RK1', name: 'Rocker', make: () => createRocker({ label: 'Rocker' }), read: onOff }),
   tile({ code: 'RK2', name: 'Square rocker', make: () => createRocker({ variant: 'square', label: 'Square rocker' }), read: onOff }),
   tile({ code: 'ST1', name: 'Rocker stepper', make: () => createRockerStepper({ label: 'Rocker stepper', value: 4 }), read: String }),

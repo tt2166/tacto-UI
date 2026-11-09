@@ -7,6 +7,7 @@ export { setSound, getSound, onSoundChange, playSound, armSound, setVoiceSamples
 export { VOICES, SOUND_NAMES, renderVoice, type SoundName, type VoiceRecipe, type ContactShape, type VoiceContact, type VoiceFinish } from './core/sound/voices.js';
 export { controlSound, travelSound, pitchForFraction, landingDelay, GRAIN_NOTCHES, SPRING_LANDING_FRACTION, ROCK_LANDING_FRACTION, type Glide, type GlideCurve, type ControlSound, type TravelSound, type TravelSoundOptions } from './core/sound/control-sound.js';
 export { createCheckbox, type CheckboxOptions, type CheckboxControl } from './components/checkbox/checkbox.js';
+export { createTabs, type TabsOptions, type TabsControl, type TabItem } from './components/tabs/tabs.js';
 export { createRadioGroup, type RadioGroupOptions, type RadioGroupControl, type RadioItem, type RadioOrientation } from './components/radio/radio.js';
 export { createInput, type InputOptions, type InputControl, type InputType } from './components/input/input.js';
 export { createSwitch, type SwitchOptions, type SwitchControl, type SwitchVariant } from './components/switch/switch.js';
