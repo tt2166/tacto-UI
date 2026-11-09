@@ -20,4 +20,4 @@ panel.append(power.el);
 Extra API: `toggle()`, `paddle` (the `role="switch"` button). Keyboard on the paddle: Space/Enter toggle, Arrow Up turns on, Arrow Down turns off.
 Events: `tacto-change` on the root. Styling hooks: root `data-state="on|off"`, `data-variant`.
 
-Sound: the play button's voices. `button-down` when the paddle is pressed, `button-up` when it rocks over and comes up. Arrow keys play both; `toggle()` and `set()` are silent. Pass `sound: false` to mute it; see `../sound.md`.
+Sound: the play button's voices, timed to the paddle. `button-down` when the paddle is pressed; `button-up` when it seats, 251 ms into its 0.32 s rock (`landingDelay` with `ROCK_LANDING_FRACTION`). Arrow keys play both; `toggle()` and `set()` are silent. Pass `sound: false` to mute it; see `../sound.md`.

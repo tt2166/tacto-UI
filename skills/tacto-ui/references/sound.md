@@ -7,7 +7,6 @@ Every Tacto control has a voice, and every voice is made in code. Nothing is rec
 1. **Every sound has a visible cause, at a loudness that matches the cause.** A key bottoming out is the loudest thing on the panel. A detent ticks. A smooth pot only whispers. A fader sliding makes no sound at all, because continuous motion is carried by the eye. Its notches, its end stops and the finger landing on the cap do make sounds.
 2. **One family.** Every voice is the same click recipe. The characters measured from Drams are:
    - **switch**: a dry "tuk" between 250 Hz and 4 kHz that falls 20 dB in about 3 ms.
-   - **switch-b**: a brighter latch, falling in about 6 ms.
    - **knob**: a woody tick near 1 to 1.6 kHz, falling in about 10 ms.
    - **grain**: a dark tick near 0.6 to 1 kHz.
    - **thock**, **thock-space** and **thock-enter**: the keys. They come from Earshot's physically modelled mechanical key (`"recipe": "keypress"`): the bottom-out contact, the keycap modes, the case body, the low thock, a little room, and the spring's top-out on release. Its parameters were searched toward what measured real keys share, from the Keychron references documented in Earshot's keypress recipe:
@@ -47,6 +46,8 @@ Every Tacto control has a voice, and every voice is made in code. Nothing is rec
 
 ## Voices
 
+The kit is one family. Every voice but the steppers' tap sits between about 0.8 and 2.8 kHz in brightness, with almost nothing above 8 kHz, and is gone within about 45 ms. The tap is the one deliberate exception, a brighter 4 kHz click. When you add or retune a voice, measure it against that range before anything else.
+
 Loudness is the target at full volume (K-weighted, active part only). The kit's `gain` puts each voice on it.
 
 | Voice | Loudness | Character | Used by |
@@ -57,9 +58,9 @@ Loudness is the target at full volume (K-weighted, active part only). The kit's 
 | `switch-leave` | -27 | switch 0.9×, light | switch and slide switch: the knob leaving its notch, at the flick |
 | `switch-on` / `switch-off` | -20 / -20.5 | switch 0.62× / 0.57×, heavy body (deep landing) | switch (every variant): the knob arriving, timed to the animation |
 | `slide-detent` | -21 | switch 0.62×, heavy body | slide switch: the knob arriving at a stop, pitched by position |
-| `latch-on` / `latch-off` | -21 / -22 | switch-b 1.1× / 0.92× | latching key |
-| `stop` | -24 | knob 0.85×, more body: a firmer last detent | end of travel on every ranged control |
-| `ruler-major` / `ruler-tick` | -26 / -31 | knob 0.95× / grain 1.2× | ruler (glides tick down as they slow) |
+| `latch-on` / `latch-off` | -21 / -22 | switch 1.05× / 0.88×, small body: a compact catch in the same dark family as the switch landing | latching key |
+| `stop` | -24 | knob 0.85×, more body, low-passed at 4.2 kHz: a firmer last detent | end of travel on every ranged control |
+| `ruler-major` / `ruler-tick` | -26 / -31 | grain 0.82× with a small body / grain 1.2× | ruler (glides tick down as they slow) |
 | `wheel` | -33 | grain 0.9×: the knobs' tick, a touch lower and 1 dB up | thumbwheel, one tick per rib |
 | `grain` | -34 | grain | every dial and fader: 31 points across the travel (`GRAIN_NOTCHES`), or each step of a stepped dial |
 
@@ -95,6 +96,17 @@ The kit's source is `tools/sound-kit.json`:
 `python3 tools/forge-sounds.py` renders it with Earshot (`pip install git+https://github.com/Leonxlnx/earshot`; only numpy and scipy are needed for this). It trims each take to its first contact, sets its gain to the loudness target, and writes `src/core/sound/kit.ts`. Never edit that file by hand.
 
 A voice can also name a sound from Earshot's bank instead of a character (`"sound": "swish/soft"`). It takes `dur` and `apex` to aim it, `resample` to raise or lower it, and `"trim": false` to keep a slow rise.
+
+## Timing and placement
+
+A sound belongs to the moment the eye sees its cause. Feedback for the finger (a press) is immediate; feedback for a part that travels plays when the part arrives.
+
+- **Presses** play on `pointerdown`, with no delay.
+- **Switches** leave at the flick and land when the knob arrives (below).
+- **Rockers** press at once, and the release sound plays when the paddle seats: `landingDelay(face, ROCK_LANDING_FRACTION)`, 0.784 of its 0.32 s rock, 251 ms.
+- **Glides tick along the way.** When a click makes a knob or fader glide to a new value, `travel.move(fraction, true, { ms, curve })` spreads up to six ticks along the glide's own easing (`'in-out'` or `'out'`), rising in level, with the last one 2 dB up as the part arrives (or `stop` if it lands on an end). Drags and key steps tick at once, as before.
+- **Reduced motion** removes every delay.
+- **Placement.** `controlSound(options.sound, el)` pans each sound slightly toward where the control sits on screen, at most ±0.2, so a panel has a faint left and right. Pass the control's element.
 
 **Switches are timed to their animation.** A switch makes two sounds, so the sound lands when the eye sees the knob land:
 - **leaving:** a light click (`switch-leave`) at the flick;

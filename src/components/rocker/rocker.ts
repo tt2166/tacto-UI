@@ -1,7 +1,7 @@
 import { createCore, exposeControl } from '../../core/control.js';
 import { applyBase, h, span } from '../../core/dom.js';
 import { trackPress } from '../../core/pointer.js';
-import { controlSound } from '../../core/sound/control-sound.js';
+import { controlSound, landingDelay, ROCK_LANDING_FRACTION } from '../../core/sound/control-sound.js';
 import type { ChangeSource, ControlOptions, TactoControl } from '../../core/types.js';
 
 export type RockerVariant = 'round' | 'square';
@@ -17,11 +17,12 @@ export function createRocker(options: RockerOptions = {}): RockerControl {
   const el = h('div');
   applyBase(el, 'tacto-rocker', { className: options.className });
   el.dataset.variant = variant;
-  const paddle = h('button', 'tacto-rocker__paddle', { type: 'button', role: 'switch', 'aria-label': options.label ?? 'Rocker switch' }, [span('tacto-rocker__face', [span('tacto-rocker__dot')])]);
+  const face = span('tacto-rocker__face', [span('tacto-rocker__dot')]);
+  const paddle = h('button', 'tacto-rocker__paddle', { type: 'button', role: 'switch', 'aria-label': options.label ?? 'Rocker switch' }, [face]);
   el.append(h('div', 'tacto-rocker__well', undefined, [paddle]));
 
   const core = createCore<boolean>(el, !!options.value, options.onChange);
-  const sound = controlSound(options.sound);
+  const sound = controlSound(options.sound, el);
   const render = (): void => {
     paddle.setAttribute('aria-checked', String(core.value));
     el.dataset.state = core.value ? 'on' : 'off';
@@ -31,7 +32,7 @@ export function createRocker(options: RockerOptions = {}): RockerControl {
     core.value = value;
     render();
     if (source === 'keyboard') sound.play('button-down');
-    if (source !== 'api') sound.play('button-up', { delay: source === 'keyboard' ? 45 : 0 });
+    if (source !== 'api') sound.play('button-up', { delay: landingDelay(face, ROCK_LANDING_FRACTION) });
     core.emit(source, true);
   };
   const onClick = (event: MouseEvent): void => commit(!core.value, event.detail === 0 ? 'keyboard' : 'pointer');

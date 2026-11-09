@@ -69,7 +69,7 @@ export function createThumbwheel(options: ThumbwheelOptions = {}): ThumbwheelCon
   const core = createCore<number>(el, normalise(options.value ?? (min + max) / 2), options.onChange);
   let position = core.value;
   const fractionOf = (value: number): number => (max === min ? 0 : (value - min) / (max - min));
-  const sound = controlSound(options.sound);
+  const sound = controlSound(options.sound, el);
   const travel = travelSound(sound, fractionOf(position), { notches: max - min + 1, voice: 'wheel' });
   let colours: WheelColours | null = null;
   let radius = 0;

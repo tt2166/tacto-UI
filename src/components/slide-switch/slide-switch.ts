@@ -43,7 +43,7 @@ export function createSlideSwitch(options: SlideSwitchOptions = {}): SlideSwitch
   el.append(span('tacto-slide-switch__track'), knob, markRow);
 
   const core = createCore<SlidePosition>(el, toPosition(options.value ?? 0), options.onChange);
-  const sound = controlSound(options.sound);
+  const sound = controlSound(options.sound, el);
   let heardPosition: number = core.value;
   const seat = (position: number, animated: boolean): void => {
     if (position === heardPosition) return;

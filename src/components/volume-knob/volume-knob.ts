@@ -67,7 +67,7 @@ export function createVolumeKnob(options: VolumeKnobOptions = {}): VolumeKnobCon
   };
   const core = createCore<number>(el, quantise(options.value ?? min), options.onChange);
   let fraction = (core.value - min) / (max - min || 1);
-  const sound = controlSound(options.sound);
+  const sound = controlSound(options.sound, el);
   const travel = travelSound(sound, fraction, { notches: GRAIN_NOTCHES, voice: 'grain' });
   let arcLength = 0;
   let hideTimer = 0;
@@ -96,7 +96,7 @@ export function createVolumeKnob(options: VolumeKnobOptions = {}): VolumeKnobCon
     core.value = quantise(min + fraction * (max - min));
     paint();
     if (source === 'keyboard') travel.step(fraction);
-    else travel.move(fraction, source !== 'api');
+    else travel.move(fraction, source !== 'api', el.hasAttribute('data-gliding') ? { ms: GLIDE_MS, curve: 'out' } : undefined);
     if (core.value !== before || committed) core.emit(source, committed);
   };
 

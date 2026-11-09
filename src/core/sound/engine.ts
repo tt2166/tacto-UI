@@ -14,6 +14,7 @@ export interface PlayOptions {
   readonly gain?: number;
   readonly pitch?: number;
   readonly delay?: number;
+  readonly pan?: number;
 }
 
 export interface SampleTake {
@@ -217,7 +218,7 @@ export function playSound(name: SoundName, options: PlayOptions = {}): void {
   const since = now - (lastPlayed.get(name) ?? -Infinity);
   if (since < MIN_GAP_MS && !options.delay) return;
   lastPlayed.set(name, now);
-  const crowding = since < CROWDED_MS ? -4 * (1 - since / CROWDED_MS) : 0;
+  const crowding = since < CROWDED_MS && !options.delay ? -4 * (1 - since / CROWDED_MS) : 0;
   try {
     const source = audio.createBufferSource();
     const pool = takesOf(audio, name);
@@ -227,8 +228,13 @@ export function playSound(name: SoundName, options: PlayOptions = {}): void {
     const gain = audio.createGain();
     gain.gain.value = dbToGain((options.gain ?? 0) + gainOf(name) + crowding + LEVEL_JITTER_DB * (Math.random() - 0.5));
     source.connect(gain);
-    gain.connect(master);
-    source.addEventListener('ended', () => { source.disconnect(); gain.disconnect(); });
+    const panner = options.pan && audio.createStereoPanner ? audio.createStereoPanner() : null;
+    if (panner) {
+      panner.pan.value = Math.min(1, Math.max(-1, options.pan ?? 0));
+      gain.connect(panner);
+      panner.connect(master);
+    } else gain.connect(master);
+    source.addEventListener('ended', () => { source.disconnect(); gain.disconnect(); panner?.disconnect(); });
     source.start(audio.currentTime + Math.max(0, options.delay ?? 0) / 1000);
   } catch (error) {
     noteSoundError(error);

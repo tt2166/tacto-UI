@@ -45,4 +45,4 @@ Marks get `data-state="off" | "on" | "selected"`; style them under `.tacto-knob_
 ## Events
 `onChange(value, { source: 'pointer' | 'keyboard' | 'api', committed })`, and a bubbling `tacto-change` event. During a drag `committed` is false; the release, a key, and an API `set` are committed.
 
-Sound: the volume knob's feel. `grain` at 31 points across the travel (or at each step when `steps > 1`), pitched by value, and `stop` at the ends. Keys tick on every press and keep knocking `stop` when pushed past the end. Pass `sound` in the config, or `sound: false` to mute it; see `../sound.md`.
+Sound: the volume knob's feel. `grain` at 31 points across the travel (or at each step when `steps > 1`), pitched by value, and `stop` at the ends. Keys tick on every press and keep knocking `stop` when pushed past the end. A click that makes it glide ticks along the glide and lands with a slightly firmer tick. Pass `sound` in the config, or `sound: false` to mute it; see `../sound.md`.

@@ -30,35 +30,6 @@
    "release_ms": 2.0,
    "width": 0.0478
   },
-  "switch-b": {
-   "pitch": 3263.1954,
-   "bright": 0.3861,
-   "snap_ms": 1.459,
-   "tone": 0.2729,
-   "partials": 2,
-   "inharm": 2.3622,
-   "tink_ms": 2.4901,
-   "body": 0.0346,
-   "body_f": 566.5017,
-   "body_ms": 3.043,
-   "body_drop": 0.1716,
-   "grit": 0.1757,
-   "grit_ms": 5.1022,
-   "rel": 0,
-   "rel_dt": 0.0367,
-   "room": 0.1816,
-   "verb": 0,
-   "rt": 0.0623,
-   "hp": 366.2715,
-   "lp": 19000.0,
-   "deharsh": 3.3047,
-   "deharsh_f": 2585.5432,
-   "sat": 8.6025,
-   "attack_ms": 2.4212,
-   "length": 0.0863,
-   "release_ms": 4.4353,
-   "width": 0.0304
-  },
   "knob": {
    "pitch": 3227.5858,
    "bright": 0.0091,
@@ -268,26 +239,40 @@
   },
   "latch-on": {
    "recipe": "click",
-   "character": "switch-b",
-   "pitch": 1.1,
-   "params": {},
+   "character": "switch",
+   "pitch": 1.05,
+   "params": {
+    "body": 0.22,
+    "body_ms": 4,
+    "lp": 5500,
+    "tone": 0.05,
+    "verb": 0.03,
+    "hp": 140
+   },
    "seeds": [
     1,
     2
    ],
-   "maxMs": 60,
+   "maxMs": 50,
    "loudness": -21
   },
   "latch-off": {
    "recipe": "click",
-   "character": "switch-b",
-   "pitch": 0.92,
-   "params": {},
+   "character": "switch",
+   "pitch": 0.88,
+   "params": {
+    "body": 0.28,
+    "body_ms": 4,
+    "lp": 5000,
+    "tone": 0.05,
+    "verb": 0.03,
+    "hp": 140
+   },
    "seeds": [
     3,
     4
    ],
-   "maxMs": 60,
+   "maxMs": 50,
    "loudness": -22
   },
   "switch-on": {
@@ -371,14 +356,18 @@
   },
   "ruler-major": {
    "recipe": "click",
-   "character": "knob",
-   "pitch": 0.95,
-   "params": {},
+   "character": "grain",
+   "pitch": 0.82,
+   "params": {
+    "body": 0.2,
+    "body_f": 520,
+    "body_ms": 2
+   },
    "seeds": [
     7,
     8
    ],
-   "maxMs": 70,
+   "maxMs": 55,
    "loudness": -26
   },
   "stop": {
@@ -386,7 +375,8 @@
    "character": "knob",
    "pitch": 0.85,
    "params": {
-    "body": 0.062
+    "body": 0.062,
+    "lp": 4200
    },
    "seeds": [
     1,

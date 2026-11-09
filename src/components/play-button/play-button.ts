@@ -29,7 +29,7 @@ export function createPlayButton(options: PlayButtonOptions = {}): PlayButtonCon
   el.append(span('tacto-play-button__cut'), span('tacto-play-button__cap'), glyph(PLAY_GLYPH, 'tacto-play-button__play'), glyph(PAUSE_GLYPH, 'tacto-play-button__pause'));
 
   const core = createCore<boolean>(el, !!options.value, options.onChange);
-  const sound = controlSound(options.sound);
+  const sound = controlSound(options.sound, el);
   const render = (): void => {
     el.setAttribute('aria-pressed', String(core.value));
     el.setAttribute('aria-label', core.value ? pauseLabel : playLabel);

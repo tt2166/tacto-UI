@@ -47,7 +47,7 @@ export function createModeSwitch(options: ModeSwitchOptions): ModeSwitchControl 
 
   const knownValue = (value: string): string => (items.some((item) => item.value === value) ? value : items[0]!.value);
   const core = createCore<string>(el, knownValue(options.value ?? items[0]!.value), options.onChange);
-  const sound = controlSound(options.sound);
+  const sound = controlSound(options.sound, el);
 
   const render = (): void => {
     keys.forEach((key, index) => {

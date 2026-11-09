@@ -64,6 +64,8 @@ function buildLevel(el: HTMLElement): HTMLElement {
   return knob;
 }
 
+const JUMP_MS = 450;
+
 export function createFader(options: FaderOptions = {}): FaderControl {
   const variant = options.variant ?? 'dish';
   const min = options.min ?? 0;
@@ -82,7 +84,7 @@ export function createFader(options: FaderOptions = {}): FaderControl {
   const normalise = (value: number): number => roundTo(clamp(snapTo(value, step, min), min, max), decimals);
   const core = createCore<number>(el, normalise(options.value ?? fromFraction(0.5, min, max)), options.onChange);
   let fraction = toFraction(core.value, min, max);
-  const sound = controlSound(options.sound);
+  const sound = controlSound(options.sound, el);
   const travel = travelSound(sound, fraction, { notches: GRAIN_NOTCHES, voice: 'grain' });
 
   const paint = (): void => {
@@ -104,7 +106,7 @@ export function createFader(options: FaderOptions = {}): FaderControl {
     const changed = next !== core.value;
     core.value = next;
     paint();
-    travel.move(fraction, source !== 'api');
+    travel.move(fraction, source !== 'api', source === 'pointer' && el.dataset.dragging === undefined ? { ms: JUMP_MS, curve: 'in-out' } : undefined);
     if (changed || committed) core.emit(source, committed);
   };
   const stepBy = (delta: number): void => {

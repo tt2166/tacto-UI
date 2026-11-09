@@ -35,7 +35,7 @@ export function createEncoder(options: EncoderOptions = {}): EncoderControl {
   const core = createCore<number>(el, normalise(options.value ?? min + (max - min) * 0.4), options.onChange);
   let angle = (core.value - min) * degreesPerStep - 150;
   const fractionOf = (value: number): number => (max === min ? 0 : (value - min) / (max - min));
-  const sound = controlSound(options.sound);
+  const sound = controlSound(options.sound, el);
   const travel = travelSound(sound, fractionOf(core.value), { notches: Math.min(GRAIN_NOTCHES, max - min + 1), voice: 'grain' });
   let remainder = 0;
   let nudge: Tween | null = null;

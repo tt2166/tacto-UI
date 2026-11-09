@@ -22,7 +22,7 @@ export function createSwitch(options: SwitchOptions = {}): SwitchControl {
   el.append(span('tacto-switch__track'), knob);
 
   const core = createCore<boolean>(el, !!options.value, options.onChange);
-  const sound = controlSound(options.sound);
+  const sound = controlSound(options.sound, el);
   const render = (): void => {
     el.setAttribute('aria-checked', String(core.value));
     el.dataset.state = core.value ? 'on' : 'off';

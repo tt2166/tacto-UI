@@ -57,7 +57,7 @@ export function createKey(options: KeyOptions = {}): KeyControl {
   if (options.level !== undefined) el.dataset.level = String(options.level);
 
   const core = createCore<boolean>(el, !!options.value, options.onChange);
-  const sound = controlSound(options.sound);
+  const sound = controlSound(options.sound, el);
   let presses = 0;
   const render = (): void => {
     el.dataset.state = core.value ? 'on' : 'off';

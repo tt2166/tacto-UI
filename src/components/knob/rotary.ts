@@ -50,6 +50,8 @@ export interface RotaryHandle {
   normalise(value: number): number;
 }
 
+const glideMs = (degrees: number): number => 220 + 520 * Math.min(1, Math.abs(degrees) / 180);
+
 const radians = (degrees: number): number => (degrees * Math.PI) / 180;
 
 export function attachRotary(el: HTMLElement, core: ControlCore<number>, config: RotaryConfig): RotaryHandle {
@@ -105,7 +107,7 @@ export function attachRotary(el: HTMLElement, core: ControlCore<number>, config:
   if (steps > 1) el.setAttribute('data-stepped', '');
 
   let fraction = fractionOf(core.value);
-  const sound = controlSound(config.sound);
+  const sound = controlSound(config.sound, el);
   const travel = travelSound(sound, fraction, { notches: steps > 1 ? steps : GRAIN_NOTCHES, voice: 'grain' });
   let shownAngle: number | null = null;
   let glide: Tween | null = null;
@@ -149,7 +151,7 @@ export function attachRotary(el: HTMLElement, core: ControlCore<number>, config:
     const distance = angle - from;
     if (Math.abs(distance) < 0.01) { paint(angle); el.removeAttribute('data-gliding'); return; }
     el.setAttribute('data-gliding', '');
-    glide = tween(from, angle, 220 + 520 * Math.min(1, Math.abs(distance) / 180), paint, easeInOutCubic, () => el.removeAttribute('data-gliding'));
+    glide = tween(from, angle, glideMs(distance), paint, easeInOutCubic, () => el.removeAttribute('data-gliding'));
   };
 
   const show = (live: boolean, animate: boolean): void => {
@@ -164,11 +166,12 @@ export function attachRotary(el: HTMLElement, core: ControlCore<number>, config:
 
   const change = (next: number, source: ChangeSource, committed: boolean, animate: boolean): void => {
     const before = core.value;
+    const turned = Math.abs(clamp(next, 0, 1) - fraction) * span;
     fraction = clamp(next, 0, 1);
     show(true, animate);
     const heard = steps > 1 ? snapFraction(fraction) : fraction;
     if (source === 'keyboard') travel.step(heard);
-    else travel.move(heard, source !== 'api');
+    else travel.move(heard, source !== 'api', animate ? { ms: glideMs(turned), curve: 'in-out' } : undefined);
     if (core.value !== before || committed) core.emit(source, committed);
   };
 

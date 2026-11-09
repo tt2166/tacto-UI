@@ -30,4 +30,4 @@ panel.append(volume.el);
 
 States: `[data-dragging]`, `[data-turning]`, `[data-gliding]`. Needs `knob/knob.css` and `volume-knob/volume-knob.css`.
 
-Sound: `grain` at 31 points along the arc, pitched by value; `stop` at 0 and 100; keys tick on every press. Pass `sound: false` to mute it; see `../sound.md`.
+Sound: `grain` at 31 points along the arc, pitched by value; `stop` at 0 and 100; keys tick on every press. A click that makes it glide ticks along the glide and lands with a slightly firmer tick. Pass `sound: false` to mute it; see `../sound.md`.

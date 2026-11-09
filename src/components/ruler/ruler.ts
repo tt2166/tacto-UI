@@ -42,7 +42,7 @@ export function createRuler(options: RulerOptions = {}): RulerControl {
   const normalise = (value: number): number => clamp(value, min, max);
   const core = createCore<number>(el, normalise(options.value ?? min + (max - min) / 4), options.onChange);
   const fractionOf = (value: number): number => (max === min ? 0 : (value - min) / (max - min));
-  const sound = controlSound(options.sound);
+  const sound = controlSound(options.sound, el);
   const travel = travelSound(sound, fractionOf(core.value), { notches: Math.round((max - min) / step) + 1, voice: (index) => (index % majorEvery === 0 ? 'ruler-major' : 'ruler-tick') });
   let width = 0;
   let height = 0;
