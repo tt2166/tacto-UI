@@ -6,17 +6,19 @@
   box-shadow:inset 1px 1px 0 var(--tacto-highlight),inset -1px -1px 0 rgb(var(--tacto-shadow-rgb) / calc(.16 * var(--tacto-shadow-k) / (1 + .16 * (var(--tacto-shadow-k) - 1)))),inset 0 -2px 0 rgb(var(--tacto-shadow-rgb) / calc(.05 * var(--tacto-shadow-k) / (1 + .05 * (var(--tacto-shadow-k) - 1))))}
 .tacto-tabs__key:first-child{border-top-left-radius:22.5px;border-bottom-left-radius:22.5px;padding-left:24px}
 .tacto-tabs__key:last-child{border-top-right-radius:22.5px;border-bottom-right-radius:22.5px;padding-right:24px}
-.tacto-tabs__text{font:500 14px/1 var(--tacto-f-ui);letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;color:var(--tacto-text-mute);text-shadow:.5px .5px 0 var(--tacto-highlight);
+.tacto-tabs__text{margin-top:-5px;font:500 14px/1.2 var(--tacto-f-ui);letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;color:var(--tacto-text-mute);text-shadow:.5px .5px 0 var(--tacto-highlight);
   transition:color .16s var(--tacto-ease),transform .16s var(--tacto-ease)}
 .tacto-tabs__text::after{content:attr(data-label);display:block;height:0;overflow:hidden;visibility:hidden;font-weight:600}
-.tacto-tabs__key[data-state="selected"]{background:linear-gradient(var(--tacto-light-angle),var(--tacto-grey-300),var(--tacto-grey-250));
-  box-shadow:inset 2px 2.5px 4px rgb(var(--tacto-shadow-rgb) / calc(.3 * var(--tacto-shadow-k) / (1 + .3 * (var(--tacto-shadow-k) - 1)))),inset .5px .5px 0 rgb(var(--tacto-shadow-rgb) / calc(.22 * var(--tacto-shadow-k) / (1 + .22 * (var(--tacto-shadow-k) - 1)))),inset -1px -1px 0 color-mix(in srgb,var(--tacto-highlight) 70%,transparent)}
-.tacto-tabs__key[data-state="selected"] .tacto-tabs__text{color:var(--tacto-text);font-weight:600;text-shadow:none;transform:translate(.5px,1px)}
+.tacto-tabs__lamp{position:absolute;left:50%;bottom:8px;width:12px;height:3px;margin-left:-6px;border-radius:2px;background:var(--tacto-dot-off);box-shadow:inset .5px .5px .5px rgb(var(--tacto-shadow-rgb) / calc(.16 * var(--tacto-shadow-k) / (1 + .16 * (var(--tacto-shadow-k) - 1))));transition:background-color .2s var(--tacto-ease),box-shadow .2s var(--tacto-ease),transform .16s var(--tacto-ease)}
+.tacto-tabs__key[data-state="selected"]{background:var(--tacto-face-tilt);
+  box-shadow:inset 1px 1.5px 2px rgb(var(--tacto-shadow-rgb) / calc(.14 * var(--tacto-shadow-k) / (1 + .14 * (var(--tacto-shadow-k) - 1)))),inset -1px -1px 0 color-mix(in srgb,var(--tacto-highlight) 60%,transparent)}
+.tacto-tabs__key[data-state="selected"] .tacto-tabs__text{color:var(--tacto-text);font-weight:600;transform:translate(0,.5px)}
+.tacto-tabs__key[data-state="selected"] .tacto-tabs__lamp{background:var(--tacto-accent);box-shadow:inset 0 0 .5px color-mix(in srgb,var(--tacto-highlight) 60%,transparent),0 0 5px color-mix(in srgb,var(--tacto-accent) 55%,transparent);transform:translate(0,.5px)}
 .tacto-tabs__key[data-pressed]{transition-duration:.07s;transform:scale(.985);
   box-shadow:inset 1px 1px 0 color-mix(in srgb,var(--tacto-highlight) 30%,transparent),inset -1px -1px 0 rgb(var(--tacto-shadow-rgb) / calc(.12 * var(--tacto-shadow-k) / (1 + .12 * (var(--tacto-shadow-k) - 1)))),inset 0 -1px 0 rgb(var(--tacto-shadow-rgb) / calc(.04 * var(--tacto-shadow-k) / (1 + .04 * (var(--tacto-shadow-k) - 1))))}
-.tacto-tabs__key[data-state="selected"][data-pressed]{box-shadow:inset 2.5px 3px 5px rgb(var(--tacto-shadow-rgb) / calc(.36 * var(--tacto-shadow-k) / (1 + .36 * (var(--tacto-shadow-k) - 1)))),inset -1px -1px 0 color-mix(in srgb,var(--tacto-highlight) 55%,transparent)}
+.tacto-tabs__key[data-state="selected"][data-pressed]{box-shadow:inset 1.5px 2px 3px rgb(var(--tacto-shadow-rgb) / calc(.2 * var(--tacto-shadow-k) / (1 + .2 * (var(--tacto-shadow-k) - 1)))),inset -1px -1px 0 color-mix(in srgb,var(--tacto-highlight) 45%,transparent)}
 .tacto-tabs__key:focus{outline:none}
 .tacto-tabs__key:focus-visible{outline:2px solid color-mix(in srgb,var(--tacto-text) 45%,transparent);outline-offset:-5px}
 .tacto-tabs[data-disabled]{opacity:.5}
 .tacto-tabs[data-disabled] .tacto-tabs__key{cursor:default}
-@media (prefers-reduced-motion:reduce){.tacto-tabs__key,.tacto-tabs__text{transition:none}}
+@media (prefers-reduced-motion:reduce){.tacto-tabs__key,.tacto-tabs__text,.tacto-tabs__lamp{transition:none}}

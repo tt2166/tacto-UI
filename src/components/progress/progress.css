@@ -1,0 +1,9 @@
+.tacto-progress{display:inline-block;vertical-align:middle;width:240px;max-width:100%}
+.tacto-progress__track{position:relative;display:block;height:10px;border-radius:5px;overflow:hidden;background:var(--tacto-track);box-shadow:var(--tacto-recess-soft)}
+.tacto-progress__fill{position:absolute;inset:0 auto 0 0;width:calc(var(--tacto-progress-p,0) * 100%);min-width:0;border-radius:inherit;background:var(--tacto-track-active);
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--tacto-highlight) 35%,transparent),inset 0 -1px 1px rgb(var(--tacto-shadow-rgb) / calc(.14 * var(--tacto-shadow-k) / (1 + .14 * (var(--tacto-shadow-k) - 1))));
+  transition:width .35s var(--tacto-ease-out)}
+.tacto-progress[data-state="indeterminate"] .tacto-progress__fill{width:36%;transition:none;animation:tacto-progress-run 1.5s var(--tacto-ease) infinite}
+@keyframes tacto-progress-run{0%{transform:translateX(-105%)}100%{transform:translateX(285%)}}
+.tacto-progress[data-disabled]{opacity:.5}
+@media (prefers-reduced-motion:reduce){.tacto-progress__fill{transition:none}.tacto-progress[data-state="indeterminate"] .tacto-progress__fill{animation-duration:4s}}

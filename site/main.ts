@@ -1,6 +1,6 @@
 import {
-  createCheckbox, createDial, createDropdown, createEncoder, createFader, createInput, createKey, createKeyStepper, createModeSwitch, createPlayButton, createRadioGroup, createRocker,
-  createRockerStepper, createRuler, createSlideSwitch, createSwitch, createSynthKnob, createTabs, createThumbwheel, createVolumeKnob,
+  createButton, createCheckbox, createDial, createDropdown, createEncoder, createFader, createInput, createKey, createKeyStepper, createModeSwitch, createPlayButton, createProgress, createRadioGroup, createRocker,
+  createRockerStepper, createRuler, createSlideSwitch, createSwitch, createSynthKnob, createTabs, createTextarea, createThumbwheel, createVolumeKnob,
   formatDegrees, KEY_ICONS, MODE_ICONS, playSound, type ModeSwitchItem, type SoundName, type TactoControl,
 } from '../src/index.js';
 import { mountChrome } from './chrome.js';
@@ -29,6 +29,21 @@ const MODE_ITEMS: ReadonlyArray<ModeSwitchItem> = [
 
 const titleCase = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
 
+const PROGRESS_STEP_MS = 420;
+const PROGRESS_REST_STEPS = 5;
+
+function cyclingProgress(): TactoControl<number> {
+  const progress = createProgress({ label: 'Progress', value: 64 });
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return progress;
+  let rest = 0;
+  window.setInterval(() => {
+    if (progress.value >= 100 && rest < PROGRESS_REST_STEPS) { rest += 1; return; }
+    rest = 0;
+    progress.set(progress.value >= 100 ? 0 : Math.min(100, progress.value + 4 + Math.round(Math.random() * 8)));
+  }, PROGRESS_STEP_MS);
+  return progress;
+}
+
 function tile<V>(spec: TileSpec<V>): TileSpec<unknown> {
   return spec as unknown as TileSpec<unknown>;
 }
@@ -43,9 +58,13 @@ const TILES: ReadonlyArray<TileSpec<unknown>> = [
   tile({ code: 'FD3', name: 'Level fader', size: 'wide', make: () => createFader({ variant: 'level', label: 'Level fader', value: 70 }), read: percent }),
   tile({ code: 'CB1', name: 'Checkbox', size: 'wide', make: () => createCheckbox({ text: 'Remember me', value: true }), read: (checked: boolean) => (checked ? 'Checked' : 'Unchecked') }),
   tile({ code: 'RD1', name: 'Radio group', size: 'wide', make: () => createRadioGroup({ label: 'Plan', items: [{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }, { value: 'month', label: 'Month' }], value: 'week' }), read: titleCase }),
-  tile({ code: 'IN1', name: 'Input field', size: 'wide', make: () => createInput({ label: 'Name', placeholder: 'Your name' }), read: (text: string) => (text ? `${text.length} chars` : 'Empty') }),
+  tile({ code: 'PG1', name: 'Progress bar', size: 'wide', make: cyclingProgress, read: percent }),
+  tile({ code: 'IN1', name: 'Input field', size: 'half', make: () => createInput({ label: 'Name', placeholder: 'Your name' }), read: (text: string) => (text ? `${text.length} chars` : 'Empty') }),
+  tile({ code: 'TA1', name: 'Text area', size: 'half', make: () => createTextarea({ label: 'Notes', placeholder: 'Notes for the cut list' }), read: (text: string) => (text ? `${text.length} chars` : 'Empty') }),
   tile({ code: 'TB1', name: 'Tabs', size: 'half', make: () => createTabs({ label: 'View', items: [{ value: 'parts', label: 'Parts' }, { value: 'cuts', label: 'Cuts' }, { value: 'notes', label: 'Notes' }], value: 'parts' }), read: titleCase }),
   tile({ code: 'DD1', name: 'Dropdown', size: 'half', make: () => createDropdown({ label: 'Range', items: [{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }, { value: 'month', label: 'Month' }, { value: 'year', label: 'Year' }], value: 'week' }), read: titleCase }),
+  tile({ code: 'BN1', name: 'Button', size: 'half', make: () => createButton({ text: 'Add part' }), read: (down: boolean) => (down ? 'Down' : 'Up') }),
+  tile({ code: 'BN2', name: 'Solid button', size: 'half', make: () => createButton({ text: 'Save project', variant: 'solid' }), read: (down: boolean) => (down ? 'Down' : 'Up') }),
   tile({ code: 'RK1', name: 'Rocker', make: () => createRocker({ label: 'Rocker' }), read: onOff }),
   tile({ code: 'RK2', name: 'Square rocker', make: () => createRocker({ variant: 'square', label: 'Square rocker' }), read: onOff }),
   tile({ code: 'ST1', name: 'Rocker stepper', make: () => createRockerStepper({ label: 'Rocker stepper', value: 4 }), read: String }),
