@@ -22,7 +22,7 @@ keypad.append(record.el, volume.el, loop.el);
 | `mode` | `'momentary' \| 'latching'` | `'momentary'` | momentary: `true` while held; latching: each press toggles (`aria-pressed`) |
 | `icon` | `string` | per variant | SVG markup for a `0 0 26 26` viewBox; give strokes `class="tacto-key__ink"` to engrave them |
 | `text` | `string` | none | one or two characters on the face instead of an icon, in light figures sized from the key |
-| `lamp` | `boolean` | `false` | a small lamp at the top of the face: a dark hole that lights in the accent colour while the key is on (held, or latched) |
+| `lamp` | `boolean` | `false` | a small lamp at the top of the face: a dark hole that lights in the accent colour while the key is on (held, or latched). On a `raised` key with `text` or an `icon` this keeps the raised cap and adds the light above the mark |
 | `tone` | `1 \| 2 \| 3 \| 4 \| 5` | body colour | mould the whole key in a plate tone, darkest to lightest, to match a device's panels |
 | `level` | `number` | none | dished speaker icon: 0 mute, 1 to 3 waves |
 | `size` | `number` | `84` | key width in px (the bed, corner and icons follow) |

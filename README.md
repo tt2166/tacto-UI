@@ -78,7 +78,7 @@ Each one's options and events are in `skills/tacto-ui/references/components/`.
 
 ## Devices
 
-`createDevice` is a grid system for building a whole piece of hardware: a chassis, a bezel and square cells that panels, screens and controls slot into. The device at the top of the index page is built with it.
+`createDevice` is a grid system for building a whole piece of hardware: a chassis, a bezel and square cells that panels, screens and controls slot into. The drum machine at the top of the index page is built with it (`site/groovebox.ts`).
 
 ```ts
 const device = createDevice({ columns: 4, fit: true, label: 'Mixer' });
