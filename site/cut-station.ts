@@ -51,7 +51,7 @@ export function mountCutStation(mount: HTMLElement): void {
   let note = 'Type a length, set the angles, then cut';
   const history: Settings[] = [];
 
-  const device = createDevice({ columns: 4, cell: 96, fit: true, label: 'Cut station, a working mitre saw panel built from the library' });
+  const device = createDevice({ columns: 4, cell: 76, fit: true, label: 'Cut station, a working mitre saw panel built from the library' });
   const lengthField = createNumberField({ label: 'Part length', min: SHORTEST, max: LONGEST, step: 0.5, decimals: 1, value: length, unit: 'mm', variant: 'display', format: mm });
   const bar = createSegmentBar({ label: 'Cut plan', total: left, segments: [length, length], gap: BLADE_KERF, decimals: 1, format: mm });
   const keep = createReadout({ label: 'Parts' });
