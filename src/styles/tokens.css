@@ -27,7 +27,7 @@
   --tacto-light-angle:135deg;
   --tacto-keyline-w:2px;
   --tacto-bevel-ring-w:2.5px;
-  --tacto-keybed-gap:3px;
+  --tacto-keybed-gap:1.5px;
   --tacto-key-round:.095;
   --tacto-key-circle:66%;
   --tacto-f-ui:"Geist","Helvetica Neue",Helvetica,Arial,sans-serif;
@@ -239,7 +239,7 @@
   --tacto-light-angle:135deg;
   --tacto-keyline-w:2px;
   --tacto-bevel-ring-w:2.5px;
-  --tacto-keybed-gap:3px;
+  --tacto-keybed-gap:1.5px;
   --tacto-key-round:.095;
   --tacto-key-circle:66%;
   --tacto-f-ui:"Geist","Helvetica Neue",Helvetica,Arial,sans-serif;
