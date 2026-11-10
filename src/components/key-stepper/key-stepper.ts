@@ -1,12 +1,17 @@
 import { createCore, exposeControl } from '../../core/control.js';
-import { applyBase, h, svg, svgFromMarkup } from '../../core/dom.js';
+import { applyBase, h, span as textSpan, svg, svgFromMarkup } from '../../core/dom.js';
 import { ensureFilters } from '../../core/filters.js';
 import { controlSound, travelSound } from '../../core/sound/control-sound.js';
 import type { ChangeSource, TactoControl } from '../../core/types.js';
 import { pressRepeat } from '../rocker-stepper/press-repeat.js';
 import { stepperRange, type StepperOptions } from '../rocker-stepper/rocker-stepper.js';
 
-export type KeyStepperOptions = StepperOptions;
+export type KeyStepperOrientation = 'diagonal' | 'horizontal';
+
+export interface KeyStepperOptions extends StepperOptions {
+  readonly orientation?: KeyStepperOrientation;
+  readonly showValue?: boolean;
+}
 
 export type KeyStepperControl = TactoControl<number> & {
   increment(): void;
@@ -24,11 +29,18 @@ export function createKeyStepper(options: KeyStepperOptions = {}): KeyStepperCon
   const format = options.format ?? ((value: number) => String(value));
   const el = h('div', undefined, { role: 'group' });
   applyBase(el, 'tacto-key-stepper', { label: options.label ?? 'Minus and plus keys', className: options.className });
-  const well = svg('svg', { class: 'tacto-key-stepper__well', viewBox: '0 0 100 100', 'aria-hidden': 'true', focusable: 'false' });
-  svg('line', { class: 'tacto-key-stepper__floor', x1: 28, y1: 72, x2: 72, y2: 28 }, well);
+  const horizontal = options.orientation === 'horizontal';
+  const showValue = horizontal && !!options.showValue;
+  const reach = showValue ? 150 : 100;
+  el.dataset.variant = horizontal ? (showValue ? 'horizontal-value' : 'horizontal') : 'diagonal';
+  const well = svg('svg', { class: 'tacto-key-stepper__well', viewBox: horizontal ? `0 0 ${reach} 56` : '0 0 100 100', 'aria-hidden': 'true', focusable: 'false' });
+  if (horizontal) svg('line', { class: 'tacto-key-stepper__floor', x1: 28, y1: 28, x2: reach - 28, y2: 28 }, well);
+  else svg('line', { class: 'tacto-key-stepper__floor', x1: 28, y1: 72, x2: 72, y2: 28 }, well);
+  const readout = showValue ? textSpan('tacto-key-stepper__value') : null;
+  readout?.setAttribute('aria-hidden', 'true');
   const minus = h('button', 'tacto-key-stepper__key', { type: 'button', 'data-key': 'minus' }, [svgFromMarkup('0 0 14 14', MINUS_GLYPH)]);
   const plus = h('button', 'tacto-key-stepper__key', { type: 'button', 'data-key': 'plus' }, [svgFromMarkup('0 0 14 14', PLUS_GLYPH)]);
-  el.append(well, minus, plus);
+  el.append(well, ...(readout ? [readout] : []), minus, plus);
 
   const core = createCore<number>(el, range.normalise(options.value ?? range.min + Math.round((range.max - range.min) / 2 / range.step) * range.step), options.onChange);
   const sound = controlSound(options.sound, el);
@@ -37,6 +49,7 @@ export function createKeyStepper(options: KeyStepperOptions = {}): KeyStepperCon
   let pressedAtLimit = false;
   const render = (): void => {
     const text = format(core.value);
+    if (readout) readout.textContent = text;
     minus.setAttribute('aria-label', `Minus, ${text}`);
     plus.setAttribute('aria-label', `Plus, ${text}`);
     el.dataset.value = String(core.value);

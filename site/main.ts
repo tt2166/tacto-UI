@@ -89,6 +89,7 @@ const TILES: ReadonlyArray<TileSpec<unknown>> = [
   tile({ code: 'RK2', name: 'Square rocker', make: () => createRocker({ variant: 'square', label: 'Square rocker' }), read: onOff }),
   tile({ code: 'ST1', name: 'Rocker stepper', make: () => createRockerStepper({ label: 'Rocker stepper', value: 4 }), read: String }),
   tile({ code: 'ST2', name: 'Key stepper', make: () => createKeyStepper({ label: 'Key stepper', value: 5 }), read: String }),
+  tile({ code: 'ST3', name: 'Flat key stepper', make: () => createKeyStepper({ label: 'Flat key stepper', orientation: 'horizontal', showValue: true, value: 2 }), read: String }),
   tile({ code: 'KN1', name: 'Volume knob', make: () => createVolumeKnob({ label: 'Volume', value: 35 }), read: percent }),
   tile({ code: 'KN2', name: 'Endless encoder', make: () => createEncoder({ label: 'Endless encoder', value: 40 }), read: String }),
   tile({ code: 'KN3', name: 'Gauge dial', make: () => createDial({ label: 'Gauge dial', value: 0 }), read: formatDegrees }),
@@ -136,7 +137,7 @@ function mountHero(): void {
   if (mount) mountGroovebox(mount);
 }
 
-const CUT_STATION_PARTS: ReadonlyArray<string> = ['createDevice', 'createPanel', 'createScreen', 'createNumberField', 'createSegmentBar', 'createReadout', 'createDropdown', 'createThumbwheel', 'createDial', 'createRockerStepper', 'createTabs', 'createButton'];
+const CUT_STATION_PARTS: ReadonlyArray<string> = ['createDevice', 'createPanel', 'createScreen', 'createNumberField', 'createSegmentBar', 'createReadout', 'createDropdown', 'createThumbwheel', 'createDial', 'createKeyStepper', 'createTabs', 'createButton'];
 
 function mountExamples(): void {
   const mount = document.getElementById('cutStation');
