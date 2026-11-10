@@ -136,7 +136,7 @@ function mountHero(): void {
   if (mount) mountGroovebox(mount);
 }
 
-const CUT_STATION_PARTS: ReadonlyArray<string> = ['createDevice', 'createPanel', 'createScreen', 'createNumberField', 'createSegmentBar', 'createReadout', 'createDropdown', 'createThumbwheel', 'createDial', 'createKey', 'createTabs', 'createButton'];
+const CUT_STATION_PARTS: ReadonlyArray<string> = ['createDevice', 'createPanel', 'createScreen', 'createNumberField', 'createSegmentBar', 'createReadout', 'createDropdown', 'createThumbwheel', 'createDial', 'createRockerStepper', 'createTabs', 'createButton'];
 
 function mountExamples(): void {
   const mount = document.getElementById('cutStation');

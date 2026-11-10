@@ -1,6 +1,5 @@
 import {
-  createButton, createDevice, createDial, createDropdown, createKey, createNumberField, createPanel, createReadout, createScreen, createSegmentBar, createTabs, createThumbwheel,
-  type KeyControl,
+  createButton, createDevice, createDial, createDropdown, createNumberField, createPanel, createReadout, createRockerStepper, createScreen, createSegmentBar, createTabs, createThumbwheel,
 } from '../src/index.js';
 
 interface Stock {
@@ -58,8 +57,7 @@ export function mountCutStation(mount: HTMLElement): void {
   const wheel = createThumbwheel({ label: 'Trim length, one millimetre a rib', orientation: 'horizontal', min: SHORTEST, max: LONGEST, value: length, format: (value) => `${value} mm` });
   const mitreDial = createDial({ label: 'Mitre', min: -45, max: 45, step: 7.5, figures: [-45, 0, 45], figureText: (degrees) => String(Math.abs(degrees)), format: (degrees) => angle(degrees, true), value: mitre });
   const bevelDial = createDial({ label: 'Bevel', min: 0, max: 45, step: 7.5, figures: [0, 45], figureText: String, format: (degrees) => angle(degrees, false), value: bevel });
-  const fewer = createKey({ variant: 'raised', label: 'One part fewer', text: '−' });
-  const more = createKey({ variant: 'raised', label: 'One part more', text: '+' });
+  const partsStepper = createRockerStepper({ label: 'Parts', orientation: 'horizontal', showValue: true, min: 1, max: MOST_PARTS, value: parts });
   const fromTabs = createTabs({ label: 'Measure from', items: [{ value: 'start', label: 'Left' }, { value: 'end', label: 'Right' }], value: from });
   const cut = createButton({ text: 'Cut 2', variant: 'solid' });
 
@@ -87,8 +85,7 @@ export function mountCutStation(mount: HTMLElement): void {
     bevelPanel.setText(`Bevel · ${angle(bevel, false)}`);
     cut.setText(ok ? `Cut ${parts}` : fits === 0 ? 'Too short' : `Only ${fits} fit`);
     cut.setDisabled(!ok || parts < 1);
-    fewer.setDisabled(parts <= 1);
-    more.setDisabled(parts >= MOST_PARTS);
+    partsStepper.set(parts, { silent: true });
   };
   const setLength = (next: number, source: 'field' | 'wheel'): void => {
     length = next;
@@ -96,9 +93,6 @@ export function mountCutStation(mount: HTMLElement): void {
     if (source !== 'wheel') wheel.set(Math.round(next), { silent: true });
     note = 'Type a length, set the angles, then cut';
     render();
-  };
-  const onPress = (key: KeyControl, act: () => void): void => {
-    key.onChange((down, detail) => { if (!down && detail.committed && detail.source !== 'api') act(); });
   };
 
   lengthField.onChange((value) => setLength(value, 'field'));
@@ -112,8 +106,7 @@ export function mountCutStation(mount: HTMLElement): void {
     note = `New ${stock.name.toLowerCase()} on the bench`;
     render();
   });
-  onPress(fewer, () => { parts = Math.max(1, parts - 1); render(); });
-  onPress(more, () => { parts = Math.min(MOST_PARTS, parts + 1); render(); });
+  partsStepper.onChange((value, detail) => { if (detail.source !== 'api') { parts = value; render(); } });
   cut.onChange((down, detail) => {
     if (down || !detail.committed || detail.source === 'api') return;
     const rest = left - used();
@@ -130,8 +123,7 @@ export function mountCutStation(mount: HTMLElement): void {
   device.add(createPanel({ content: wheel, text: 'Trim · 1 mm a rib', fit: 'fill', inset: 16 }), { span: [4, 1] });
   device.add(mitrePanel, { span: [2, 2] });
   device.add(bevelPanel, { span: [2, 2] });
-  device.add(fewer);
-  device.add(more);
+  device.add(createPanel({ content: partsStepper, text: 'Parts', fit: 'fill', inset: 6 }), { span: [2, 1] });
   device.add(createPanel({ content: fromTabs, text: 'Measure from', fit: 'fill', inset: 6 }), { span: [2, 1] });
   device.add(createPanel({ content: cut, fit: 'fill', inset: 21 }), { span: [4, 1] });
   render();

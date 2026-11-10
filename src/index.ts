@@ -25,7 +25,7 @@ export { createInput, type InputOptions, type InputControl, type InputType } fro
 export { createSwitch, type SwitchOptions, type SwitchControl, type SwitchVariant } from './components/switch/switch.js';
 export { createSlideSwitch, type SlideSwitchOptions, type SlideSwitchControl, type SlidePosition } from './components/slide-switch/slide-switch.js';
 export { createRocker, type RockerOptions, type RockerControl, type RockerVariant } from './components/rocker/rocker.js';
-export { createRockerStepper, stepperRange, type RockerStepperOptions, type RockerStepperControl, type StepperOptions, type StepperRange } from './components/rocker-stepper/rocker-stepper.js';
+export { createRockerStepper, stepperRange, type RockerStepperOrientation, type RockerStepperOptions, type RockerStepperControl, type StepperOptions, type StepperRange } from './components/rocker-stepper/rocker-stepper.js';
 export { createKeyStepper, type KeyStepperOptions, type KeyStepperControl } from './components/key-stepper/key-stepper.js';
 export { createModeSwitch, MODE_ICONS, type ModeSwitchOptions, type ModeSwitchControl, type ModeSwitchItem, type ModeIconName } from './components/mode-switch/mode-switch.js';
 export { createPlayButton, type PlayButtonOptions, type PlayButtonControl } from './components/play-button/play-button.js';

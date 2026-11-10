@@ -1,5 +1,5 @@
 import { createCore, exposeControl } from '../../core/control.js';
-import { applyBase, h, svgFromMarkup } from '../../core/dom.js';
+import { applyBase, h, span as textSpan, svgFromMarkup } from '../../core/dom.js';
 import { clamp, decimalsOf, roundTo, snapTo } from '../../core/math.js';
 import { controlSound, travelSound } from '../../core/sound/control-sound.js';
 import type { ChangeSource, ControlOptions, TactoControl } from '../../core/types.js';
@@ -12,7 +12,12 @@ export interface StepperOptions extends ControlOptions<number> {
   readonly format?: (value: number) => string;
 }
 
-export type RockerStepperOptions = StepperOptions;
+export type RockerStepperOrientation = 'vertical' | 'horizontal';
+
+export interface RockerStepperOptions extends StepperOptions {
+  readonly orientation?: RockerStepperOrientation;
+  readonly showValue?: boolean;
+}
 
 export type RockerStepperControl = TactoControl<number> & {
   increment(): void;
@@ -38,15 +43,21 @@ export function stepperRange(options: StepperOptions): StepperRange {
 
 const CHEVRON_UP = '<path d="M3.5 6.5L7 3l3.5 3.5"/>';
 const CHEVRON_DOWN = '<path d="M3.5 3.5L7 7l3.5-3.5"/>';
+const PLUS = '<path d="M7 1.5v7M3.5 5h7"/>';
+const MINUS = '<path d="M3.5 5h7"/>';
 
 export function createRockerStepper(options: RockerStepperOptions = {}): RockerStepperControl {
   const range = stepperRange(options);
   const format = options.format ?? ((value: number) => String(value));
   const el = h('div', undefined, { role: 'group' });
   applyBase(el, 'tacto-rocker-stepper', { label: options.label ?? 'Up/down switch', className: options.className });
-  const up = h('button', 'tacto-rocker-stepper__key', { type: 'button', 'data-key': 'up' }, [svgFromMarkup('0 0 14 10', CHEVRON_UP)]);
-  const down = h('button', 'tacto-rocker-stepper__key', { type: 'button', 'data-key': 'down' }, [svgFromMarkup('0 0 14 10', CHEVRON_DOWN)]);
-  el.append(h('div', 'tacto-rocker-stepper__well', undefined, [up, down]));
+  const horizontal = options.orientation === 'horizontal';
+  el.dataset.variant = horizontal ? 'horizontal' : 'vertical';
+  const up = h('button', 'tacto-rocker-stepper__key', { type: 'button', 'data-key': 'up' }, [svgFromMarkup('0 0 14 10', horizontal ? PLUS : CHEVRON_UP)]);
+  const down = h('button', 'tacto-rocker-stepper__key', { type: 'button', 'data-key': 'down' }, [svgFromMarkup('0 0 14 10', horizontal ? MINUS : CHEVRON_DOWN)]);
+  const readout = options.showValue ? textSpan('tacto-rocker-stepper__value') : null;
+  readout?.setAttribute('aria-hidden', 'true');
+  el.append(h('div', 'tacto-rocker-stepper__well', undefined, horizontal ? [down, ...(readout ? [readout] : []), up] : [up, ...(readout ? [readout] : []), down]));
 
   const core = createCore<number>(el, range.normalise(options.value ?? range.min + Math.round((range.max - range.min) / 2 / range.step) * range.step), options.onChange);
   const sound = controlSound(options.sound, el);
@@ -55,8 +66,9 @@ export function createRockerStepper(options: RockerStepperOptions = {}): RockerS
   let pressedAtLimit = false;
   const render = (): void => {
     const text = format(core.value);
-    up.setAttribute('aria-label', `Up, ${text}`);
-    down.setAttribute('aria-label', `Down, ${text}`);
+    if (readout) readout.textContent = text;
+    up.setAttribute('aria-label', `${horizontal ? 'Plus' : 'Up'}, ${text}`);
+    down.setAttribute('aria-label', `${horizontal ? 'Minus' : 'Down'}, ${text}`);
     el.dataset.value = String(core.value);
     el.dataset.state = core.value <= range.min ? 'min' : core.value >= range.max ? 'max' : 'mid';
   };
@@ -88,8 +100,10 @@ export function createRockerStepper(options: RockerStepperOptions = {}): RockerS
   const upRepeat = pressRepeat(up, { isDisabled: () => core.disabled, step: (repeated) => stepWithSound(1, 'pointer', repeated), ...keySounds(1) });
   const downRepeat = pressRepeat(down, { isDisabled: () => core.disabled, step: (repeated) => stepWithSound(-1, 'pointer', repeated), ...keySounds(-1) });
   const onKey = (event: KeyboardEvent): void => {
-    if (event.key === 'ArrowUp') { event.preventDefault(); stepWithSound(1, 'keyboard', false); up.focus(); }
-    else if (event.key === 'ArrowDown') { event.preventDefault(); stepWithSound(-1, 'keyboard', false); down.focus(); }
+    const raise = event.key === 'ArrowUp' || (horizontal && event.key === 'ArrowRight');
+    const lower = event.key === 'ArrowDown' || (horizontal && event.key === 'ArrowLeft');
+    if (raise) { event.preventDefault(); stepWithSound(1, 'keyboard', false); up.focus(); }
+    else if (lower) { event.preventDefault(); stepWithSound(-1, 'keyboard', false); down.focus(); }
   };
   el.addEventListener('keydown', onKey);
   core.addCleanup(() => { upRepeat.destroy(); downRepeat.destroy(); el.removeEventListener('keydown', onKey); });
