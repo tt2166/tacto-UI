@@ -14,10 +14,10 @@ Tacto UI is a library of tactile hardware controls for the web, framework-free T
 
 ## Layout
 - `src/core/`: the control contract (`types.ts`, `control.ts`), DOM and SVG helpers, pointer and motion, theme, shared SVG filters, and `sound/` (DSP, voice recipes, the Web Audio engine, `controlSound`/`travelSound`).
-- `src/components/<name>/<name>.ts` and `<name>.css`: one folder per component.
+- `src/components/<name>/<name>.ts` and `<name>.css`: one folder per component. `device`, `panel` and `grille` are layout parts, not value controls: they return a `TactoPart` (`el`, `destroy`) and make no sound. A device lays parts out in whole grid cells (`skills/tacto-ui/references/devices.md`); nothing in one is placed by pixels.
 - `src/styles/`: `tokens.css`, `base.css`, `fonts.css`; `src/tacto.css` imports the lot.
-- `site/`: the index page (hero, install, bento grid of every component), built from the library itself.
-- `skills/`: the Claude skills: `tacto-ui` (use the library; `references/` holds tokens, lighting, every component and the Offcut guide) and `tacto-create` (design a new control; `scripts/check.mjs`).
+- `site/`: the index page (a hero device built with `createDevice`, install, bento grid of every component), built from the library itself.
+- `skills/`: the Claude skills: `tacto-ui` (use the library; `references/` holds tokens, lighting, sound, the device grid, every component and the Offcut guide) and `tacto-create` (design a new control; `scripts/check.mjs`).
 
 ## Build and check
 - `npm ci`, then `npm run check` (strict type check) and `npm run build` (library: `dist/tacto.js`, `dist/tacto.iife.js`, `dist/tacto.css`, `dist/types/`; site: `dist-site/`).

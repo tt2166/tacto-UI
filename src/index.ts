@@ -12,6 +12,11 @@ export { createDropdown, type DropdownOptions, type DropdownControl, type Dropdo
 export { createButton, type ButtonOptions, type ButtonControl, type ButtonVariant, type ButtonType } from './components/button/button.js';
 export { createTextarea, type TextareaOptions, type TextareaControl } from './components/textarea/textarea.js';
 export { createProgress, type ProgressOptions, type ProgressControl } from './components/progress/progress.js';
+export { createDevice, DEVICE_BASE_CELL, type DeviceOptions, type DeviceControl, type DeviceSlot, type DevicePlacement, type DeviceSpan, type DevicePosition, type DeviceTheme } from './components/device/device.js';
+export { createPanel, type PanelOptions, type PanelControl, type PanelTone, type PanelTextPlace, type PanelTextStyle } from './components/panel/panel.js';
+export { createScreen, type ScreenOptions, type ScreenControl } from './components/screen/screen.js';
+export { createGrille, type GrilleOptions, type GrilleControl, type GrilleShape } from './components/grille/grille.js';
+export { createPad, type PadOptions, type PadControl, type PadMode } from './components/pad/pad.js';
 export { createRadioGroup, type RadioGroupOptions, type RadioGroupControl, type RadioItem, type RadioOrientation } from './components/radio/radio.js';
 export { createInput, type InputOptions, type InputControl, type InputType } from './components/input/input.js';
 export { createSwitch, type SwitchOptions, type SwitchControl, type SwitchVariant } from './components/switch/switch.js';

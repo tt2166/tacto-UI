@@ -1,0 +1,70 @@
+# Devices: the grid system
+
+A device is a piece of hardware drawn from the library: a chassis, a dark bezel cut into it, and a grid of square cells inside the bezel. Every plate, screen and control sits in whole cells, so a device always lines up. Read this before building one; each part has its own page in `components/`.
+
+## The parts
+
+| Part | Maker | What it is |
+|---|---|---|
+| Device | `createDevice` | the chassis (back panel), the bezel and the grid |
+| Panel | `createPanel` | one plate in the grid: blank, engraved with text, or holding a control |
+| Screen | `createScreen` | a plate with a glass readout |
+| Pad | `createPad` | a round key with a lamp, moulded in its panel's colour |
+| Grille | `createGrille` | a round or square field of holes, for a speaker or vent |
+
+Any Tacto control goes in a panel: `createPanel({ content: createVolumeKnob(...) })`.
+
+## The grid
+
+- `columns` sets how many cells across. Rows are added as parts need them (or fix them with `rows`).
+- A cell is a square of `cell` pixels (default 96). The gap between cells, the bezel, the chassis rim, the corner radii and all engraved text are sized from the cell, so a device looks the same at any cell size.
+- `device.add(part, { span: [across, down], at: [column, row] })`. Leave `at` out and parts fill the grid in the order they are added, left to right, top to bottom, like text. Give `at` (1-based) to pin a part.
+- A cell nothing covers shows the bezel floor. Fill it with a blank `createPanel()`.
+- `fit: true` makes the device as wide as its container, up to `cell`, and shrinks the cell below that. Use it for anything responsive. The container must have a width of its own (a block or a grid track, not a shrink-to-fit box).
+
+```ts
+import { createDevice, createPanel, createScreen, createPad, createGrille, createVolumeKnob, createFader } from 'tacto-ui';
+
+const device = createDevice({ columns: 4, cell: 96, fit: true, label: 'Mixer' });
+const screen = createScreen({ caption: 'Mixer', value: 'Ready' });
+const volume = createVolumeKnob({ label: 'Volume', value: 35 });
+volume.onChange((value) => screen.show('Volume', `${Math.round(value)} %`));
+
+device.add(createPanel({ text: 'Mixer M-1', textStyle: 'title', tone: 2 }), { span: [3, 1] });
+device.add(createPanel({ content: createGrille(), tone: 2 }));
+device.add(screen, { span: [4, 2] });
+device.add(createPanel({ content: volume }), { span: [2, 2] });
+device.add(createPanel({ content: createPad({ text: '1', mode: 'latching' }), tone: 3 }));
+device.add(createPanel({ content: createPad({ text: '2', mode: 'latching' }), tone: 4 }));
+device.add(createPanel({ content: createFader({ variant: 'level', label: 'Level' }), text: 'Level' }), { span: [2, 1] });
+host.append(device.el);
+```
+
+## Fitting controls to cells
+
+A panel scales its control to fit, never above the control's natural size at a 96px cell. Natural sizes, to plan spans:
+
+| Control | Natural size | Good span |
+|---|---|---|
+| Pad | 78 × 78 | 1 × 1 |
+| Play button | 72 × 72 | 1 × 1, or wider with text beside it |
+| Switch, slide switch | 79–97 × 40 | 1 × 1 (shrinks a little) or 2 × 1 with text |
+| Rocker, thumbwheel | 54 × 118, 36 × 130 | 1 × 2 |
+| Volume knob, encoder, dial, synth knob | about 148 × 148 | 2 × 2 at full size; 1 × 1 shrinks it to a small trim knob |
+| Fader | wide × 40 | 3 × 1 or 4 × 1 |
+| Key | 90 × 90 | 1 × 1 |
+
+`inset` (default 9) is the clear margin kept round the control, in pixels at a 96px cell. `fit: 0.8` sets a fixed scale instead of fitting.
+
+## Tone and theme
+
+- `tone` 1 to 5 shades a plate from darkest to lightest within the theme. Leave it out for the body colour. Run tones along a row or down the rows for a graded face. Pads take their panel's tone.
+- A device follows the page theme. `theme: 'dark'` or `'light'` fixes it, whatever the page does (it sets `data-tacto-theme` on the device).
+
+## Rules
+
+- Whole cells only: no part is placed by pixels, and nothing overlaps.
+- One control per panel. Put the control's name on the panel with `text`, not in a separate label element.
+- Keep the light: plates are lit from the top-left like everything else. Don't add shadows or borders to panels; use `tone`.
+- Give the device a `label`; it is a `role="group"`. Panels with a `label` are groups too.
+- `device.destroy()` destroys every part it holds.

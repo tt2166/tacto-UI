@@ -31,6 +31,11 @@ export interface TactoControl<V> {
   destroy(): void;
 }
 
+export interface TactoPart {
+  readonly el: HTMLElement;
+  destroy(): void;
+}
+
 export type TactoChangeEvent<V = unknown> = CustomEvent<ChangeDetail<V>>;
 
 export const CHANGE_EVENT = 'tacto-change';

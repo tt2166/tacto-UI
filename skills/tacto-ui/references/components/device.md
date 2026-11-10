@@ -1,0 +1,32 @@
+# Device (`createDevice`)
+
+`createDevice(options): DeviceControl` — a layout part, not a value control: `{ el, destroy }` plus the grid API. Read `../devices.md` for how to lay a device out.
+
+The back panel of a piece of hardware: a raised chassis lit from the top-left that casts a long shadow, a dark bezel cut into it, and a grid of square cells in the bezel. Parts sit in whole cells with the bezel floor showing in the gaps.
+
+```ts
+import { createDevice, createPanel } from 'tacto-ui';
+
+const device = createDevice({ columns: 5, fit: true, label: 'Sampler' });
+device.add(createPanel({ text: 'Sampler', textStyle: 'title' }), { span: [5, 1] });
+host.append(device.el);
+```
+
+| Option | Type | Default | |
+|---|---|---|---|
+| `columns` | `number` | required | cells across |
+| `rows` | `number` | as needed | fix the number of rows; unused cells show the bezel floor |
+| `cell` | `number` | `96` | cell size in pixels (the largest size when `fit` is on); least 40 |
+| `fit` | `boolean` | `false` | fill the container's width up to `cell`, shrinking the cell below it |
+| `theme` | `'light' \| 'dark'` | the page's | fix the device's theme |
+| `slots` | `ReadonlyArray<{ part, span?, at? }>` | none | parts to add at creation, in order |
+| `label` | `string` | `'Device'` | accessible name of the group |
+| `className` | `string` | | |
+
+API: `add(part, { span?: [across, down], at?: [column, row] })`, `remove(part)`, `setCell(px)`, `grid` (the grid element), `columns`, `cell`, `destroy()`. A part is anything with `el` and `destroy` (a panel, a screen, any control) or a plain element. Without `at`, parts flow left to right, top to bottom.
+
+Sizing: the gap (4px), bezel, rim (11px), radii and engraved text all scale with the cell (`--tacto-device-s` is `cell / 96`; `--tacto-device-cell` is the cell). The device's width is `cell × (columns + ((columns − 1) × 4 + 30) / 96)`.
+
+Element: `div.tacto-device` with `role="group"` > `__chassis` > `__bezel` > `__grid`; each added part gets the class `tacto-device__slot`. Styling hooks: `data-fit`, `data-tacto-theme`.
+
+Sound: none. A device is not a user source.

@@ -54,6 +54,11 @@ interface TactoControl<V> {
 | Button | `createButton` | `boolean` (held down) | `plain`, `solid`; `onPress` |
 | Text area | `createTextarea` | `string` | a real `<textarea>` in a well |
 | Progress bar | `createProgress` | `number` | `indeterminate` |
+| Pad | `createPad` | `boolean` | `momentary`, `latching`; lamp, numeral or icon |
+| Screen | `createScreen` | `string` | caption, value and note on glass |
+| Device | `createDevice` | layout | the chassis, bezel and grid; `fit`, `theme` |
+| Panel | `createPanel` | layout | blank, text or one control; `tone` 1–5 |
+| Grille | `createGrille` | decorative | `round`, `square` |
 | Input field | `createInput` | `string` | a real `<input>` in a well |
 | Rocker | `createRocker` | `boolean` | `round`, `square` |
 | Rocker stepper | `createRockerStepper` | `number` | |
@@ -70,6 +75,22 @@ interface TactoControl<V> {
 | Synth knob | `createSynthKnob` | `number` | |
 
 Each one's options and events are in `skills/tacto-ui/references/components/`.
+
+## Devices
+
+`createDevice` is a grid system for building a whole piece of hardware: a chassis, a bezel and square cells that panels, screens and controls slot into. The device at the top of the index page is built with it.
+
+```ts
+const device = createDevice({ columns: 4, fit: true, label: 'Mixer' });
+const screen = createScreen({ caption: 'Mixer', value: 'Ready' });
+device.add(createPanel({ text: 'Mixer M-1', textStyle: 'title', tone: 2 }), { span: [4, 1] });
+device.add(screen, { span: [4, 2] });
+device.add(createPanel({ content: createVolumeKnob({ label: 'Volume' }) }), { span: [2, 2] });
+device.add(createPanel({ content: createPad({ text: '1', mode: 'latching' }), tone: 3 }));
+host.append(device.el);
+```
+
+Parts fill the grid in order, or take a place with `at: [column, row]`. A panel scales its control to fit its cells, and everything is sized from the cell, so `fit: true` makes a device responsive. See `skills/tacto-ui/references/devices.md`.
 
 ## Sound
 

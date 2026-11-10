@@ -1,0 +1,23 @@
+.tacto-panel{--tacto-plate:var(--tacto-grey-150);position:relative;display:flex;flex-direction:column;box-sizing:border-box;min-width:0;min-height:0;overflow:hidden;border-radius:calc(5px * var(--tacto-device-s,1));line-height:1;
+  background:linear-gradient(var(--tacto-light-angle),color-mix(in srgb,var(--tacto-highlight) 32%,transparent),transparent 62%),var(--tacto-plate);
+  box-shadow:inset 1px 1px 0 color-mix(in srgb,var(--tacto-highlight) 75%,transparent),inset -1px -1px 0 rgb(var(--tacto-shadow-rgb) / calc(.1 * var(--tacto-shadow-k) / (1 + .1 * (var(--tacto-shadow-k) - 1))))}
+.tacto-panel[data-tone="1"]{--tacto-plate:var(--tacto-grey-400)}
+.tacto-panel[data-tone="2"]{--tacto-plate:var(--tacto-grey-300)}
+.tacto-panel[data-tone="3"]{--tacto-plate:var(--tacto-grey-200)}
+.tacto-panel[data-tone="4"]{--tacto-plate:var(--tacto-grey-50)}
+.tacto-panel[data-tone="5"]{--tacto-plate:color-mix(in srgb,var(--tacto-grey-0) 55%,var(--tacto-grey-50))}
+.tacto-panel[data-text-place="top"]{flex-direction:column-reverse}
+.tacto-panel[data-text-place="left"]{flex-direction:row-reverse}
+.tacto-panel[data-text-place="right"]{flex-direction:row}
+.tacto-panel__stage{position:relative;flex:1 1 0;min-width:0;min-height:0}
+.tacto-panel__content{position:absolute;left:50%;top:50%;display:inline-block;line-height:normal;transform:translate(-50%,-50%) scale(var(--tacto-panel-fit,1))}
+.tacto-panel__text{flex:none;align-self:center;max-width:100%;box-sizing:border-box;padding:0 calc(10px * var(--tacto-device-s,1)) calc(9px * var(--tacto-device-s,1));overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font:500 calc(10px * var(--tacto-device-s,1))/1.2 var(--tacto-f-label);letter-spacing:.09em;text-transform:uppercase;color:var(--tacto-text-mute);text-shadow:.5px .5px 0 color-mix(in srgb,var(--tacto-highlight) 70%,transparent)}
+.tacto-panel[data-text-place="top"] .tacto-panel__text{padding:calc(9px * var(--tacto-device-s,1)) calc(10px * var(--tacto-device-s,1)) 0}
+.tacto-panel[data-text-place="left"] .tacto-panel__text{padding:0 0 0 calc(12px * var(--tacto-device-s,1))}
+.tacto-panel[data-text-place="right"] .tacto-panel__text{padding:0 calc(14px * var(--tacto-device-s,1)) 0 0}
+.tacto-panel[data-text-place="center"] .tacto-panel__text{margin:auto;padding:calc(8px * var(--tacto-device-s,1))}
+.tacto-panel[data-text-style="title"] .tacto-panel__text{font:600 calc(17px * var(--tacto-device-s,1))/1.15 var(--tacto-f-ui);letter-spacing:-.02em;text-transform:none;color:var(--tacto-text)}
+.tacto-panel[data-text-turned] .tacto-panel__text{writing-mode:vertical-rl;transform:rotate(180deg);max-width:none;max-height:100%}
+.tacto-panel[data-text-turned][data-text-place="left"] .tacto-panel__text{padding:0 calc(11px * var(--tacto-device-s,1)) 0 0}
+.tacto-panel[data-text-turned][data-text-place="right"] .tacto-panel__text{padding:0 0 0 calc(11px * var(--tacto-device-s,1))}
