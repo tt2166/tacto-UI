@@ -7,7 +7,7 @@
 .tacto-segment-bar__segment[data-state="over"]{background:repeating-linear-gradient(-45deg,var(--tacto-accent) 0 5px,color-mix(in srgb,var(--tacto-accent) 45%,transparent) 5px 10px)}
 .tacto-segment-bar__gap{min-width:2px;margin-left:-.5px;background:currentColor;opacity:.85}
 .tacto-segment-bar__remainder{color:inherit;background:repeating-linear-gradient(-45deg,color-mix(in srgb,currentColor 16%,transparent) 0 1.5px,transparent 1.5px 6px)}
-.tacto-segment-bar__label{padding:3px 6px;border-radius:4px;font:500 12px/1 var(--tacto-f-mono);letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tacto-segment-bar__label{padding:calc(3px * var(--tacto-device-s,1)) calc(6px * var(--tacto-device-s,1));border-radius:4px;font:500 calc(12px * var(--tacto-device-s,1))/1 var(--tacto-f-mono);letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tacto-segment-bar__remainder .tacto-segment-bar__label{background:var(--tacto-lcd);box-shadow:0 0 0 1px color-mix(in srgb,currentColor 14%,transparent)}
 .tacto-segment-bar [data-quiet] .tacto-segment-bar__label{visibility:hidden}
 .tacto-segment-bar__end{position:absolute;top:-2px;bottom:-2px;width:2px;margin-left:-1px;background:currentColor}
