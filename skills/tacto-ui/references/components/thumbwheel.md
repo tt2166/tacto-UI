@@ -11,14 +11,15 @@ sidebar.append(zoom.el);
 
 | Option | Type | Default | |
 |---|---|---|---|
+| `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | `horizontal` lays the wheel on its side: the axle runs up and down, ribs stand upright, and dragging right turns the value up |
 | `min`, `max` | `number` | `0`, `100` | whole numbers; one per rib |
 | `value` | `number` | middle | |
 | `label` | `string` | `'Thumbwheel'` | `aria-label` |
 | `format` | `(value) => string` | the number | `aria-valuetext` |
 | `disabled`, `className`, `onChange` | | | as every control |
 
-Size: 36 × 130px. Colours come from the tokens (`--tacto-grey-150`, `--tacto-grey-300`, `--tacto-highlight`, `--tacto-shadow-rgb`, `--tacto-shadow-k`); the canvas redraws on `setTheme`/`setAccent`/`setSize`, on a change to `data-tacto-theme`, `data-tacto-accent` or `data-tacto-size` on `<html>`, and on resize. Call `redraw()` after changing tokens any other way.
+Size: 36 × 130px, or 130 × 36px horizontal. Lying on its side the lighting holds: the ribs left of centre show their lit side walls, those right of centre their shaded ones, and each rib's top face is lit on its left edge. Colours come from the tokens (`--tacto-grey-150`, `--tacto-grey-300`, `--tacto-highlight`, `--tacto-shadow-rgb`, `--tacto-shadow-k`); the canvas redraws on `setTheme`/`setAccent`/`setSize`, on a change to `data-tacto-theme`, `data-tacto-accent` or `data-tacto-size` on `<html>`, and on resize. Call `redraw()` after changing tokens any other way.
 
-Events: `onChange` and `tacto-change`; `committed` is `true` once the wheel has settled on a detent. Pointer drag (vertical), mouse wheel, arrows (Shift for 10), PageUp/PageDown, Home, End. Role `slider`, vertical.
+Events: `onChange` and `tacto-change`; `committed` is `true` once the wheel has settled on a detent. Pointer drag along the wheel, mouse wheel (and horizontal scroll when horizontal), arrows (Shift for 10), PageUp/PageDown, Home, End. Role `slider`, with `aria-orientation` and `data-variant` set to the orientation.
 
 Sound: the knobs' tick, a touch lower (`wheel`, built on the same grain character), once each time a rib passes the centre, including while it settles, pitched by value; `stop` at the ends. Pass `sound: false` to mute it; see `../sound.md`.

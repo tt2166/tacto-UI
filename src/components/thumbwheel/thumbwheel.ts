@@ -7,7 +7,10 @@ import { onThemeChange, readToken, resolveColor } from '../../core/theme.js';
 import { controlSound, travelSound } from '../../core/sound/control-sound.js';
 import type { ChangeSource, ControlOptions, TactoControl } from '../../core/types.js';
 
+export type ThumbwheelOrientation = 'vertical' | 'horizontal';
+
 export interface ThumbwheelOptions extends ControlOptions<number> {
+  readonly orientation?: ThumbwheelOrientation;
   readonly min?: number;
   readonly max?: number;
   readonly format?: (value: number) => string;
@@ -57,10 +60,13 @@ export function createThumbwheel(options: ThumbwheelOptions = {}): ThumbwheelCon
   const min = options.min ?? 0;
   const max = options.max ?? 100;
   const format = options.format ?? ((value: number) => String(value));
+  const orientation = options.orientation ?? 'vertical';
+  const horizontal = orientation === 'horizontal';
 
-  const el = h('div', undefined, { role: 'slider', tabindex: 0, 'aria-valuemin': min, 'aria-valuemax': max, 'aria-orientation': 'vertical' });
+  const el = h('div', undefined, { role: 'slider', tabindex: 0, 'aria-valuemin': min, 'aria-valuemax': max, 'aria-orientation': orientation });
   applyBase(el, 'tacto-thumbwheel', { label: options.label ?? 'Thumbwheel', className: options.className });
   const canvas = h('canvas', 'tacto-thumbwheel__surface', { 'aria-hidden': 'true' });
+  el.dataset.variant = orientation;
   const wheel = h('div', 'tacto-thumbwheel__wheel', undefined, [canvas, h('i', 'tacto-thumbwheel__lip')]);
   el.append(wheel);
   const context = canvas.getContext('2d');
@@ -75,8 +81,10 @@ export function createThumbwheel(options: ThumbwheelOptions = {}): ThumbwheelCon
   let radius = 0;
   let degreesPerUnit = 0;
 
+  const lengthOf = (): number => (horizontal ? wheel.offsetWidth : wheel.offsetHeight);
+  const breadthOf = (): number => (horizontal ? wheel.offsetHeight : wheel.offsetWidth);
   const measure = (): void => {
-    const faceHeight = wheel.offsetHeight;
+    const faceHeight = lengthOf();
     radius = faceHeight / 2 / Math.sin(radians(VISIBLE_HALF_ARC));
     degreesPerUnit = radius > 0 ? (RIB_PITCH / radius) * (180 / Math.PI) : 0;
   };
@@ -88,11 +96,15 @@ export function createThumbwheel(options: ThumbwheelOptions = {}): ThumbwheelCon
     colours ??= readColours(el);
     const palette = colours;
     const k = scaleOf(el) * (window.devicePixelRatio || 1);
-    const faceHeight = wheel.offsetHeight;
-    const faceWidth = wheel.offsetWidth;
+    const faceHeight = lengthOf();
+    const faceWidth = breadthOf();
     const rows = Math.max(1, Math.round(faceHeight * k));
     const cols = Math.max(1, Math.round(faceWidth * k));
-    if (canvas.height !== rows || canvas.width !== cols) { canvas.height = rows; canvas.width = cols; }
+    const canvasWidth = horizontal ? rows : cols;
+    const canvasHeight = horizontal ? cols : rows;
+    if (canvas.height !== canvasHeight || canvas.width !== canvasWidth) { canvas.height = canvasHeight; canvas.width = canvasWidth; }
+    if (horizontal) context.setTransform(0, 1, 1, 0, 0, 0);
+    else context.setTransform(1, 0, 0, 1, 0, 0);
     const toY = (y: number): number => (faceHeight / 2 + y) * k;
     const line = Math.max(1, Math.round(k * 0.75));
     const inset = Math.round(3.5 * k);
@@ -155,7 +167,7 @@ export function createThumbwheel(options: ThumbwheelOptions = {}): ThumbwheelCon
   };
 
   const paint = (): void => {
-    draw(position * degreesPerUnit);
+    draw((horizontal ? -position : position) * degreesPerUnit);
     el.setAttribute('aria-valuenow', String(core.value));
     el.setAttribute('aria-valuetext', format(core.value));
   };
@@ -182,18 +194,19 @@ export function createThumbwheel(options: ThumbwheelOptions = {}): ThumbwheelCon
     });
   };
 
-  let lastY = 0;
+  let lastAlong = 0;
+  const alongOf = (event: PointerEvent): number => (horizontal ? -event.clientX : event.clientY);
   core.addCleanup(onDrag(el, {
     canStart: () => !core.disabled,
     start: (event) => {
       settling?.cancel();
-      lastY = event.clientY;
+      lastAlong = alongOf(event);
       el.dataset.dragging = '';
       event.preventDefault();
     },
     move: (event) => {
-      const deltaY = event.clientY - lastY;
-      lastY = event.clientY;
+      const deltaY = alongOf(event) - lastAlong;
+      lastAlong = alongOf(event);
       if (!radius) measure();
       const units = ((-deltaY / (radius * scaleOf(el))) * (180 / Math.PI)) / degreesPerUnit;
       moveTo(position + units, 'pointer', false);
@@ -209,7 +222,7 @@ export function createThumbwheel(options: ThumbwheelOptions = {}): ThumbwheelCon
     if (core.disabled) return;
     event.preventDefault();
     settling?.cancel();
-    moveTo(position - event.deltaY / 25, 'wheel', false);
+    moveTo(position + (horizontal ? event.deltaX - event.deltaY : -event.deltaY) / 25, 'wheel', false);
     window.clearTimeout(wheelTimer);
     wheelTimer = window.setTimeout(() => settle('wheel'), WHEEL_SETTLE_DELAY_MS);
   };

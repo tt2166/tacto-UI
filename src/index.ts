@@ -27,7 +27,7 @@ export { createKeyStepper, type KeyStepperOptions, type KeyStepperControl } from
 export { createModeSwitch, MODE_ICONS, type ModeSwitchOptions, type ModeSwitchControl, type ModeSwitchItem, type ModeIconName } from './components/mode-switch/mode-switch.js';
 export { createPlayButton, type PlayButtonOptions, type PlayButtonControl } from './components/play-button/play-button.js';
 export { createFader, FADER_GEOMETRY, type FaderOptions, type FaderControl, type FaderVariant } from './components/fader/fader.js';
-export { createThumbwheel, type ThumbwheelOptions, type ThumbwheelControl } from './components/thumbwheel/thumbwheel.js';
+export { createThumbwheel, type ThumbwheelOrientation, type ThumbwheelOptions, type ThumbwheelControl } from './components/thumbwheel/thumbwheel.js';
 export { createRuler, type RulerOptions, type RulerControl } from './components/ruler/ruler.js';
 export { createKey, KEY_ICONS, type KeyOptions, type KeyControl, type KeyVariant, type KeyMode, type KeyFinish } from './components/key/key.js';
 export { createRotary, attachRotary, KNOB_BOX, type RotaryOptions, type RotaryConfig, type RotaryHandle, type RotaryMark, type RotaryScaleContext, type RotaryMarkLighting } from './components/knob/rotary.js';
