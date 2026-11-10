@@ -31,6 +31,8 @@ export interface TactoControl<V> {
   destroy(): void;
 }
 
+export type TactoTone = 1 | 2 | 3 | 4 | 5;
+
 export interface TactoPart {
   readonly el: HTMLElement;
   destroy(): void;

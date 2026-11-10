@@ -9,10 +9,10 @@ A device is a piece of hardware drawn from the library: a chassis, a dark bezel 
 | Device | `createDevice` | the chassis (back panel), the bezel and the grid |
 | Panel | `createPanel` | one plate in the grid: blank, engraved with text, or holding a control |
 | Screen | `createScreen` | a plate with a glass readout |
-| Pad | `createPad` | a round key with a lamp, moulded in its panel's colour |
+| Key | `createKey` | added straight to the grid, a key fills its cells as one keycap, with the bezel as its keybed |
 | Grille | `createGrille` | a round or square field of holes, for a speaker or vent |
 
-Any Tacto control goes in a panel: `createPanel({ content: createVolumeKnob(...) })`.
+Keys go straight into the grid: `device.add(createKey({ variant: 'round', text: '1', lamp: true, tone: 3 }))`. Every other control goes in a panel: `createPanel({ content: createVolumeKnob(...) })`.
 
 ## The grid
 
@@ -23,7 +23,7 @@ Any Tacto control goes in a panel: `createPanel({ content: createVolumeKnob(...)
 - `fit: true` makes the device as wide as its container, up to `cell`, and shrinks the cell below that. Use it for anything responsive. The container must have a width of its own (a block or a grid track, not a shrink-to-fit box).
 
 ```ts
-import { createDevice, createPanel, createScreen, createPad, createGrille, createVolumeKnob, createFader } from 'tacto-ui';
+import { createDevice, createPanel, createScreen, createKey, createGrille, createVolumeKnob, createFader } from 'tacto-ui';
 
 const device = createDevice({ columns: 4, cell: 96, fit: true, label: 'Mixer' });
 const screen = createScreen({ caption: 'Mixer', value: 'Ready' });
@@ -34,8 +34,8 @@ device.add(createPanel({ text: 'Mixer M-1', textStyle: 'title', tone: 2 }), { sp
 device.add(createPanel({ content: createGrille(), tone: 2 }));
 device.add(screen, { span: [4, 2] });
 device.add(createPanel({ content: volume }), { span: [2, 2] });
-device.add(createPanel({ content: createPad({ text: '1', mode: 'latching' }), tone: 3 }));
-device.add(createPanel({ content: createPad({ text: '2', mode: 'latching' }), tone: 4 }));
+device.add(createKey({ variant: 'round', text: '1', lamp: true, mode: 'latching', tone: 3 }));
+device.add(createKey({ variant: 'round', text: '2', lamp: true, mode: 'latching', tone: 4 }));
 device.add(createPanel({ content: createFader({ variant: 'level', label: 'Level' }), text: 'Level' }), { span: [2, 1] });
 host.append(device.el);
 ```
@@ -46,24 +46,25 @@ A panel scales its control to fit, never above the control's natural size at a 9
 
 | Control | Natural size | Good span |
 |---|---|---|
-| Pad | 78 × 78 | 1 × 1 |
+| Key (straight in the grid) | fills its cells | 1 × 1; `pill` suits 1 × 2 |
+| Joystick | 132 × 132 | 2 × 2 at full size; 1 × 1 shrinks it |
 | Play button | 72 × 72 | 1 × 1, or wider with text beside it |
 | Switch, slide switch | 79–97 × 40 | 1 × 1 (shrinks a little) or 2 × 1 with text |
 | Rocker, thumbwheel | 54 × 118, 36 × 130 | 1 × 2 |
 | Volume knob, encoder, dial, synth knob | about 148 × 148 | 2 × 2 at full size; 1 × 1 shrinks it to a small trim knob |
 | Fader | wide × 40 | 3 × 1 or 4 × 1 |
-| Key | 90 × 90 | 1 × 1 |
 
 `inset` (default 9) is the clear margin kept round the control, in pixels at a 96px cell. `fit: 0.8` sets a fixed scale instead of fitting.
 
 ## Tone and theme
 
-- `tone` 1 to 5 shades a plate from darkest to lightest within the theme. Leave it out for the body colour. Run tones along a row or down the rows for a graded face. Pads take their panel's tone.
+- `tone` 1 to 5 shades a plate from darkest to lightest within the theme. Leave it out for the body colour. Run tones along a row or down the rows for a graded face. Keys take the same `tone` option, so a row of keys and plates grades together.
 - A device follows the page theme. `theme: 'dark'` or `'light'` fixes it, whatever the page does (it sets `data-tacto-theme` on the device).
 
 ## Rules
 
 - Whole cells only: no part is placed by pixels, and nothing overlaps.
+- Keys are grid parts: add them with `device.add(key)`, not inside a panel, so the cap is the cell.
 - One control per panel. Put the control's name on the panel with `text`, not in a separate label element.
 - Keep the light: plates are lit from the top-left like everything else. Don't add shadows or borders to panels; use `tone`.
 - Give the device a `label`; it is a `role="group"`. Panels with a `label` are groups too.

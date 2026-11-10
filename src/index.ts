@@ -16,7 +16,7 @@ export { createDevice, DEVICE_BASE_CELL, type DeviceOptions, type DeviceControl,
 export { createPanel, type PanelOptions, type PanelControl, type PanelTone, type PanelTextPlace, type PanelTextStyle } from './components/panel/panel.js';
 export { createScreen, type ScreenOptions, type ScreenControl } from './components/screen/screen.js';
 export { createGrille, type GrilleOptions, type GrilleControl, type GrilleShape } from './components/grille/grille.js';
-export { createPad, type PadOptions, type PadControl, type PadMode } from './components/pad/pad.js';
+export { createJoystick, type JoystickOptions, type JoystickControl, type JoystickValue } from './components/joystick/joystick.js';
 export { createRadioGroup, type RadioGroupOptions, type RadioGroupControl, type RadioItem, type RadioOrientation } from './components/radio/radio.js';
 export { createInput, type InputOptions, type InputControl, type InputType } from './components/input/input.js';
 export { createSwitch, type SwitchOptions, type SwitchControl, type SwitchVariant } from './components/switch/switch.js';

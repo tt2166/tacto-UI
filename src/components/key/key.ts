@@ -1,7 +1,7 @@
 import { createCore, exposeControl } from '../../core/control.js';
 import { applyBase, h, span, svgFromMarkup } from '../../core/dom.js';
 import { controlSound } from '../../core/sound/control-sound.js';
-import type { ChangeSource, ControlOptions, TactoControl } from '../../core/types.js';
+import type { ChangeSource, ControlOptions, TactoControl, TactoTone } from '../../core/types.js';
 
 export type KeyVariant = 'raised' | 'dished' | 'pill' | 'round';
 export type KeyMode = 'momentary' | 'latching';
@@ -10,6 +10,9 @@ export interface KeyOptions extends ControlOptions<boolean> {
   readonly variant?: KeyVariant;
   readonly mode?: KeyMode;
   readonly icon?: string;
+  readonly text?: string;
+  readonly lamp?: boolean;
+  readonly tone?: TactoTone;
   readonly level?: number;
   readonly size?: number;
   readonly onPress?: (presses: number) => void;
@@ -32,14 +35,28 @@ function icon(markup: string): SVGSVGElement {
   return svgFromMarkup(ICON_VIEWBOX, markup, 'tacto-key__icon');
 }
 
-function buildFace(variant: KeyVariant, iconMarkup: string | undefined): HTMLElement[] {
-  if (variant === 'raised') {
-    const face = span('tacto-key__disc tacto-key__cap-face', [iconMarkup ? icon(iconMarkup) : span('tacto-key__lamp')]);
-    return [span('tacto-key__cap', [span('tacto-key__disc tacto-key__cap-rim'), span('tacto-key__disc tacto-key__cap-ring'), face])];
+interface KeyFace {
+  readonly variant: KeyVariant;
+  readonly icon?: string;
+  readonly text?: string;
+  readonly lamp?: boolean;
+}
+
+function buildFace(face: KeyFace): HTMLElement[] {
+  const pip = face.lamp ? [span('tacto-key__pip')] : [];
+  const mark = (fallback?: string): Array<Node> => {
+    if (face.icon) return [icon(face.icon)];
+    if (face.text) return [span('tacto-key__text', [face.text])];
+    return fallback ? [icon(fallback)] : [];
+  };
+  if (face.variant === 'raised') {
+    const marked = mark();
+    const capFace = span('tacto-key__disc tacto-key__cap-face', marked.length ? [...pip, ...marked] : [span('tacto-key__lamp')]);
+    return [span('tacto-key__cap', [span('tacto-key__disc tacto-key__cap-rim'), span('tacto-key__disc tacto-key__cap-ring'), capFace])];
   }
-  if (variant === 'dished') return [span('tacto-key__dish', [icon(iconMarkup ?? KEY_ICONS.speaker)])];
-  if (variant === 'round') return [span('tacto-key__pill', [icon(iconMarkup ?? KEY_ICONS.repeat)])];
-  return [span('tacto-key__pill', iconMarkup ? [icon(iconMarkup)] : [])];
+  if (face.variant === 'dished') return [span('tacto-key__dish', [...pip, ...mark(KEY_ICONS.speaker)])];
+  if (face.variant === 'round') return [span('tacto-key__pill', [...pip, ...mark(KEY_ICONS.repeat)])];
+  return [span('tacto-key__pill', [...pip, ...mark()])];
 }
 
 export function createKey(options: KeyOptions = {}): KeyControl {
@@ -50,9 +67,10 @@ export function createKey(options: KeyOptions = {}): KeyControl {
   el.dataset.variant = variant;
   el.dataset.mode = mode;
   if (options.size) el.style.setProperty('--tacto-key-size', `${options.size}px`);
-  const button = h('button', 'tacto-key__button', { type: 'button', 'aria-label': options.label ?? 'Key' });
+  const button = h('button', 'tacto-key__button', { type: 'button', 'aria-label': options.label ?? options.text ?? 'Key' });
   if (mode === 'latching') button.setAttribute('aria-pressed', 'false');
-  button.append(...buildFace(variant, options.icon));
+  button.append(...buildFace({ variant, icon: options.icon, text: options.text, lamp: options.lamp }));
+  if (options.tone) el.dataset.tone = String(options.tone);
   el.append(button);
   if (options.level !== undefined) el.dataset.level = String(options.level);
 

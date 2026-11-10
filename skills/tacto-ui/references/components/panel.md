@@ -28,7 +28,7 @@ createPanel({ content: fader, text: 'Level', textPlace: 'left', textTurned: true
 
 API: `stage` (the element the content is centred in), `setText(text)`, `setTone(tone)`, `refit()` (the panel refits itself when it or its content changes size; call this only after changing the content by hand), `destroy()` (also destroys its content).
 
-The plate's colour is on `--tacto-plate`; a pad inside reads it and is moulded in the same shade. The content's scale is on `--tacto-panel-fit`.
+The plate's colour is on `--tacto-plate`, from the shared tone tokens `--tacto-tone-1` to `--tacto-tone-5` (keys use the same ones). The content's scale is on `--tacto-panel-fit`.
 
 Styling hooks: `data-variant="plate|blank"`, `data-tone`, `data-text-place`, `data-text-style`, `data-text-turned`.
 

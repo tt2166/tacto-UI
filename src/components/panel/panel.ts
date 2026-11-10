@@ -1,7 +1,7 @@
 import { applyBase, h, span } from '../../core/dom.js';
-import type { TactoPart } from '../../core/types.js';
+import type { TactoPart, TactoTone } from '../../core/types.js';
 
-export type PanelTone = 1 | 2 | 3 | 4 | 5;
+export type PanelTone = TactoTone;
 export type PanelTextPlace = 'center' | 'top' | 'bottom' | 'left' | 'right';
 export type PanelTextStyle = 'label' | 'title';
 

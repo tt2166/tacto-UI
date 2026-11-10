@@ -1,7 +1,7 @@
 import {
-  createButton, createCheckbox, createDevice, createDial, createDropdown, createEncoder, createFader, createGrille, createInput, createKey, createKeyStepper, createModeSwitch, createPad, createPanel, createPlayButton, createProgress, createRadioGroup, createRocker,
+  createButton, createCheckbox, createDevice, createDial, createDropdown, createEncoder, createFader, createGrille, createInput, createJoystick, createKey, createKeyStepper, createModeSwitch, createPanel, createPlayButton, createProgress, createRadioGroup, createRocker,
   createRockerStepper, createRuler, createScreen, createSlideSwitch, createSwitch, createSynthKnob, createTabs, createTextarea, createThumbwheel, createVolumeKnob,
-  formatDegrees, KEY_ICONS, MODE_ICONS, playSound, type ModeSwitchItem, type PadControl, type PanelTone, type SoundName, type TactoControl,
+  formatDegrees, KEY_ICONS, MODE_ICONS, playSound, type JoystickValue, type KeyControl, type ModeSwitchItem, type PanelTone, type SoundName, type TactoControl,
 } from '../src/index.js';
 import { mountChrome } from './chrome.js';
 
@@ -44,9 +44,9 @@ function cyclingProgress(): TactoControl<number> {
   return progress;
 }
 
-const PAD_ICONS = {
-  bolt: '<path d="M14.6 3.6 7 14.4h5.6l-1.2 8L19 11.6h-5.6z"/>',
-  wave: '<path d="M4 10.2c2.2-2.3 4.3-2.3 6.5 0s4.3 2.3 6.5 0 3.4-2 5-.9"/><path d="M4 16.6c2.2-2.3 4.3-2.3 6.5 0s4.3 2.3 6.5 0 3.4-2 5-.9"/>',
+const FACE_ICONS = {
+  bolt: '<path class="tacto-key__ink" d="M14.6 3.6 7 14.4h5.6l-1.2 8L19 11.6h-5.6z"/>',
+  wave: '<path class="tacto-key__ink" d="M4 10.2c2.2-2.3 4.3-2.3 6.5 0s4.3 2.3 6.5 0 3.4-2 5-.9"/><path class="tacto-key__ink" d="M4 16.6c2.2-2.3 4.3-2.3 6.5 0s4.3 2.3 6.5 0 3.4-2 5-.9"/>',
 } as const;
 
 const SCREEN_WORDS: ReadonlyArray<string> = ['Ready', '120 bpm', 'Bank 2', '64 %'];
@@ -63,6 +63,9 @@ function demoScreen(): TactoControl<string> {
   }, SCREEN_STEP_MS);
   return screen;
 }
+
+const stickFigure = (value: number): string => `${value < 0 ? '−' : '+'}${Math.abs(value).toFixed(1)}`;
+const stickText = (value: JoystickValue): string => `${stickFigure(value.x)} ${stickFigure(value.y)}`;
 
 function tile<V>(spec: TileSpec<V>): TileSpec<unknown> {
   return spec as unknown as TileSpec<unknown>;
@@ -100,8 +103,8 @@ const TILES: ReadonlyArray<TileSpec<unknown>> = [
   tile({ code: 'KY2', name: 'Dished key', make: () => createKey({ variant: 'dished', label: 'Dished key', icon: KEY_ICONS.speaker }), read: (down: boolean) => (down ? 'Down' : 'Up') }),
   tile({ code: 'KY3', name: 'Pill key', make: () => createKey({ variant: 'pill', label: 'Pill key' }), read: (down: boolean) => (down ? 'Down' : 'Up') }),
   tile({ code: 'KY4', name: 'Round key', make: () => createKey({ variant: 'round', label: 'Round key', icon: KEY_ICONS.repeat }), read: (down: boolean) => (down ? 'Down' : 'Up') }),
-  tile({ code: 'PD1', name: 'Pad', make: () => createPad({ label: 'Pad', text: '1' }), read: (down: boolean) => (down ? 'Down' : 'Up') }),
-  tile({ code: 'PD2', name: 'Latching pad', make: () => createPad({ label: 'Latching pad', icon: PAD_ICONS.wave, mode: 'latching', value: true }), read: (down: boolean) => (down ? 'Latched' : 'Up') }),
+  tile({ code: 'KY5', name: 'Lamp key', make: () => createKey({ variant: 'round', mode: 'latching', label: 'Lamp key', text: '1', lamp: true, value: true }), read: (down: boolean) => (down ? 'Latched' : 'Up') }),
+  tile({ code: 'JS1', name: 'Joystick', make: () => createJoystick({ label: 'Joystick' }), read: stickText }),
   tile({ code: 'SC1', name: 'Screen', size: 'half', make: demoScreen, read: (text: string) => text }),
   tile({ code: 'RL1', name: 'Ruler', size: 'strip', fill: true, make: () => createRuler({ label: 'Ruler', value: 100, unit: 'mm' }), read: (value: number) => `${Math.round(value)} mm` }),
 ];
@@ -145,23 +148,23 @@ function mountHero(): void {
   const encoder = report(createEncoder({ label: 'Jog', value: 40 }), 'Jog', String);
   const wheel = report(createThumbwheel({ label: 'Pitch', value: 50 }), 'Pitch', (value: number) => String(Math.round(value)));
   const volume = report(createVolumeKnob({ label: 'Volume', value: 35 }), 'Volume', percent);
-  const tone = report(createSynthKnob({ label: 'Tone', value: 7.2 }), 'Tone', (value: number) => value.toFixed(1));
+  const stick = report(createJoystick({ label: 'Aim' }), 'Aim', stickText);
   const rocker = report(createRocker({ label: 'Drive', value: true }), 'Drive', onOff);
   const level = report(createFader({ variant: 'level', label: 'Level', value: 64 }), 'Level', percent);
   const auto = report(createSwitch({ variant: 'lamp', label: 'Auto', value: true }), 'Auto', onOff);
   const play = report(createPlayButton({ label: 'Play' }), 'Transport', (playing: boolean) => (playing ? 'Playing' : 'Stopped'));
-  const bolt = report(createPad({ label: 'Boost', icon: PAD_ICONS.bolt }), 'Boost', onOff);
-  const wave = report(createPad({ label: 'Wave', icon: PAD_ICONS.wave, mode: 'latching' }), 'Wave', onOff);
+  const bolt = report(createKey({ variant: 'round', label: 'Boost', icon: FACE_ICONS.bolt, lamp: true }), 'Boost', onOff);
+  const wave = report(createKey({ variant: 'round', label: 'Wave', icon: FACE_ICONS.wave, lamp: true, mode: 'latching', tone: 4 }), 'Wave', onOff);
 
-  const bank: PadControl[] = [];
+  const bank: KeyControl[] = [];
   const chooseBank = (chosen: number): void => {
-    bank.forEach((pad, index) => pad.set(index === chosen, { silent: true }));
+    bank.forEach((key, index) => key.set(index === chosen, { silent: true }));
     screen.show('Bank', String(chosen + 1), '');
   };
   BANK_TONES.forEach((_, index) => {
-    const pad = createPad({ label: `Bank ${index + 1}`, text: String(index + 1), mode: 'latching', value: index === 0 });
-    pad.onChange((_on, detail) => { if (detail.committed && detail.source !== 'api') chooseBank(index); });
-    bank.push(pad);
+    const key = createKey({ variant: 'round', label: `Bank ${index + 1}`, text: String(index + 1), lamp: true, mode: 'latching', tone: BANK_TONES[index], value: index === 0 });
+    key.onChange((_on, detail) => { if (detail.committed && detail.source !== 'api') chooseBank(index); });
+    bank.push(key);
   });
 
   device.add(createPanel({ content: encoder, tone: 2, inset: 7 }));
@@ -169,13 +172,13 @@ function mountHero(): void {
   device.add(createPanel({ content: createGrille(), tone: 2 }));
   device.add(screen, { span: [4, 2] });
   device.add(createPanel({ content: wheel, text: 'Pitch', inset: 12 }), { span: [1, 2] });
-  bank.forEach((pad, index) => device.add(createPanel({ content: pad, tone: BANK_TONES[index], inset: 6 })));
-  device.add(createPanel({ content: bolt, inset: 6 }));
+  bank.forEach((key) => device.add(key));
+  device.add(bolt);
   device.add(createPanel({ content: volume, inset: 12 }), { span: [2, 2] });
-  device.add(createPanel({ content: tone, inset: 12 }), { span: [2, 2] });
+  device.add(createPanel({ content: stick, inset: 12 }), { span: [2, 2] });
   device.add(createPanel({ content: rocker, text: 'Drive', inset: 12 }), { span: [1, 2] });
   device.add(createPanel({ content: level, text: 'Level', textPlace: 'left', textTurned: true, tone: 4, inset: 16 }), { span: [4, 1] });
-  device.add(createPanel({ content: wave, tone: 4, inset: 6 }));
+  device.add(wave);
   device.add(createPanel({ content: auto, text: 'Auto', textPlace: 'right', tone: 5, inset: 14 }), { span: [2, 1] });
   device.add(createPanel({ content: play, text: 'Transport', textPlace: 'right', tone: 5, inset: 10 }), { span: [3, 1] });
   mount.append(device.el);

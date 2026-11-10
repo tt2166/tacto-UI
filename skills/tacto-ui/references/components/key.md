@@ -21,6 +21,9 @@ keypad.append(record.el, volume.el, loop.el);
 | `variant` | `'raised' \| 'dished' \| 'pill' \| 'round'` | `'raised'` | |
 | `mode` | `'momentary' \| 'latching'` | `'momentary'` | momentary: `true` while held; latching: each press toggles (`aria-pressed`) |
 | `icon` | `string` | per variant | SVG markup for a `0 0 26 26` viewBox; give strokes `class="tacto-key__ink"` to engrave them |
+| `text` | `string` | none | one or two characters on the face instead of an icon, in light figures sized from the key |
+| `lamp` | `boolean` | `false` | a small lamp at the top of the face: a dark hole that lights in the accent colour while the key is on (held, or latched) |
+| `tone` | `1 \| 2 \| 3 \| 4 \| 5` | body colour | mould the whole key in a plate tone, darkest to lightest, to match a device's panels |
 | `level` | `number` | none | dished speaker icon: 0 mute, 1 to 3 waves |
 | `size` | `number` | `84` | key width in px (the bed, corner and icons follow) |
 | `label` | `string` | `'Key'` | `aria-label` of the button |
@@ -29,6 +32,8 @@ keypad.append(record.el, volume.el, loop.el);
 
 Control: `value`, `set`, `setDisabled`, `onChange`, `destroy`, plus `button` (the focusable element), `presses()` and `setLevel(level)`. `KEY_ICONS` has `speaker` and `repeat`.
 
-State attributes on `el`: `data-variant`, `data-mode`, `data-state="on|off"`, `data-down` while held, `data-level`. Events: `onChange` and `tacto-change` (momentary: `true` uncommitted on press, `false` committed on release; latching: the new state, committed). Space and Enter press it like a pointer. A press dragged off the key is cancelled.
+In a device: add a key straight to the grid (`device.add(key, { span })`) and it becomes a grid part. It drops its own keybed and outline, fills its cells edge to edge with the bezel floor as its bed, takes the grid's corner radius, and sizes its cap, icon, text and lamp from the cell. `size` is ignored there. See `../devices.md`.
+
+State attributes on `el`: `data-tone`, `data-variant`, `data-mode`, `data-state="on|off"`, `data-down` while held, `data-level`. Events: `onChange` and `tacto-change` (momentary: `true` uncommitted on press, `false` committed on release; latching: the new state, committed). Space and Enter press it like a pointer. A press dragged off the key is cancelled.
 
 Sound: `key-down` on the press, `key-up` on the release. A latching key releases with `latch-on` when it catches and `latch-off` when it lets go. Pass `sound: false` to mute it; see `../sound.md`.

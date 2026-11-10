@@ -1,6 +1,6 @@
 ---
 name: tacto-ui
-description: Add Tacto UI controls (switches, rockers, faders, knobs, keys, rulers, mode switches, checkboxes, buttons, radio groups, tabs, dropdowns, input fields, text areas, progress bars, pads, screens) to an app, or build a whole hardware device from them on the grid system (device, panels, screen, grille), and wire them up, using the library's typed createX() API, its --tacto-* tokens, its one-light lighting rules and its synthesised control sounds. Use when a request mentions Tacto, or asks for a tactile, hardware-style or Dieter Rams-style control in a project that has tacto-ui installed or vendored.
+description: Add Tacto UI controls (switches, rockers, faders, knobs, keys, rulers, mode switches, checkboxes, buttons, radio groups, tabs, dropdowns, input fields, text areas, progress bars, joysticks, screens) to an app, or build a whole hardware device from them on the grid system (device, panels, screen, grille), and wire them up, using the library's typed createX() API, its --tacto-* tokens, its one-light lighting rules and its synthesised control sounds. Use when a request mentions Tacto, or asks for a tactile, hardware-style or Dieter Rams-style control in a project that has tacto-ui installed or vendored.
 ---
 
 # Tacto UI
@@ -27,9 +27,10 @@ Read the matching file in `references/components/` before writing code: it lists
 | Step a number up and down | `createRockerStepper`, `createKeyStepper` | `number` |
 | A level along a line | `createFader` (`dish`, `grip`, `level`), `createRuler`, `createThumbwheel` | `number` |
 | A level round a dial | `createVolumeKnob`, `createSynthKnob`, `createDial` (degrees, detents), `createEncoder` (endless) | `number` |
-| A momentary or latching key | `createKey` (`raised`, `dished`, `pill`, `round`), `createPad` (round, with a lamp, for a device), `createPlayButton` | `boolean` |
+| A momentary or latching key | `createKey` (`raised`, `dished`, `pill`, `round`; `text`, `lamp`, `tone`; fills a device's cell when added to its grid), `createPlayButton` | `boolean` |
+| A direction, two axes at once | `createJoystick` (springs back, or holds) | `{ x, y }`, each −1 to 1 |
 | A readout | `createScreen` (caption, value, note on glass) | `string` |
-| A whole piece of hardware | `createDevice` with `createPanel`, `createScreen`, `createPad`, `createGrille`: read `references/devices.md` first | layout parts |
+| A whole piece of hardware | `createDevice` with `createPanel`, `createScreen`, `createGrille` and keys: read `references/devices.md` first | layout parts |
 
 ## 3. Wire it
 ```ts

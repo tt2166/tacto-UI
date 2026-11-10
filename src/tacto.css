@@ -11,10 +11,10 @@
 @import "./components/fader/fader.css";
 @import "./components/grille/grille.css";
 @import "./components/input/input.css";
+@import "./components/joystick/joystick.css";
 @import "./components/key/key.css";
 @import "./components/key-stepper/key-stepper.css";
 @import "./components/mode-switch/mode-switch.css";
-@import "./components/pad/pad.css";
 @import "./components/panel/panel.css";
 @import "./components/play-button/play-button.css";
 @import "./components/progress/progress.css";
