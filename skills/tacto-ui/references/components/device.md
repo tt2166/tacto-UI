@@ -17,6 +17,7 @@ host.append(device.el);
 | `columns` | `number` | required | cells across |
 | `rows` | `number` | as needed | fix the number of rows; unused cells show the bezel floor |
 | `cell` | `number` | `96` | cell size in pixels (the largest size when `fit` is on); least 40 |
+| `width` | `number` | none | the device's whole width in pixels, chassis included, instead of `cell`: the cell is worked out from it (the largest width when `fit` is on) |
 | `fit` | `boolean` | `false` | fill the container's width up to `cell`, shrinking the cell below it |
 | `theme` | `'light' \| 'dark'` | the page's | fix the device's theme |
 | `slots` | `ReadonlyArray<{ part, span?, at? }>` | none | parts to add at creation, in order |

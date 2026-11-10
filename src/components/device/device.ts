@@ -18,6 +18,7 @@ export interface DeviceOptions {
   readonly columns: number;
   readonly rows?: number;
   readonly cell?: number;
+  readonly width?: number;
   readonly fit?: boolean;
   readonly theme?: DeviceTheme;
   readonly label?: string;
@@ -45,8 +46,8 @@ const whole = (value: number | undefined, fallback: number): number => Math.max(
 
 export function createDevice(options: DeviceOptions): DeviceControl {
   const columns = whole(options.columns, 4);
-  const largestCell = Math.max(MIN_CELL, options.cell ?? DEVICE_BASE_CELL);
   const frameShare = ((columns - 1) * DEVICE_GAP + 2 * (DEVICE_RIM + DEVICE_BEZEL)) / DEVICE_BASE_CELL;
+  const largestCell = Math.max(MIN_CELL, options.width ? options.width / (columns + frameShare) : options.cell ?? DEVICE_BASE_CELL);
   const el = h('div', undefined, { role: 'group' });
   applyBase(el, 'tacto-device', { label: options.label ?? 'Device', className: options.className });
   if (options.theme) el.dataset.tactoTheme = options.theme;
@@ -64,7 +65,7 @@ export function createDevice(options: DeviceOptions): DeviceControl {
     el.style.setProperty('--tacto-device-s', String(cell / DEVICE_BASE_CELL));
   };
   setCell(largestCell);
-  el.style.maxWidth = options.fit ? `${Math.ceil(largestCell * (columns + frameShare))}px` : '';
+  el.style.maxWidth = options.fit ? `${options.width ?? Math.ceil(largestCell * (columns + frameShare))}px` : '';
 
   const fitToWidth = (): void => {
     const width = el.clientWidth;
