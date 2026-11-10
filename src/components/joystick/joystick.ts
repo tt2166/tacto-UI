@@ -20,7 +20,7 @@ export type JoystickControl = TactoControl<JoystickValue> & {
   reach(): number;
 };
 
-const TRAVEL = 30;
+const TRAVEL = 26;
 const REACH_NOTCHES = 7;
 const RETURN_GAIN = -6;
 const RETURN_LANDING = 0.55;
@@ -46,8 +46,9 @@ export function createJoystick(options: JoystickOptions = {}): JoystickControl {
   const el = h('div', undefined, { role: 'slider', 'aria-valuemin': 0, 'aria-valuemax': 100 });
   applyBase(el, 'tacto-joystick', { label: options.label ?? 'Joystick', className: options.className });
   el.tabIndex = 0;
-  const stick = span('tacto-joystick__stick', [span('tacto-joystick__shadow'), span('tacto-joystick__ball', [span('tacto-joystick__shine')])]);
-  el.append(span('tacto-joystick__well'), span('tacto-joystick__boot'), span('tacto-joystick__neck'), stick);
+  const cap = span('tacto-joystick__cap');
+  const stick = span('tacto-joystick__stick', [span('tacto-joystick__shadow'), span('tacto-joystick__wall'), cap]);
+  el.append(span('tacto-joystick__well'), span('tacto-joystick__boot'), stick);
 
   const core = createCore<JoystickValue>(el, withinCircle(options.value ?? CENTRE), options.onChange);
   const sound = controlSound(options.sound, el);

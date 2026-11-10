@@ -61,6 +61,14 @@ A panel scales its control to fit, never above the control's natural size at a 9
 - `tone` 1 to 5 shades a plate from darkest to lightest within the theme. Leave it out for the body colour. Run tones along a row or down the rows for a graded face. Keys take the same `tone` option, so a row of keys and plates grades together.
 - A device follows the page theme. `theme: 'dark'` or `'light'` fixes it, whatever the page does (it sets `data-tacto-theme` on the device).
 
+## Laying one out well
+
+- Decide what the device does first, then give every part a job. No part is there to fill space.
+- Group by function in whole blocks: readout and speaker on top, continuous controls (knobs, faders) in one row, keys in one matrix.
+- Repeat one control type across a row rather than mixing types: three identical knobs, a matrix of identical keys.
+- Keep to one body tone. Mark function keys with `finish: 'ink'` and at most one or two keys with `finish: 'accent'`. Save `tone` steps for a real distinction.
+- Name every control once, in small text on its panel or on its key. No titles, no decoration.
+
 ## Rules
 
 - Whole cells only: no part is placed by pixels, and nothing overlaps.

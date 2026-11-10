@@ -70,7 +70,6 @@ h1{font-size:clamp(38px,4.5vw,56px);line-height:1.03;letter-spacing:-.04em}
 
 .hero-device{min-width:0}
 .hero-device>.tacto-device{margin:0 auto}
-.hero-device .tacto-key[data-playhead] .tacto-key__cap{border-radius:50%;box-shadow:0 0 0 2.5px color-mix(in srgb,var(--tacto-accent) 75%,transparent)}
 
 .principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;padding:0 0 8px}
 .principles div{padding-top:20px;border-top:1px solid var(--site-rule)}

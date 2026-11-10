@@ -5,6 +5,7 @@ import type { ChangeSource, ControlOptions, TactoControl, TactoTone } from '../.
 
 export type KeyVariant = 'raised' | 'dished' | 'pill' | 'round';
 export type KeyMode = 'momentary' | 'latching';
+export type KeyFinish = 'plate' | 'ink' | 'accent';
 
 export interface KeyOptions extends ControlOptions<boolean> {
   readonly variant?: KeyVariant;
@@ -13,6 +14,7 @@ export interface KeyOptions extends ControlOptions<boolean> {
   readonly text?: string;
   readonly lamp?: boolean;
   readonly tone?: TactoTone;
+  readonly finish?: KeyFinish;
   readonly level?: number;
   readonly size?: number;
   readonly onPress?: (presses: number) => void;
@@ -22,6 +24,7 @@ export type KeyControl = TactoControl<boolean> & {
   readonly button: HTMLButtonElement;
   presses(): number;
   setLevel(level: number): void;
+  setCue(cued: boolean): void;
 };
 
 export const KEY_ICONS = {
@@ -71,6 +74,7 @@ export function createKey(options: KeyOptions = {}): KeyControl {
   if (mode === 'latching') button.setAttribute('aria-pressed', 'false');
   button.append(...buildFace({ variant, icon: options.icon, text: options.text, lamp: options.lamp }));
   if (options.tone) el.dataset.tone = String(options.tone);
+  if (options.finish && options.finish !== 'plate') el.dataset.finish = options.finish;
   el.append(button);
   if (options.level !== undefined) el.dataset.level = String(options.level);
 
@@ -149,6 +153,7 @@ export function createKey(options: KeyOptions = {}): KeyControl {
     button,
     presses: () => presses,
     setLevel: (level: number) => { el.dataset.level = String(level); },
+    setCue: (cued: boolean) => { el.toggleAttribute('data-cue', cued); },
   });
   if (options.disabled) control.setDisabled(true);
   return control;

@@ -7,23 +7,15 @@ export interface DrumSynth {
   trigger(voice: DrumVoice, when: number, step: number): void;
   setVolume(fraction: number): void;
   setTune(semitones: number): void;
-  setStick(x: number, y: number): void;
 }
 
 const TONE_SCALE: ReadonlyArray<number> = [0, 12, 7, 3, 10, 7, 5, 3];
 const TONE_ROOT_HZ = 110;
-const BEND_SEMITONES = 7;
-const FILTER_OPEN_HZ = 18000;
-const FILTER_CLOSED_HZ = 260;
-const HIGHPASS_REST_HZ = 20;
-const HIGHPASS_FULL_HZ = 2400;
 const MASTER_PEAK = 0.9;
 
 interface Rig {
   readonly context: AudioContext;
   readonly bus: GainNode;
-  readonly lowpass: BiquadFilterNode;
-  readonly highpass: BiquadFilterNode;
   readonly master: GainNode;
   readonly noise: AudioBuffer;
 }
@@ -33,33 +25,26 @@ function buildRig(volume: number): Rig | null {
   if (!Context) return null;
   const context = new Context();
   const bus = context.createGain();
-  const lowpass = context.createBiquadFilter();
-  lowpass.type = 'lowpass';
-  lowpass.frequency.value = FILTER_OPEN_HZ;
-  const highpass = context.createBiquadFilter();
-  highpass.type = 'highpass';
-  highpass.frequency.value = HIGHPASS_REST_HZ;
   const master = context.createGain();
   master.gain.value = volume * MASTER_PEAK;
   const limiter = context.createDynamicsCompressor();
-  bus.connect(lowpass).connect(highpass).connect(master).connect(limiter).connect(context.destination);
+  bus.connect(master).connect(limiter).connect(context.destination);
   const noise = context.createBuffer(1, context.sampleRate, context.sampleRate);
   const samples = noise.getChannelData(0);
   for (let index = 0; index < samples.length; index += 1) samples[index] = Math.random() * 2 - 1;
-  return { context, bus, lowpass, highpass, master, noise };
+  return { context, bus, master, noise };
 }
 
 export function createDrumSynth(): DrumSynth {
   let rig: Rig | null = null;
   let volume = 0.6;
   let tune = 0;
-  let bend = 0;
   const ensure = (): Rig | null => {
     if (!rig) rig = buildRig(volume);
     if (rig && rig.context.state === 'suspended') void rig.context.resume();
     return rig;
   };
-  const ratio = (): number => 2 ** ((tune + bend) / 12);
+  const ratio = (): number => 2 ** (tune / 12);
   const envelope = (live: Rig, peak: number, when: number, seconds: number): GainNode => {
     const gain = live.context.createGain();
     gain.gain.setValueAtTime(peak, when);
@@ -115,13 +100,5 @@ export function createDrumSynth(): DrumSynth {
       if (rig) rig.master.gain.setTargetAtTime(volume * MASTER_PEAK, rig.context.currentTime, 0.02);
     },
     setTune(semitones) { tune = semitones; },
-    setStick(x, y) {
-      bend = y * BEND_SEMITONES;
-      if (!rig) return;
-      const closing = Math.max(0, -x);
-      const thinning = Math.max(0, x);
-      rig.lowpass.frequency.setTargetAtTime(FILTER_OPEN_HZ * (FILTER_CLOSED_HZ / FILTER_OPEN_HZ) ** closing, rig.context.currentTime, 0.02);
-      rig.highpass.frequency.setTargetAtTime(HIGHPASS_REST_HZ * (HIGHPASS_FULL_HZ / HIGHPASS_REST_HZ) ** thinning, rig.context.currentTime, 0.02);
-    },
   };
 }

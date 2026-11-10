@@ -29,7 +29,7 @@ export { createPlayButton, type PlayButtonOptions, type PlayButtonControl } from
 export { createFader, FADER_GEOMETRY, type FaderOptions, type FaderControl, type FaderVariant } from './components/fader/fader.js';
 export { createThumbwheel, type ThumbwheelOptions, type ThumbwheelControl } from './components/thumbwheel/thumbwheel.js';
 export { createRuler, type RulerOptions, type RulerControl } from './components/ruler/ruler.js';
-export { createKey, KEY_ICONS, type KeyOptions, type KeyControl, type KeyVariant, type KeyMode } from './components/key/key.js';
+export { createKey, KEY_ICONS, type KeyOptions, type KeyControl, type KeyVariant, type KeyMode, type KeyFinish } from './components/key/key.js';
 export { createRotary, attachRotary, KNOB_BOX, type RotaryOptions, type RotaryConfig, type RotaryHandle, type RotaryMark, type RotaryScaleContext, type RotaryMarkLighting } from './components/knob/rotary.js';
 export { createVolumeKnob, type VolumeKnobOptions, type VolumeKnobControl } from './components/volume-knob/volume-knob.js';
 export { createEncoder, type EncoderOptions, type EncoderControl } from './components/encoder/encoder.js';

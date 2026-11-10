@@ -2,7 +2,7 @@
 
 `createJoystick(options): JoystickControl` — value `{ x, y }`, each from −1 to 1 (right and up are positive), kept inside the unit circle.
 
-A ball-top stick seen from above. A thin keyline ring marks its well in the plate; inside sits a dark ribbed rubber boot, and on it a ball lit from the top-left (a soft highlight on its upper left, shaded lower right) that throws a long shadow down-right because it stands high. Dragging leans it: the ball travels furthest, the neck under it half as far and the boot barely, so the three slide apart and the stick reads as tilting. There is no lamp. By default it springs back to the centre on release.
+A short stick standing in a round well: a thin keyline ring cut into the plate, shaded under its top-left lip, with a small domed cap in the middle that throws a long shadow down-right. Dragging leans it: the cap's top travels further than its base, so the stick reads as tilting. It carries no lamp. By default it springs back to the centre on release.
 
 ```ts
 import { createJoystick } from 'tacto-ui';
@@ -27,6 +27,6 @@ Events: `onChange` fires uncommitted while it moves. With `spring`, release emit
 
 Keyboard: with `spring`, holding arrow keys leans it fully that way (two for a diagonal) and letting go releases it; without, arrows nudge by `keyStep`. Home or Escape centre it. Element: `div` with `role="slider"`; `aria-valuenow` is the reach as a percentage and `aria-valuetext` gives both axes.
 
-Size: 132 × 132, with 30px of travel. Styling hooks: `data-state="leaning|rest"`, `data-dragging`; the position is on `--tacto-joystick-x` and `--tacto-joystick-y`.
+Size: 132 × 132, with 26px of travel. Styling hooks: `data-state="leaning|rest"`, `data-dragging`; the position is on `--tacto-joystick-x` and `--tacto-joystick-y`.
 
 Sound: the knobs' `grain` tick as the lean crosses each of seven steps, `stop` at the rim, and a soft `stop` timed to the cap landing when it springs back. Pass `sound: false` to mute it; see `../sound.md`.
