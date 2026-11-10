@@ -1,5 +1,5 @@
 import { createCore, exposeControl } from '../../core/control.js';
-import { applyBase, h, span } from '../../core/dom.js';
+import { applyBase, h } from '../../core/dom.js';
 import { trackPress } from '../../core/pointer.js';
 import { controlSound } from '../../core/sound/control-sound.js';
 import type { ChangeSource, ControlOptions, TactoControl } from '../../core/types.js';
@@ -29,7 +29,7 @@ export function createTabs(options: TabsOptions): TabsControl {
   const idBase = `tacto-tabs-${tabsCount}`;
   const el = h('div', undefined, { role: 'tablist' });
   applyBase(el, 'tacto-tabs', { label: options.label ?? 'Tabs', className: options.className });
-  const tabs = items.map((item, index) => h('button', 'tacto-tabs__key', { type: 'button', role: 'tab', id: `${idBase}-tab-${index}`, 'data-value': item.value }, [span('tacto-tabs__text', [item.label])]));
+  const tabs = items.map((item, index) => h('button', 'tacto-tabs__key', { type: 'button', role: 'tab', id: `${idBase}-tab-${index}`, 'data-value': item.value }, [h('span', 'tacto-tabs__text', { 'data-label': item.label }, [item.label])]));
   el.append(h('div', 'tacto-tabs__well', undefined, tabs));
   items.forEach((item, index) => {
     if (!item.panel) return;

@@ -2,7 +2,7 @@
 
 `createTabs(options): TabsControl` — value `string`, one of the items' values.
 
-The rocker stepper laid on its side: hard-edged keycaps in one pill cut, split by 2px seams where the cut shows through. Every key has the stepper's crisp lit top-left line and shaded bottom-right line. The selected key stays down: its face tilts a shade darker, the cut's shadow falls across it from the top-left, and its label drops a pixel and takes the full text colour. No accent colour is used.
+The rocker stepper laid on its side: hard-edged keycaps in one pill cut, split by 2px seams where the cut shows through. Every key has the stepper's crisp lit top-left line and shaded bottom-right line. The selected key is plainly down: its face is two shades darker than its neighbours, the cut's shadow falls deep across it from the top-left with a lit line along its far edges, and its label drops a pixel, goes semibold and takes the full text colour while the others stay muted. Each key reserves the semibold width, so nothing shifts when the selection moves. No accent colour is used.
 
 ```ts
 import { createTabs } from 'tacto-ui';
