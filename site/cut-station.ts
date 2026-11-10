@@ -11,11 +11,6 @@ interface Stock {
   readonly depth: number;
 }
 
-interface Settings {
-  readonly stock: number;
-  readonly note: string;
-}
-
 const STOCKS: ReadonlyArray<Stock> = [
   { id: 'leg', name: 'Leg blank', length: 1200, width: 42, depth: 42 },
   { id: 'rail', name: 'Rail', length: 2400, width: 90, depth: 19 },
@@ -26,11 +21,6 @@ const BLADE_KERF = 3.2;
 const LONGEST = 2400;
 const SHORTEST = 10;
 const MOST_PARTS = 24;
-const ICONS = {
-  undo: '<path class="tacto-key__ink" d="M9 8.5 5.5 12 9 15.5"/><path class="tacto-key__ink" d="M5.8 12h9.7a4.5 4.5 0 0 1 0 9H12"/>',
-  fill: '<path class="tacto-key__ink" d="M5 7v12M21 7v12"/><path class="tacto-key__ink" d="M8.5 13h9M14.5 10l3 3-3 3M11.5 10l-3 3 3 3"/>',
-} as const;
-
 const mm = (value: number): string => (Math.abs(value - Math.round(value)) < 0.05 ? String(Math.round(value)) : value.toFixed(1));
 const angle = (degrees: number, sides: boolean): string => {
   const size = Math.abs(degrees);
@@ -49,7 +39,6 @@ export function mountCutStation(mount: HTMLElement): void {
   let bevel = 0;
   let from: 'start' | 'end' = 'start';
   let note = 'Type a length, set the angles, then cut';
-  const history: Settings[] = [];
 
   const device = createDevice({ columns: 4, width: 240, fit: true, label: 'Cut station, a working mitre saw panel built from the library' });
   const lengthField = createNumberField({ label: 'Part length', min: SHORTEST, max: LONGEST, step: 0.5, decimals: 1, value: length, unit: 'mm', variant: 'display', format: mm });
@@ -72,8 +61,6 @@ export function mountCutStation(mount: HTMLElement): void {
   const fewer = createKey({ variant: 'raised', label: 'One part fewer', text: '−' });
   const more = createKey({ variant: 'raised', label: 'One part more', text: '+' });
   const fromTabs = createTabs({ label: 'Measure from', items: [{ value: 'start', label: 'Left' }, { value: 'end', label: 'Right' }], value: from });
-  const undo = createKey({ variant: 'raised', label: 'Undo last cut', icon: ICONS.undo, finish: 'ink' });
-  const fill = createKey({ variant: 'raised', label: 'Fit as many parts as the stock allows', icon: ICONS.fill, finish: 'ink' });
   const cut = createButton({ text: 'Cut 2', variant: 'solid' });
 
   const mitrePanel = createPanel({ content: mitreDial, text: 'Mitre', inset: 6 });
@@ -95,12 +82,11 @@ export function mountCutStation(mount: HTMLElement): void {
     offcut.setLabel(ok ? 'Offcut' : 'Short by');
     offcut.setValue(mm(Math.abs(rest)), 'mm');
     offcut.setAlert(!ok);
-    screen.setNote(ok ? note : fits === 0 ? `${mm(left)} left · too short for ${mm(length)}, pick new stock` : `Only ${fits} fit · press fit, or fewer`);
+    screen.setNote(ok ? note : fits === 0 ? `${mm(left)} left · too short for ${mm(length)}, pick new stock` : `Only ${fits} fit · press − to cut fewer`);
     mitrePanel.setText(`Mitre · ${angle(mitre, true)}`);
     bevelPanel.setText(`Bevel · ${angle(bevel, false)}`);
     cut.setText(ok ? `Cut ${parts}` : fits === 0 ? 'Too short' : `Only ${fits} fit`);
     cut.setDisabled(!ok || parts < 1);
-    undo.setDisabled(history.length === 0);
     fewer.setDisabled(parts <= 1);
     more.setDisabled(parts >= MOST_PARTS);
   };
@@ -123,26 +109,16 @@ export function mountCutStation(mount: HTMLElement): void {
   stockPick.onChange((value) => {
     stock = STOCKS.find((each) => each.id === value) ?? stock;
     left = stock.length;
-    history.length = 0;
     note = `New ${stock.name.toLowerCase()} on the bench`;
     render();
   });
   onPress(fewer, () => { parts = Math.max(1, parts - 1); render(); });
   onPress(more, () => { parts = Math.min(MOST_PARTS, parts + 1); render(); });
-  onPress(fill, () => { parts = Math.max(1, Math.min(MOST_PARTS, fitting())); note = `${parts} parts fill the ${stock.name.toLowerCase()}`; render(); });
-  onPress(undo, () => {
-    const last = history.pop();
-    if (!last) return;
-    left = last.stock;
-    note = `Undid: ${last.note}`;
-    render();
-  });
   cut.onChange((down, detail) => {
     if (down || !detail.committed || detail.source === 'api') return;
     const rest = left - used();
     if (rest < -1e-6) return;
     const done = `cut ${parts} × ${mm(length)}${mitre ? ` at ${angle(mitre, true)}` : ''}${bevel ? `, bevel ${angle(bevel, false)}` : ''}`;
-    history.push({ stock: left, note: done });
     left = Math.max(0, Math.round(rest * 10) / 10);
     note = left > 0 ? `${done.charAt(0).toUpperCase()}${done.slice(1)} · ${mm(left)} left` : `${done.charAt(0).toUpperCase()}${done.slice(1)} · nothing left`;
     if (fitting() < parts && fitting() > 0) parts = fitting();
@@ -151,14 +127,12 @@ export function mountCutStation(mount: HTMLElement): void {
 
   device.add(screen, { span: [4, 3] });
   device.add(createPanel({ content: stockPick, text: 'Stock', textPlace: 'left', fit: 'fill', inset: 21 }), { span: [4, 1] });
-  device.add(createPanel({ content: wheel, text: 'Trim', fit: 'fill', inset: 12 }), { span: [2, 1] });
-  device.add(createPanel({ content: fromTabs, text: 'Measure from', fit: 'fill', inset: 6 }), { span: [2, 1] });
+  device.add(createPanel({ content: wheel, text: 'Trim · 1 mm a rib', fit: 'fill', inset: 16 }), { span: [4, 1] });
   device.add(mitrePanel, { span: [2, 2] });
   device.add(bevelPanel, { span: [2, 2] });
   device.add(fewer);
   device.add(more);
-  device.add(fill);
-  device.add(undo);
+  device.add(createPanel({ content: fromTabs, text: 'Measure from', fit: 'fill', inset: 6 }), { span: [2, 1] });
   device.add(createPanel({ content: cut, fit: 'fill', inset: 21 }), { span: [4, 1] });
   render();
   mount.append(device.el);
