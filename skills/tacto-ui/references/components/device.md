@@ -25,7 +25,7 @@ host.append(device.el);
 
 API: `add(part, { span?: [across, down], at?: [column, row] })`, `remove(part)`, `setCell(px)`, `grid` (the grid element), `columns`, `cell`, `destroy()`. A part is anything with `el` and `destroy` (a panel, a screen, any control) or a plain element. Without `at`, parts flow left to right, top to bottom.
 
-Sizing: the gap (4px), bezel, rim (11px), radii and engraved text all scale with the cell (`--tacto-device-s` is `cell / 96`; `--tacto-device-cell` is the cell). The device's width is `cell × (columns + ((columns − 1) × 4 + 30) / 96)`.
+Sizing: the seam between cells (1.5px), the bezel round them (2px), rim (11px), radii and engraved text all scale with the cell (`--tacto-device-s` is `cell / 96`; `--tacto-device-cell` is the cell). The device's width is `cell × (columns + ((columns − 1) × 1.5 + 26) / 96)`.
 
 Element: `div.tacto-device` with `role="group"` > `__chassis` > `__bezel` > `__grid`; each added part gets the class `tacto-device__slot`. Styling hooks: `data-fit`, `data-tacto-theme`.
 

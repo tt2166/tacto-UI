@@ -17,7 +17,7 @@ Keys go straight into the grid: `device.add(createKey({ variant: 'round', text: 
 ## The grid
 
 - `columns` sets how many cells across. Rows are added as parts need them (or fix them with `rows`).
-- A cell is a square of `cell` pixels (default 96). The gap between cells, the bezel, the chassis rim, the corner radii and all engraved text are sized from the cell, so a device looks the same at any cell size.
+- A cell is a square of `cell` pixels (default 96). The 1.5px seam between cells, the 2px bezel round them, the chassis rim, the corner radii and all engraved text are sized from the cell, so a device looks the same at any cell size.
 - `device.add(part, { span: [across, down], at: [column, row] })`. Leave `at` out and parts fill the grid in the order they are added, left to right, top to bottom, like text. Give `at` (1-based) to pin a part.
 - A cell nothing covers shows the bezel floor. Fill it with a blank `createPanel()`.
 - `fit: true` makes the device as wide as its container, up to `cell`, and shrinks the cell below that. Use it for anything responsive. The container must have a width of its own (a block or a grid track, not a shrink-to-fit box).

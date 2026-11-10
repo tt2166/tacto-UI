@@ -35,7 +35,8 @@ export type DeviceControl = TactoPart & {
 };
 
 export const DEVICE_BASE_CELL = 96;
-const DEVICE_GAP = 4;
+const DEVICE_GAP = 1.5;
+const DEVICE_BEZEL = 2;
 const DEVICE_RIM = 11;
 const MIN_CELL = 40;
 
@@ -45,7 +46,7 @@ const whole = (value: number | undefined, fallback: number): number => Math.max(
 export function createDevice(options: DeviceOptions): DeviceControl {
   const columns = whole(options.columns, 4);
   const largestCell = Math.max(MIN_CELL, options.cell ?? DEVICE_BASE_CELL);
-  const frameShare = ((columns - 1) * DEVICE_GAP + 2 * (DEVICE_RIM + DEVICE_GAP)) / DEVICE_BASE_CELL;
+  const frameShare = ((columns - 1) * DEVICE_GAP + 2 * (DEVICE_RIM + DEVICE_BEZEL)) / DEVICE_BASE_CELL;
   const el = h('div', undefined, { role: 'group' });
   applyBase(el, 'tacto-device', { label: options.label ?? 'Device', className: options.className });
   if (options.theme) el.dataset.tactoTheme = options.theme;

@@ -1,4 +1,4 @@
-.tacto-device{--tacto-device-cell:96px;--tacto-device-s:1;--tacto-device-gap:calc(4px * var(--tacto-device-s));display:inline-block;vertical-align:middle;line-height:0;user-select:none;-webkit-user-select:none}
+.tacto-device{--tacto-device-cell:96px;--tacto-device-s:1;--tacto-device-gap:calc(1.5px * var(--tacto-device-s));--tacto-device-bezel:calc(2px * var(--tacto-device-s));display:inline-block;vertical-align:middle;line-height:0;user-select:none;-webkit-user-select:none}
 .tacto-device[data-fit]{display:block;width:100%}
 .tacto-device__chassis{display:inline-block;box-sizing:border-box;padding:calc(11px * var(--tacto-device-s));border-radius:calc(31px * var(--tacto-device-s));
   background:linear-gradient(var(--tacto-light-angle),color-mix(in srgb,var(--tacto-highlight) 45%,transparent),transparent 46%),var(--tacto-body-face);
@@ -7,7 +7,7 @@
     4px 5px 8px -2px rgb(var(--tacto-shadow-rgb) / calc(.09 * var(--tacto-shadow-k) / (1 + .09 * (var(--tacto-shadow-k) - 1)))),
     14px 18px 28px -8px rgb(var(--tacto-shadow-rgb) / calc(.11 * var(--tacto-shadow-k) / (1 + .11 * (var(--tacto-shadow-k) - 1)))),
     36px 48px 72px -24px rgb(var(--tacto-shadow-rgb) / calc(.14 * var(--tacto-shadow-k) / (1 + .14 * (var(--tacto-shadow-k) - 1))))}
-.tacto-device__bezel{box-sizing:border-box;padding:var(--tacto-device-gap);border-radius:calc(20px * var(--tacto-device-s));background:var(--tacto-keybed);
+.tacto-device__bezel{box-sizing:border-box;padding:var(--tacto-device-bezel);border-radius:calc(20px * var(--tacto-device-s));background:var(--tacto-keybed);
   box-shadow:inset 1.5px 2px 3px rgb(var(--tacto-shadow-rgb) / calc(.4 * var(--tacto-shadow-k) / (1 + .4 * (var(--tacto-shadow-k) - 1)))),var(--tacto-lip)}
 .tacto-device__grid{display:grid;grid-template-columns:repeat(var(--tacto-device-columns),var(--tacto-device-cell));grid-template-rows:var(--tacto-device-rows,none);grid-auto-rows:var(--tacto-device-cell);gap:var(--tacto-device-gap);
   border-radius:calc(16px * var(--tacto-device-s));overflow:hidden}
