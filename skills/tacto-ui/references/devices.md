@@ -54,7 +54,7 @@ A panel scales its control to fit, never above the control's natural size at a 9
 | Volume knob, encoder, dial, synth knob | about 148 × 148 | 2 × 2 at full size; 1 × 1 shrinks it to a small trim knob |
 | Fader | wide × 40 | 3 × 1 or 4 × 1 |
 
-`inset` (default 9) is the clear margin kept round the control, in pixels at a 96px cell. `fit: 0.8` sets a fixed scale instead of fitting.
+`inset` (default 9) is the clear margin kept round the control, in pixels at a 96px cell. For a 54px-tall control (a button, a dropdown) filling a one-row panel, `inset: 21` makes the margin the same on all four sides. `fit: 0.8` sets a fixed scale instead of fitting.
 
 ## Tone and theme
 

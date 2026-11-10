@@ -150,7 +150,7 @@ export function mountCutStation(mount: HTMLElement): void {
   });
 
   device.add(screen, { span: [4, 3] });
-  device.add(createPanel({ content: stockPick, text: 'Stock', textPlace: 'left', fit: 'fill', inset: 12 }), { span: [4, 1] });
+  device.add(createPanel({ content: stockPick, text: 'Stock', textPlace: 'left', fit: 'fill', inset: 21 }), { span: [4, 1] });
   device.add(createPanel({ content: wheel, text: 'Trim · 1 mm a rib', fit: 'fill', inset: 16 }), { span: [4, 1] });
   device.add(mitrePanel, { span: [2, 2] });
   device.add(bevelPanel, { span: [2, 2] });
@@ -159,7 +159,7 @@ export function mountCutStation(mount: HTMLElement): void {
   device.add(createPanel({ content: fromTabs, text: 'Measure from', fit: 'fill', inset: 6 }), { span: [2, 1] });
   device.add(undo);
   device.add(fill);
-  device.add(createPanel({ content: cut, fit: 'fill', inset: 14 }), { span: [2, 1] });
+  device.add(createPanel({ content: cut, fit: 'fill', inset: 21 }), { span: [2, 1] });
   render();
   mount.append(device.el);
 }
