@@ -2,7 +2,7 @@
 
 `createButton(options): ButtonControl` — value `boolean`, true while the button is held down.
 
-A text button: one keycap in the rocker stepper's pill cut, as wide as its label. Pressed, it moves straight down in 70ms (the cut's shadow shows on its face, the label drops a pixel) and comes back in 160ms. `plain` is the body-coloured key. `solid` is the one main action in a group: an inverted key in the text colour with the label in the surface colour, so it reads in both themes without the accent colour.
+A text button: one keycap in the rocker stepper's pill cut, as wide as its label. Pressed, it moves straight down in 70ms (the cut's shadow shows on its face, the label drops a pixel) and comes back in 160ms. `plain` is the body-coloured key. `solid` is the one main action in a group: a key in the accent colour, lit from the top-left like the others, with its label in `--tacto-on-accent` (white, or a dark green on the green accent, where white would be too faint).
 
 ```ts
 import { createButton } from 'tacto-ui';

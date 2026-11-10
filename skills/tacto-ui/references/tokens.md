@@ -25,7 +25,7 @@ The helpers fire a `tacto-theme` event; canvas-drawn controls redraw on it (`onT
 | Group | Tokens |
 |---|---|
 | Surfaces and text | `bg-page`, `bg-surface`, `text`, `text-mute`, `text-faint`, `ink`, `ink-faint` |
-| Accent | `accent`, `track-active`, `indicator`, `glow-color`, `glow` |
+| Accent | `accent`, `on-accent` (label and ink on an accent face: white, dark green on the green accent), `track-active`, `indicator`, `glow-color`, `glow` |
 | Tracks and marks | `track`, `track-h`, `indicator-off`, `dot-off`, `dot-inset`, `scale-mark`, `scale-mark-major`, `scale-figure` |
 | Bodies | `body` (flat), `body-face` (domed face), `body-rim` (rim), `edge-outer`, `edge-inner`, `face-tilt` |
 | Light and bevel | `light-angle`, `bevel`, `bevel-crisp`, `bevel-deep`, `crest` |
