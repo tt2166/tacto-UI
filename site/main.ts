@@ -3,6 +3,7 @@ import {
   createRockerStepper, createRuler, createScreen, createSlideSwitch, createSwitch, createSynthKnob, createTabs, createTextarea, createThumbwheel, createVolumeKnob,
   formatDegrees, KEY_ICONS, MODE_ICONS, playSound, type JoystickValue, type ModeSwitchItem, type SoundName, type TactoControl,
 } from '../src/index.js';
+import { mountCutStation } from './cut-station.js';
 import { mountGroovebox } from './groovebox.js';
 import { mountChrome } from './chrome.js';
 
@@ -135,6 +136,19 @@ function mountHero(): void {
   if (mount) mountGroovebox(mount);
 }
 
+const CUT_STATION_PARTS: ReadonlyArray<string> = ['createDevice', 'createPanel', 'createScreen', 'createNumberField', 'createSegmentBar', 'createReadout', 'createDropdown', 'createThumbwheel', 'createDial', 'createKey', 'createTabs', 'createButton'];
+
+function mountExamples(): void {
+  const mount = document.getElementById('cutStation');
+  if (mount) mountCutStation(mount);
+  const parts = document.getElementById('cutStationParts');
+  parts?.replaceChildren(...CUT_STATION_PARTS.map((name) => {
+    const chip = document.createElement('code');
+    chip.textContent = name;
+    return chip;
+  }));
+}
+
 interface VoiceCard {
   readonly name: SoundName;
   readonly title: string;
@@ -227,6 +241,7 @@ setSound({ volume: 0.7 });`;
 
 mountChrome();
 mountHero();
+mountExamples();
 mountVoices();
 const grid = document.getElementById('grid');
 if (grid) grid.append(...TILES.map(renderTile));

@@ -13,6 +13,7 @@
   <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Tacto UI <span class="ver" id="version">v0.1.0</span></a>
   <nav class="links" aria-label="Sections">
     <a href="#components">Components</a>
+    <a href="#examples">Examples</a>
     <a href="#sound">Sound</a>
     <a href="#skill">Skill</a>
     <a href="https://github.com/tt2166/tacto-ui">GitHub</a>
@@ -61,20 +62,41 @@
     <div class="grid" id="grid"></div>
   </section>
 
+  <section class="section examples" id="examples">
+    <div class="section-head">
+      <div><p class="kicker"><b>02</b><span>Examples</span></p><h2>Things to make</h2><p class="section-sub">Whole tools built from the library on the device grid. Each one works.</p></div>
+    </div>
+    <article class="example">
+      <div class="example-copy">
+        <p class="example-kicker">Cut station</p>
+        <h3>A mitre saw's panel</h3>
+        <p>Pick the stock, type or roll a length, set the mitre and bevel, and cut. The plan shows every part, the kerf the blade takes at that angle and the offcut left over, and the stock shortens as you cut.</p>
+        <ul class="example-steps">
+          <li><b>Type</b> a length on the screen, then roll the wheel to trim it a millimetre at a time.</li>
+          <li><b>Turn</b> the mitre left or right; the kerf widens with the angle.</li>
+          <li><b>−</b> and <b>+</b> set the parts; the fill key fits as many as the stock allows.</li>
+          <li><b>Cut</b> takes them off the stock; undo puts them back.</li>
+        </ul>
+        <p class="example-parts" id="cutStationParts"></p>
+      </div>
+      <div class="example-device" id="cutStation"></div>
+    </article>
+  </section>
+
   <section class="section sound" id="sound">
     <div class="section-head">
-      <div><p class="kicker"><b>02</b><span>Feedback</span></p><h2>Sound</h2><p class="section-sub">Every control has a voice, made in code and built in, so nothing is fetched. Ticks climb in pitch with the value, and a switch lands when its knob does.</p></div>
+      <div><p class="kicker"><b>03</b><span>Feedback</span></p><h2>Sound</h2><p class="section-sub">Every control has a voice, made in code and built in, so nothing is fetched. Ticks climb in pitch with the value, and a switch lands when its knob does.</p></div>
     </div>
     <div class="voices" id="voices"></div>
   </section>
 
   <section class="section usage" id="skill">
     <div class="usage-col">
-      <p class="kicker"><b>03</b><span>Code</span></p><h2>Use it</h2>
+      <p class="kicker"><b>04</b><span>Code</span></p><h2>Use it</h2>
       <pre><code id="usageCode"></code></pre>
     </div>
     <div class="usage-col">
-      <p class="kicker"><b>04</b><span>Agents</span></p><h2>The Claude skill</h2>
+      <p class="kicker"><b>05</b><span>Agents</span></p><h2>The Claude skill</h2>
       <p>Two skills come with the library. <code>tacto-ui</code> teaches Claude the tokens, the lighting rules and every component, so it wires controls into your app properly. <code>tacto-create</code> designs new controls from an idea or a photo of real hardware, and checks them against the same light.</p>
       <ol class="steps">
         <li>Add the skills to your project with the command below, or copy <code>skills/tacto-ui</code> and <code>skills/tacto-create</code> into <code>.claude/skills/</code>.</li>

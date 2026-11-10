@@ -17,6 +17,9 @@ export { createPanel, type PanelOptions, type PanelControl, type PanelTone, type
 export { createScreen, type ScreenOptions, type ScreenControl } from './components/screen/screen.js';
 export { createGrille, type GrilleOptions, type GrilleControl, type GrilleShape } from './components/grille/grille.js';
 export { createJoystick, type JoystickOptions, type JoystickControl, type JoystickValue } from './components/joystick/joystick.js';
+export { createNumberField, type NumberFieldOptions, type NumberFieldControl, type NumberFieldVariant } from './components/number-field/number-field.js';
+export { createSegmentBar, type SegmentBarOptions, type SegmentBarControl, type SegmentBarState, type SegmentBarFrom } from './components/segment-bar/segment-bar.js';
+export { createReadout, type ReadoutOptions, type ReadoutControl } from './components/readout/readout.js';
 export { createRadioGroup, type RadioGroupOptions, type RadioGroupControl, type RadioItem, type RadioOrientation } from './components/radio/radio.js';
 export { createInput, type InputOptions, type InputControl, type InputType } from './components/input/input.js';
 export { createSwitch, type SwitchOptions, type SwitchControl, type SwitchVariant } from './components/switch/switch.js';

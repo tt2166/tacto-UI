@@ -54,6 +54,9 @@ interface TactoControl<V> {
 | Button | `createButton` | `boolean` (held down) | `plain`, `solid`; `onPress` |
 | Text area | `createTextarea` | `string` | a real `<textarea>` in a well |
 | Progress bar | `createProgress` | `number` | `indeterminate` |
+| Number field | `createNumberField` | `number` | `well`, `display`; typed, with a unit |
+| Segment bar | `createSegmentBar` | display | a total split into pieces, gaps and what's left |
+| Readout | `createReadout` | display | a labelled figure |
 | Joystick | `createJoystick` | `{ x, y }` | springs back to centre, or holds |
 | Screen | `createScreen` | `string` | caption, value and note on glass |
 | Device | `createDevice` | layout | the chassis, bezel and grid; `fit`, `theme` |

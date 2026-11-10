@@ -1,10 +1,11 @@
 import { createCore, exposeControl } from '../../core/control.js';
 import { applyBase, h, span } from '../../core/dom.js';
-import type { ControlOptions, TactoControl } from '../../core/types.js';
+import type { ControlOptions, TactoControl, TactoPart } from '../../core/types.js';
 
 export interface ScreenOptions extends Omit<ControlOptions<string>, 'sound'> {
   readonly caption?: string;
   readonly note?: string;
+  readonly body?: TactoPart | HTMLElement;
 }
 
 export type ScreenControl = TactoControl<string> & {
@@ -20,7 +21,10 @@ export function createScreen(options: ScreenOptions = {}): ScreenControl {
   const caption = span('tacto-screen__caption', [options.caption ?? '']);
   const value = span('tacto-screen__value');
   const note = span('tacto-screen__note', [options.note ?? '']);
-  const glass = h('div', 'tacto-screen__glass', undefined, [caption, value, note, span('tacto-screen__sheen')]);
+  const body = options.body ? (options.body instanceof HTMLElement ? options.body : options.body.el) : null;
+  const middle = body ? span('tacto-screen__body', [body]) : value;
+  const glass = h('div', 'tacto-screen__glass', undefined, [caption, middle, note, span('tacto-screen__sheen')]);
+  if (body) el.dataset.variant = 'body';
   el.append(glass);
 
   const core = createCore<string>(el, options.value ?? '', options.onChange);

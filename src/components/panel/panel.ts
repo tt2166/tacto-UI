@@ -12,7 +12,7 @@ export interface PanelOptions {
   readonly textStyle?: PanelTextStyle;
   readonly textTurned?: boolean;
   readonly tone?: PanelTone;
-  readonly fit?: number | 'auto';
+  readonly fit?: number | 'auto' | 'fill';
   readonly inset?: number;
   readonly label?: string;
   readonly className?: string;
@@ -60,10 +60,17 @@ export function createPanel(options: PanelOptions = {}): PanelControl {
   const refit = (): void => {
     if (!contentEl) return;
     const deviceScale = parseFloat(getComputedStyle(el).getPropertyValue('--tacto-device-s')) || 1;
+    const room = inset * deviceScale;
+    if (fit === 'fill') {
+      if (!stage.clientWidth) return;
+      holder.dataset.fill = '';
+      holder.style.width = `${Math.max(0, (stage.clientWidth - 2 * room) / deviceScale)}px`;
+      holder.style.setProperty('--tacto-panel-fit', String(deviceScale));
+      return;
+    }
     const width = holder.offsetWidth;
     const height = holder.offsetHeight;
     if (!width || !height) return;
-    const room = inset * deviceScale;
     const scale = fit === 'auto' ? Math.min(deviceScale, (stage.clientWidth - 2 * room) / width, (stage.clientHeight - 2 * room) / height) : fit * deviceScale;
     const applied = Math.max(0.1, Math.round(scale * 1000) / 1000);
     holder.style.setProperty('--tacto-panel-fit', String(applied));

@@ -17,6 +17,7 @@ volume.onChange((value) => screen.show('Volume', `${Math.round(value)} %`, ''));
 | `value` | `string` | `''` | main readout |
 | `caption` | `string` | `''` | top line |
 | `note` | `string` | `''` | bottom line |
+| `body` | a part or an element | none | replaces the value line with your own content, between the caption and the note: a `display` number field, a segment bar, a row of readouts |
 | `label` | `string` | `'Screen'` | accessible name |
 | `disabled`, `className`, `onChange` | | | as every control (there is no `sound`); disabled dims the readout as if switched off |
 

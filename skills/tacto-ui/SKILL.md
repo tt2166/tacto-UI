@@ -29,6 +29,9 @@ Read the matching file in `references/components/` before writing code: it lists
 | A level round a dial | `createVolumeKnob`, `createSynthKnob`, `createDial` (degrees, detents), `createEncoder` (endless) | `number` |
 | A momentary or latching key | `createKey` (`raised`, `dished`, `pill`, `round`; `text`, `lamp`, `tone`; fills a device's cell when added to its grid), `createPlayButton` | `boolean` |
 | A direction, two axes at once | `createJoystick` (springs back, or holds) | `{ x, y }`, each −1 to 1 |
+| A number typed in, with a unit | `createNumberField` (`well`, or `display` inside a screen) | `number` |
+| A length split into pieces | `createSegmentBar` (parts, gaps, the rest) | display |
+| A labelled figure | `createReadout` | display |
 | A readout | `createScreen` (caption, value, note on glass) | `string` |
 | A whole piece of hardware | `createDevice` with `createPanel`, `createScreen`, `createGrille` and keys: read `references/devices.md` first | layout parts |
 

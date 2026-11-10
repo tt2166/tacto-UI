@@ -15,14 +15,17 @@
 @import "./components/key/key.css";
 @import "./components/key-stepper/key-stepper.css";
 @import "./components/mode-switch/mode-switch.css";
+@import "./components/number-field/number-field.css";
 @import "./components/panel/panel.css";
 @import "./components/play-button/play-button.css";
 @import "./components/progress/progress.css";
 @import "./components/radio/radio.css";
+@import "./components/readout/readout.css";
 @import "./components/rocker/rocker.css";
 @import "./components/rocker-stepper/rocker-stepper.css";
 @import "./components/ruler/ruler.css";
 @import "./components/screen/screen.css";
+@import "./components/segment-bar/segment-bar.css";
 @import "./components/slide-switch/slide-switch.css";
 @import "./components/switch/switch.css";
 @import "./components/synth-knob/synth-knob.css";

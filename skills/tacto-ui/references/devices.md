@@ -61,6 +61,10 @@ A panel scales its control to fit, never above the control's natural size at a 9
 - `tone` 1 to 5 shades a plate from darkest to lightest within the theme. Leave it out for the body colour. Run tones along a row or down the rows for a graded face. Keys take the same `tone` option, so a row of keys and plates grades together.
 - A device follows the page theme. `theme: 'dark'` or `'light'` fixes it, whatever the page does (it sets `data-tacto-theme` on the device).
 
+## Examples
+
+The index page builds two: the drum machine in its hero (`site/groovebox.ts`) and the cut station in its Examples section (`site/cut-station.ts`), a mitre saw panel with a typed length on its screen, a segment bar of the cut plan, readouts, a stock dropdown, a trim thumbwheel, mitre and bevel dials, grid keys and a Cut button. Read them for how a real device wires its parts together.
+
 ## Laying one out well
 
 - Decide what the device does first, then give every part a job. No part is there to fill space.

@@ -21,7 +21,7 @@ createPanel({ content: fader, text: 'Level', textPlace: 'left', textTurned: true
 | `textStyle` | `'label' \| 'title'` | `'label'` | small spaced capitals in the label face, or a larger semibold name |
 | `textTurned` | `boolean` | `false` | run the text up the plate, bottom to top |
 | `tone` | `1 \| 2 \| 3 \| 4 \| 5` | body colour | plate shade, darkest to lightest in the theme |
-| `fit` | `number \| 'auto'` | `'auto'` | `'auto'` scales the content to fit, never above natural size; a number is a fixed scale |
+| `fit` | `number \| 'auto' \| 'fill'` | `'auto'` | `'auto'` scales the content to fit, never above natural size; a number is a fixed scale; `'fill'` stretches the content across the plate (less `inset`) at its natural height, for controls that read best wide: a dropdown, a horizontal thumbwheel, a ruler, tabs, a button |
 | `inset` | `number` | `9` | margin kept round the content, in pixels at a 96px cell |
 | `label` | `string` | none | accessible name; makes the panel a `role="group"` |
 | `className` | `string` | | |

@@ -1,0 +1,14 @@
+.tacto-segment-bar{display:block;width:100%;min-width:120px;color:inherit;line-height:1}
+.tacto-segment-bar__track{position:relative;display:block;height:34px;border-radius:6px;overflow:hidden;
+  background:color-mix(in srgb,currentColor 7%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 18%,transparent),inset 1px 1.5px 2px rgb(var(--tacto-shadow-rgb) / calc(.12 * var(--tacto-shadow-k) / (1 + .12 * (var(--tacto-shadow-k) - 1))))}
+.tacto-segment-bar__segment,.tacto-segment-bar__gap,.tacto-segment-bar__remainder{position:absolute;top:0;bottom:0;display:grid;place-items:center;box-sizing:border-box;overflow:hidden;transition:left .22s var(--tacto-ease-out),width .22s var(--tacto-ease-out)}
+.tacto-segment-bar__segment{background:var(--tacto-accent);color:var(--tacto-on-accent);
+  box-shadow:inset 1px 1px 0 color-mix(in srgb,var(--tacto-on-accent) 28%,transparent),inset -1px -1px 0 rgb(var(--tacto-shadow-rgb) / calc(.16 * var(--tacto-shadow-k) / (1 + .16 * (var(--tacto-shadow-k) - 1))))}
+.tacto-segment-bar__segment[data-state="over"]{background:repeating-linear-gradient(-45deg,var(--tacto-accent) 0 5px,color-mix(in srgb,var(--tacto-accent) 45%,transparent) 5px 10px)}
+.tacto-segment-bar__gap{min-width:2px;margin-left:-.5px;background:currentColor;opacity:.85}
+.tacto-segment-bar__remainder{color:inherit;background:repeating-linear-gradient(-45deg,color-mix(in srgb,currentColor 16%,transparent) 0 1.5px,transparent 1.5px 6px)}
+.tacto-segment-bar__label{padding:3px 6px;border-radius:4px;font:500 12px/1 var(--tacto-f-mono);letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tacto-segment-bar__remainder .tacto-segment-bar__label{background:var(--tacto-lcd);box-shadow:0 0 0 1px color-mix(in srgb,currentColor 14%,transparent)}
+.tacto-segment-bar [data-quiet] .tacto-segment-bar__label{visibility:hidden}
+.tacto-segment-bar__end{position:absolute;top:-2px;bottom:-2px;width:2px;margin-left:-1px;background:currentColor}
+@media (prefers-reduced-motion:reduce){.tacto-segment-bar__segment,.tacto-segment-bar__gap,.tacto-segment-bar__remainder{transition:none}}
