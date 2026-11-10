@@ -45,6 +45,10 @@ const mix = (from: Rgb, to: Rgb, t: number): string => `rgb(${from.map((channel,
 
 const radians = (degrees: number): number => (degrees * Math.PI) / 180;
 
+const LIGHT_SIDE_SHADE = 0.6;
+const FAR_SIDE_SHADE = 1.45;
+const towardLight = (along: number): number => (along < 0 ? LIGHT_SIDE_SHADE : FAR_SIDE_SHADE);
+
 function readColours(el: Element): WheelColours {
   return {
     face: parseRgb(resolveColor(el, 'var(--tacto-grey-150)')),
@@ -124,7 +128,7 @@ export function createThumbwheel(options: ThumbwheelOptions = {}): ThumbwheelCon
     for (let index = 0; index <= 10; index += 1) {
       const y = -faceHeight / 2 + (faceHeight * index) / 10;
       const turn = 1 - Math.cos(Math.asin(clamp(y / radius, -1, 1)));
-      body.addColorStop(index / 10, mix(palette.face, palette.end, Math.min(1, turn * 1.5)));
+      body.addColorStop(index / 10, mix(palette.face, palette.end, Math.min(1, turn * 1.5 * towardLight(y))));
     }
     context.fillStyle = body;
     context.fillRect(0, 0, cols, rows);
@@ -143,7 +147,7 @@ export function createThumbwheel(options: ThumbwheelOptions = {}): ThumbwheelCon
       const ribHeight = bottom - top;
       const side = Math.round(RIB_DEPTH * k * Math.abs(sine));
       const corner = Math.min(ribHeight / 2 + side / 2, ribWidth / 2);
-      const ribBody = mix(palette.face, palette.end, Math.min(1, (1 - cosine) * 1.5));
+      const ribBody = mix(palette.face, palette.end, Math.min(1, (1 - cosine) * 1.5 * towardLight(phi)));
       if (side > 0) {
         context.beginPath();
         context.roundRect(x0, phi < 0 ? top - side : top, ribWidth, ribHeight + side, corner);

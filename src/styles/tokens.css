@@ -61,6 +61,7 @@
   --tacto-sunk-deep:rgb(var(--tacto-shadow-rgb) / calc(.5 * var(--tacto-shadow-k) / (1 + (.5) * (var(--tacto-shadow-k) - 1))));
   --tacto-recess-deep:inset 0 0 0 1px var(--tacto-keyline),inset 1.5px 1.5px 1.5px rgb(var(--tacto-shadow-rgb) / calc(.14 * var(--tacto-shadow-k) / (1 + (.14) * (var(--tacto-shadow-k) - 1)))),inset -1px -1px 0 color-mix(in srgb,var(--tacto-highlight) 22%,transparent);
   --tacto-cast-deep:linear-gradient(rgb(var(--tacto-shadow-rgb) / calc(.42 * var(--tacto-shadow-k) / (1 + (.42) * (var(--tacto-shadow-k) - 1)))),rgb(var(--tacto-shadow-rgb) / calc(.12 * var(--tacto-shadow-k) / (1 + (.12) * (var(--tacto-shadow-k) - 1)))) 6%,transparent 14%), linear-gradient(90deg,rgb(var(--tacto-shadow-rgb) / calc(.22 * var(--tacto-shadow-k) / (1 + (.22) * (var(--tacto-shadow-k) - 1)))),transparent 16%);
+  --tacto-cast-deep-side:linear-gradient(90deg,rgb(var(--tacto-shadow-rgb) / calc(.42 * var(--tacto-shadow-k) / (1 + (.42) * (var(--tacto-shadow-k) - 1)))),rgb(var(--tacto-shadow-rgb) / calc(.12 * var(--tacto-shadow-k) / (1 + (.12) * (var(--tacto-shadow-k) - 1)))) 6%,transparent 14%), linear-gradient(rgb(var(--tacto-shadow-rgb) / calc(.22 * var(--tacto-shadow-k) / (1 + (.22) * (var(--tacto-shadow-k) - 1)))),transparent 16%);
   --tacto-keyline-tl:color-mix(in srgb,var(--tacto-grey-600) 25%,var(--tacto-grey-400));
   --tacto-keyline-br:color-mix(in srgb,var(--tacto-grey-600) 50%,var(--tacto-grey-400));
   --tacto-keyline-border:var(--tacto-keyline-w) solid;
@@ -165,6 +166,8 @@
   --tacto-sunk-deep:rgb(var(--tacto-shadow-rgb) / .34);
   --tacto-cast-deep:linear-gradient(rgb(var(--tacto-shadow-rgb) / .36),rgb(var(--tacto-shadow-rgb) / .1) 6%,transparent 14%),
               linear-gradient(90deg,rgb(var(--tacto-shadow-rgb) / .18),transparent 16%);
+  --tacto-cast-deep-side:linear-gradient(90deg,rgb(var(--tacto-shadow-rgb) / .36),rgb(var(--tacto-shadow-rgb) / .1) 6%,transparent 14%),
+              linear-gradient(rgb(var(--tacto-shadow-rgb) / .18),transparent 16%);
   } }
 [data-tacto-theme="dark"]{
   color-scheme:dark;
@@ -201,6 +204,8 @@
   --tacto-sunk-deep:rgb(var(--tacto-shadow-rgb) / .34);
   --tacto-cast-deep:linear-gradient(rgb(var(--tacto-shadow-rgb) / .36),rgb(var(--tacto-shadow-rgb) / .1) 6%,transparent 14%),
               linear-gradient(90deg,rgb(var(--tacto-shadow-rgb) / .18),transparent 16%);
+  --tacto-cast-deep-side:linear-gradient(90deg,rgb(var(--tacto-shadow-rgb) / .36),rgb(var(--tacto-shadow-rgb) / .1) 6%,transparent 14%),
+              linear-gradient(rgb(var(--tacto-shadow-rgb) / .18),transparent 16%);
 }
 
 [data-tacto-accent="orange"]{--tacto-accent:var(--tacto-orange-500)}
