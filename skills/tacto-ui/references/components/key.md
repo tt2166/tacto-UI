@@ -24,14 +24,15 @@ keypad.append(record.el, volume.el, loop.el);
 | `text` | `string` | none | one or two characters on the face instead of an icon, in light figures sized from the key |
 | `lamp` | `boolean` | `false` | a small lamp at the top of the face: a dark hole that lights in the accent colour while the key is on (held, or latched). On a `raised` key with `text` or an `icon` this keeps the raised cap and adds the light above the mark |
 | `tone` | `1 \| 2 \| 3 \| 4 \| 5` | body colour | mould the whole key in a plate tone, darkest to lightest, to match a device's panels |
-| `finish` | `'plate' \| 'ink' \| 'accent'` | `'plate'` | `ink` moulds the key in the text colour with its mark in the surface colour (a black key in the light theme, a white one in the dark); `accent` moulds it in the accent colour with its mark in `--tacto-on-accent`. Use `ink` for function keys and `accent` for the one main key |
+| `finish` | `'plate' \| 'ink' \| 'accent'` | `'plate'` | `ink` moulds the key in the text colour with its mark in the surface colour (a black key in the light theme, a white one in the dark); `accent` moulds it in the accent colour with its mark in `--tacto-on-accent`. On a `raised` key only the cap takes the finish; its plate keeps the body or `tone` colour. Use `ink` for function keys and `accent` for the one main key |
+| `shape` | `'circle' \| 'pill'` | `'circle'` | `raised` only: `pill` stretches the cap into a long rounded bar, with the same rim, ring and shadow, for a wide main action (`device.add(key, { span: [4, 1] })`) |
 | `level` | `number` | none | dished speaker icon: 0 mute, 1 to 3 waves |
 | `size` | `number` | `84` | key width in px (the bed, corner and icons follow) |
 | `label` | `string` | `'Key'` | `aria-label` of the button |
 | `onPress` | `(presses) => void` | | after each completed press, with the running count |
 | `value`, `disabled`, `className`, `onChange` | | | as every control |
 
-Control: `value`, `set`, `setDisabled`, `onChange`, `destroy`, plus `button` (the focusable element), `presses()`, `setLevel(level)` and `setCue(on)`, which rings the key's lamp to mark it as the current one in a sequence (the step being played); it needs `lamp: true`. `KEY_ICONS` has `speaker` and `repeat`.
+Control: `value`, `set`, `setDisabled`, `onChange`, `destroy`, plus `button` (the focusable element), `presses()`, `setLevel(level)` and `setCue(on)`, `setText(text)` (changes the face text, and the spoken name when no `label` was given), which rings the key's lamp to mark it as the current one in a sequence (the step being played); it needs `lamp: true`. `KEY_ICONS` has `speaker` and `repeat`.
 
 In a device: add a key straight to the grid (`device.add(key, { span })`) and it becomes a grid part. It drops its own keybed and outline, fills its cells edge to edge with the bezel floor as its bed, takes the grid's corner radius, and sizes its cap, icon, text and lamp from the cell. `size` is ignored there. See `../devices.md`.
 

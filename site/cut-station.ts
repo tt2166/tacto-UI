@@ -1,5 +1,5 @@
 import {
-  createButton, createDevice, createDial, createNumberField, createPanel, createKeyStepper, createReadout, createScreen, createSegmentBar, createTabs, createThumbwheel,
+  createDevice, createDial, createNumberField, createPanel, createKey, createKeyStepper, createReadout, createScreen, createSegmentBar, createTabs, createThumbwheel,
 } from '../src/index.js';
 
 const STOCK_LENGTH = 1200;
@@ -42,7 +42,7 @@ export function mountCutStation(mount: HTMLElement): void {
   const bevelDial = createDial({ label: 'Bevel', min: 0, max: 45, step: 7.5, figures: [0, 45], figureText: String, format: (degrees) => angle(degrees, false), value: bevel });
   const partsStepper = createKeyStepper({ label: 'Parts', orientation: 'horizontal', showValue: true, min: 1, max: MOST_PARTS, value: parts });
   const fromTabs = createTabs({ label: 'Measure from', items: [{ value: 'start', label: 'Left' }, { value: 'end', label: 'Right' }], value: from });
-  const cut = createButton({ text: 'Cut 2', variant: 'solid' });
+  const cut = createKey({ variant: 'raised', shape: 'pill', finish: 'accent', text: 'Cut 2' });
 
   const trimField = createNumberField({ label: 'Length', min: SHORTEST, max: LONGEST, step: 0.5, decimals: 1, value: length, unit: 'mm', format: mm });
   const mitreField = createNumberField({ label: 'Mitre, negative to the left', min: -45, max: 45, step: 0.5, decimals: 1, value: mitre, unit: '°', format: mm });
@@ -101,7 +101,7 @@ export function mountCutStation(mount: HTMLElement): void {
   device.add(createPanel({ content: wheel, text: 'Trim', textPlace: 'top', aside: trimField, fit: 'fill', inset: 16 }), { span: [4, 1] });
   device.add(mitrePanel, { span: [2, 2] });
   device.add(bevelPanel, { span: [2, 2] });
-  device.add(createPanel({ content: cut, fit: 'fill', inset: 21 }), { span: [4, 1] });
+  device.add(cut, { span: [4, 1] });
   render();
   mount.append(device.el);
 }
