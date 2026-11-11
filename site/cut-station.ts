@@ -1,21 +1,8 @@
 import {
-  createButton, createDevice, createDial, createDropdown, createNumberField, createPanel, createKeyStepper, createReadout, createScreen, createSegmentBar, createTabs, createThumbwheel,
+  createButton, createDevice, createDial, createNumberField, createPanel, createKeyStepper, createReadout, createScreen, createSegmentBar, createTabs, createThumbwheel,
 } from '../src/index.js';
 
-interface Stock {
-  readonly id: string;
-  readonly name: string;
-  readonly length: number;
-  readonly width: number;
-  readonly depth: number;
-}
-
-const STOCKS: ReadonlyArray<Stock> = [
-  { id: 'leg', name: 'Leg blank', length: 1200, width: 42, depth: 42 },
-  { id: 'rail', name: 'Rail', length: 2400, width: 90, depth: 19 },
-  { id: 'batten', name: 'Batten', length: 1800, width: 42, depth: 19 },
-  { id: 'slat', name: 'Slat', length: 900, width: 70, depth: 12 },
-];
+const STOCK_LENGTH = 1200;
 const BLADE_KERF = 3.2;
 const LONGEST = 2400;
 const SHORTEST = 10;
@@ -30,8 +17,7 @@ const angle = (degrees: number, sides: boolean): string => {
 const radians = (degrees: number): number => (degrees * Math.PI) / 180;
 
 export function mountCutStation(mount: HTMLElement): void {
-  let stock: Stock = STOCKS[0]!;
-  let left = stock.length;
+  let left = STOCK_LENGTH;
   let length = 430;
   let parts = 2;
   let mitre = 0;
@@ -52,7 +38,6 @@ export function mountCutStation(mount: HTMLElement): void {
   body.append(lengthField.el, bar.el, stats);
   const screen = createScreen({ label: 'Cut plan', body });
 
-  const stockPick = createDropdown({ label: 'Stock', items: STOCKS.map((each) => ({ value: each.id, label: `${each.name} · ${each.length} × ${each.width} × ${each.depth}` })), value: stock.id });
   const wheel = createThumbwheel({ label: 'Trim length, one millimetre a rib', orientation: 'horizontal', min: SHORTEST, max: LONGEST, value: length, format: (value) => `${value} mm` });
   const mitreDial = createDial({ label: 'Mitre', min: -45, max: 45, step: 7.5, figures: [-45, 0, 45], figureText: (degrees) => String(Math.abs(degrees)), format: (degrees) => angle(degrees, true), value: mitre });
   const bevelDial = createDial({ label: 'Bevel', min: 0, max: 45, step: 7.5, figures: [0, 45], figureText: String, format: (degrees) => angle(degrees, false), value: bevel });
@@ -96,11 +81,6 @@ export function mountCutStation(mount: HTMLElement): void {
   mitreDial.onChange((value) => { mitre = value; render(); });
   bevelDial.onChange((value) => { bevel = value; render(); });
   fromTabs.onChange((value) => { from = value === 'end' ? 'end' : 'start'; render(); });
-  stockPick.onChange((value) => {
-    stock = STOCKS.find((each) => each.id === value) ?? stock;
-    left = stock.length;
-    render();
-  });
   partsStepper.onChange((value, detail) => { if (detail.source !== 'api') { parts = value; render(); } });
   cut.onChange((down, detail) => {
     if (down || !detail.committed || detail.source === 'api') return;
@@ -112,7 +92,6 @@ export function mountCutStation(mount: HTMLElement): void {
   });
 
   device.add(screen, { span: [4, 3] });
-  device.add(createPanel({ content: stockPick, text: 'Stock', textPlace: 'left', fit: 'fill', inset: 21 }), { span: [4, 1] });
   device.add(createPanel({ content: wheel, text: 'Trim · 1 mm a rib', fit: 'fill', inset: 16 }), { span: [4, 1] });
   device.add(mitrePanel, { span: [2, 2] });
   device.add(bevelPanel, { span: [2, 2] });
