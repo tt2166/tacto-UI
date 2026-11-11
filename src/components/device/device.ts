@@ -4,10 +4,12 @@ import type { TactoPart } from '../../core/types.js';
 export type DeviceSpan = readonly [columns: number, rows: number];
 export type DevicePosition = readonly [column: number, row: number];
 export type DeviceTheme = 'light' | 'dark';
+export type DeviceFinish = 'moulded' | 'flat';
 
 export interface DevicePlacement {
   readonly span?: DeviceSpan;
   readonly at?: DevicePosition;
+  readonly fitHeight?: boolean;
 }
 
 export interface DeviceSlot extends DevicePlacement {
@@ -21,6 +23,7 @@ export interface DeviceOptions {
   readonly width?: number;
   readonly fit?: boolean;
   readonly theme?: DeviceTheme;
+  readonly finish?: DeviceFinish;
   readonly label?: string;
   readonly className?: string;
   readonly slots?: ReadonlyArray<DeviceSlot>;
@@ -52,6 +55,7 @@ export function createDevice(options: DeviceOptions): DeviceControl {
   applyBase(el, 'tacto-device', { label: options.label ?? 'Device', className: options.className });
   if (options.theme) el.dataset.tactoTheme = options.theme;
   if (options.fit) el.dataset.fit = '';
+  el.dataset.variant = options.finish ?? 'moulded';
   el.style.setProperty('--tacto-device-columns', String(columns));
   if (options.rows) el.style.setProperty('--tacto-device-rows', `repeat(${whole(options.rows, 1)},var(--tacto-device-cell))`);
   const grid = h('div', 'tacto-device__grid');
@@ -74,12 +78,23 @@ export function createDevice(options: DeviceOptions): DeviceControl {
   const watcher = options.fit && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(fitToWidth) : null;
   watcher?.observe(el);
 
+  const contentRows = new Set<number>();
+  const layRows = (): void => {
+    if (!contentRows.size) { grid.style.gridTemplateRows = ''; return; }
+    const last = Math.max(...contentRows);
+    grid.style.gridTemplateRows = Array.from({ length: last }, (_, index) => (contentRows.has(index + 1) ? 'auto' : 'var(--tacto-device-cell)')).join(' ');
+  };
   const add = (part: TactoPart | HTMLElement, placement: DevicePlacement = {}): void => {
     const slot = elementOf(part);
     const [across, down] = placement.span ?? [1, 1];
     slot.classList.add('tacto-device__slot');
     slot.style.gridColumn = `${placement.at ? whole(placement.at[0], 1) : 'auto'} / span ${Math.min(columns, whole(across, 1))}`;
     slot.style.gridRow = `${placement.at ? whole(placement.at[1], 1) : 'auto'} / span ${whole(down, 1)}`;
+    if (placement.fitHeight && placement.at) {
+      contentRows.add(whole(placement.at[1], 1));
+      slot.style.gridRow = `${whole(placement.at[1], 1)} / span 1`;
+      layRows();
+    }
     parts.add(part);
     grid.append(slot);
   };

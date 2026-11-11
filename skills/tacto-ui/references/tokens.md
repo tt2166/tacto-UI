@@ -26,6 +26,7 @@ The helpers fire a `tacto-theme` event; canvas-drawn controls redraw on it (`onT
 |---|---|
 | Surfaces and text | `bg-page`, `bg-surface`, `text`, `text-mute`, `text-faint`, `ink`, `ink-faint` |
 | Plates | `tone-1` to `tone-5` (plate and key shades, darkest to lightest), `plate-sheen` (the top-left light across a plate), `lamp-off` (an unlit lamp or a hole) |
+| Screens | `lcd`, `lcd-ink` (grey LCD glass), `oled`, `oled-ink` (black OLED glass, the same in both themes) |
 | Accent | `accent`, `on-accent` (label and ink on an accent face: white, dark green on the green accent), `track-active`, `indicator`, `glow-color`, `glow` |
 | Tracks and marks | `track`, `track-h`, `indicator-off`, `dot-off`, `dot-inset`, `scale-mark`, `scale-mark-major`, `scale-figure` |
 | Bodies | `body` (flat), `body-face` (domed face), `body-rim` (rim), `edge-outer`, `edge-inner`, `face-tilt` |

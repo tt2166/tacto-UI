@@ -24,8 +24,7 @@ export function mountCutStation(mount: HTMLElement): void {
   let bevel = 0;
   let from: 'start' | 'end' = 'start';
 
-  const device = createDevice({ columns: 4, width: 320, fit: true, label: 'Cut station, a working mitre saw panel built from the library' });
-  const lengthField = createNumberField({ label: 'Part length', min: SHORTEST, max: LONGEST, step: 0.5, decimals: 1, value: length, unit: 'mm', variant: 'display', format: mm });
+  const device = createDevice({ columns: 4, width: 320, fit: true, finish: 'flat', label: 'Cut station, a working mitre saw panel built from the library' });
   const bar = createSegmentBar({ label: 'Cut plan', total: left, segments: [length, length], gap: BLADE_KERF, decimals: 1, format: mm });
   const keep = createReadout({ label: 'Parts' });
   const kerf = createReadout({ label: 'Kerf' });
@@ -35,8 +34,8 @@ export function mountCutStation(mount: HTMLElement): void {
   stats.append(keep.el, kerf.el, offcut.el);
   const body = document.createElement('div');
   body.className = 'cut-station__body';
-  body.append(lengthField.el, bar.el, stats);
-  const screen = createScreen({ label: 'Cut plan', body });
+  body.append(bar.el, stats);
+  const screen = createScreen({ label: 'Cut plan', body, glass: 'oled' });
 
   const wheel = createThumbwheel({ label: 'Trim length, one millimetre a rib', orientation: 'horizontal', min: SHORTEST, max: LONGEST, value: length, format: (value) => `${value} mm` });
   const mitreDial = createDial({ label: 'Mitre', min: -45, max: 45, step: 7.5, figures: [-45, 0, 45], figureText: (degrees) => String(Math.abs(degrees)), format: (degrees) => angle(degrees, true), value: mitre });
@@ -72,15 +71,13 @@ export function mountCutStation(mount: HTMLElement): void {
     cut.setDisabled(!ok || parts < 1);
     partsStepper.set(parts, { silent: true });
   };
-  const setLength = (next: number, source: 'field' | 'wheel' | 'trim'): void => {
+  const setLength = (next: number, source: 'wheel' | 'trim'): void => {
     length = next;
-    if (source !== 'field') lengthField.set(next, { silent: true });
     if (source !== 'wheel') wheel.set(Math.round(next), { silent: true });
     if (source !== 'trim') trimField.set(next, { silent: true });
     render();
   };
 
-  lengthField.onChange((value) => setLength(value, 'field'));
   wheel.onChange((value) => setLength(value, 'wheel'));
   trimField.onChange((value) => setLength(value, 'trim'));
   mitreDial.onChange((value) => { mitre = value; render(); });
@@ -98,7 +95,7 @@ export function mountCutStation(mount: HTMLElement): void {
     render();
   });
 
-  device.add(screen, { span: [4, 3] });
+  device.add(screen, { span: [4, 1], at: [1, 1], fitHeight: true });
   device.add(createPanel({ content: partsStepper, text: 'Parts', textPlace: 'top', inset: 6 }), { span: [2, 1] });
   device.add(createPanel({ content: fromTabs, text: 'Measure from', textPlace: 'top', fit: 'fill', inset: 6 }), { span: [2, 1] });
   device.add(createPanel({ content: wheel, text: 'Trim', textPlace: 'top', aside: trimField, fit: 'fill', inset: 16 }), { span: [4, 1] });

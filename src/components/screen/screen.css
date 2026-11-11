@@ -11,3 +11,6 @@
 .tacto-screen__note:empty,.tacto-screen__caption:empty{display:none}
 .tacto-screen__sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--tacto-light-angle),color-mix(in srgb,var(--tacto-highlight) 26%,transparent),transparent 38%)}
 .tacto-screen[data-disabled] .tacto-screen__glass>:not(.tacto-screen__sheen){opacity:.15}
+.tacto-screen__glass{--tacto-glass:var(--tacto-lcd)}
+.tacto-screen[data-variant="oled"] .tacto-screen__glass{--tacto-glass:var(--tacto-oled);background:var(--tacto-oled);color:var(--tacto-oled-ink);box-shadow:inset 0 0 0 1px var(--tacto-keyline),1px 1px 0 color-mix(in srgb,var(--tacto-highlight) 80%,transparent)}
+.tacto-screen[data-variant="oled"] .tacto-screen__sheen{background:linear-gradient(var(--tacto-light-angle),color-mix(in srgb,var(--tacto-oled-ink) 6%,transparent),transparent 34%)}
