@@ -17,7 +17,7 @@ createPanel({ content: fader, text: 'Level', textPlace: 'left', textTurned: true
 |---|---|---|---|
 | `content` | a control, a part or an element | none | the one thing the plate holds |
 | `text` | `string` | none | engraved text |
-| `textPlace` | `'center' \| 'top' \| 'bottom' \| 'left' \| 'right'` | `'bottom'` with content, `'center'` without | where the text sits |
+| `textPlace` | `'center' \| 'top' \| 'bottom' \| 'left' \| 'right'` | `'bottom'` with content, `'center'` without | where the text sits; `top` sets it in the top-left corner, like a label printed above a control |
 | `textStyle` | `'label' \| 'title'` | `'label'` | small spaced capitals in the label face, or a larger semibold name |
 | `textTurned` | `boolean` | `false` | run the text up the plate, bottom to top |
 | `tone` | `1 \| 2 \| 3 \| 4 \| 5` | body colour | plate shade, darkest to lightest in the theme |
