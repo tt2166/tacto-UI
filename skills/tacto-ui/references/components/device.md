@@ -19,7 +19,7 @@ host.append(device.el);
 | `cell` | `number` | `96` | cell size in pixels (the largest size when `fit` is on); least 40 |
 | `width` | `number` | none | the device's whole width in pixels, chassis included, instead of `cell`: the cell is worked out from it (the largest width when `fit` is on) |
 | `fit` | `boolean` | `false` | fill the container's width up to `cell`, shrinking the cell below it |
-| `finish` | `'moulded' \| 'flat'` | `'moulded'` | `flat` is a flatter, product-graphic look: softer shadows on every part, no sheen on the plates, a plain chassis and borderless panels |
+| `finish` | `'moulded' \| 'flat'` | `'moulded'` | `flat` is a flatter, product-graphic look: softer shadows on every part, no sheen on the plates, a plain chassis and borderless panels, and flat screens: no glare or inner shadow on the glass, and a segment bar in solid fills (no stripes, an over-length part in pale accent) |
 | `theme` | `'light' \| 'dark'` | the page's | fix the device's theme |
 | `slots` | `ReadonlyArray<{ part, span?, at? }>` | none | parts to add at creation, in order |
 | `label` | `string` | `'Device'` | accessible name of the group |
