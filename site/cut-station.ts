@@ -41,7 +41,7 @@ export function mountCutStation(mount: HTMLElement): void {
   const mitreDial = createDial({ label: 'Mitre', min: -45, max: 45, step: 7.5, figures: [-45, 0, 45], figureText: (degrees) => String(Math.abs(degrees)), format: (degrees) => angle(degrees, true), value: mitre });
   const bevelDial = createDial({ label: 'Bevel', min: 0, max: 45, step: 7.5, figures: [0, 45], figureText: String, format: (degrees) => angle(degrees, false), value: bevel });
   const partsStepper = createKeyStepper({ label: 'Parts', orientation: 'horizontal', showValue: true, min: 1, max: MOST_PARTS, value: parts });
-  const fromTabs = createTabs({ label: 'Measure from', items: [{ value: 'start', label: 'Left' }, { value: 'end', label: 'Right' }], value: from });
+  const fromTabs = createTabs({ label: 'Measure from', items: [{ value: 'start', label: 'Left' }, { value: 'end', label: 'Right' }], value: from, size: 44 });
   const cut = createKey({ variant: 'pill', finish: 'accent', text: 'Cut' });
 
   const trimField = createNumberField({ label: 'Length', min: SHORTEST, max: LONGEST, step: 0.5, decimals: 1, value: length, unit: 'mm', format: mm });
@@ -84,9 +84,9 @@ export function mountCutStation(mount: HTMLElement): void {
   partsStepper.onChange((value, detail) => { if (detail.source !== 'api') { parts = value; render(); } });
 
   device.add(screen, { span: [4, 1], at: [1, 1], fitHeight: true });
-  device.add(createPanel({ content: partsStepper, text: 'Parts', textPlace: 'top', inset: 6 }), { span: [2, 1] });
-  device.add(createPanel({ content: fromTabs, text: 'Measure from', textPlace: 'top', fit: 'fill', inset: 6 }), { span: [2, 1] });
-  device.add(createPanel({ content: wheel, text: 'Trim', textPlace: 'top', aside: trimField, fit: 'fill', inset: 16 }), { span: [4, 1] });
+  device.add(createPanel({ content: partsStepper, text: 'Parts', textPlace: 'top', fit: 'fill', inset: 11 }), { span: [2, 1] });
+  device.add(createPanel({ content: fromTabs, text: 'Measure from', textPlace: 'top', fit: 'fill', inset: 11 }), { span: [2, 1] });
+  device.add(createPanel({ content: wheel, text: 'Trim', textPlace: 'top', aside: trimField, fit: 'fill', inset: 11 }), { span: [4, 1] });
   device.add(mitrePanel, { span: [2, 2] });
   device.add(bevelPanel, { span: [2, 2] });
   device.add(cut, { span: [4, 1] });

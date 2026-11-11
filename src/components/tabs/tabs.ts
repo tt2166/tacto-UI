@@ -12,6 +12,7 @@ export interface TabItem {
 
 export interface TabsOptions extends ControlOptions<string> {
   readonly items: ReadonlyArray<TabItem>;
+  readonly size?: number;
 }
 
 export type TabsControl = TactoControl<string> & {
@@ -29,6 +30,7 @@ export function createTabs(options: TabsOptions): TabsControl {
   const idBase = `tacto-tabs-${tabsCount}`;
   const el = h('div', undefined, { role: 'tablist' });
   applyBase(el, 'tacto-tabs', { label: options.label ?? 'Tabs', className: options.className });
+  if (options.size) el.style.setProperty('--tacto-tabs-h', `${options.size}px`);
   const tabs = items.map((item, index) => h('button', 'tacto-tabs__key', { type: 'button', role: 'tab', id: `${idBase}-tab-${index}`, 'data-value': item.value }, [h('span', 'tacto-tabs__text', { 'data-label': item.label }, [item.label])]));
   el.append(h('div', 'tacto-tabs__well', undefined, tabs));
   items.forEach((item, index) => {

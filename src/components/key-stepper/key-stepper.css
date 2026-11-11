@@ -21,3 +21,5 @@
 .tacto-key-stepper__key:focus-visible{outline:2px solid var(--tacto-accent);outline-offset:3px}
 .tacto-key-stepper[data-disabled]{opacity:.5}
 .tacto-key-stepper[data-disabled] .tacto-key-stepper__key{cursor:default}
+.tacto-key-stepper[data-stretch] .tacto-key-stepper__key[data-key="minus"]{left:20px}
+.tacto-key-stepper[data-stretch] .tacto-key-stepper__key[data-key="plus"]{left:calc(100% - 20px)}

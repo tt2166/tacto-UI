@@ -72,6 +72,9 @@ The index page builds two: the drum machine in its hero (`site/groovebox.ts`) an
 - Repeat one control type across a row rather than mixing types: three identical knobs, a matrix of identical keys.
 - Keep to one body tone. Mark function keys with `finish: 'ink'` and at most one or two keys with `finish: 'accent'`. Save `tone` steps for a real distinction.
 - Name every control once, in small text on its panel or on its key. No titles, no decoration.
+- Keep one margin line. Panel labels, a screen's glass and a pill key all sit 11px in from their cell (at a 96px cell), so give stretched controls the same: `createPanel({ content, fit: 'fill', inset: 11 })` for a thumbwheel, tabs or a horizontal key stepper. A label's row is the same height with or without an `aside`, so labels line up across a row of panels.
+- One typeface for words: inside a device, tab legends and a pill key's text are set like panel labels (Geist Mono capitals, tracked), and figures are Geist Mono too. Keep legends short.
+- Match the heights of neighbours: tabs beside a horizontal key stepper want `size: 44`.
 
 ## Rules
 

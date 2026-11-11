@@ -14,3 +14,4 @@
 .tacto-screen__glass{--tacto-glass:var(--tacto-lcd)}
 .tacto-screen[data-variant="oled"] .tacto-screen__glass{--tacto-glass:var(--tacto-oled);background:var(--tacto-oled);color:var(--tacto-oled-ink);box-shadow:inset 0 0 0 1px var(--tacto-keyline),1px 1px 0 color-mix(in srgb,var(--tacto-highlight) 80%,transparent)}
 .tacto-screen[data-variant="oled"] .tacto-screen__sheen{background:linear-gradient(var(--tacto-light-angle),color-mix(in srgb,var(--tacto-oled-ink) 6%,transparent),transparent 34%)}
+.tacto-screen__glass:has(.tacto-screen__note:empty) .tacto-screen__body{padding-bottom:0}

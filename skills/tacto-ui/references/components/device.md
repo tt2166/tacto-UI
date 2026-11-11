@@ -19,7 +19,7 @@ host.append(device.el);
 | `cell` | `number` | `96` | cell size in pixels (the largest size when `fit` is on); least 40 |
 | `width` | `number` | none | the device's whole width in pixels, chassis included, instead of `cell`: the cell is worked out from it (the largest width when `fit` is on) |
 | `fit` | `boolean` | `false` | fill the container's width up to `cell`, shrinking the cell below it |
-| `finish` | `'moulded' \| 'flat'` | `'moulded'` | `flat` is a flatter, product-graphic look: softer shadows on every part, no sheen on the plates, a plain chassis and borderless panels, and flat screens: no glare or inner shadow on the glass, and a segment bar drawn in the screen's own ink with no accent: solid ink parts with their sizes in the glass colour, a part that won't fit as a pale ink tint, the offcut still hatched, and an alert readout in plain ink |
+| `finish` | `'moulded' \| 'flat'` | `'moulded'` | `flat` is a flatter, product-graphic look: softer shadows on every part, no sheen on the plates, a plain chassis and borderless panels, and flat screens: no glare or inner shadow on the glass, and a segment bar drawn in the screen's own ink with no accent: solid ink parts with their sizes in the glass colour, a part that won't fit as a pale ink tint, the offcut still hatched, and an alert readout in plain ink. Number fields are flat too: a keyline with no inner shadow, which turns to solid ink while the field is being typed in |
 | `theme` | `'light' \| 'dark'` | the page's | fix the device's theme |
 | `slots` | `ReadonlyArray<{ part, span?, at? }>` | none | parts to add at creation, in order |
 | `label` | `string` | `'Device'` | accessible name of the group |

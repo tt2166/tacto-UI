@@ -14,7 +14,7 @@
 .tacto-device__slot{min-width:0;min-height:0}
 .tacto-device[data-variant="flat"]{--tacto-shadow-k:.4;--tacto-plate-sheen:linear-gradient(transparent,transparent)}
 .tacto-device[data-variant="flat"] .tacto-device__chassis{background:var(--tacto-body);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tacto-text) 7%,transparent),0 1px 2px rgb(var(--tacto-shadow-rgb) / calc(.15 * var(--tacto-shadow-k) / (1 + .15 * (var(--tacto-shadow-k) - 1)))),0 12px 32px -12px rgb(var(--tacto-shadow-rgb) / calc(.36 * var(--tacto-shadow-k) / (1 + .36 * (var(--tacto-shadow-k) - 1))))}
-.tacto-device[data-variant="flat"] .tacto-panel,.tacto-device[data-variant="flat"] .tacto-screen{box-shadow:none}
+.tacto-device[data-variant="flat"] .tacto-panel,.tacto-device[data-variant="flat"] .tacto-screen,.tacto-device[data-variant="flat"] .tacto-device__slot.tacto-key[data-variant="pill"] .tacto-key__button{box-shadow:none}
 .tacto-device[data-variant="flat"] .tacto-screen__sheen{display:none}
 .tacto-device[data-variant="flat"] .tacto-screen__glass{box-shadow:inset 0 0 0 1px var(--tacto-keyline)}
 .tacto-device[data-variant="flat"] .tacto-segment-bar__track{background:color-mix(in srgb,currentColor 10%,transparent);box-shadow:none}
@@ -24,3 +24,9 @@
 .tacto-device[data-variant="flat"] .tacto-screen .tacto-segment-bar__segment[data-state="over"] .tacto-segment-bar__label{color:inherit}
 .tacto-device[data-variant="flat"] .tacto-screen .tacto-segment-bar__gap{background:var(--tacto-glass);opacity:1}
 .tacto-device[data-variant="flat"] .tacto-screen .tacto-readout[data-state="alert"] .tacto-readout__value{color:inherit}
+.tacto-device .tacto-tabs__text{font:600 11.5px/1.2 var(--tacto-f-label);letter-spacing:.07em;text-indent:.07em;text-transform:uppercase}
+.tacto-device .tacto-tabs__key,.tacto-device .tacto-tabs__key:first-child,.tacto-device .tacto-tabs__key:last-child{padding:0 8px}
+.tacto-device[data-variant="flat"] .tacto-number-field__well{box-shadow:inset 0 0 0 1px var(--tacto-keyline)}
+.tacto-device[data-variant="flat"] .tacto-number-field[data-variant="well"] .tacto-number-field__well:focus-within{box-shadow:inset 0 0 0 1.5px var(--tacto-lcd-ink)}
+.tacto-device[data-variant="flat"] .tacto-screen .tacto-segment-bar__track{border-radius:calc(3px * var(--tacto-device-s,1))}
+.tacto-device[data-variant="flat"] .tacto-screen .tacto-segment-bar__remainder .tacto-segment-bar__label{border-radius:calc(2px * var(--tacto-device-s,1));box-shadow:none}

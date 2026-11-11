@@ -20,7 +20,7 @@ createPanel({ content: fader, text: 'Level', textPlace: 'left', textTurned: true
 | `textPlace` | `'center' \| 'top' \| 'bottom' \| 'left' \| 'right'` | `'bottom'` with content, `'center'` without | where the text sits; `top` sets it in the top-left corner, like a label printed above a control |
 | `textStyle` | `'label' \| 'title'` | `'label'` | small spaced capitals in the label face, or a larger semibold name |
 | `textTurned` | `boolean` | `false` | run the text up the plate, bottom to top |
-| `aside` | a part or an element | none | sits at the right end of the label's row, opposite the text: a small number field showing the control's exact value, say, so it can be typed |
+| `aside` | a part or an element | none | sits at the right end of the label's row, opposite the text: a small number field showing the control's exact value, say, so it can be typed. It keeps the label's 11px margin from the right edge, and a number field there is sized to the row (15px figures) |
 | `tone` | `1 \| 2 \| 3 \| 4 \| 5` | body colour | plate shade, darkest to lightest in the theme |
 | `fit` | `number \| 'auto' \| 'fill'` | `'auto'` | `'auto'` scales the content to fit, never above natural size; a number is a fixed scale; `'fill'` stretches the content across the plate (less `inset`) at its natural height, for controls that read best wide: a dropdown, a horizontal thumbwheel, a ruler, tabs, a button |
 | `inset` | `number` | `9` | margin kept round the content, in pixels at a 96px cell |

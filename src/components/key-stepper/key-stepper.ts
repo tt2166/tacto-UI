@@ -34,8 +34,8 @@ export function createKeyStepper(options: KeyStepperOptions = {}): KeyStepperCon
   const reach = showValue ? 150 : 100;
   el.dataset.variant = horizontal ? (showValue ? 'horizontal-value' : 'horizontal') : 'diagonal';
   const well = svg('svg', { class: 'tacto-key-stepper__well', viewBox: horizontal ? `0 0 ${reach} 56` : '0 0 100 100', 'aria-hidden': 'true', focusable: 'false' });
-  if (horizontal) svg('line', { class: 'tacto-key-stepper__floor', x1: 28, y1: 28, x2: reach - 28, y2: 28 }, well);
-  else svg('line', { class: 'tacto-key-stepper__floor', x1: 28, y1: 72, x2: 72, y2: 28 }, well);
+  const floor = horizontal ? svg('line', { class: 'tacto-key-stepper__floor', x1: 28, y1: 28, x2: reach - 28, y2: 28 }, well) : null;
+  if (!floor) svg('line', { class: 'tacto-key-stepper__floor', x1: 28, y1: 72, x2: 72, y2: 28 }, well);
   const readout = showValue ? textSpan('tacto-key-stepper__value') : null;
   readout?.setAttribute('aria-hidden', 'true');
   const minus = h('button', 'tacto-key-stepper__key', { type: 'button', 'data-key': 'minus' }, [svgFromMarkup('0 0 14 14', MINUS_GLYPH)]);
@@ -87,7 +87,19 @@ export function createKeyStepper(options: KeyStepperOptions = {}): KeyStepperCon
     else if (event.key === 'ArrowDown' || event.key === 'ArrowLeft') { event.preventDefault(); stepWithSound(-1, 'keyboard', false); minus.focus(); }
   };
   el.addEventListener('keydown', onKey);
-  core.addCleanup(() => { minusRepeat.destroy(); plusRepeat.destroy(); el.removeEventListener('keydown', onKey); });
+  const stretchFloor = (): void => {
+    const width = el.clientWidth;
+    if (!floor || width < 56) return;
+    const stretched = width !== reach;
+    const end = stretched ? 20 : 28;
+    el.toggleAttribute('data-stretch', stretched);
+    well.setAttribute('viewBox', `0 0 ${width} 56`);
+    floor.setAttribute('x1', String(end));
+    floor.setAttribute('x2', String(width - end));
+  };
+  const widthWatcher = floor && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(stretchFloor) : null;
+  widthWatcher?.observe(el);
+  core.addCleanup(() => { widthWatcher?.disconnect(); minusRepeat.destroy(); plusRepeat.destroy(); el.removeEventListener('keydown', onKey); });
   render();
 
   const control = exposeControl(

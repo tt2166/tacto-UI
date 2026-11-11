@@ -14,3 +14,5 @@
 .tacto-number-field[data-variant="display"] .tacto-number-field__unit{font-size:calc(var(--tacto-number-field-size) * .26);opacity:.62}
 .tacto-number-field[data-variant="display"][data-editing] .tacto-number-field__well{box-shadow:0 2px 0 color-mix(in srgb,currentColor 30%,transparent)}
 .tacto-number-field[data-disabled]{opacity:.5}
+.tacto-panel__aside .tacto-number-field{--tacto-number-field-size:calc(15px * var(--tacto-device-s,1))}
+.tacto-panel__aside .tacto-number-field__well{padding:calc(4px * var(--tacto-device-s,1)) calc(8px * var(--tacto-device-s,1));border-radius:calc(4px * var(--tacto-device-s,1))}
