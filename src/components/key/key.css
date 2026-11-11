@@ -66,7 +66,7 @@
 .tacto-device__slot.tacto-key .tacto-key__button{width:100%;height:100%;border-radius:inherit}
 .tacto-device__slot.tacto-key .tacto-key__dish,.tacto-device__slot.tacto-key[data-variant="round"] .tacto-key__pill,.tacto-device__slot.tacto-key .tacto-key__cap{width:calc(var(--tacto-key-size) * .66);height:auto;aspect-ratio:1}
 .tacto-key[data-shape="pill"] .tacto-key__disc{top:0;left:0;right:0;bottom:0;width:auto;height:auto;border-radius:999px;transform:none}
-.tacto-key[data-shape="pill"] .tacto-key__cap-ring{inset:calc(var(--tacto-key-size) * .66 * .029)}
+.tacto-key[data-shape="pill"] .tacto-key__cap-ring{inset:calc(var(--tacto-key-size) * .66 * .029);background:linear-gradient(calc(var(--tacto-light-angle) + 32deg),var(--tacto-grey-100) 11%,var(--tacto-grey-300) 88%)}
 .tacto-key[data-shape="pill"] .tacto-key__cap-face{inset:calc(var(--tacto-key-size) * .66 * .0485)}
-.tacto-key[data-shape="pill"] .tacto-key__text{font-size:calc(var(--tacto-key-size) * .2);font-weight:500;letter-spacing:-.01em}
+.tacto-key[data-shape="pill"] .tacto-key__text{font-size:calc(var(--tacto-key-size) * .24)}
 .tacto-device__slot.tacto-key[data-shape="pill"] .tacto-key__cap{width:calc(100% - var(--tacto-key-size) * .34);height:calc(var(--tacto-key-size) * .66);aspect-ratio:auto}
