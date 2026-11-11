@@ -42,7 +42,7 @@ export function mountCutStation(mount: HTMLElement): void {
   const bevelDial = createDial({ label: 'Bevel', min: 0, max: 45, step: 7.5, figures: [0, 45], figureText: String, format: (degrees) => angle(degrees, false), value: bevel });
   const partsStepper = createKeyStepper({ label: 'Parts', orientation: 'horizontal', showValue: true, min: 1, max: MOST_PARTS, value: parts });
   const fromTabs = createTabs({ label: 'Measure from', items: [{ value: 'start', label: 'Left' }, { value: 'end', label: 'Right' }], value: from });
-  const cut = createKey({ variant: 'raised', shape: 'pill', text: 'Cut 2' });
+  const cut = createKey({ variant: 'plate', finish: 'accent', text: 'Cut 2' });
 
   const trimField = createNumberField({ label: 'Length', min: SHORTEST, max: LONGEST, step: 0.5, decimals: 1, value: length, unit: 'mm', format: mm });
   const mitreField = createNumberField({ label: 'Mitre, negative to the left', min: -45, max: 45, step: 0.5, decimals: 1, value: mitre, unit: '°', format: mm });

@@ -6,6 +6,7 @@
 - `dished`: a concave dish in the key, its gradient the reverse of the face round it, with an engraved icon (a speaker by default, with `level` 0 to 3 showing its waves or a mute cross).
 - `pill`: a tall key (2.05 × the width) carrying a raised flat pill, lit round its top-left and casting down-right; pressing draws both in.
 - `round`: the pill made round and set in the square key, with an engraved icon (repeat by default).
+- `plate`: the whole key is one flat moulded plate with its `text` printed on it in tracked capitals, no cap or pill on top. Its crisp edge is lit top-left and shaded bottom-right, with a soft bullnose inside that and a short throw down-right. Pressed, the plate sinks: it draws in 1px all round (the same 1px however wide the key is, so a long bar presses as truly as a square one), the throw shrinks to a contact line and the surround shades its top-left edge; it springs back on release. Disabled, it turns to the body colour and its print takes the plate colour, so `finish: 'accent'` reads as a red warning on a grey key. Added straight to a device it fills its cells: `device.add(createKey({ variant: 'plate', finish: 'accent', text: 'Cut 2' }), { span: [4, 1] })`.
 
 ```ts
 import { createKey, KEY_ICONS } from 'tacto-ui';
@@ -18,7 +19,7 @@ keypad.append(record.el, volume.el, loop.el);
 
 | Option | Type | Default | |
 |---|---|---|---|
-| `variant` | `'raised' \| 'dished' \| 'pill' \| 'round'` | `'raised'` | |
+| `variant` | `'raised' \| 'dished' \| 'pill' \| 'round' \| 'plate'` | `'raised'` | |
 | `mode` | `'momentary' \| 'latching'` | `'momentary'` | momentary: `true` while held; latching: each press toggles (`aria-pressed`) |
 | `icon` | `string` | per variant | SVG markup for a `0 0 26 26` viewBox; give strokes `class="tacto-key__ink"` to engrave them |
 | `text` | `string` | none | one or two characters on the face instead of an icon, in light figures sized from the key |
