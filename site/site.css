@@ -161,7 +161,7 @@ h2{font-size:clamp(28px,3vw,36px);line-height:1.1;letter-spacing:-.032em}
   .foot{margin-top:72px;flex-direction:column;align-items:flex-start}
 }
 
-.example{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,240px);gap:72px;align-items:center;margin-top:8px}
+.example{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:72px;align-items:center;margin-top:8px}
 .example-copy{max-width:460px}
 .example-kicker{margin:0 0 10px;font:500 11px/1.2 var(--tacto-f-label);letter-spacing:.12em;text-transform:uppercase;color:var(--site-text-3)}
 .example h3{margin:0 0 16px;font:600 30px/1.1 var(--tacto-f-ui);letter-spacing:-.025em;color:var(--tacto-text)}
