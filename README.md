@@ -71,7 +71,7 @@ interface TactoControl<V> {
 | Fader | `createFader` | `number` | `dish`, `grip`, `level` |
 | Thumbwheel | `createThumbwheel` | `number` | |
 | Ruler | `createRuler` | `number` | |
-| Key | `createKey` | `boolean` | `raised`, `dished`, `pill`, `round`, `plate` |
+| Key | `createKey` | `boolean` | `raised`, `dished`, `pill`, `round` |
 | Volume knob | `createVolumeKnob` | `number` | |
 | Encoder | `createEncoder` | `number` | |
 | Dial | `createDial` | `number` (degrees) | |

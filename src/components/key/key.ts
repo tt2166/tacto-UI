@@ -3,7 +3,7 @@ import { applyBase, h, span, svgFromMarkup } from '../../core/dom.js';
 import { controlSound } from '../../core/sound/control-sound.js';
 import type { ChangeSource, ControlOptions, TactoControl, TactoTone } from '../../core/types.js';
 
-export type KeyVariant = 'raised' | 'dished' | 'pill' | 'round' | 'plate';
+export type KeyVariant = 'raised' | 'dished' | 'pill' | 'round';
 export type KeyMode = 'momentary' | 'latching';
 export type KeyFinish = 'plate' | 'ink' | 'accent';
 export type KeyShape = 'circle' | 'pill';
@@ -60,7 +60,6 @@ function buildFace(face: KeyFace): HTMLElement[] {
     const capFace = span('tacto-key__disc tacto-key__cap-face', marked.length ? [...pip, ...marked] : [span('tacto-key__lamp')]);
     return [span('tacto-key__cap', [span('tacto-key__disc tacto-key__cap-rim'), span('tacto-key__disc tacto-key__cap-ring'), capFace])];
   }
-  if (face.variant === 'plate') return [span('tacto-key__plate', [...pip, ...mark()])];
   if (face.variant === 'dished') return [span('tacto-key__dish', [...pip, ...mark(KEY_ICONS.speaker)])];
   if (face.variant === 'round') return [span('tacto-key__pill', [...pip, ...mark(KEY_ICONS.repeat)])];
   return [span('tacto-key__pill', [...pip, ...mark()])];

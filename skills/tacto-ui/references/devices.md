@@ -46,7 +46,7 @@ A panel scales its control to fit, never above the control's natural size at a 9
 
 | Control | Natural size | Good span |
 |---|---|---|
-| Key (straight in the grid) | fills its cells | 1 × 1; `pill` suits 1 × 2; `plate` suits a wide main action, 4 × 1 |
+| Key (straight in the grid) | fills its cells | 1 × 1; `pill` suits 1 × 2 |
 | Joystick | 132 × 132 | 2 × 2 at full size; 1 × 1 shrinks it |
 | Play button | 72 × 72 | 1 × 1, or wider with text beside it |
 | Switch, slide switch | 79–97 × 40 | 1 × 1 (shrinks a little) or 2 × 1 with text |
@@ -63,7 +63,7 @@ A panel scales its control to fit, never above the control's natural size at a 9
 
 ## Examples
 
-The index page builds two: the drum machine in its hero (`site/groovebox.ts`) and the cut station in its Examples section (`site/cut-station.ts`), a mitre saw panel with a typed length on its screen, a segment bar of the cut plan, readouts, a trim thumbwheel, mitre and bevel dials, a key stepper for parts and a red plate key to cut. Read them for how a real device wires its parts together.
+The index page builds two: the drum machine in its hero (`site/groovebox.ts`) and the cut station in its Examples section (`site/cut-station.ts`), a mitre saw panel with a typed length on its screen, a segment bar of the cut plan, readouts, a trim thumbwheel, mitre and bevel dials, grid keys for parts and a Cut button. Read them for how a real device wires its parts together.
 
 ## Laying one out well
 
