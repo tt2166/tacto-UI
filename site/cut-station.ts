@@ -35,7 +35,7 @@ export function mountCutStation(mount: HTMLElement): void {
   const body = document.createElement('div');
   body.className = 'cut-station__body';
   body.append(bar.el, stats);
-  const screen = createScreen({ label: 'Cut plan', body, glass: 'oled' });
+  const screen = createScreen({ label: 'Cut plan', caption: 'Cut', body });
 
   const wheel = createThumbwheel({ label: 'Trim length, one millimetre a rib', orientation: 'horizontal', min: SHORTEST, max: LONGEST, value: length, format: (value) => `${value} mm` });
   const mitreDial = createDial({ label: 'Mitre', min: -45, max: 45, step: 7.5, figures: [-45, 0, 45], figureText: (degrees) => String(Math.abs(degrees)), format: (degrees) => angle(degrees, true), value: mitre });
