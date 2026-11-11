@@ -180,5 +180,5 @@ h2{font-size:clamp(28px,3vw,36px);line-height:1.1;letter-spacing:-.032em}
 .cut-station__stats{display:grid;grid-template-columns:1.2fr .9fr 1.1fr;gap:calc(14px * var(--tacto-device-s,1))}
 .cut-station__stats>*+*{padding-left:calc(14px * var(--tacto-device-s,1));box-shadow:inset 1px 0 0 color-mix(in srgb,currentColor 18%,transparent)}
 @media (max-width:1000px){.example{grid-template-columns:minmax(0,1fr);gap:40px}.example-copy{max-width:none}}
-.example-device .tacto-panel__aside .tacto-number-field{--tacto-number-field-size:calc(13px * var(--tacto-device-s,1))}
-.example-device .tacto-panel__aside .tacto-number-field__well{padding:calc(4px * var(--tacto-device-s,1)) calc(7px * var(--tacto-device-s,1)) calc(4px * var(--tacto-device-s,1)) calc(6px * var(--tacto-device-s,1));border-radius:calc(6px * var(--tacto-device-s,1))}
+.example-device .tacto-panel__aside .tacto-number-field{--tacto-number-field-size:calc(17px * var(--tacto-device-s,1))}
+.example-device .tacto-panel__aside .tacto-number-field__well{padding:calc(6px * var(--tacto-device-s,1)) calc(9px * var(--tacto-device-s,1)) calc(6px * var(--tacto-device-s,1)) calc(8px * var(--tacto-device-s,1));border-radius:calc(8px * var(--tacto-device-s,1))}
