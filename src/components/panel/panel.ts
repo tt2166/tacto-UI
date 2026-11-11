@@ -11,6 +11,7 @@ export interface PanelOptions {
   readonly textPlace?: PanelTextPlace;
   readonly textStyle?: PanelTextStyle;
   readonly textTurned?: boolean;
+  readonly aside?: TactoPart | HTMLElement;
   readonly tone?: PanelTone;
   readonly fit?: number | 'auto' | 'fill';
   readonly inset?: number;
@@ -42,9 +43,14 @@ export function createPanel(options: PanelOptions = {}): PanelControl {
   el.dataset.textStyle = options.textStyle ?? 'label';
   if (options.textTurned) el.dataset.textTurned = '';
   if (contentEl) el.append(stage);
+  const aside = options.aside;
+  const asideEl = aside ? (aside instanceof HTMLElement ? aside : aside.el) : null;
+  const head = asideEl ? span('tacto-panel__head', [text, span('tacto-panel__aside', [asideEl])]) : null;
+  if (head) el.append(head);
 
   const setText = (next: string): void => {
     text.textContent = next;
+    if (head) return;
     if (next && !text.isConnected) el.append(text);
     else if (!next) text.remove();
   };
@@ -85,6 +91,7 @@ export function createPanel(options: PanelOptions = {}): PanelControl {
     destroy() {
       watcher?.disconnect();
       if (content && !(content instanceof HTMLElement)) content.destroy();
+      if (aside && !(aside instanceof HTMLElement)) aside.destroy();
       el.remove();
     },
   };
