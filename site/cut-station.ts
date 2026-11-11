@@ -17,7 +17,7 @@ const angle = (degrees: number, sides: boolean): string => {
 const radians = (degrees: number): number => (degrees * Math.PI) / 180;
 
 export function mountCutStation(mount: HTMLElement): void {
-  let left = STOCK_LENGTH;
+  const left = STOCK_LENGTH;
   let length = 430;
   let parts = 2;
   let mitre = 0;
@@ -42,7 +42,7 @@ export function mountCutStation(mount: HTMLElement): void {
   const bevelDial = createDial({ label: 'Bevel', min: 0, max: 45, step: 7.5, figures: [0, 45], figureText: String, format: (degrees) => angle(degrees, false), value: bevel });
   const partsStepper = createKeyStepper({ label: 'Parts', orientation: 'horizontal', showValue: true, min: 1, max: MOST_PARTS, value: parts });
   const fromTabs = createTabs({ label: 'Measure from', items: [{ value: 'start', label: 'Left' }, { value: 'end', label: 'Right' }], value: from });
-  const cut = createKey({ variant: 'pill', finish: 'accent', text: 'Cut 2' });
+  const cut = createKey({ variant: 'pill', finish: 'accent', text: 'Cut' });
 
   const trimField = createNumberField({ label: 'Length', min: SHORTEST, max: LONGEST, step: 0.5, decimals: 1, value: length, unit: 'mm', format: mm });
   const mitreField = createNumberField({ label: 'Mitre, negative to the left', min: -45, max: 45, step: 0.5, decimals: 1, value: mitre, unit: '°', format: mm });
@@ -51,13 +51,11 @@ export function mountCutStation(mount: HTMLElement): void {
   const bevelPanel = createPanel({ content: bevelDial, text: 'Bevel', textPlace: 'top', aside: bevelField, inset: 6 });
 
   const kerfAlong = (): number => BLADE_KERF / (Math.cos(radians(mitre)) * Math.cos(radians(bevel)));
-  const fitting = (): number => Math.max(0, Math.floor((left + 1e-6) / (length + kerfAlong())));
   const used = (): number => parts * (length + kerfAlong());
 
   const render = (): void => {
     const blade = kerfAlong();
     const rest = left - used();
-    const fits = fitting();
     const ok = rest >= -1e-6;
     bar.update({ total: left, segments: Array.from({ length: parts }, () => length), gap: blade, from });
     keep.setValue(`${parts} × ${mm(length)}`);
@@ -67,8 +65,6 @@ export function mountCutStation(mount: HTMLElement): void {
     offcut.setAlert(!ok);
     mitreField.set(mitre, { silent: true });
     bevelField.set(bevel, { silent: true });
-    cut.setText(ok ? `Cut ${parts}` : fits === 0 ? 'Too short' : `Only ${fits} fit`);
-    cut.setDisabled(!ok || parts < 1);
     partsStepper.set(parts, { silent: true });
   };
   const setLength = (next: number, source: 'wheel' | 'trim'): void => {
@@ -86,14 +82,6 @@ export function mountCutStation(mount: HTMLElement): void {
   bevelField.onChange((value, detail) => { if (detail.source === 'api') return; bevel = value; bevelDial.set(value, { silent: true }); render(); });
   fromTabs.onChange((value) => { from = value === 'end' ? 'end' : 'start'; render(); });
   partsStepper.onChange((value, detail) => { if (detail.source !== 'api') { parts = value; render(); } });
-  cut.onChange((down, detail) => {
-    if (down || !detail.committed || detail.source === 'api') return;
-    const rest = left - used();
-    if (rest < -1e-6) return;
-    left = Math.max(0, Math.round(rest * 10) / 10);
-    if (fitting() < parts && fitting() > 0) parts = fitting();
-    render();
-  });
 
   device.add(screen, { span: [4, 1], at: [1, 1], fitHeight: true });
   device.add(createPanel({ content: partsStepper, text: 'Parts', textPlace: 'top', inset: 6 }), { span: [2, 1] });
