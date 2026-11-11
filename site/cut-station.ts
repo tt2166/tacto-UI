@@ -45,8 +45,8 @@ export function mountCutStation(mount: HTMLElement): void {
   const fromTabs = createTabs({ label: 'Measure from', items: [{ value: 'start', label: 'Left' }, { value: 'end', label: 'Right' }], value: from });
   const cut = createButton({ text: 'Cut 2', variant: 'solid' });
 
-  const mitrePanel = createPanel({ content: mitreDial, text: 'Mitre', inset: 6 });
-  const bevelPanel = createPanel({ content: bevelDial, text: 'Bevel', inset: 6 });
+  const mitrePanel = createPanel({ content: mitreDial, text: 'Mitre', textPlace: 'top', inset: 6 });
+  const bevelPanel = createPanel({ content: bevelDial, text: 'Bevel', textPlace: 'top', inset: 6 });
 
   const kerfAlong = (): number => BLADE_KERF / (Math.cos(radians(mitre)) * Math.cos(radians(bevel)));
   const fitting = (): number => Math.max(0, Math.floor((left + 1e-6) / (length + kerfAlong())));
@@ -92,11 +92,11 @@ export function mountCutStation(mount: HTMLElement): void {
   });
 
   device.add(screen, { span: [4, 3] });
-  device.add(createPanel({ content: wheel, text: 'Trim · 1 mm a rib', fit: 'fill', inset: 16 }), { span: [4, 1] });
+  device.add(createPanel({ content: partsStepper, text: 'Parts', textPlace: 'top', inset: 6 }), { span: [2, 1] });
+  device.add(createPanel({ content: fromTabs, text: 'Measure from', textPlace: 'top', fit: 'fill', inset: 6 }), { span: [2, 1] });
+  device.add(createPanel({ content: wheel, text: 'Trim · 1 mm a rib', textPlace: 'top', fit: 'fill', inset: 16 }), { span: [4, 1] });
   device.add(mitrePanel, { span: [2, 2] });
   device.add(bevelPanel, { span: [2, 2] });
-  device.add(createPanel({ content: partsStepper, text: 'Parts', inset: 6 }), { span: [2, 1] });
-  device.add(createPanel({ content: fromTabs, text: 'Measure from', fit: 'fill', inset: 6 }), { span: [2, 1] });
   device.add(createPanel({ content: cut, fit: 'fill', inset: 21 }), { span: [4, 1] });
   render();
   mount.append(device.el);
