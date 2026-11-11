@@ -66,7 +66,17 @@
 .tacto-device__slot.tacto-key .tacto-key__button{width:100%;height:100%;border-radius:inherit}
 .tacto-device__slot.tacto-key .tacto-key__dish,.tacto-device__slot.tacto-key[data-variant="round"] .tacto-key__pill,.tacto-device__slot.tacto-key .tacto-key__cap{width:calc(var(--tacto-key-size) * .66);height:auto;aspect-ratio:1}
 .tacto-key[data-shape="pill"] .tacto-key__disc{top:0;left:0;right:0;bottom:0;width:auto;height:auto;border-radius:999px;transform:none}
-.tacto-key[data-shape="pill"] .tacto-key__cap-ring{inset:calc(var(--tacto-key-size) * .66 * .029);background:linear-gradient(calc(var(--tacto-light-angle) + 32deg),var(--tacto-grey-100) 11%,var(--tacto-grey-300) 88%)}
-.tacto-key[data-shape="pill"] .tacto-key__cap-face{inset:calc(var(--tacto-key-size) * .66 * .0485)}
+.tacto-key[data-shape="pill"] .tacto-key__cap{--tacto-pill-h:calc(var(--tacto-key-size) * .66);transition:transform .16s var(--tacto-ease)}
+.tacto-key[data-shape="pill"] .tacto-key__cap-rim{--tacto-pill-end:calc(var(--tacto-pill-h) / 2);
+  background:conic-gradient(from calc(var(--tacto-light-angle) + 180deg) at 100% 50%,var(--tacto-grey-0),color-mix(in srgb,rgb(var(--tacto-shade-rgb)) 50%,var(--tacto-body)) 180deg,var(--tacto-grey-0)) -1px 50% / calc(var(--tacto-pill-end) + 2px) 100% no-repeat,
+    conic-gradient(from calc(var(--tacto-light-angle) + 180deg) at 0% 50%,var(--tacto-grey-0),color-mix(in srgb,rgb(var(--tacto-shade-rgb)) 50%,var(--tacto-body)) 180deg,var(--tacto-grey-0)) calc(100% + 1px) 50% / calc(var(--tacto-pill-end) + 2px) 100% no-repeat,
+    linear-gradient(var(--tacto-grey-0) -50%,color-mix(in srgb,rgb(var(--tacto-shade-rgb)) 50%,var(--tacto-body)) 150%) center / calc(100% - 2 * var(--tacto-pill-end) + 2px) 100% no-repeat}
+.tacto-key[data-shape="pill"] .tacto-key__cap-ring{inset:calc(var(--tacto-pill-h) * .029);--tacto-pill-end:calc(var(--tacto-pill-h) * .471);
+  background:conic-gradient(from calc(var(--tacto-light-angle) + 212deg) at 100% 50%,var(--tacto-grey-100),var(--tacto-grey-300) 180deg,var(--tacto-grey-100)) -1px 50% / calc(var(--tacto-pill-end) + 2px) 100% no-repeat,
+    conic-gradient(from calc(var(--tacto-light-angle) + 212deg) at 0% 50%,var(--tacto-grey-100),var(--tacto-grey-300) 180deg,var(--tacto-grey-100)) calc(100% + 1px) 50% / calc(var(--tacto-pill-end) + 2px) 100% no-repeat,
+    linear-gradient(var(--tacto-grey-100) -8%,var(--tacto-grey-300) 108%) center / calc(100% - 2 * var(--tacto-pill-end) + 2px) 100% no-repeat}
+.tacto-key[data-shape="pill"][data-down] .tacto-key__cap{transform:translate(-50%,calc(-50% + var(--tacto-pill-h) * .015)) scale(.994);transition-duration:.07s}
+.tacto-key[data-shape="pill"][data-down] .tacto-key__cap-face{background:var(--tacto-face-tilt)}
+.tacto-key[data-shape="pill"] .tacto-key__cap-face{inset:calc(var(--tacto-pill-h) * .0485)}
 .tacto-key[data-shape="pill"] .tacto-key__text{font-size:calc(var(--tacto-key-size) * .24)}
 .tacto-device__slot.tacto-key[data-shape="pill"] .tacto-key__cap{width:calc(100% - var(--tacto-key-size) * .34);height:calc(var(--tacto-key-size) * .66);aspect-ratio:auto}
