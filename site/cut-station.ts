@@ -37,7 +37,6 @@ export function mountCutStation(mount: HTMLElement): void {
   let mitre = 0;
   let bevel = 0;
   let from: 'start' | 'end' = 'start';
-  let note = 'Type a length, set the angles, then cut';
 
   const device = createDevice({ columns: 4, width: 320, fit: true, label: 'Cut station, a working mitre saw panel built from the library' });
   const lengthField = createNumberField({ label: 'Part length', min: SHORTEST, max: LONGEST, step: 0.5, decimals: 1, value: length, unit: 'mm', variant: 'display', format: mm });
@@ -73,14 +72,12 @@ export function mountCutStation(mount: HTMLElement): void {
     const rest = left - used();
     const fits = fitting();
     const ok = rest >= -1e-6;
-    screen.setCaption(`${stock.name} · ${mm(left)} of ${stock.length} × ${stock.width} × ${stock.depth}`);
     bar.update({ total: left, segments: Array.from({ length: parts }, () => length), gap: blade, from });
     keep.setValue(`${parts} × ${mm(length)}`);
     kerf.setValue(mm(parts * blade), 'mm');
     offcut.setLabel(ok ? 'Offcut' : 'Short by');
     offcut.setValue(mm(Math.abs(rest)), 'mm');
     offcut.setAlert(!ok);
-    screen.setNote(ok ? note : fits === 0 ? `${mm(left)} left · too short for ${mm(length)}, pick new stock` : `Only ${fits} fit · press − to cut fewer`);
     mitrePanel.setText(`Mitre · ${angle(mitre, true)}`);
     bevelPanel.setText(`Bevel · ${angle(bevel, false)}`);
     cut.setText(ok ? `Cut ${parts}` : fits === 0 ? 'Too short' : `Only ${fits} fit`);
@@ -91,7 +88,6 @@ export function mountCutStation(mount: HTMLElement): void {
     length = next;
     if (source !== 'field') lengthField.set(next, { silent: true });
     if (source !== 'wheel') wheel.set(Math.round(next), { silent: true });
-    note = 'Type a length, set the angles, then cut';
     render();
   };
 
@@ -103,7 +99,6 @@ export function mountCutStation(mount: HTMLElement): void {
   stockPick.onChange((value) => {
     stock = STOCKS.find((each) => each.id === value) ?? stock;
     left = stock.length;
-    note = `New ${stock.name.toLowerCase()} on the bench`;
     render();
   });
   partsStepper.onChange((value, detail) => { if (detail.source !== 'api') { parts = value; render(); } });
@@ -111,9 +106,7 @@ export function mountCutStation(mount: HTMLElement): void {
     if (down || !detail.committed || detail.source === 'api') return;
     const rest = left - used();
     if (rest < -1e-6) return;
-    const done = `cut ${parts} × ${mm(length)}${mitre ? ` at ${angle(mitre, true)}` : ''}${bevel ? `, bevel ${angle(bevel, false)}` : ''}`;
     left = Math.max(0, Math.round(rest * 10) / 10);
-    note = left > 0 ? `${done.charAt(0).toUpperCase()}${done.slice(1)} · ${mm(left)} left` : `${done.charAt(0).toUpperCase()}${done.slice(1)} · nothing left`;
     if (fitting() < parts && fitting() > 0) parts = fitting();
     render();
   });
