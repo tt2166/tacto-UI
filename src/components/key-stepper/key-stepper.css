@@ -23,3 +23,4 @@
 .tacto-key-stepper[data-disabled] .tacto-key-stepper__key{cursor:default}
 .tacto-key-stepper[data-stretch] .tacto-key-stepper__key[data-key="minus"]{left:20px}
 .tacto-key-stepper[data-stretch] .tacto-key-stepper__key[data-key="plus"]{left:calc(100% - 20px)}
+.tacto-key-stepper__legend{position:relative;font:600 13px/1 var(--tacto-f-label);letter-spacing:.02em;color:var(--tacto-ink);text-shadow:.5px .5px 0 var(--tacto-highlight)}

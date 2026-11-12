@@ -11,6 +11,7 @@ export type KeyStepperOrientation = 'diagonal' | 'horizontal';
 export interface KeyStepperOptions extends StepperOptions {
   readonly orientation?: KeyStepperOrientation;
   readonly showValue?: boolean;
+  readonly keyText?: readonly [string, string];
 }
 
 export type KeyStepperControl = TactoControl<number> & {
@@ -38,8 +39,10 @@ export function createKeyStepper(options: KeyStepperOptions = {}): KeyStepperCon
   if (!floor) svg('line', { class: 'tacto-key-stepper__floor', x1: 28, y1: 72, x2: 72, y2: 28 }, well);
   const readout = showValue ? textSpan('tacto-key-stepper__value') : null;
   readout?.setAttribute('aria-hidden', 'true');
-  const minus = h('button', 'tacto-key-stepper__key', { type: 'button', 'data-key': 'minus' }, [svgFromMarkup('0 0 14 14', MINUS_GLYPH)]);
-  const plus = h('button', 'tacto-key-stepper__key', { type: 'button', 'data-key': 'plus' }, [svgFromMarkup('0 0 14 14', PLUS_GLYPH)]);
+  const [minusText, plusText] = options.keyText ?? ['Minus', 'Plus'];
+  const legend = (text: string, glyph: string): Node => (options.keyText ? textSpan('tacto-key-stepper__legend', [text]) : svgFromMarkup('0 0 14 14', glyph));
+  const minus = h('button', 'tacto-key-stepper__key', { type: 'button', 'data-key': 'minus' }, [legend(minusText, MINUS_GLYPH)]);
+  const plus = h('button', 'tacto-key-stepper__key', { type: 'button', 'data-key': 'plus' }, [legend(plusText, PLUS_GLYPH)]);
   el.append(well, ...(readout ? [readout] : []), minus, plus);
 
   const core = createCore<number>(el, range.normalise(options.value ?? range.min + Math.round((range.max - range.min) / 2 / range.step) * range.step), options.onChange);
@@ -50,8 +53,8 @@ export function createKeyStepper(options: KeyStepperOptions = {}): KeyStepperCon
   const render = (): void => {
     const text = format(core.value);
     if (readout) readout.textContent = text;
-    minus.setAttribute('aria-label', `Minus, ${text}`);
-    plus.setAttribute('aria-label', `Plus, ${text}`);
+    minus.setAttribute('aria-label', options.keyText ? minusText : `${minusText}, ${text}`);
+    plus.setAttribute('aria-label', options.keyText ? plusText : `${plusText}, ${text}`);
     el.dataset.value = String(core.value);
     el.dataset.state = core.value <= range.min ? 'min' : core.value >= range.max ? 'max' : 'mid';
   };

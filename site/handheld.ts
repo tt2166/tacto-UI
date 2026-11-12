@@ -1,4 +1,4 @@
-import { createDevice, createDpad, createGrille, createKey, createPanel, createScreen } from '../src/index.js';
+import { createDevice, createDpad, createGrille, createKey, createKeyStepper, createPanel, createScreen } from '../src/index.js';
 import type { KeyControl } from '../src/index.js';
 
 type Direction = 'up' | 'down' | 'left' | 'right';
@@ -26,11 +26,11 @@ export function mountHandheld(mount: HTMLElement): void {
   let timer = 0;
   let blink = true;
 
-  const device = createDevice({ columns: 4, width: 320, fit: true, finish: 'flat', seams: false, label: 'Handheld game console built from the library, playing Snake' });
+  const device = createDevice({ columns: 4, width: 320, fit: true, finish: 'flat', label: 'Handheld game console built from the library, playing Snake' });
   const canvas = document.createElement('canvas');
   canvas.className = 'handheld__canvas';
   canvas.setAttribute('aria-hidden', 'true');
-  const screen = createScreen({ label: 'Game screen', glass: 'oled', caption: 'Snake', body: canvas, note: '' });
+  const screen = createScreen({ label: 'Game screen', caption: 'Snake', body: canvas, note: '' });
   screen.el.classList.add('handheld__screen');
   device.add(screen, { span: [4, 3], at: [1, 1] });
 
@@ -166,22 +166,23 @@ export function mountHandheld(mount: HTMLElement): void {
     key.onChange((down, detail) => { if (down && detail.source !== 'api') act(); });
   };
 
-  const pad = createDpad({ label: 'Direction pad' });
+  const pad = createDpad({ label: 'Direction pad', size: 110 });
   pad.onChange((direction, detail) => { if (direction && detail.source !== 'api') steer(direction); });
-  const actions = document.createElement('div');
-  actions.className = 'handheld__actions';
-  const bKey = createKey({ variant: 'raised', text: 'B', label: 'B, pause', finish: 'accent', plate: false, size: 50 });
-  const aKey = createKey({ variant: 'raised', text: 'A', label: 'A, play', finish: 'accent', plate: false, size: 50 });
-  bKey.el.dataset.button = 'b';
-  aKey.el.dataset.button = 'a';
-  pressed(aKey, aButton);
-  pressed(bKey, () => { if (state === 'playing') pause(); });
-  actions.append(bKey.el, aKey.el);
+  let lastPress = 0;
+  const buttons = createKeyStepper({ label: 'A and B', keyText: ['B', 'A'], min: -1e9, max: 1e9, value: 0 });
+  buttons.onChange((value, detail) => {
+    if (detail.source === 'api') return;
+    if (value > lastPress) aButton();
+    else if (value < lastPress && state === 'playing') pause();
+    lastPress = value;
+  });
+  const bKey = buttons.minus;
+  const aKey = buttons.plus;
 
-  const menu = document.createElement('div');
-  menu.className = 'handheld__menu';
-  const selectKey = createKey({ variant: 'raised', label: 'Select, speed', plate: false, size: 26 });
-  const startKey = createKey({ variant: 'raised', label: 'Start, pause', plate: false, size: 26 });
+  device.add(createPanel({ content: pad, text: 'Move', textPlace: 'top', inset: 10 }), { span: [2, 2] });
+  device.add(createPanel({ content: buttons, text: 'Play', textPlace: 'top', inset: 10 }), { span: [2, 2] });
+  const selectKey = createKey({ variant: 'raised', label: 'Select, speed', plate: false, size: 24 });
+  const startKey = createKey({ variant: 'raised', label: 'Start, pause', plate: false, size: 24 });
   pressed(selectKey, selectButton);
   pressed(startKey, startButton);
   const named = (key: KeyControl, name: string): HTMLElement => {
@@ -192,16 +193,17 @@ export function mountHandheld(mount: HTMLElement): void {
     holder.append(key.el, caption);
     return holder;
   };
+  const menu = document.createElement('div');
+  menu.className = 'handheld__menu';
   menu.append(named(selectKey, 'Select'), named(startKey, 'Start'));
-
-  device.add(createPanel({ content: pad, inset: 18 }), { span: [2, 2] });
-  device.add(createPanel({ content: actions, inset: 18 }), { span: [2, 2] });
   device.add(createPanel({ content: menu, inset: 10 }), { span: [2, 1] });
-  device.add(createPanel({ content: createGrille({ holes: 5 }), inset: 20 }), { span: [2, 1] });
+  device.add(createPanel({ content: createGrille({ holes: 5 }), inset: 14 }), { span: [2, 1] });
 
-  const flash = (key: KeyControl): void => {
-    key.el.toggleAttribute('data-down', true);
-    window.setTimeout(() => key.el.toggleAttribute('data-down', false), 90);
+  const flash = (target: KeyControl | HTMLElement): void => {
+    const el = target instanceof HTMLElement ? target : target.el;
+    const attribute = target instanceof HTMLElement ? 'data-state' : 'data-down';
+    if (attribute === 'data-state') el.setAttribute(attribute, 'pressed'); else el.toggleAttribute(attribute, true);
+    window.setTimeout(() => { if (attribute === 'data-state') el.removeAttribute(attribute); else el.toggleAttribute(attribute, false); }, 90);
   };
   device.el.addEventListener('keydown', (event) => {
     if (event.metaKey || event.ctrlKey || event.altKey) return;
