@@ -47,9 +47,12 @@ export function createJoystick(options: JoystickOptions = {}): JoystickControl {
   const el = h('div', undefined, { role: 'slider', 'aria-valuemin': 0, 'aria-valuemax': 100 });
   applyBase(el, 'tacto-joystick', { label: options.label ?? 'Joystick', className: options.className });
   el.tabIndex = 0;
-  const cap = span('tacto-joystick__cap', [span('tacto-joystick__dish')]);
-  const stick = span('tacto-joystick__stick', [span('tacto-joystick__shadow'), span('tacto-joystick__wall'), cap]);
-  el.append(span('tacto-joystick__well'), span('tacto-joystick__boot'), stick);
+  el.append(
+    span('tacto-joystick__cover', [span('tacto-joystick__base')]),
+    span('tacto-joystick__stem'),
+    span('tacto-joystick__side'),
+    span('tacto-joystick__thumb', [span('tacto-joystick__dip')]),
+  );
 
   const core = createCore<JoystickValue>(el, withinCircle(options.value ?? CENTRE), options.onChange);
   const sound = controlSound(options.sound, el);
@@ -59,6 +62,7 @@ export function createJoystick(options: JoystickOptions = {}): JoystickControl {
   const render = (): void => {
     el.style.setProperty('--tacto-joystick-x', String(core.value.x));
     el.style.setProperty('--tacto-joystick-y', String(-core.value.y));
+    el.style.setProperty('--tacto-joystick-light', String((2 - core.value.x + core.value.y) / 4));
     const reach = reachOf(core.value);
     el.dataset.state = reach > 0.02 ? 'leaning' : 'rest';
     el.setAttribute('aria-valuenow', String(Math.round(reach * 100)));
@@ -76,7 +80,7 @@ export function createJoystick(options: JoystickOptions = {}): JoystickControl {
     core.value = CENTRE;
     render();
     travel.move(0, false);
-    if (leaning) sound.play('stop', { gain: RETURN_GAIN, delay: landingDelay(stick, RETURN_LANDING) });
+    if (leaning) sound.play('stop', { gain: RETURN_GAIN, delay: landingDelay(el, RETURN_LANDING) });
     core.emit(source, true);
   };
 

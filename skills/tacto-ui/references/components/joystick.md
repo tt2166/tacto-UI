@@ -2,7 +2,7 @@
 
 `createJoystick(options): JoystickControl` — value `{ x, y }`, each from −1 to 1 (right and up are positive), kept inside the unit circle.
 
-A controller thumbstick: a round opening in the plate, a little wider than the stick, with the stick's darker side showing as an even band round its cap. Almost all of the cap's top is one deep concave dish, shaded on its top-left inner wall and lit on its lower-right, inside a thin bright rim. Leaning it slides the stick a few pixels within the opening and the dish a little further, with its shadow thrown down-right. Dragging leans it: the cap's top travels further than its base, so the stick reads as tilting. It carries no lamp. By default it springs back to the centre on release.
+A controller thumbstick drawn in 3D. A round opening in the plate shows a dark base deep inside, with its edge shaded under the top-left lip and lit along the lower-right. The stick has a stem, a cylindrical side and a thumb with a concave dip. Pushing it rotates the stem, side and thumb in 3D about points above the plate, so the thumb swings out over the edge of the opening with its side showing behind it, while the dip and the base shift a little. Its light follows the tilt: the thumb brightens as it turns towards the top-left light and darkens as it turns away, and its shadow lengthens. It springs back on release, the tilt and the light easing together. Dragging leans it: the cap's top travels further than its base, so the stick reads as tilting. It carries no lamp. By default it springs back to the centre on release.
 
 ```ts
 import { createJoystick } from 'tacto-ui';
@@ -30,3 +30,5 @@ Keyboard: with `spring`, holding arrow keys leans it fully that way (two for a d
 Size: 132 × 132, with 26px of travel. Styling hooks: `data-state="leaning|rest"`, `data-dragging`; the position is on `--tacto-joystick-x` and `--tacto-joystick-y`.
 
 Sound: the knobs' `grain` tick as the lean crosses each of seven steps, `stop` at the rim, and a soft `stop` timed to the cap landing when it springs back. Pass `sound: false` to mute it; see `../sound.md`.
+
+Styling hooks: the tilt is on `--tacto-joystick-x` and `--tacto-joystick-y` (−1 to 1, y down), how much the thumb faces the light on `--tacto-joystick-light` (0 to 1), and the most it tips on `--tacto-joystick-tilt` (default 22deg). All three are registered custom properties, so the spring back is one transition on the root.
