@@ -20,6 +20,7 @@ export { createDpad, type DpadOptions, type DpadControl, type DpadDirection, typ
 export { createPlatter, type PlatterOptions, type PlatterControl } from './components/platter/platter.js';
 export { createTrim, type TrimOptions, type TrimControl, type TrimFinish } from './components/trim/trim.js';
 export { createChannelFader, type ChannelFaderOptions, type ChannelFaderControl } from './components/channel-fader/channel-fader.js';
+export { createWellKnob, type WellKnobOptions, type WellKnobControl } from './components/well-knob/well-knob.js';
 export { createJoystick, type JoystickOptions, type JoystickControl, type JoystickValue } from './components/joystick/joystick.js';
 export { createNumberField, type NumberFieldOptions, type NumberFieldControl, type NumberFieldVariant } from './components/number-field/number-field.js';
 export { createSegmentBar, type SegmentBarOptions, type SegmentBarControl, type SegmentBarState, type SegmentBarFrom } from './components/segment-bar/segment-bar.js';

@@ -61,6 +61,7 @@ interface TactoControl<V> {
 | Platter | `createPlatter` | degrees turned | a big flat disc a motor can spin, scrubbed by hand like a turntable |
 | Trim | `createTrim` | a number | a small raised-key cap with the slide switch's red keyhole, dragged like the volume knob |
 | Channel fader | `createChannelFader` | a number | the level fader stood upright, for mixer channels |
+| Well knob | `createWellKnob` | a number | a knurled knob in the joystick's round well, dragged like the volume knob |
 | Joystick | `createJoystick` | `{ x, y }` | springs back to centre, or holds |
 | Screen | `createScreen` | `string` | caption, value and note on glass |
 | Device | `createDevice` | layout | the chassis, bezel and grid; `fit`, `theme` |

@@ -1,4 +1,4 @@
-import { createChannelFader, createDevice, createKey, createPanel, createScreen, createTrim } from '../src/index.js';
+import { createChannelFader, createDevice, createKey, createPanel, createScreen, createTrim, createWellKnob } from '../src/index.js';
 import type { TrimControl } from '../src/index.js';
 import { createDrumSynth, type DrumVoice } from './drum-synth.js';
 
@@ -24,7 +24,7 @@ const signed = (value: number): string => (value > 0 ? `+${value}` : value < 0 ?
 
 export function mountMixer(mount: HTMLElement): void {
   const synth = createDrumSynth();
-  const tempo = 112;
+  let tempo = 112;
   let swing = false;
   let playing = false;
   let step = 0;
@@ -84,10 +84,9 @@ export function mountMixer(mount: HTMLElement): void {
     });
     device.add(key, { at: [index + 1, 6] });
   });
-  const model = document.createElement('span');
-  model.className = 'mixer__model';
-  model.textContent = 'MX-3';
-  device.add(createPanel({ content: model, inset: 6 }), { at: [4, 6] });
+  const tempoKnob = createWellKnob({ label: 'Tempo', min: 60, max: 180, value: tempo, format: (value) => `${value} BPM` });
+  tempoKnob.onChange((value, detail) => { tempo = value; if (detail.source !== 'api') say('Tempo', String(value)); });
+  device.add(createPanel({ content: tempoKnob, inset: 4 }), { at: [4, 6] });
 
   const schedule = (): void => {
     if (!playing) return;
