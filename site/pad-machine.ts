@@ -32,7 +32,7 @@ const TEMPO_MAX = 180;
 const TAP_LONGEST = 1.6;
 const PAD_SIZE = 58;
 const KEY_SIZE = 66;
-const TRIM_SIZE = 46;
+const TRIM_SIZE = 44;
 const FADER_LENGTH = 136;
 
 const wallClock = (): number => performance.now() / 1000;
@@ -94,8 +94,8 @@ export function mountPadMachine(mount: HTMLElement): void {
     });
   };
 
-  const tuneKnob = createTrim({ label: 'Tune', body: 'accent', finish: 'plate', min: -12, max: 12, value: 0, size: TRIM_SIZE, format: (value) => `${value > 0 ? '+' : ''}${value} st` });
-  const swingKnob = createTrim({ label: 'Swing', body: 'ink', finish: 'plate', min: 0, max: 50, value: 0, size: TRIM_SIZE, format: (value) => `${value}%` });
+  const tuneKnob = createTrim({ label: 'Tune', finish: 'accent', min: -12, max: 12, value: 0, size: TRIM_SIZE, format: (value) => `${value > 0 ? '+' : ''}${value} st` });
+  const swingKnob = createTrim({ label: 'Swing', finish: 'ink', min: 0, max: 50, value: 0, size: TRIM_SIZE, format: (value) => `${value}%` });
   const level = createSlotFader({ label: 'Level', value: 70, length: FADER_LENGTH });
   tuneKnob.onChange((value, detail) => { tune = value; if (detail.source !== 'api') showStatus(`Tune ${value > 0 ? '+' : ''}${value}`); });
   swingKnob.onChange((value, detail) => { swing = value; if (detail.source !== 'api') showStatus(`Swing ${value}%`); });

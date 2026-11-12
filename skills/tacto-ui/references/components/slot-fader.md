@@ -2,7 +2,7 @@
 
 `createSlotFader(options): SlotFaderControl` — value: a number from `min` to `max`, top is `max`.
 
-A sampler's fader: a narrow dark slot cut into the plate, a short printed tick either side at its middle, and a round grey cap standing on it with a long shadow down and to the right. Grab the cap and it follows your finger from where you held it; press anywhere else and the cap glides there.
+A sampler's fader: a narrow dark slot cut into the plate, a short printed tick either side at its middle, and a round cap standing on it, made like the channel fader's (the body rim round a body face) with a long shadow down and to the right. Grab the cap and it follows your finger from where you held it; press anywhere else and the cap glides there.
 
 ```ts
 import { createSlotFader } from 'tacto-ui';
