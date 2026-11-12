@@ -47,7 +47,7 @@ export function createJoystick(options: JoystickOptions = {}): JoystickControl {
   const el = h('div', undefined, { role: 'slider', 'aria-valuemin': 0, 'aria-valuemax': 100 });
   applyBase(el, 'tacto-joystick', { label: options.label ?? 'Joystick', className: options.className });
   el.tabIndex = 0;
-  const cap = span('tacto-joystick__cap', [span('tacto-joystick__grip'), span('tacto-joystick__dish')]);
+  const cap = span('tacto-joystick__cap', [span('tacto-joystick__dish')]);
   const stick = span('tacto-joystick__stick', [span('tacto-joystick__shadow'), span('tacto-joystick__wall'), cap]);
   el.append(span('tacto-joystick__well'), span('tacto-joystick__boot'), stick);
 
