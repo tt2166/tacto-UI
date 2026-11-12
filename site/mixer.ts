@@ -81,7 +81,7 @@ export function mountMixer(mount: HTMLElement): void {
   device.add(shuffle, { at: [4, 6] });
 
   CHANNELS.forEach((channel, index) => {
-    const key = createKey({ variant: 'block', mode: 'latching', text: channel.name.slice(0, 1), label: `Mute ${channel.name}` });
+    const key = createKey({ variant: 'raised', mode: 'latching', text: channel.name.slice(0, 1), label: `Mute ${channel.name}`, lamp: true });
     key.onChange((on, detail) => {
       if (!detail.committed) return;
       if (on) muted.add(channel.voice); else muted.delete(channel.voice);
