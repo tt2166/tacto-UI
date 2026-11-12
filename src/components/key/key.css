@@ -89,3 +89,7 @@
 .tacto-device__slot.tacto-key[data-variant="pill"] .tacto-key__pill{width:calc(100% - var(--tacto-key-size) * .38);height:calc(100% - var(--tacto-key-size) * .38);transition:box-shadow .32s var(--tacto-spring),transform .32s var(--tacto-spring)}
 .tacto-device__slot.tacto-key[data-variant="pill"][data-down] .tacto-key__pill{transform:scale(.985);transition-duration:.06s}
 @media (prefers-reduced-motion:reduce){.tacto-device__slot.tacto-key[data-variant="pill"] .tacto-key__pill{transition:none}}
+.tacto-key[data-plate="none"]{--tacto-key-circle:100%;padding:0;background:none;box-shadow:none}
+.tacto-key[data-plate="none"] .tacto-key__button,.tacto-key[data-plate="none"][data-down] .tacto-key__button{background:none;box-shadow:none;overflow:visible;border-radius:50%}
+.tacto-key[data-plate="none"] .tacto-key__text{font-size:calc(var(--tacto-key-size) * .42)}
+.tacto-key[data-plate="none"] .tacto-key__icon{width:calc(var(--tacto-key-size) * .56)}

@@ -30,3 +30,6 @@
 .tacto-device[data-variant="flat"] .tacto-number-field[data-variant="well"] .tacto-number-field__well:focus-within{box-shadow:inset 0 0 0 1.5px var(--tacto-lcd-ink)}
 .tacto-device[data-variant="flat"] .tacto-screen .tacto-segment-bar__track{border-radius:calc(3px * var(--tacto-device-s,1))}
 .tacto-device[data-variant="flat"] .tacto-screen .tacto-segment-bar__remainder .tacto-segment-bar__label{border-radius:calc(2px * var(--tacto-device-s,1));box-shadow:none}
+.tacto-device[data-seams="none"]{--tacto-device-gap:0px;--tacto-device-bezel:0px}
+.tacto-device[data-seams="none"] .tacto-device__bezel{background:none;box-shadow:none}
+.tacto-device[data-seams="none"] .tacto-panel,.tacto-device[data-seams="none"] .tacto-screen{background:none;box-shadow:none}

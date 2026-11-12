@@ -1,4 +1,4 @@
-import { createDevice, createKey, createPanel, createScreen } from '../src/index.js';
+import { createDevice, createDpad, createGrille, createKey, createPanel, createScreen } from '../src/index.js';
 import type { KeyControl } from '../src/index.js';
 
 type Direction = 'up' | 'down' | 'left' | 'right';
@@ -10,12 +10,6 @@ const ROWS = 15;
 const STEP_MS: ReadonlyArray<number> = [150, 105];
 const HEADINGS: Record<Direction, Cell> = { up: { x: 0, y: -1 }, down: { x: 0, y: 1 }, left: { x: -1, y: 0 }, right: { x: 1, y: 0 } };
 const OPPOSITE: Record<Direction, Direction> = { up: 'down', down: 'up', left: 'right', right: 'left' };
-const ARROWS: Record<Direction, string> = {
-  up: '<path class="tacto-key__ink" d="M8.5 15.5 13 11l4.5 4.5"/>',
-  down: '<path class="tacto-key__ink" d="M8.5 10.5 13 15l4.5-4.5"/>',
-  left: '<path class="tacto-key__ink" d="M15.5 8.5 11 13l4.5 4.5"/>',
-  right: '<path class="tacto-key__ink" d="M10.5 8.5 15 13l-4.5 4.5"/>',
-};
 const KEYBOARD_DIRECTIONS: Record<string, Direction> = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', w: 'up', s: 'down', a: 'left', d: 'right' };
 
 const same = (a: Cell, b: Cell): boolean => a.x === b.x && a.y === b.y;
@@ -32,11 +26,11 @@ export function mountHandheld(mount: HTMLElement): void {
   let timer = 0;
   let blink = true;
 
-  const device = createDevice({ columns: 4, width: 320, fit: true, finish: 'flat', label: 'Handheld game console built from the library, playing Snake' });
+  const device = createDevice({ columns: 4, width: 320, fit: true, finish: 'flat', seams: false, label: 'Handheld game console built from the library, playing Snake' });
   const canvas = document.createElement('canvas');
   canvas.className = 'handheld__canvas';
   canvas.setAttribute('aria-hidden', 'true');
-  const screen = createScreen({ label: 'Game screen', caption: 'Snake', body: canvas, note: '' });
+  const screen = createScreen({ label: 'Game screen', glass: 'oled', caption: 'Snake', body: canvas, note: '' });
   screen.el.classList.add('handheld__screen');
   device.add(screen, { span: [4, 3], at: [1, 1] });
 
@@ -172,34 +166,38 @@ export function mountHandheld(mount: HTMLElement): void {
     key.onChange((down, detail) => { if (down && detail.source !== 'api') act(); });
   };
 
-  const pad = document.createElement('div');
-  pad.className = 'handheld__pad';
-  const padKeys = new Map<Direction, KeyControl>();
-  (['up', 'left', 'right', 'down'] as const).forEach((direction) => {
-    const key = createKey({ variant: 'raised', icon: ARROWS[direction], label: direction[0]!.toUpperCase() + direction.slice(1), finish: 'ink', size: 52 });
-    key.el.dataset.direction = direction;
-    pressed(key, () => steer(direction));
-    padKeys.set(direction, key);
-    pad.append(key.el);
-  });
+  const pad = createDpad({ label: 'Direction pad' });
+  pad.onChange((direction, detail) => { if (direction && detail.source !== 'api') steer(direction); });
   const actions = document.createElement('div');
   actions.className = 'handheld__actions';
-  const bKey = createKey({ variant: 'raised', text: 'B', label: 'B, pause', finish: 'accent', size: 66 });
-  const aKey = createKey({ variant: 'raised', text: 'A', label: 'A, play', finish: 'accent', size: 66 });
+  const bKey = createKey({ variant: 'raised', text: 'B', label: 'B, pause', finish: 'accent', plate: false, size: 50 });
+  const aKey = createKey({ variant: 'raised', text: 'A', label: 'A, play', finish: 'accent', plate: false, size: 50 });
   bKey.el.dataset.button = 'b';
   aKey.el.dataset.button = 'a';
   pressed(aKey, aButton);
   pressed(bKey, () => { if (state === 'playing') pause(); });
   actions.append(bKey.el, aKey.el);
 
-  device.add(createPanel({ content: pad, text: 'Move', textPlace: 'top', inset: 8 }), { span: [2, 2] });
-  device.add(createPanel({ content: actions, text: 'Play', textPlace: 'top', inset: 8 }), { span: [2, 2] });
-  const selectKey = createKey({ variant: 'pill', text: 'Select', label: 'Select, speed' });
-  const startKey = createKey({ variant: 'pill', text: 'Start', label: 'Start, pause' });
+  const menu = document.createElement('div');
+  menu.className = 'handheld__menu';
+  const selectKey = createKey({ variant: 'raised', label: 'Select, speed', plate: false, size: 26 });
+  const startKey = createKey({ variant: 'raised', label: 'Start, pause', plate: false, size: 26 });
   pressed(selectKey, selectButton);
   pressed(startKey, startButton);
-  device.add(selectKey, { span: [2, 1] });
-  device.add(startKey, { span: [2, 1] });
+  const named = (key: KeyControl, name: string): HTMLElement => {
+    const holder = document.createElement('span');
+    const caption = document.createElement('span');
+    caption.textContent = name;
+    caption.setAttribute('aria-hidden', 'true');
+    holder.append(key.el, caption);
+    return holder;
+  };
+  menu.append(named(selectKey, 'Select'), named(startKey, 'Start'));
+
+  device.add(createPanel({ content: pad, inset: 18 }), { span: [2, 2] });
+  device.add(createPanel({ content: actions, inset: 18 }), { span: [2, 2] });
+  device.add(createPanel({ content: menu, inset: 10 }), { span: [2, 1] });
+  device.add(createPanel({ content: createGrille({ holes: 5 }), inset: 20 }), { span: [2, 1] });
 
   const flash = (key: KeyControl): void => {
     key.el.toggleAttribute('data-down', true);
@@ -208,7 +206,15 @@ export function mountHandheld(mount: HTMLElement): void {
   device.el.addEventListener('keydown', (event) => {
     if (event.metaKey || event.ctrlKey || event.altKey) return;
     const direction = KEYBOARD_DIRECTIONS[event.key];
-    if (direction) { event.preventDefault(); flash(padKeys.get(direction)!); steer(direction); return; }
+    if (direction) {
+      if (event.target === pad.el) return;
+      event.preventDefault();
+      if (event.repeat) return;
+      pad.press(direction);
+      steer(direction);
+      window.setTimeout(() => pad.release(), 110);
+      return;
+    }
     if (event.target instanceof HTMLButtonElement && (event.key === 'Enter' || event.key === ' ')) return;
     if (event.key === 'Enter') { event.preventDefault(); flash(startKey); startButton(); }
     else if (event.key === 'z' || event.key === 'k') { flash(aKey); aButton(); }

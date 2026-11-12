@@ -1,5 +1,5 @@
 import {
-  createButton, createCheckbox, createDial, createDropdown, createEncoder, createFader, createInput, createJoystick, createKey, createKeyStepper, createModeSwitch, createPlayButton, createProgress, createRadioGroup, createRocker,
+  createButton, createCheckbox, createDial, createDpad, createDropdown, createEncoder, createFader, createInput, createJoystick, createKey, createKeyStepper, createModeSwitch, createPlayButton, createProgress, createRadioGroup, createRocker,
   createRockerStepper, createRuler, createScreen, createSlideSwitch, createSwitch, createSynthKnob, createTabs, createTextarea, createThumbwheel, createVolumeKnob,
   formatDegrees, KEY_ICONS, MODE_ICONS, playSound, type JoystickValue, type ModeSwitchItem, type SoundName, type TactoControl,
 } from '../src/index.js';
@@ -105,6 +105,7 @@ const TILES: ReadonlyArray<TileSpec<unknown>> = [
   tile({ code: 'KY3', name: 'Pill key', make: () => createKey({ variant: 'pill', label: 'Pill key' }), read: (down: boolean) => (down ? 'Down' : 'Up') }),
   tile({ code: 'KY4', name: 'Round key', make: () => createKey({ variant: 'round', label: 'Round key', icon: KEY_ICONS.repeat }), read: (down: boolean) => (down ? 'Down' : 'Up') }),
   tile({ code: 'KY5', name: 'Lamp key', make: () => createKey({ variant: 'raised', mode: 'latching', label: 'Lamp key', text: '1', lamp: true, value: true }), read: (down: boolean) => (down ? 'Latched' : 'Up') }),
+  tile({ code: 'DP1', name: 'Direction pad', make: () => createDpad({ label: 'Direction pad' }), read: (value: string | null) => value ?? 'rest' }),
   tile({ code: 'JS1', name: 'Joystick', make: () => createJoystick({ label: 'Joystick' }), read: stickText }),
   tile({ code: 'SC1', name: 'Screen', size: 'half', make: demoScreen, read: (text: string) => text }),
   tile({ code: 'RL1', name: 'Ruler', size: 'strip', fill: true, make: () => createRuler({ label: 'Ruler', value: 100, unit: 'mm' }), read: (value: number) => `${Math.round(value)} mm` }),

@@ -24,6 +24,7 @@ export interface DeviceOptions {
   readonly fit?: boolean;
   readonly theme?: DeviceTheme;
   readonly finish?: DeviceFinish;
+  readonly seams?: boolean;
   readonly label?: string;
   readonly className?: string;
   readonly slots?: ReadonlyArray<DeviceSlot>;
@@ -56,6 +57,7 @@ export function createDevice(options: DeviceOptions): DeviceControl {
   if (options.theme) el.dataset.tactoTheme = options.theme;
   if (options.fit) el.dataset.fit = '';
   el.dataset.variant = options.finish ?? 'moulded';
+  if (options.seams === false) el.dataset.seams = 'none';
   el.style.setProperty('--tacto-device-columns', String(columns));
   if (options.rows) el.style.setProperty('--tacto-device-rows', `repeat(${whole(options.rows, 1)},var(--tacto-device-cell))`);
   const grid = h('div', 'tacto-device__grid');

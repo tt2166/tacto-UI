@@ -6,6 +6,7 @@
 @import "./components/checkbox/checkbox.css";
 @import "./components/device/device.css";
 @import "./components/dial/dial.css";
+@import "./components/dpad/dpad.css";
 @import "./components/dropdown/dropdown.css";
 @import "./components/encoder/encoder.css";
 @import "./components/fader/fader.css";

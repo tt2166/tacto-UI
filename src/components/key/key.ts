@@ -17,6 +17,7 @@ export interface KeyOptions extends ControlOptions<boolean> {
   readonly tone?: TactoTone;
   readonly finish?: KeyFinish;
   readonly shape?: KeyShape;
+  readonly plate?: boolean;
   readonly level?: number;
   readonly size?: number;
   readonly onPress?: (presses: number) => void;
@@ -79,6 +80,7 @@ export function createKey(options: KeyOptions = {}): KeyControl {
   if (options.tone) el.dataset.tone = String(options.tone);
   if (options.finish && options.finish !== 'plate') el.dataset.finish = options.finish;
   if (options.shape === 'pill') el.dataset.shape = 'pill';
+  if (options.plate === false) el.dataset.plate = 'none';
   el.append(button);
   if (options.level !== undefined) el.dataset.level = String(options.level);
 
