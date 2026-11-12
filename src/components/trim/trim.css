@@ -1,5 +1,5 @@
 .tacto-trim{--tacto-trim-size:40px;--tacto-trim-mark:var(--tacto-accent);--a:0deg;position:relative;display:inline-block;vertical-align:middle;width:var(--tacto-trim-size);height:var(--tacto-trim-size);border-radius:50%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;outline:none}
-.tacto-trim[data-variant="ink"]{--tacto-trim-mark:var(--tacto-ink)}
+.tacto-trim[data-variant="ink"]{--tacto-trim-mark:color-mix(in srgb,var(--tacto-text) 78%,var(--tacto-body))}
 .tacto-trim[data-variant="plate"]{--tacto-trim-mark:var(--tacto-ink-faint)}
 .tacto-trim[data-dragging]{cursor:ew-resize}
 .tacto-trim[data-turning]{cursor:grabbing}

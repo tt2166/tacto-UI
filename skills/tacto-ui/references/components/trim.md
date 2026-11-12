@@ -23,7 +23,7 @@ device.add(createPanel({ content: decay, inset: 5 }));
 | `value` | `number` | the middle | |
 | `step` | `number` | `1` | |
 | `pullRange` | `number` | `160` | pixels of sideways pull for the whole range |
-| `finish` | `'accent' \| 'ink' \| 'plate'` | `'accent'` | the keyhole's colour: red, ink, or faint ink |
+| `finish` | `'accent' \| 'ink' \| 'plate'` | `'accent'` | the keyhole's colour: red, dark grey, or faint ink |
 | `size` | `number` | `40` | diameter in pixels |
 | `format` | `(value) => string` | the rounded value | `aria-valuetext` |
 | `label` | `string` | `'Trim'` | accessible name |

@@ -1,4 +1,4 @@
-import { createChannelFader, createDevice, createEncoder, createKey, createPanel, createScreen, createTrim } from '../src/index.js';
+import { createChannelFader, createDevice, createKey, createPanel, createScreen, createTrim } from '../src/index.js';
 import type { TrimControl } from '../src/index.js';
 import { createDrumSynth, type DrumVoice } from './drum-synth.js';
 
@@ -21,11 +21,10 @@ const PLAY_ICON = '<path class="tacto-key__ink" d="M10 8.2v9.6l7.6-4.8z"/>';
 
 const wallClock = (): number => performance.now() / 1000;
 const signed = (value: number): string => (value > 0 ? `+${value}` : value < 0 ? `−${-value}` : '0');
-const panText = (value: number): string => (value === 0 ? 'C' : value < 0 ? `L${-value}` : `R${value}`);
 
 export function mountMixer(mount: HTMLElement): void {
   const synth = createDrumSynth();
-  let tempo = 112;
+  const tempo = 112;
   let swing = false;
   let playing = false;
   let step = 0;
@@ -54,31 +53,26 @@ export function mountMixer(mount: HTMLElement): void {
       return trim;
     });
   const pitchRow = rowOf('accent', 'Pitch', -12, 12, 0, signed, (channel, value) => synth.setVoice(channel.voice, { pitch: value }));
-  const decayRow = rowOf('accent', 'Decay', 20, 200, 100, (value) => `${value}%`, (channel, value) => synth.setVoice(channel.voice, { decay: value / 100 }));
-  const panRow = rowOf('accent', 'Pan', -10, 10, 0, panText, (channel, value) => synth.setVoice(channel.voice, { pan: value / 10 }));
+  const decayRow = rowOf('ink', 'Decay', 20, 200, 100, (value) => `${value}%`, (channel, value) => synth.setVoice(channel.voice, { decay: value / 100 }));
   const knobCell = (trim: TrimControl): void => device.add(createPanel({ content: trim, inset: 5 }));
   pitchRow.forEach(knobCell);
   device.add(screen, { span: [1, 2] });
   decayRow.forEach(knobCell);
-  panRow.forEach(knobCell);
-  const tempoKnob = createEncoder({ label: 'Tempo', min: 60, max: 180, value: tempo, format: (value) => `${value} BPM` });
-  tempoKnob.onChange((value, detail) => { tempo = value; if (detail.source !== 'api') say('Tempo', String(value)); });
-  device.add(createPanel({ content: tempoKnob, inset: 6 }));
 
   const applyLevel = (channel: Channel): void => synth.setVoice(channel.voice, { level: muted.has(channel.voice) ? 0 : (levels.get(channel.voice) ?? 0.8) });
   CHANNELS.forEach((channel, index) => {
     const fader = createChannelFader({ label: `${channel.name} level`, value: 80, length: 170 });
     levels.set(channel.voice, 0.8);
     fader.onChange((value, detail) => { levels.set(channel.voice, value / 100); applyLevel(channel); if (detail.source !== 'api') say('Level', String(value), channel.name); });
-    device.add(createPanel({ content: fader, inset: 6 }), { span: [1, 3], at: [index + 1, 4] });
+    device.add(createPanel({ content: fader, inset: 6 }), { span: [1, 3], at: [index + 1, 3] });
   });
 
   const play = createKey({ variant: 'raised', mode: 'latching', icon: PLAY_ICON, label: 'Play', lamp: true });
   const swingKey = createKey({ variant: 'raised', mode: 'latching', text: 'Swing', label: 'Swing', lamp: true, className: 'mixer__key' });
-  device.add(play, { at: [4, 4] });
-  device.add(swingKey, { at: [4, 5] });
+  device.add(play, { at: [4, 3] });
+  device.add(swingKey, { at: [4, 4] });
   const shuffle = createKey({ variant: 'raised', text: 'Rnd', label: 'Shuffle the settings', className: 'mixer__key' });
-  device.add(shuffle, { at: [4, 6] });
+  device.add(shuffle, { at: [4, 5] });
 
   CHANNELS.forEach((channel, index) => {
     const key = createKey({ variant: 'raised', mode: 'latching', text: channel.name.slice(0, 1), label: `Mute ${channel.name}`, lamp: true });
@@ -88,12 +82,12 @@ export function mountMixer(mount: HTMLElement): void {
       applyLevel(channel);
       if (detail.source !== 'api') say('Mute', on ? 'On' : 'Off', channel.name);
     });
-    device.add(key, { at: [index + 1, 7] });
+    device.add(key, { at: [index + 1, 6] });
   });
   const model = document.createElement('span');
   model.className = 'mixer__model';
   model.textContent = 'MX-3';
-  device.add(createPanel({ content: model, inset: 6 }), { at: [4, 7] });
+  device.add(createPanel({ content: model, inset: 6 }), { at: [4, 6] });
 
   const schedule = (): void => {
     if (!playing) return;
@@ -126,7 +120,6 @@ export function mountMixer(mount: HTMLElement): void {
     const pick = (low: number, high: number): number => Math.round(low + Math.random() * (high - low));
     pitchRow.forEach((trim) => trim.set(pick(-5, 5)));
     decayRow.forEach((trim) => trim.set(pick(50, 160)));
-    panRow.forEach((trim) => trim.set(pick(-6, 6)));
     say('Rnd', 'New');
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden && playing) { play.set(false); stop(); } });
