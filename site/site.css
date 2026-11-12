@@ -198,6 +198,9 @@ h2{font-size:clamp(28px,3vw,36px);line-height:1.1;letter-spacing:-.032em}
 .pad-machine__steps{display:grid;grid-template-columns:repeat(16,1fr);gap:2px;padding:0 0 2px}
 .tacto-panel .tacto-panel__content[data-fill]>.pad-machine__keys{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(5,1fr);place-items:center;aspect-ratio:4/5}
 .pad-machine__keys>.tacto-pad-key{margin-top:calc(var(--tacto-pad-key-size) * -.42)}
+.pad-machine__dial{display:flex;flex-direction:column;align-items:center;gap:8px}
+.pad-machine__dial--tall{grid-row:span 2}
+.pad-machine__label{font:500 9.5px/1 var(--tacto-f-label);letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--tacto-text) 78%,transparent)}
 .pad-machine__screen .tacto-screen__value{font-variant-numeric:tabular-nums}
 .pad-machine__steps>i{display:block;height:6px;border-radius:2px;background:color-mix(in srgb,currentColor 14%,transparent)}
 .pad-machine__steps>i[data-state="hit"]{background:color-mix(in srgb,currentColor 55%,transparent)}
