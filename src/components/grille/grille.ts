@@ -6,6 +6,7 @@ export type GrilleShape = 'round' | 'square';
 export interface GrilleOptions {
   readonly holes?: number;
   readonly shape?: GrilleShape;
+  readonly fine?: boolean;
   readonly className?: string;
 }
 
@@ -19,6 +20,7 @@ export function createGrille(options: GrilleOptions = {}): GrilleControl {
   const el = h('div', undefined, { 'aria-hidden': 'true' });
   applyBase(el, 'tacto-grille', { className: options.className });
   el.dataset.variant = shape;
+  if (options.fine) el.dataset.size = 'fine';
   el.style.setProperty('--tacto-grille-holes', String(holes));
   const centre = (holes - 1) / 2;
   for (let row = 0; row < holes; row += 1) {

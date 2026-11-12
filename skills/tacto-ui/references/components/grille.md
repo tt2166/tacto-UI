@@ -14,6 +14,7 @@ device.add(createPanel({ content: createGrille({ holes: 5 }), tone: 2 }));
 |---|---|---|---|
 | `holes` | `number` | `5` | holes across and down |
 | `shape` | `'round' \| 'square'` | `'round'` | `round` leaves the corners out |
+| `fine` | `boolean` | `false` | small 3.5px perforations, softly shaded, for a quieter speaker; use more `holes` (9 to 13) |
 | `className` | `string` | | |
 
 Holes are 8px on a 13px pitch. The element is `aria-hidden`. Styling hook: `data-variant="round|square"`.

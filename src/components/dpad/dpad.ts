@@ -19,6 +19,7 @@ export type DpadControl = TactoControl<DpadValue> & {
 };
 
 const DEAD_ZONE = 0.08;
+const QUIET_FOCUS: FocusOptions = Object.assign({ preventScroll: true }, { focusVisible: false });
 const ARROWS: Readonly<Record<string, DpadDirection>> = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' };
 const PITCH: Readonly<Record<DpadDirection, number>> = { up: 0.6, right: 0.2, down: -0.6, left: -0.2 };
 const DIRECTIONS: ReadonlyArray<DpadDirection> = ['up', 'right', 'down', 'left'];
@@ -61,7 +62,7 @@ export function createDpad(options: DpadOptions = {}): DpadControl {
   };
   const stopDrag = onDrag(el, {
     canStart: () => !core.disabled,
-    start: (event) => { el.focus({ preventScroll: true }); lean(directionAt(event) ?? 'up', 'pointer'); },
+    start: (event) => { el.focus(QUIET_FOCUS); lean(directionAt(event) ?? 'up', 'pointer'); },
     move: (event) => lean(directionAt(event), 'pointer'),
     end: () => lean(null, 'pointer'),
   });

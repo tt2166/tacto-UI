@@ -22,6 +22,7 @@
 .tacto-dpad[data-state="left"]{--tacto-dpad-tx:-1}
 .tacto-dpad:not([data-state="rest"]) .tacto-dpad__cap{transition-duration:.06s}
 .tacto-dpad:focus{outline:none}
+.tacto-dpad:focus-visible:not([data-state="rest"]){outline:none}
 .tacto-dpad:focus-visible{outline:2px solid color-mix(in srgb,var(--tacto-text) 45%,transparent);outline-offset:3px;border-radius:var(--tacto-dpad-round)}
 .tacto-dpad[data-disabled]{opacity:.5;cursor:default}
 @media (prefers-reduced-motion:reduce){.tacto-dpad__cap{transition:none}}

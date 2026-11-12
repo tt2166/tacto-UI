@@ -179,10 +179,10 @@ export function mountHandheld(mount: HTMLElement): void {
   const bKey = buttons.minus;
   const aKey = buttons.plus;
 
-  device.add(createPanel({ content: pad, text: 'Move', textPlace: 'top', inset: 10 }), { span: [2, 2] });
-  device.add(createPanel({ content: buttons, text: 'Play', textPlace: 'top', inset: 10 }), { span: [2, 2] });
-  const selectKey = createKey({ variant: 'raised', label: 'Select, speed', plate: false, size: 24 });
-  const startKey = createKey({ variant: 'raised', label: 'Start, pause', plate: false, size: 24 });
+  device.add(createPanel({ content: pad, text: 'Move', textPlace: 'top', inset: 10, className: 'handheld__control' }), { span: [2, 2] });
+  device.add(createPanel({ content: buttons, text: 'Play', textPlace: 'top', fit: 1.32, inset: 10, className: 'handheld__control' }), { span: [2, 2] });
+  const selectKey = createKey({ variant: 'raised', label: 'Select, speed', plate: false, size: 22 });
+  const startKey = createKey({ variant: 'raised', label: 'Start, pause', plate: false, size: 22 });
   pressed(selectKey, selectButton);
   pressed(startKey, startButton);
   const named = (key: KeyControl, name: string): HTMLElement => {
@@ -197,7 +197,7 @@ export function mountHandheld(mount: HTMLElement): void {
   menu.className = 'handheld__menu';
   menu.append(named(selectKey, 'Select'), named(startKey, 'Start'));
   device.add(createPanel({ content: menu, inset: 10 }), { span: [2, 1] });
-  device.add(createPanel({ content: createGrille({ holes: 5 }), inset: 14 }), { span: [2, 1] });
+  device.add(createPanel({ content: createGrille({ holes: 11, fine: true }), inset: 12 }), { span: [2, 1] });
 
   const flash = (target: KeyControl | HTMLElement): void => {
     const el = target instanceof HTMLElement ? target : target.el;
