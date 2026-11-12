@@ -3,6 +3,7 @@
 @import "./styles/base.css";
 @import "./components/knob/knob.css";
 @import "./components/button/button.css";
+@import "./components/channel-fader/channel-fader.css";
 @import "./components/checkbox/checkbox.css";
 @import "./components/device/device.css";
 @import "./components/dial/dial.css";
@@ -34,4 +35,5 @@
 @import "./components/tabs/tabs.css";
 @import "./components/textarea/textarea.css";
 @import "./components/thumbwheel/thumbwheel.css";
+@import "./components/trim/trim.css";
 @import "./components/volume-knob/volume-knob.css";

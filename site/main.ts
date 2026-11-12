@@ -1,12 +1,13 @@
 import {
-  createButton, createCheckbox, createDial, createDpad, createDropdown, createEncoder, createFader, createInput, createJoystick, createKey, createKeyStepper, createModeSwitch, createPlayButton, createProgress, createRadioGroup, createRocker,
-  createRockerStepper, createRuler, createScreen, createSlideSwitch, createSwitch, createSynthKnob, createTabs, createTextarea, createThumbwheel, createVolumeKnob,
+  createButton, createChannelFader, createCheckbox, createDial, createDpad, createDropdown, createEncoder, createFader, createInput, createJoystick, createKey, createKeyStepper, createModeSwitch, createPlayButton, createProgress, createRadioGroup, createRocker,
+  createRockerStepper, createRuler, createScreen, createSlideSwitch, createSwitch, createSynthKnob, createTabs, createTextarea, createThumbwheel, createTrim, createVolumeKnob,
   formatDegrees, KEY_ICONS, MODE_ICONS, playSound, type JoystickValue, type ModeSwitchItem, type SoundName, type TactoControl,
 } from '../src/index.js';
 import { mountCutStation } from './cut-station.js';
 import { mountCalculator } from './calculator.js';
 import { mountHandheld } from './handheld.js';
 import { mountMusicPlayer } from './music-player.js';
+import { mountMixer } from './mixer.js';
 import { mountGroovebox } from './groovebox.js';
 import { mountChrome } from './chrome.js';
 
@@ -96,6 +97,8 @@ const TILES: ReadonlyArray<TileSpec<unknown>> = [
   tile({ code: 'KN1', name: 'Volume knob', make: () => createVolumeKnob({ label: 'Volume', value: 35 }), read: percent }),
   tile({ code: 'KN2', name: 'Endless encoder', make: () => createEncoder({ label: 'Endless encoder', value: 40 }), read: String }),
   tile({ code: 'KN3', name: 'Gauge dial', make: () => createDial({ label: 'Gauge dial', value: 0 }), read: formatDegrees }),
+  tile({ code: 'KN5', name: 'Trim', make: () => createTrim({ label: 'Trim', finish: 'accent', value: 30, size: 56 }), read: (value: number) => String(Math.round(value)) }),
+  tile({ code: 'FD4', name: 'Channel fader', make: () => createChannelFader({ label: 'Channel fader', value: 70, length: 130 }), read: (value: number) => String(Math.round(value)) }),
   tile({ code: 'KN4', name: 'Synth knob', make: () => createSynthKnob({ label: 'Synth knob', value: 6 }), read: (value: number) => value.toFixed(1) }),
   tile({ code: 'MS1', name: 'Mode switch', size: 'strip', make: () => createModeSwitch({ label: 'Mode', items: MODE_ITEMS, value: 'saw' }), read: titleCase }),
   tile({ code: 'BT1', name: 'Play button', size: 'half', make: () => createPlayButton({ label: 'Play' }), read: (playing: boolean) => (playing ? 'Playing' : 'Stopped') }),
@@ -150,6 +153,8 @@ function mountExamples(): void {
   if (handheld) mountHandheld(handheld);
   const musicPlayer = document.getElementById('musicPlayer');
   if (musicPlayer) mountMusicPlayer(musicPlayer);
+  const mixer = document.getElementById('mixer');
+  if (mixer) mountMixer(mixer);
 }
 
 interface VoiceCard {

@@ -30,6 +30,8 @@ Read the matching file in `references/components/` before writing code: it lists
 | A momentary or latching key | `createKey` (`raised`, `dished`, `pill`, `round`; `text`, `lamp`, `tone`; fills a device's cell when added to its grid), `createPlayButton` | `boolean` |
 | One of four directions, held | `createDpad` (a rocking cross) | `'up' \| 'down' \| 'left' \| 'right' \| null` |
 | A turntable or scrub disc, motor or hand | `createPlatter` | degrees turned |
+| A small per-channel setting, many in a row | `createTrim` (a small pointer knob) | a number |
+| A channel level, vertical | `createChannelFader` | a number |
 | A direction, two axes at once | `createJoystick` (springs back, or holds) | `{ x, y }`, each −1 to 1 |
 | A number typed in, with a unit | `createNumberField` (`well`, or `display` inside a screen) | `number` |
 | A length split into pieces | `createSegmentBar` (parts, gaps, the rest) | display |

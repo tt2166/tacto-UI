@@ -1,0 +1,14 @@
+.tacto-trim{--tacto-trim-size:40px;--tacto-trim-mark:var(--tacto-text);--a:0deg;position:relative;display:inline-block;vertical-align:middle;width:var(--tacto-trim-size);height:var(--tacto-trim-size);border-radius:50%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;outline:none}
+.tacto-trim[data-variant="accent"]{--tacto-trim-mark:var(--tacto-accent)}
+.tacto-trim[data-variant="plate"]{--tacto-trim-mark:var(--tacto-bg-surface)}
+.tacto-trim .tacto-knob__scale{display:none}
+.tacto-trim__shadow{position:absolute;inset:0;border-radius:50%;box-shadow:.75px 1px 1px rgb(var(--tacto-shadow-rgb) / calc(.24 * var(--tacto-shadow-k) / (1 + .24 * (var(--tacto-shadow-k) - 1)))),2.5px 3.5px 5px -1px rgb(var(--tacto-shadow-rgb) / calc(.2 * var(--tacto-shadow-k) / (1 + .2 * (var(--tacto-shadow-k) - 1)))),6px 8px 10px -4px rgb(var(--tacto-shadow-rgb) / calc(.14 * var(--tacto-shadow-k) / (1 + .14 * (var(--tacto-shadow-k) - 1))))}
+.tacto-trim__body{position:absolute;inset:0;border-radius:50%;background:linear-gradient(var(--tacto-light-angle),var(--tacto-highlight),transparent 55%),var(--tacto-body-face);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tacto-text) 9%,transparent),inset -1.5px -2px 3px rgb(var(--tacto-shadow-rgb) / calc(.14 * var(--tacto-shadow-k) / (1 + .14 * (var(--tacto-shadow-k) - 1)))),inset 1px 1px 0 var(--tacto-highlight)}
+.tacto-trim .tacto-knob__rotor{transition:transform .14s var(--tacto-ease)}
+.tacto-trim__mark{position:absolute;left:50%;top:9%;width:22%;height:42%;margin-left:-11%;border-radius:999px;background:var(--tacto-trim-mark);box-shadow:inset .5px .75px 1px rgb(var(--tacto-shadow-rgb) / calc(.35 * var(--tacto-shadow-k) / (1 + .35 * (var(--tacto-shadow-k) - 1))))}
+.tacto-trim[data-variant="plate"] .tacto-trim__mark{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tacto-text) 16%,transparent),inset .5px .75px 1px rgb(var(--tacto-shadow-rgb) / calc(.2 * var(--tacto-shadow-k) / (1 + .2 * (var(--tacto-shadow-k) - 1))))}
+.tacto-trim__light{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 32% 28%,color-mix(in srgb,var(--tacto-highlight) 45%,transparent),transparent 46%)}
+.tacto-trim:focus-visible{outline:2px solid color-mix(in srgb,var(--tacto-text) 45%,transparent);outline-offset:3px}
+.tacto-trim[data-disabled]{opacity:.5;cursor:default}
+@media (prefers-reduced-motion:reduce){.tacto-trim .tacto-knob__rotor{transition:none}}

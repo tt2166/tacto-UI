@@ -7,7 +7,17 @@ export interface DrumSynth {
   trigger(voice: DrumVoice, when: number, step: number): void;
   setVolume(fraction: number): void;
   setTune(semitones: number): void;
+  setVoice(voice: DrumVoice, settings: Partial<VoiceSettings>): void;
 }
+
+export interface VoiceSettings {
+  readonly level: number;
+  readonly pitch: number;
+  readonly decay: number;
+  readonly pan: number;
+}
+
+const NEUTRAL: VoiceSettings = { level: 1, pitch: 0, decay: 1, pan: 0 };
 
 const TONE_SCALE: ReadonlyArray<number> = [0, 12, 7, 3, 10, 7, 5, 3];
 const TONE_ROOT_HZ = 110;
@@ -39,6 +49,9 @@ export function createDrumSynth(): DrumSynth {
   let rig: Rig | null = null;
   let volume = 0.6;
   let tune = 0;
+  const voices = new Map<DrumVoice, VoiceSettings>();
+  const settingsOf = (voice: DrumVoice): VoiceSettings => voices.get(voice) ?? NEUTRAL;
+  let target: AudioNode | null = null;
   const ensure = (): Rig | null => {
     if (!rig) rig = buildRig(volume);
     if (rig && rig.context.state === 'suspended') void rig.context.resume();
@@ -49,7 +62,7 @@ export function createDrumSynth(): DrumSynth {
     const gain = live.context.createGain();
     gain.gain.setValueAtTime(peak, when);
     gain.gain.exponentialRampToValueAtTime(0.0008, when + seconds);
-    gain.connect(live.bus);
+    gain.connect(target ?? live.bus);
     return gain;
   };
   const noiseHit = (live: Rig, when: number, seconds: number, peak: number, type: BiquadFilterType, hertz: number): void => {
@@ -78,27 +91,38 @@ export function createDrumSynth(): DrumSynth {
       const live = ensure();
       if (!live) return;
       const at = Math.max(when, live.context.currentTime);
-      const pitch = ratio();
-      if (voice === 'kick') toneHit(live, at, 0.34, 'sine', 168 * pitch, 46 * pitch, 0.13).connect(envelope(live, 1, at, 0.34));
+      const settings = settingsOf(voice);
+      if (settings.level <= 0) return;
+      const panner = live.context.createStereoPanner();
+      panner.pan.value = settings.pan;
+      const level = live.context.createGain();
+      level.gain.value = settings.level;
+      panner.connect(level).connect(live.bus);
+      target = panner;
+      const pitch = ratio() * 2 ** (settings.pitch / 12);
+      const decay = settings.decay;
+      if (voice === 'kick') toneHit(live, at, 0.34 * decay, 'sine', 168 * pitch, 46 * pitch, 0.13).connect(envelope(live, 1, at, 0.34 * decay));
       else if (voice === 'snare') {
-        noiseHit(live, at, 0.17, 0.62, 'bandpass', 1900 * pitch);
-        toneHit(live, at, 0.1, 'triangle', 196 * pitch, 142 * pitch, 0.08).connect(envelope(live, 0.5, at, 0.1));
-      } else if (voice === 'hat') noiseHit(live, at, 0.05, 0.34, 'highpass', 7200);
+        noiseHit(live, at, 0.17 * decay, 0.62, 'bandpass', 1900 * pitch);
+        toneHit(live, at, 0.1 * decay, 'triangle', 196 * pitch, 142 * pitch, 0.08).connect(envelope(live, 0.5, at, 0.1 * decay));
+      } else if (voice === 'hat') noiseHit(live, at, 0.05 * decay, 0.34, 'highpass', 7200);
       else {
         const hertz = TONE_ROOT_HZ * 2 ** ((TONE_SCALE[step % TONE_SCALE.length] ?? 0) / 12) * pitch;
         const filter = live.context.createBiquadFilter();
         filter.type = 'lowpass';
         filter.frequency.setValueAtTime(2600, at);
         filter.frequency.exponentialRampToValueAtTime(380, at + 0.2);
-        filter.connect(envelope(live, 0.3, at, 0.24));
-        toneHit(live, at, 0.24, 'sawtooth', hertz, hertz, 0).connect(filter);
-        toneHit(live, at, 0.24, 'square', hertz / 2, hertz / 2, 0).connect(filter);
+        filter.connect(envelope(live, 0.3, at, 0.24 * decay));
+        toneHit(live, at, 0.24 * decay, 'sawtooth', hertz, hertz, 0).connect(filter);
+        toneHit(live, at, 0.24 * decay, 'square', hertz / 2, hertz / 2, 0).connect(filter);
       }
+      target = null;
     },
     setVolume(fraction) {
       volume = Math.min(1, Math.max(0, fraction));
       if (rig) rig.master.gain.setTargetAtTime(volume * MASTER_PEAK, rig.context.currentTime, 0.02);
     },
     setTune(semitones) { tune = semitones; },
+    setVoice(voice, settings) { voices.set(voice, { ...settingsOf(voice), ...settings }); },
   };
 }

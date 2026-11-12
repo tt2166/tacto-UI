@@ -189,3 +189,9 @@ h2{font-size:clamp(28px,3vw,36px);line-height:1.1;letter-spacing:-.032em}
 .music-player__disc{position:relative;width:252px;height:252px;display:grid;place-items:center}
 .music-player__disc>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:rotate(-90deg);pointer-events:none}
 .music-player__played{fill:none;stroke:var(--tacto-accent);stroke-width:2;stroke-dasharray:calc(var(--music-player-progress,0) * 100) 100;transition:stroke-dasharray .2s linear}
+.mixer__model{font:300 15px/1 var(--tacto-f-ui);color:var(--tacto-text-mute);white-space:nowrap}
+.mixer__screen{min-width:0;padding:6px}
+.mixer__screen .tacto-screen__glass{padding-left:6px;padding-right:6px}
+.mixer__screen .tacto-screen__value{font-size:20px;letter-spacing:-.05em}
+.mixer__screen .tacto-screen__caption,.mixer__screen .tacto-screen__note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mixer__key .tacto-key__text{font:600 9px/1 var(--tacto-f-label);letter-spacing:.1em;text-indent:.1em;text-transform:uppercase}
