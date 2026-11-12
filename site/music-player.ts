@@ -1,4 +1,4 @@
-import { createDevice, createKey, createPanel, createPlatter, createScreen, createVolumeKnob } from '../src/index.js';
+import { createDevice, createKey, createPanel, createPlatter, createScreen } from '../src/index.js';
 import type { KeyControl } from '../src/index.js';
 import { createDrumSynth, type DrumVoice } from './drum-synth.js';
 
@@ -67,14 +67,14 @@ export function mountMusicPlayer(mount: HTMLElement): void {
   const play = createKey({ variant: 'block', icon: PLAY_ICON, label: 'Play or pause' });
   const stop = createKey({ variant: 'block', icon: STOP_ICON, label: 'Stop' });
   [record, play, stop].forEach((key) => device.add(key));
-  const volume = createVolumeKnob({ label: 'Volume', value: 60 });
-  device.add(createPanel({ content: volume, inset: 6 }), { span: [1, 1] });
-  let showVolumeUntil = 0;
+  const NEXT_ICON = '<path class="tacto-key__solid" d="M7.6 8.8v8.4l6-4.2zM13.6 8.8v8.4l6-4.2z"/>';
+  const next = createKey({ variant: 'block', icon: NEXT_ICON, label: 'Next track' });
+  device.add(next);
 
   const render = (): void => {
     const seconds = position * stepSeconds();
     const recording = record.value && playing;
-    const status = performance.now() < showVolumeUntil ? `Vol ${Math.round(volume.value)}` : `${String(index + 1).padStart(2, '0')}/${String(TRACKS.length).padStart(2, '0')} · ${track().bpm}`;
+    const status = `${String(index + 1).padStart(2, '0')}/${String(TRACKS.length).padStart(2, '0')} · ${track().bpm}`;
     screen.show(recording ? '● Rec' : track().title, clock(seconds), status);
     screen.el.toggleAttribute('data-recording', recording);
     disc.style.setProperty('--music-player-progress', String(Math.min(1, position / length())));
@@ -138,11 +138,11 @@ export function mountMusicPlayer(mount: HTMLElement): void {
     render();
   });
   platter.onChange((_angle, detail) => { if (detail.source === 'api') lastAngle = platter.value; });
-  volume.onChange((level) => { synth.setVolume(level / 100); showVolumeUntil = performance.now() + 1400; render(); window.setTimeout(render, 1450); });
+  onPress(next, () => change(1));
   synth.setVolume(0.6);
 
   device.el.addEventListener('keydown', (event) => {
-    if (event.target instanceof HTMLButtonElement || event.target === platter.el || volume.el.contains(event.target as Node)) return;
+    if (event.target instanceof HTMLButtonElement || event.target === platter.el) return;
     if (event.key === ' ') { event.preventDefault(); if (playing) pause(); else start(); }
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden && playing) pause(); });
