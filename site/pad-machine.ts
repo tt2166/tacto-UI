@@ -20,7 +20,7 @@ const PADS: ReadonlyArray<Pad> = ROWS.flatMap((voice, row) => LEGENDS[row]!.map(
   voice,
   pitch: column === 0 ? 12 : PITCHES[column]!,
   legend,
-  finish: column === 0 ? 'grey' : legend === 'Enter' ? 'ink' : 'plate',
+  finish: column === 0 ? 'grey' : 'plate',
   style: legend === 'Enter' ? 'centre' : 'corner',
   glyph: column === 0 ? GLYPHS[row] : undefined,
 })));
@@ -63,12 +63,14 @@ export function mountPadMachine(mount: HTMLElement): void {
   screen.glass.append(steps);
   device.add(screen, { span: [4, 1], at: [1, 1], fitHeight: true });
 
-  const bed = (part: TactoPart): TactoPart => createPanel({ content: part, inset: 0 });
+  const keys = document.createElement('div');
+  keys.className = 'pad-machine__keys';
+  const place = (part: TactoPart): void => { keys.append(part.el); };
   const play = createFunctionKey({ text: 'Play', subText: 'Stop', mode: 'latching', label: 'Play', size: KEY_SIZE });
   const record = createFunctionKey({ text: 'Rec', subText: 'Overdub', strip: 'accent', mode: 'latching', label: 'Record', size: KEY_SIZE });
   const erase = createFunctionKey({ text: 'Erase', subText: 'Pattern', label: 'Erase the pattern', size: KEY_SIZE });
   const tap = createFunctionKey({ text: 'Tempo', subText: 'Tap', strip: 'ink', label: 'Tap tempo', size: KEY_SIZE });
-  [play, record, erase, tap].forEach((key, index) => device.add(bed(key), { at: [index + 1, 2] }));
+  [play, record, erase, tap].forEach(place);
 
   const showStatus = (detail?: string): void => {
     if (detail !== undefined) lastPad = detail;
@@ -100,7 +102,7 @@ export function mountPadMachine(mount: HTMLElement): void {
       }
       showStatus(`${pad.legend} ${VOICE_NAMES[pad.voice]}`);
     });
-    device.add(bed(key), { at: [1 + (index % 4), 3 + Math.floor(index / 4)] });
+    place(key);
     return key;
   });
 
@@ -169,6 +171,7 @@ export function mountPadMachine(mount: HTMLElement): void {
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden && playing) stop(); });
 
+  device.add(createPanel({ content: keys, fit: 'fill', inset: 4, label: 'Keys' }), { span: [4, 5], at: [1, 2] });
   paintSteps();
   showStatus();
   mount.append(device.el);
