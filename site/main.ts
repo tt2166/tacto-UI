@@ -6,6 +6,7 @@ import {
 import { mountCutStation } from './cut-station.js';
 import { mountCalculator } from './calculator.js';
 import { mountHandheld } from './handheld.js';
+import { mountMusicPlayer } from './music-player.js';
 import { mountGroovebox } from './groovebox.js';
 import { mountChrome } from './chrome.js';
 
@@ -147,6 +148,8 @@ function mountExamples(): void {
   if (calculator) mountCalculator(calculator);
   const handheld = document.getElementById('handheld');
   if (handheld) mountHandheld(handheld);
+  const musicPlayer = document.getElementById('musicPlayer');
+  if (musicPlayer) mountMusicPlayer(musicPlayer);
 }
 
 interface VoiceCard {
