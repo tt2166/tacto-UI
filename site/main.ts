@@ -137,17 +137,9 @@ function mountHero(): void {
   if (mount) mountGroovebox(mount);
 }
 
-const CUT_STATION_PARTS: ReadonlyArray<string> = ['createDevice', 'createPanel', 'createScreen', 'createNumberField', 'createSegmentBar', 'createReadout', 'createThumbwheel', 'createDial', 'createKeyStepper', 'createTabs', 'createKey'];
-
 function mountExamples(): void {
   const mount = document.getElementById('cutStation');
   if (mount) mountCutStation(mount);
-  const parts = document.getElementById('cutStationParts');
-  parts?.replaceChildren(...CUT_STATION_PARTS.map((name) => {
-    const chip = document.createElement('code');
-    chip.textContent = name;
-    return chip;
-  }));
 }
 
 interface VoiceCard {
