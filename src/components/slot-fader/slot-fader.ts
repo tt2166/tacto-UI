@@ -17,6 +17,7 @@ export interface SlotFaderOptions extends ControlOptions<number> {
 export type SlotFaderControl = TactoControl<number>;
 
 const NOTCHES = 11;
+const BEVEL_OVERRUN = 0.06;
 const QUIET_FOCUS: FocusOptions = Object.assign({ preventScroll: true }, { focusVisible: false });
 const clamp = (value: number, low: number, high: number): number => Math.min(high, Math.max(low, value));
 
@@ -58,8 +59,9 @@ export function createSlotFader(options: SlotFaderOptions = {}): SlotFaderContro
   const valueAt = (clientY: number): number => {
     const box = el.getBoundingClientRect();
     const capSize = cap.getBoundingClientRect().height;
-    const travelLength = Math.max(1, box.height - capSize);
-    return min + clamp(1 - (clientY - box.top - capSize / 2) / travelLength, 0, 1) * (max - min);
+    const overrun = box.width * BEVEL_OVERRUN;
+    const travelLength = Math.max(1, box.height - capSize + 2 * overrun);
+    return min + clamp(1 - (clientY - box.top + overrun - capSize / 2) / travelLength, 0, 1) * (max - min);
   };
   let grabOffset = 0;
   const stopDrag = onDrag(el, {
