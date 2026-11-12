@@ -59,7 +59,7 @@ interface TactoControl<V> {
 | Readout | `createReadout` | display | a labelled figure |
 | Direction pad | `createDpad` | `'up' \| 'down' \| 'left' \| 'right' \| null` | a one-piece cross that rocks toward the pressed arm |
 | Platter | `createPlatter` | degrees turned | a big flat disc a motor can spin, scrubbed by hand like a turntable |
-| Trim | `createTrim` | a number | a small pointer knob, in ink, accent or plate |
+| Trim | `createTrim` | a number | a small raised-key cap with the slide switch's red keyhole, dragged like the volume knob |
 | Channel fader | `createChannelFader` | a number | a vertical fader in a slot, for mixer channels |
 | Joystick | `createJoystick` | `{ x, y }` | springs back to centre, or holds |
 | Screen | `createScreen` | `string` | caption, value and note on glass |

@@ -54,9 +54,9 @@ export function mountMixer(mount: HTMLElement): void {
       apply(channel, value);
       return trim;
     });
-  const pitchRow = rowOf('ink', 'Pitch', -12, 12, 0, signed, (channel, value) => synth.setVoice(channel.voice, { pitch: value }));
+  const pitchRow = rowOf('accent', 'Pitch', -12, 12, 0, signed, (channel, value) => synth.setVoice(channel.voice, { pitch: value }));
   const decayRow = rowOf('accent', 'Decay', 20, 200, 100, (value) => `${value}%`, (channel, value) => synth.setVoice(channel.voice, { decay: value / 100 }));
-  const panRow = rowOf('plate', 'Pan', -10, 10, 0, panText, (channel, value) => synth.setVoice(channel.voice, { pan: value / 10 }));
+  const panRow = rowOf('accent', 'Pan', -10, 10, 0, panText, (channel, value) => synth.setVoice(channel.voice, { pan: value / 10 }));
   const knobCell = (trim: TrimControl): void => device.add(createPanel({ content: trim, inset: 5 }));
   pitchRow.forEach(knobCell);
   device.add(screen, { span: [1, 2] });

@@ -2,25 +2,33 @@
 
 `createTrim(options): TrimControl` — value: a number from `min` to `max`.
 
-A small cylindrical knob standing proud of the plate, made to sit in rows: one per channel, one row per setting. Its knurled side shows as a darker band below the top and throws a shadow down-right. The top is a flat ring round a shallow dish, shaded on its top-left inner wall and lit at the bottom-right, with a keyhole-shaped inlay: a round dot in the middle of the dish and a stem out to the rim. Only the inlay turns, through 270°; the cylinder, the dish and their shading stay still, so the light always comes from the top-left. Drag up or round to turn it; it uses the same rotary handling as the other knobs.
+A small knob made like a raised key's cap, to sit in rows: one per channel, one row per setting. It has the same outer rim, inner ring and face, lit top-left with the same shadow down-right, and the slide switch's red keyhole sunk into its face. The keyhole turns through 270° to show the setting. The cap and its lighting stay still, so the light always comes from the top-left.
+
+It handles a drag the way the volume knob does, through the same shared code (`knob/pull-turn.ts`):
+- Pull left or right to turn it down or up; `pullRange` pixels covers the whole range.
+- Draw a circle round it and it switches to turning, following your hand.
+- Click on its edge and it glides to that point.
+- While it is being dragged the cap sits a little lower.
 
 ```ts
 import { createTrim } from 'tacto-ui';
 
-const pitch = createTrim({ label: 'Kick pitch', finish: 'ink', min: -12, max: 12, value: 0, size: 36 });
-device.add(createPanel({ content: pitch, inset: 8 }));
+const decay = createTrim({ label: 'Snare decay', min: 20, max: 200, value: 100, size: 44 });
+device.add(createPanel({ content: decay, inset: 5 }));
 ```
 
 | Option | Type | Default | |
 |---|---|---|---|
 | `min`, `max` | `number` | `0`, `100` | |
 | `value` | `number` | the middle | |
-| `steps` | `number` | none | snap to this many positions |
-| `decimals` | `number` | `0` | |
-| `finish` | `'ink' \| 'accent' \| 'plate'` | `'ink'` | the inlay's colour: the text colour, the accent, or white |
+| `step` | `number` | `1` | |
+| `pullRange` | `number` | `160` | pixels of sideways pull for the whole range |
+| `finish` | `'accent' \| 'ink' \| 'plate'` | `'accent'` | the keyhole's colour: red, ink, or faint ink |
 | `size` | `number` | `40` | diameter in pixels |
 | `format` | `(value) => string` | the rounded value | `aria-valuetext` |
 | `label` | `string` | `'Trim'` | accessible name |
 | `sound`, `disabled`, `className`, `onChange` | | | as every control |
 
-Keyboard and sound as the other knobs: arrows step, and the `grain` tick marks the travel. Styling hooks: `data-variant`, `--tacto-trim-size`, and the angle on `--a`.
+Keyboard: arrows step by one `step` (or a fiftieth of the range, whichever is larger), Shift steps four times as far, Home and End go to the ends. Styling hooks: `data-variant`, `data-dragging`, `data-turning`, `data-gliding`, `--tacto-trim-size`; the angle is on `--a`.
+
+Sound: the `grain` tick across the travel, as the volume knob. Pass `sound: false` to mute it; see `../sound.md`.
