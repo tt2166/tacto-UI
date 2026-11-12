@@ -2,7 +2,7 @@
 
 `createChannelFader(options): ChannelFaderControl` — value: a number from `min` to `max`, top is `max`.
 
-A vertical fader for a mixer channel, made like the level fader stood upright: a rounded track recessed into the plate with a thin groove down it, an accent level that fills from the bottom up to the cap, and the level fader's round cap with its sunk red dot. It has no tick marks. Grab the cap and it follows your finger from where you held it; press anywhere else on the track and the cap glides there.
+A vertical fader for a mixer channel, made like the level fader stood upright: a rounded track recessed into the plate with a thin grey groove down it, and the level fader's round cap with its sunk red dot. The groove stays grey: no accent fill runs along it. It has no tick marks. Grab the cap and it follows your finger from where you held it; press anywhere else on the track and the cap glides there.
 
 ```ts
 import { createChannelFader } from 'tacto-ui';

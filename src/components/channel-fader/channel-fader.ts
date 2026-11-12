@@ -17,6 +17,7 @@ export interface ChannelFaderOptions extends ControlOptions<number> {
 export type ChannelFaderControl = TactoControl<number>;
 
 const NOTCHES = 11;
+const QUIET_FOCUS: FocusOptions = Object.assign({ preventScroll: true }, { focusVisible: false });
 const clamp = (value: number, low: number, high: number): number => Math.min(high, Math.max(low, value));
 
 export function createChannelFader(options: ChannelFaderOptions = {}): ChannelFaderControl {
@@ -34,7 +35,7 @@ export function createChannelFader(options: ChannelFaderOptions = {}): ChannelFa
   const pointer = svg('svg', { class: 'tacto-channel-fader__pointer', viewBox: '0 0 34 34', 'aria-hidden': 'true', focusable: 'false' });
   svg('circle', { cx: 17, cy: 17, r: 5 }, pointer);
   const cap = span('tacto-channel-fader__cap', [span('tacto-channel-fader__rim'), span('tacto-channel-fader__face'), pointer]);
-  el.append(span('tacto-channel-fader__cut'), slot, span('tacto-channel-fader__level'), cap);
+  el.append(span('tacto-channel-fader__cut'), slot, cap);
 
   const normalise = (value: number): number => clamp(Math.round((Number.isFinite(value) ? value : min) / step) * step, min, max);
   const fractionOf = (value: number): number => (max === min ? 0 : (value - min) / (max - min));
@@ -64,7 +65,7 @@ export function createChannelFader(options: ChannelFaderOptions = {}): ChannelFa
   const stopDrag = onDrag(el, {
     canStart: () => !core.disabled,
     start: (event) => {
-      el.focus({ preventScroll: true });
+      el.focus(QUIET_FOCUS);
       el.setAttribute('data-dragging', '');
       const capBox = cap.getBoundingClientRect();
       const onCap = event.clientY >= capBox.top && event.clientY <= capBox.bottom;
