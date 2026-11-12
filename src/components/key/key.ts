@@ -3,9 +3,10 @@ import { applyBase, h, span, svgFromMarkup } from '../../core/dom.js';
 import { controlSound } from '../../core/sound/control-sound.js';
 import type { ChangeSource, ControlOptions, TactoControl, TactoTone } from '../../core/types.js';
 
-export type KeyVariant = 'raised' | 'dished' | 'pill' | 'round' | 'block';
+export type KeyVariant = 'raised' | 'dished' | 'pill' | 'round' | 'block' | 'split';
 export type KeyMode = 'momentary' | 'latching';
-export type KeyFinish = 'plate' | 'ink' | 'accent';
+export type KeyFinish = 'plate' | 'ink' | 'accent' | 'grey';
+export type KeyLegend = 'centre' | 'corner';
 export type KeyShape = 'circle' | 'pill';
 
 export interface KeyOptions extends ControlOptions<boolean> {
@@ -13,6 +14,9 @@ export interface KeyOptions extends ControlOptions<boolean> {
   readonly mode?: KeyMode;
   readonly icon?: string;
   readonly text?: string;
+  readonly subText?: string;
+  readonly caption?: string;
+  readonly legend?: KeyLegend;
   readonly lamp?: boolean;
   readonly tone?: TactoTone;
   readonly finish?: KeyFinish;
@@ -46,6 +50,8 @@ interface KeyFace {
   readonly variant: KeyVariant;
   readonly icon?: string;
   readonly text?: string;
+  readonly subText?: string;
+  readonly caption?: string;
   readonly lamp?: boolean;
 }
 
@@ -61,7 +67,14 @@ function buildFace(face: KeyFace): HTMLElement[] {
     const capFace = span('tacto-key__disc tacto-key__cap-face', marked.length ? [...pip, ...marked] : [span('tacto-key__lamp')]);
     return [span('tacto-key__cap', [span('tacto-key__disc tacto-key__cap-rim'), span('tacto-key__disc tacto-key__cap-ring'), capFace])];
   }
-  if (face.variant === 'block') return [span('tacto-key__block', [...pip, ...mark()])];
+  if (face.variant === 'block' || face.variant === 'split') {
+    const top = face.variant === 'split'
+      ? [span('tacto-key__upper', mark()), span('tacto-key__lower', face.subText ? [span('tacto-key__sub', [face.subText])] : [])]
+      : mark();
+    const block = span('tacto-key__block', face.caption ? top : [...pip, ...top]);
+    if (!face.caption) return [block];
+    return [block, span('tacto-key__caption', [...pip, span('tacto-key__caption-text', [face.caption])])];
+  }
   if (face.variant === 'dished') return [span('tacto-key__dish', [...pip, ...mark(KEY_ICONS.speaker)])];
   if (face.variant === 'round') return [span('tacto-key__pill', [...pip, ...mark(KEY_ICONS.repeat)])];
   return [span('tacto-key__pill', [...pip, ...mark()])];
@@ -77,7 +90,9 @@ export function createKey(options: KeyOptions = {}): KeyControl {
   if (options.size) el.style.setProperty('--tacto-key-size', `${options.size}px`);
   const button = h('button', 'tacto-key__button', { type: 'button', 'aria-label': options.label ?? options.text ?? 'Key' });
   if (mode === 'latching') button.setAttribute('aria-pressed', 'false');
-  button.append(...buildFace({ variant, icon: options.icon, text: options.text, lamp: options.lamp }));
+  button.append(...buildFace({ variant, icon: options.icon, text: options.text, subText: options.subText, caption: options.caption, lamp: options.lamp }));
+  if (options.legend === 'corner') el.dataset.legend = 'corner';
+  if (options.caption) el.dataset.captioned = '';
   if (options.tone) el.dataset.tone = String(options.tone);
   if (options.finish && options.finish !== 'plate') el.dataset.finish = options.finish;
   if (options.shape === 'pill') el.dataset.shape = 'pill';

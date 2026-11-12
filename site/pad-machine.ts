@@ -1,44 +1,55 @@
-import { createDevice, createKey, createPanel, createScreen, createWellKnob } from '../src/index.js';
-import type { KeyControl } from '../src/index.js';
+import { createChannelFader, createDevice, createGrille, createKey, createPanel, createScreen, createTrim } from '../src/index.js';
+import type { KeyControl, KeyFinish } from '../src/index.js';
 import { createDrumSynth, type DrumVoice } from './drum-synth.js';
 
 interface Pad {
   readonly voice: DrumVoice;
   readonly pitch: number;
-  readonly name: string;
+  readonly legend: string;
+  readonly caption: string;
+  readonly finish: KeyFinish;
 }
 
-const VOICES: ReadonlyArray<{ readonly voice: DrumVoice; readonly short: string; readonly name: string }> = [
-  { voice: 'kick', short: 'K', name: 'Kick' },
-  { voice: 'snare', short: 'S', name: 'Snare' },
-  { voice: 'hat', short: 'H', name: 'Hat' },
-  { voice: 'tone', short: 'B', name: 'Bass' },
-];
-const PITCHES: ReadonlyArray<number> = [-5, 0, 7, 12];
-const PADS: ReadonlyArray<Pad> = VOICES.flatMap((each) => PITCHES.map((pitch) => ({ voice: each.voice, pitch, name: `${each.short}${PITCHES.indexOf(pitch) + 1}` })));
-const STARTER: ReadonlyArray<ReadonlyArray<number>> = [[1, 9], [], [9], [], [5, 9], [], [9, 13], [], [1, 9], [1], [9], [], [5, 9], [], [10], [14]];
+const VOICE_NAMES: Readonly<Record<DrumVoice, string>> = { kick: 'Kick', snare: 'Snare', hat: 'Hat', tone: 'Bass' };
+const ROWS: ReadonlyArray<DrumVoice> = ['kick', 'snare', 'hat', 'tone'];
+const LEGENDS: ReadonlyArray<ReadonlyArray<string>> = [['A', '7', '8', '9'], ['B', '4', '5', '6'], ['C', '1', '2', '3'], ['D', '·', '0', 'Ent']];
+const CAPTIONS: ReadonlyArray<ReadonlyArray<string>> = [['', 'Level', 'Pitch', 'Time'], ['', 'LPF', 'HPF', 'FX'], ['', 'Atk', 'Rel', 'Pan'], ['', 'Tune', 'Vel', 'Mod']];
+const PITCHES: ReadonlyArray<number> = [0, -5, 0, 7];
+const PADS: ReadonlyArray<Pad> = ROWS.flatMap((voice, row) => LEGENDS[row]!.map((legend, column) => ({
+  voice,
+  pitch: column === 0 ? 12 : PITCHES[column]!,
+  legend,
+  caption: CAPTIONS[row]![column]!,
+  finish: column === 0 ? 'plate' : 'ink',
+})));
+const STARTER: ReadonlyArray<ReadonlyArray<number>> = [[2, 10], [], [10], [], [6, 10], [], [10, 14], [], [2, 10], [2], [10], [], [6, 10], [], [11], [15]];
 const STEPS = 16;
 const SCHEDULE_AHEAD = 0.12;
 const TICK_MS = 25;
 const FLASH_MS = 120;
-const PLAY_ICON = '<path class="tacto-key__ink" d="M10 8.2v9.6l7.6-4.8z"/>';
-const RECORD_ICON = '<circle class="tacto-key__dot" cx="13" cy="13" r="3.8"/>';
-const CLEAR_ICON = '<path class="tacto-key__ink" d="M9 9l8 8M17 9l-8 8"/>';
 
 const wallClock = (): number => performance.now() / 1000;
-const pitchText = (pitch: number): string => (pitch > 0 ? `+${pitch}` : pitch < 0 ? `−${-pitch}` : '0');
 
 export function mountPadMachine(mount: HTMLElement): void {
   const synth = createDrumSynth();
   const pattern: number[][] = STARTER.map((hits) => [...hits]);
   let tempo = 104;
+  let swing = 0;
   let playing = false;
   let step = 0;
   let shownStep = 0;
   let nextStepAt = 0;
   let timer = 0;
+  let lastPad = '';
 
-  const device = createDevice({ columns: 4, width: 320, fit: true, finish: 'flat', label: 'Pad drum machine built from the library' });
+  const device = createDevice({ columns: 7, width: 440, fit: true, finish: 'flat', label: 'Pad sampler built from the library' });
+
+  const badge = document.createElement('div');
+  badge.className = 'pad-machine__badge';
+  badge.innerHTML = '<span class="pad-machine__model">PS·1</span><span class="pad-machine__kind">pad sampler</span><span class="pad-machine__spec">16 pads · 16 steps</span>';
+  device.add(createPanel({ content: badge, fit: 'fill', inset: 14 }), { span: [4, 2] });
+  device.add(createPanel({ content: createGrille({ holes: 9, shape: 'square' }), inset: 8 }), { span: [3, 2] });
+
   const steps = document.createElement('div');
   steps.className = 'pad-machine__steps';
   steps.setAttribute('aria-hidden', 'true');
@@ -47,14 +58,16 @@ export function mountPadMachine(mount: HTMLElement): void {
     steps.append(cell);
     return cell;
   });
-  const screen = createScreen({ label: 'Pad machine display', caption: '', body: steps, note: '' });
+  const screen = createScreen({ label: 'Sampler display', glass: 'oled', caption: '', body: steps, note: '' });
   screen.el.classList.add('pad-machine__screen');
-  device.add(screen, { span: [4, 1], at: [1, 1], fitHeight: true });
+  device.add(screen, { span: [7, 1], fitHeight: true });
 
-  const record = createKey({ variant: 'raised', mode: 'latching', icon: RECORD_ICON, label: 'Record', lamp: true });
-  const showStatus = (detail: string): void => {
-    screen.setCaption(`${playing ? 'Play' : 'Stop'}${record.value ? ' · Rec' : ''} · ${tempo} BPM`);
-    screen.setNote(detail);
+  const record = createKey({ variant: 'block', mode: 'latching', text: 'Record', label: 'Record', finish: 'accent' });
+  const play = createKey({ variant: 'block', mode: 'latching', text: 'Play', label: 'Play', finish: 'grey' });
+  const showStatus = (detail?: string): void => {
+    if (detail !== undefined) lastPad = detail;
+    screen.setCaption(`${playing ? '▶ Play' : '■ Stop'}${record.value ? '  ● Rec' : ''}   ${tempo} BPM${swing ? `   Swing ${swing}` : ''}`);
+    screen.setNote(`Step ${String((playing ? shownStep : 0) + 1).padStart(2, '0')}   ${lastPad}`);
   };
   const paintSteps = (): void => {
     stepCells.forEach((cell, index) => {
@@ -62,27 +75,65 @@ export function mountPadMachine(mount: HTMLElement): void {
     });
   };
 
+  const volume = createTrim({ label: 'Volume', body: 'plate', finish: 'ink', value: 70, size: 40 });
+  volume.onChange((value, detail) => { synth.setVolume(value / 100); if (detail.source !== 'api') showStatus(`Volume ${value}`); });
+  synth.setVolume(0.7);
+  device.add(createPanel({ content: volume, text: 'Volume', textPlace: 'top', inset: 6, className: 'pad-machine__knob' }), { at: [1, 4] });
+
+  const modes = [
+    createKey({ variant: 'split', text: 'Sound', subText: 'Edit', label: 'Sound' }),
+    createKey({ variant: 'split', text: 'Main', subText: 'Commit', label: 'Main', finish: 'accent' }),
+    createKey({ variant: 'split', text: 'Tempo', subText: 'Loop', label: 'Tempo' }),
+  ];
+  modes.forEach((key, index) => device.add(key, { at: [index + 2, 4] }));
+  const tempoKnob = createTrim({ label: 'Tempo', body: 'accent', finish: 'plate', min: 70, max: 160, value: tempo, size: 40, format: (value) => `${value} BPM` });
+  const swingKnob = createTrim({ label: 'Swing', body: 'ink', finish: 'plate', min: 0, max: 50, value: 0, size: 40, format: (value) => `${value}%` });
+  tempoKnob.onChange((value, detail) => { tempo = value; if (detail.source !== 'api') showStatus('Tempo'); });
+  swingKnob.onChange((value, detail) => { swing = value; if (detail.source !== 'api') showStatus('Swing'); });
+  device.add(createPanel({ content: tempoKnob, text: 'BPM', textPlace: 'top', inset: 6, className: 'pad-machine__knob' }), { at: [6, 4] });
+  device.add(createPanel({ content: swingKnob, text: 'Swing', textPlace: 'top', inset: 6, className: 'pad-machine__knob' }), { at: [7, 4] });
+  device.add(createPanel({ content: document.createElement('span'), inset: 6 }), { at: [5, 4] });
+
+  const fader = createChannelFader({ label: 'Filter', value: 100, length: 120 });
+  fader.onChange((value, detail) => { if (detail.source !== 'api') showStatus(`Filter ${value}`); });
+  device.add(createKey({ variant: 'block', text: 'Keys', label: 'Keys', finish: 'ink' }), { at: [1, 5] });
+  device.add(createPanel({ content: fader, inset: 4 }), { span: [1, 2], at: [1, 6] });
+  device.add(createKey({ variant: 'block', text: 'Shift', label: 'Shift' }), { at: [1, 8] });
+
   const sound = (pad: Pad, when: number): void => {
     synth.setVoice(pad.voice, { pitch: pad.pitch });
     synth.trigger(pad.voice, when, 0);
   };
   const padKeys: KeyControl[] = PADS.map((pad, index) => {
-    const key = createKey({ variant: 'raised', text: pad.name, label: `${VOICES.find((each) => each.voice === pad.voice)!.name} ${pitchText(pad.pitch)}`, lamp: true, className: 'pad-machine__pad' });
+    const key = createKey({ variant: 'block', legend: 'corner', text: pad.legend, caption: pad.caption || undefined, lamp: !!pad.caption, finish: pad.finish, label: `${pad.legend}, ${VOICE_NAMES[pad.voice]}` });
     key.onChange((down, detail) => {
       if (!down || detail.source === 'api') return;
       sound(pad, synth.now());
       if (playing && record.value) {
-        const nearest = step - Math.round((nextStepAt - wallClock()) / stepLength());
+        const nearest = step - Math.round((nextStepAt - wallClock()) / stepLength(step));
         const at = ((nearest % STEPS) + STEPS) % STEPS;
-        const hits = pattern[at]!;
-        if (!hits.includes(index)) hits.push(index);
+        if (!pattern[at]!.includes(index)) pattern[at]!.push(index);
         paintSteps();
       }
-      showStatus(`${pad.name} ${pitchText(pad.pitch)}`);
+      showStatus(`${pad.legend} ${VOICE_NAMES[pad.voice]}`);
     });
-    device.add(key);
+    device.add(key, { at: [2 + (index % 4), 5 + Math.floor(index / 4)] });
     return key;
   });
+
+  const side = [
+    createKey({ variant: 'split', text: 'Sample', subText: 'Chop', label: 'Sample', finish: 'accent' }),
+    createKey({ variant: 'split', text: 'Timing', subText: 'Correct', label: 'Timing' }),
+    createKey({ variant: 'split', text: 'FX', subText: 'Output', label: 'FX' }),
+    createKey({ variant: 'split', text: 'Erase', subText: 'System', label: 'Erase the pattern', finish: 'plate' }),
+  ];
+  side.forEach((key, index) => device.add(key, { at: [6 + (index % 2), 5 + Math.floor(index / 2)] }));
+  const minus = createKey({ variant: 'block', text: '−', label: 'Slower', className: 'pad-machine__sign' });
+  const plus = createKey({ variant: 'block', text: '+', label: 'Faster', className: 'pad-machine__sign' });
+  device.add(minus, { at: [6, 7] });
+  device.add(plus, { at: [7, 7] });
+  device.add(record, { at: [6, 8] });
+  device.add(play, { at: [7, 8] });
 
   const flash = (index: number, delayMs: number): void => {
     const key = padKeys[index];
@@ -92,7 +143,11 @@ export function mountPadMachine(mount: HTMLElement): void {
       window.setTimeout(() => key.el.removeAttribute('data-hit'), FLASH_MS);
     }, delayMs);
   };
-  const stepLength = (): number => 60 / tempo / 4;
+  function stepLength(at: number): number {
+    const sixteenth = 60 / tempo / 4;
+    const lean = (swing / 100) * sixteenth;
+    return at % 2 === 0 ? sixteenth + lean : sixteenth - lean;
+  }
 
   const schedule = (): void => {
     if (!playing) return;
@@ -105,50 +160,43 @@ export function mountPadMachine(mount: HTMLElement): void {
         if (pad) sound(pad, synth.now() + delay);
         flash(index, delay * 1000);
       });
-      window.setTimeout(() => { shownStep = at; paintSteps(); }, delay * 1000);
-      nextStepAt += stepLength();
+      window.setTimeout(() => { shownStep = at; paintSteps(); showStatus(); }, delay * 1000);
+      nextStepAt += stepLength(at);
       step += 1;
     }
   };
-
-  const play = createKey({ variant: 'raised', mode: 'latching', icon: PLAY_ICON, label: 'Play', lamp: true });
-  const clear = createKey({ variant: 'raised', icon: CLEAR_ICON, label: 'Clear the pattern' });
-  const tempoKnob = createWellKnob({ label: 'Tempo', min: 70, max: 160, value: tempo, format: (value) => `${value} BPM` });
-  device.add(play);
-  device.add(record);
-  device.add(clear);
-  device.add(createPanel({ content: tempoKnob, inset: 4 }));
+  const stop = (): void => {
+    playing = false;
+    window.clearInterval(timer);
+    if (play.value) play.set(false);
+    paintSteps();
+    showStatus();
+  };
 
   play.onChange((on, detail) => {
     if (!detail.committed || detail.source === 'api') return;
-    playing = on;
+    if (!on) { stop(); return; }
+    playing = true;
+    step = 0;
+    nextStepAt = wallClock() + 0.05;
     window.clearInterval(timer);
-    if (on) {
-      step = 0;
-      nextStepAt = wallClock() + 0.05;
-      timer = window.setInterval(schedule, TICK_MS);
-    }
+    timer = window.setInterval(schedule, TICK_MS);
     paintSteps();
-    showStatus(on ? 'Tap pads' : 'Paused');
+    showStatus();
   });
-  record.onChange((_on, detail) => { if (detail.committed && detail.source !== 'api') showStatus(record.value ? 'Tap to record' : 'Rec off'); });
-  clear.onChange((down, detail) => {
+  record.onChange((_on, detail) => { if (detail.committed && detail.source !== 'api') showStatus(); });
+  side[3]!.onChange((down, detail) => {
     if (!down || detail.source === 'api') return;
     pattern.forEach((hits) => { hits.length = 0; });
     paintSteps();
-    showStatus('Cleared');
+    showStatus('Erased');
   });
-  tempoKnob.onChange((value, detail) => { tempo = value; if (detail.source !== 'api') showStatus('Tempo'); });
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden || !playing) return;
-    playing = false;
-    window.clearInterval(timer);
-    play.set(false);
-    paintSteps();
-    showStatus('Paused');
-  });
+  const nudgeTempo = (by: number): void => { tempoKnob.set(Math.min(160, Math.max(70, tempo + by))); tempo = tempoKnob.value; showStatus('Tempo'); };
+  minus.onChange((down, detail) => { if (down && detail.source !== 'api') nudgeTempo(-1); });
+  plus.onChange((down, detail) => { if (down && detail.source !== 'api') nudgeTempo(1); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && playing) stop(); });
 
   paintSteps();
-  showStatus('Tap pads');
+  showStatus('Tap a pad');
   mount.append(device.el);
 }
