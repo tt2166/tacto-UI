@@ -1,4 +1,4 @@
-import { createDevice, createKey, createKeyStepper, createPanel, createPlatter, createScreen } from '../src/index.js';
+import { createDevice, createKey, createDial, createPanel, createPlatter, createScreen } from '../src/index.js';
 import type { KeyControl } from '../src/index.js';
 import { createDrumSynth, type DrumVoice } from './drum-synth.js';
 
@@ -23,6 +23,9 @@ const STEPS_PER_BAR = 16;
 const SCHEDULE_AHEAD = 0.12;
 const TICK_MS = 25;
 const DEGREES_PER_STEP = 6;
+const VOLUME_SWEEP = 135;
+const VOLUME_STEP_DEGREES = 27;
+const levelOf = (degrees: number): number => Math.round((degrees + VOLUME_SWEEP) / VOLUME_STEP_DEGREES);
 const DEGREES_PER_TRACK = 60;
 
 const wallClock = (): number => performance.now() / 1000;
@@ -67,14 +70,14 @@ export function mountMusicPlayer(mount: HTMLElement): void {
   const play = createKey({ variant: 'block', icon: PLAY_ICON, label: 'Play or pause' });
   const stop = createKey({ variant: 'block', icon: STOP_ICON, label: 'Stop' });
   [record, play, stop].forEach((key) => device.add(key));
-  const volume = createKeyStepper({ label: 'Volume', min: 0, max: 10, value: 6, format: (level) => `Volume ${level}` });
-  device.add(createPanel({ content: volume, inset: 8 }), { span: [1, 1] });
+  const volume = createDial({ label: 'Volume', min: -VOLUME_SWEEP, max: VOLUME_SWEEP, step: VOLUME_STEP_DEGREES, value: VOLUME_STEP_DEGREES, figures: [-VOLUME_SWEEP, 0, VOLUME_SWEEP], figureText: (degrees) => String(levelOf(degrees)), format: (degrees) => `Volume ${levelOf(degrees)}` });
+  device.add(createPanel({ content: volume, inset: 4 }), { span: [1, 1] });
   let showVolumeUntil = 0;
 
   const render = (): void => {
     const seconds = position * stepSeconds();
     const recording = record.value && playing;
-    const status = performance.now() < showVolumeUntil ? `Vol ${volume.value}` : `${String(index + 1).padStart(2, '0')}/${String(TRACKS.length).padStart(2, '0')} · ${track().bpm}`;
+    const status = performance.now() < showVolumeUntil ? `Vol ${levelOf(volume.value)}` : `${String(index + 1).padStart(2, '0')}/${String(TRACKS.length).padStart(2, '0')} · ${track().bpm}`;
     screen.show(recording ? '● Rec' : track().title, clock(seconds), status);
     screen.el.toggleAttribute('data-recording', recording);
     disc.style.setProperty('--music-player-progress', String(Math.min(1, position / length())));
@@ -138,7 +141,7 @@ export function mountMusicPlayer(mount: HTMLElement): void {
     render();
   });
   platter.onChange((_angle, detail) => { if (detail.source === 'api') lastAngle = platter.value; });
-  volume.onChange((level) => { synth.setVolume(level / 10); showVolumeUntil = performance.now() + 1400; render(); window.setTimeout(render, 1450); });
+  volume.onChange((degrees) => { synth.setVolume(levelOf(degrees) / 10); showVolumeUntil = performance.now() + 1400; render(); window.setTimeout(render, 1450); });
   synth.setVolume(0.6);
 
   device.el.addEventListener('keydown', (event) => {
