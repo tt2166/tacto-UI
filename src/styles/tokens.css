@@ -86,6 +86,7 @@
   --tacto-oled-ink:#F2F2F0;
   --tacto-black-key:linear-gradient(var(--tacto-light-angle),color-mix(in srgb,var(--tacto-grey-600) 70%,var(--tacto-grey-400)),color-mix(in srgb,var(--tacto-grey-600) 55%,var(--tacto-grey-900)));
   --tacto-keybed:color-mix(in srgb,var(--tacto-grey-900) 55%,var(--tacto-grey-600));
+  --tacto-key-grey:color-mix(in srgb,var(--tacto-text) 42%,var(--tacto-body));
   --tacto-keybed-inset:inset 1px 1px 1.5px rgb(var(--tacto-shadow-rgb) / calc(.3 * var(--tacto-shadow-k) / (1 + (.3) * (var(--tacto-shadow-k) - 1))));
   --tacto-key-face:var(--tacto-body);
   --tacto-tone-1:var(--tacto-grey-400);

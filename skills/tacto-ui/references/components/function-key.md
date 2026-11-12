@@ -16,7 +16,7 @@ const shift = createFunctionKey({ text: 'Shift', finish: 'grey', mode: 'latching
 |---|---|---|---|
 | `text` | `string` | | the word on the cap |
 | `subText` | `string` | | the word on the strip; leave it out for a cap-only key |
-| `finish` | `'plate' \| 'ink' \| 'grey' \| 'accent'` | `'plate'` | cap colour |
+| `finish` | `'plate' \| 'ink' \| 'grey' \| 'accent'` | `'plate'` | cap colour, the same tokens as `createKey` (`--tacto-key-plate`, `--tacto-key-on-plate`) |
 | `strip` | `'grey' \| 'plate' \| 'ink' \| 'accent'` | `'grey'` | strip colour |
 | `mode` | `'momentary' \| 'latching'` | `'momentary'` | |
 | `size` | `number` | `52` | width in pixels; the height follows |

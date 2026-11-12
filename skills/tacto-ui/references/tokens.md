@@ -34,7 +34,7 @@ The helpers fire a `tacto-theme` event; canvas-drawn controls redraw on it (`onT
 | Cuts | `keyline`, `keyline-w`, `keyline-tl`, `keyline-br`, `keyline-border`, `bevel-ring`, `bevel-ring-w`, `recess`, `recess-soft` (a shallow cut with no keyline, for tracks and wells), `recess-deep`, `recess-ring`, `lip`, `cast`, `cast-deep`, `cast-deep-side`, `sunk-shallow`, `sunk-mid`, `sunk-deep` |
 | Turning faces | `turn-lit`, `turn-mid`, `turn-dark`, `turn` |
 | Elevation | `shadow-soft`, `shadow-knob`, `shadow-raised`, `shadow-handle`, `shadow-handle-long`, `shadow-cap`, `shadow-cap-low`, `shadow-cap-down`, `tile-ring` |
-| Keys | `keybed`, `keybed-gap`, `keybed-inset`, `key-round`, `key-circle`, `key-face`, `key-bevel(-down)`, `key-stand(-down)`, `key-face-dished`, `dish`, `dish-edge`, `pill-face`, `pill-edge`, `pill-lift(-down)`, `pill-face-dark`, `pill-lift-dark(-down)`, `black-key`, `black-key-bevel(-down)` |
+| Keys | `keybed`, `keybed-gap`, `keybed-inset`, `key-round`, `key-circle`, `key-face`, `key-bevel(-down)`, `key-stand(-down)`, `key-face-dished`, `dish`, `dish-edge`, `pill-face`, `pill-edge`, `pill-lift(-down)`, `pill-face-dark`, `pill-lift-dark(-down)`, `black-key`, `black-key-bevel(-down)`, `key-grey` (the grey key finish, shared by `createKey`, `createPadKey` and `createFunctionKey`) |
 | Display | `lcd`, `lcd-ink` |
 | Type | `f-ui` (Geist), `f-label` (Geist Mono, component labels), `f-mono` (Geist Mono, readouts) |
 | Motion | `ease` (symmetric, for presses and colour), `ease-out` (settling glides), `spring` (a knob overshooting into place; `landingDelay` assumes this curve) |

@@ -109,7 +109,7 @@
 .tacto-key__solid{fill:var(--tacto-ink);stroke:none}
 .tacto-key[data-variant="block"] .tacto-key__pip{position:absolute;top:12%;left:12%}
 .tacto-device__slot.tacto-key[data-variant="block"] .tacto-key__block{left:calc(2.5px * var(--tacto-device-s,1));right:calc(2.5px * var(--tacto-device-s,1))}
-.tacto-key[data-finish="grey"]{--tacto-key-plate:color-mix(in srgb,var(--tacto-text) 42%,var(--tacto-body));--tacto-key-on-plate:var(--tacto-on-accent)}
+.tacto-key[data-finish="grey"]{--tacto-key-plate:var(--tacto-key-grey);--tacto-key-on-plate:var(--tacto-on-accent)}
 .tacto-key[data-variant="split"]{--tacto-block-edge:calc(var(--tacto-key-size) * .06);--tacto-block-face:var(--tacto-key-plate,var(--tacto-text));--tacto-split-on:var(--tacto-key-on-plate,var(--tacto-bg-surface))}
 .tacto-key[data-variant="split"] .tacto-key__button,.tacto-key[data-variant="split"][data-down] .tacto-key__button{background:none;box-shadow:none;transform:none;overflow:visible}
 .tacto-key[data-variant="split"] .tacto-key__block{display:grid;grid-template-rows:1fr 1fr;place-items:stretch;overflow:hidden;background:var(--tacto-body-face)}
