@@ -49,7 +49,7 @@ export function mountMixer(mount: HTMLElement): void {
 
   const rowOf = (finish: 'ink' | 'accent' | 'plate', label: string, min: number, max: number, value: number, text: (value: number) => string, apply: (channel: Channel, value: number) => void): TrimControl[] =>
     CHANNELS.map((channel) => {
-      const trim = createTrim({ label: `${channel.name} ${label.toLowerCase()}`, finish, min, max, value, size: 36, format: text });
+      const trim = createTrim({ label: `${channel.name} ${label.toLowerCase()}`, finish, min, max, value, size: 44, format: text });
       trim.onChange((next, detail) => { apply(channel, next); if (detail.source !== 'api') say(label, text(next), channel.name); });
       apply(channel, value);
       return trim;
@@ -57,7 +57,7 @@ export function mountMixer(mount: HTMLElement): void {
   const pitchRow = rowOf('ink', 'Pitch', -12, 12, 0, signed, (channel, value) => synth.setVoice(channel.voice, { pitch: value }));
   const decayRow = rowOf('accent', 'Decay', 20, 200, 100, (value) => `${value}%`, (channel, value) => synth.setVoice(channel.voice, { decay: value / 100 }));
   const panRow = rowOf('plate', 'Pan', -10, 10, 0, panText, (channel, value) => synth.setVoice(channel.voice, { pan: value / 10 }));
-  const knobCell = (trim: TrimControl): void => device.add(createPanel({ content: trim, inset: 8 }));
+  const knobCell = (trim: TrimControl): void => device.add(createPanel({ content: trim, inset: 5 }));
   pitchRow.forEach(knobCell);
   device.add(screen, { span: [1, 2] });
   decayRow.forEach(knobCell);

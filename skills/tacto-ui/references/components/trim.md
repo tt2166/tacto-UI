@@ -2,7 +2,7 @@
 
 `createTrim(options): TrimControl` — value: a number from `min` to `max`.
 
-A small round knob with a coloured inlaid pointer, made to sit in rows: one per channel, one row per setting. The body is a short lit cylinder (lit top-left, shadow down-right, both on layers that do not turn); only the pointer turns, through 270°. Drag up or round to turn it; it uses the same rotary handling as the other knobs.
+A small round knob made in the slide switch's style, to sit in rows: one per channel, one row per setting. A round well is recessed into the plate like the slide switch's track, and the slide switch's round cap stands in it with the same keyhole mark sunk into its face, here pointing the way the knob is set. The cap and its lighting stay still; only the sunk keyhole turns, through 270°, so its shading always comes from the top-left. Drag up or round to turn it; it uses the same rotary handling as the other knobs.
 
 ```ts
 import { createTrim } from 'tacto-ui';
@@ -17,7 +17,7 @@ device.add(createPanel({ content: pitch, inset: 8 }));
 | `value` | `number` | the middle | |
 | `steps` | `number` | none | snap to this many positions |
 | `decimals` | `number` | `0` | |
-| `finish` | `'ink' \| 'accent' \| 'plate'` | `'ink'` | the pointer's colour: text colour, accent, or the page surface |
+| `finish` | `'ink' \| 'accent' \| 'plate'` | `'ink'` | the keyhole's colour: ink, accent, or faint ink |
 | `size` | `number` | `40` | diameter in pixels |
 | `format` | `(value) => string` | the rounded value | `aria-valuetext` |
 | `label` | `string` | `'Trim'` | accessible name |

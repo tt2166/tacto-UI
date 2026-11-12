@@ -1,5 +1,6 @@
 import { createCore, exposeControl } from '../../core/control.js';
-import { applyBase, h } from '../../core/dom.js';
+import { applyBase, h, span, svgFromMarkup } from '../../core/dom.js';
+import { ensureFilters } from '../../core/filters.js';
 import type { ControlOptions, TactoControl } from '../../core/types.js';
 import { attachRotary } from '../knob/rotary.js';
 
@@ -17,7 +18,10 @@ export interface TrimOptions extends ControlOptions<number> {
 
 export type TrimControl = TactoControl<number>;
 
+const KEYHOLE_PATH = '<path d="M14.75 10.37A7 7 0 1 0 19.25 10.37V-.5H14.75Z"/>';
+
 export function createTrim(options: TrimOptions = {}): TrimControl {
+  ensureFilters();
   const min = options.min ?? 0;
   const max = options.max ?? 100;
   const el = h('div');
@@ -34,8 +38,9 @@ export function createTrim(options: TrimOptions = {}): TrimControl {
     jumpRadius: 0,
     format: options.format ?? ((value: number) => String(Math.round(value))),
   });
-  rotary.rotor.append(h('i', 'tacto-trim__mark'));
-  el.append(h('span', 'tacto-trim__shadow'), h('span', 'tacto-trim__body'), rotary.rotor, h('span', 'tacto-trim__light'));
+  const keyhole = svgFromMarkup('0 0 34 34', KEYHOLE_PATH, 'tacto-trim__keyhole');
+  const cap = span('tacto-trim__cap', [span('tacto-trim__rim'), span('tacto-trim__face'), span('tacto-trim__mark', [keyhole])]);
+  el.append(span('tacto-trim__well'), cap, rotary.rotor);
   const control = exposeControl({ el, core, render: rotary.render, normalise: rotary.normalise });
   if (options.disabled) control.setDisabled(true);
   return control;
