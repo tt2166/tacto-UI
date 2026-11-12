@@ -35,7 +35,7 @@ export function createChannelFader(options: ChannelFaderOptions = {}): ChannelFa
   const pointer = svg('svg', { class: 'tacto-channel-fader__pointer', viewBox: '0 0 34 34', 'aria-hidden': 'true', focusable: 'false' });
   svg('circle', { cx: 17, cy: 17, r: 5 }, pointer);
   const cap = span('tacto-channel-fader__cap', [span('tacto-channel-fader__rim'), span('tacto-channel-fader__face'), pointer]);
-  el.append(span('tacto-channel-fader__cut'), slot, cap);
+  el.append(span('tacto-channel-fader__cut'), slot, span('tacto-channel-fader__level'), cap);
 
   const normalise = (value: number): number => clamp(Math.round((Number.isFinite(value) ? value : min) / step) * step, min, max);
   const fractionOf = (value: number): number => (max === min ? 0 : (value - min) / (max - min));

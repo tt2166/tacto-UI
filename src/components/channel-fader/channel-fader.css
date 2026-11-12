@@ -2,14 +2,15 @@
 .tacto-channel-fader__cut{position:absolute;inset:0;border-radius:500px;background:var(--tacto-track);
   box-shadow:inset 2px 4px 5.5px -1.5px rgb(var(--tacto-shadow-rgb) / calc(.24 * var(--tacto-shadow-k) / (1 + .24 * (var(--tacto-shadow-k) - 1)))),inset .5px 1px 1px rgb(var(--tacto-shadow-rgb) / calc(.12 * var(--tacto-shadow-k) / (1 + .12 * (var(--tacto-shadow-k) - 1)))),inset -1px -1.5px 1px -.5px color-mix(in srgb,var(--tacto-highlight) 95%,transparent),inset -.5px -1.5px 0 var(--tacto-highlight),-.5px -.5px 0 rgb(var(--tacto-shadow-rgb) / calc(.04 * var(--tacto-shadow-k) / (1 + .04 * (var(--tacto-shadow-k) - 1)))),.5px 1px 0 color-mix(in srgb,var(--tacto-highlight) 85%,transparent)}
 .tacto-channel-fader__groove{position:absolute;left:calc(20px - var(--tacto-track-h) / 2);width:var(--tacto-track-h);top:20px;bottom:20px;border-radius:var(--tacto-track-h);background:var(--tacto-indicator-off)}
+.tacto-channel-fader__level{position:absolute;left:calc(20px - var(--tacto-track-h) / 2);width:var(--tacto-track-h);bottom:20px;height:calc(var(--tacto-channel-fader-p) * var(--tacto-channel-fader-length));border-radius:var(--tacto-track-h);background:var(--tacto-track-active);transition:height .45s var(--tacto-ease)}
 .tacto-channel-fader__cap{position:absolute;left:3px;width:34px;height:34px;z-index:1;top:calc(3px + (1 - var(--tacto-channel-fader-p)) * var(--tacto-channel-fader-length));transition:top .45s var(--tacto-ease)}
 .tacto-channel-fader__rim{position:absolute;inset:0;border-radius:500px;background:var(--tacto-body-rim);
   box-shadow:inset 1px 1px 0 color-mix(in srgb,var(--tacto-highlight) 90%,transparent),inset -1px -1.5px 1.5px rgb(var(--tacto-shadow-rgb) / calc(.12 * var(--tacto-shadow-k) / (1 + .12 * (var(--tacto-shadow-k) - 1)))),.5px 1px 1px rgb(var(--tacto-shadow-rgb) / calc(.22 * var(--tacto-shadow-k) / (1 + .22 * (var(--tacto-shadow-k) - 1)))),2px 3px 4px rgb(var(--tacto-shadow-rgb) / calc(.16 * var(--tacto-shadow-k) / (1 + .16 * (var(--tacto-shadow-k) - 1)))),4px 6.5px 10px rgb(var(--tacto-shadow-rgb) / calc(.1 * var(--tacto-shadow-k) / (1 + .1 * (var(--tacto-shadow-k) - 1)))),7px 11px 18px rgb(var(--tacto-shadow-rgb) / calc(.06 * var(--tacto-shadow-k) / (1 + .06 * (var(--tacto-shadow-k) - 1))))}
 .tacto-channel-fader__face{position:absolute;width:32px;height:32px;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:500px;background:var(--tacto-body-face)}
 .tacto-channel-fader__pointer{position:absolute;inset:0;width:34px;height:34px;display:block;filter:url(#tacto-sunk-mark)}
 .tacto-channel-fader__pointer circle{fill:var(--tacto-accent)}
-.tacto-channel-fader[data-dragging] .tacto-channel-fader__cap{transition-duration:0s}
+.tacto-channel-fader[data-dragging] .tacto-channel-fader__cap,.tacto-channel-fader[data-dragging] .tacto-channel-fader__level{transition-duration:0s}
 .tacto-channel-fader:focus-visible .tacto-channel-fader__cut{outline:2px solid color-mix(in srgb,var(--tacto-text) 45%,transparent);outline-offset:3px}
 .tacto-channel-fader[data-dragging] .tacto-channel-fader__cut{outline:none}
 .tacto-channel-fader[data-disabled]{opacity:.5;cursor:default}
-@media (prefers-reduced-motion:reduce){.tacto-channel-fader__cap{transition:none}}
+@media (prefers-reduced-motion:reduce){.tacto-channel-fader__cap,.tacto-channel-fader__level{transition:none}}

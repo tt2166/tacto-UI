@@ -73,8 +73,8 @@ export function mountMixer(mount: HTMLElement): void {
     device.add(createPanel({ content: fader, inset: 6 }), { span: [1, 3], at: [index + 1, 4] });
   });
 
-  const play = createKey({ variant: 'raised', mode: 'latching', icon: PLAY_ICON, label: 'Play', finish: 'accent' });
-  const swingKey = createKey({ variant: 'raised', mode: 'latching', text: 'Swing', label: 'Swing', finish: 'ink', className: 'mixer__key' });
+  const play = createKey({ variant: 'raised', mode: 'latching', icon: PLAY_ICON, label: 'Play', lamp: true });
+  const swingKey = createKey({ variant: 'raised', mode: 'latching', text: 'Swing', label: 'Swing', lamp: true, className: 'mixer__key' });
   device.add(play, { at: [4, 4] });
   device.add(swingKey, { at: [4, 5] });
   const shuffle = createKey({ variant: 'raised', text: 'Rnd', label: 'Shuffle the settings', className: 'mixer__key' });
