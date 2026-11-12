@@ -21,6 +21,7 @@ export type JoystickControl = TactoControl<JoystickValue> & {
 };
 
 const TRAVEL = 26;
+const QUIET_FOCUS: FocusOptions = Object.assign({ preventScroll: true }, { focusVisible: false });
 const REACH_NOTCHES = 7;
 const RETURN_GAIN = -6;
 const RETURN_LANDING = 0.55;
@@ -46,7 +47,7 @@ export function createJoystick(options: JoystickOptions = {}): JoystickControl {
   const el = h('div', undefined, { role: 'slider', 'aria-valuemin': 0, 'aria-valuemax': 100 });
   applyBase(el, 'tacto-joystick', { label: options.label ?? 'Joystick', className: options.className });
   el.tabIndex = 0;
-  const cap = span('tacto-joystick__cap');
+  const cap = span('tacto-joystick__cap', [span('tacto-joystick__grip'), span('tacto-joystick__dish')]);
   const stick = span('tacto-joystick__stick', [span('tacto-joystick__shadow'), span('tacto-joystick__wall'), cap]);
   el.append(span('tacto-joystick__well'), span('tacto-joystick__boot'), stick);
 
@@ -85,7 +86,7 @@ export function createJoystick(options: JoystickOptions = {}): JoystickControl {
     canStart: () => !core.disabled,
     start: (event) => {
       el.setAttribute('data-dragging', '');
-      el.focus({ preventScroll: true });
+      el.focus(QUIET_FOCUS);
       const scale = scaleOf(el) || 1;
       grabX = event.clientX - core.value.x * TRAVEL * scale;
       grabY = event.clientY + core.value.y * TRAVEL * scale;
