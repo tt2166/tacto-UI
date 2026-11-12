@@ -181,8 +181,8 @@ export function mountHandheld(mount: HTMLElement): void {
 
   device.add(createPanel({ content: pad, text: 'Move', textPlace: 'top', inset: 10, className: 'handheld__control' }), { span: [2, 2] });
   device.add(createPanel({ content: buttons, text: 'Play', textPlace: 'top', fit: 1.32, inset: 10, className: 'handheld__control' }), { span: [2, 2] });
-  const selectKey = createKey({ variant: 'raised', label: 'Select, speed', plate: false, size: 22 });
-  const startKey = createKey({ variant: 'raised', label: 'Start, pause', plate: false, size: 22 });
+  const selectKey = createKey({ variant: 'raised', shape: 'pill', label: 'Select, speed', plate: false, size: 24 });
+  const startKey = createKey({ variant: 'raised', shape: 'pill', label: 'Start, pause', plate: false, size: 24 });
   pressed(selectKey, selectButton);
   pressed(startKey, startButton);
   const named = (key: KeyControl, name: string): HTMLElement => {

@@ -93,3 +93,5 @@
 .tacto-key[data-plate="none"] .tacto-key__button,.tacto-key[data-plate="none"][data-down] .tacto-key__button{background:none;box-shadow:none;overflow:visible;border-radius:50%}
 .tacto-key[data-plate="none"] .tacto-key__text{font-size:calc(var(--tacto-key-size) * .42)}
 .tacto-key[data-plate="none"] .tacto-key__icon{width:calc(var(--tacto-key-size) * .56)}
+.tacto-key[data-plate="none"][data-shape="pill"] .tacto-key__button{width:calc(var(--tacto-key-size) * 1.9);height:calc(var(--tacto-key-size) * .62);border-radius:999px}
+.tacto-key[data-plate="none"][data-shape="pill"] .tacto-key__cap{--tacto-pill-h:calc(var(--tacto-key-size) * .62);width:100%;height:100%}
