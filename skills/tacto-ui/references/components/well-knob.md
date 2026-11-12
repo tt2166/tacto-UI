@@ -2,7 +2,7 @@
 
 `createWellKnob(options): WellKnobControl` — value: a number from `min` to `max`.
 
-A knurled knob standing in a round well, made in the joystick's style. The well is the joystick's: a keyline ring cut into the plate, shaded under its top-left lip and lit on its lower-right edge. A fine engraved line crosses the well diagonally behind the knob. The knob has a knurled side and a domed white top, and throws a long shadow down-right. Turning it turns the knurling; the top's light and the shadow stay put. It suits a main value: a tempo, a menu, a master level.
+A knurled knob standing in a round well, made in the joystick's style. The well is the joystick's: a keyline ring cut into the plate, shaded under its top-left lip and lit on its lower-right edge. A fine engraved line crosses the well behind the knob; it lies level at the middle of the range and turns with the knob, so it shows where the knob is set. The knob has a knurled side and a domed white top, and throws a long shadow down-right. Turning it turns the knurling and the line; the top's light and the shadow stay put. It suits a main value: a tempo, a menu, a master level.
 
 It handles a drag like the volume knob, through the same shared code (`knob/pull-turn.ts`):
 - Pull left or right to turn it down or up; `pullRange` pixels covers the whole range.
