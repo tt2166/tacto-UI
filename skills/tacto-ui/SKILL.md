@@ -32,6 +32,9 @@ Read the matching file in `references/components/` before writing code: it lists
 | A turntable or scrub disc, motor or hand | `createPlatter` | degrees turned |
 | A small per-channel setting, many in a row | `createTrim` (a small knob, dragged like the volume knob) | a number |
 | A channel level, vertical | `createChannelFader` | a number |
+| A sampler-style fader in a dark slot | `createSlotFader` | a number |
+| A square sampler pad with a corner numeral, LED and caption | `createPadKey` | `boolean` |
+| A key with a second function printed on a strip under it | `createFunctionKey` | `boolean` |
 | A main value with a big knob in a well (tempo, menu) | `createWellKnob` | a number |
 | A direction, two axes at once | `createJoystick` (springs back, or holds) | `{ x, y }`, each −1 to 1 |
 | A number typed in, with a unit | `createNumberField` (`well`, or `display` inside a screen) | `number` |

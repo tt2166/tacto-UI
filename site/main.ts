@@ -1,7 +1,7 @@
 import {
-  createButton, createChannelFader, createCheckbox, createDial, createDpad, createDropdown, createEncoder, createFader, createInput, createJoystick, createKey, createKeyStepper, createModeSwitch, createPlayButton, createProgress, createRadioGroup, createRocker,
-  createRockerStepper, createRuler, createScreen, createSlideSwitch, createSwitch, createSynthKnob, createTabs, createTextarea, createThumbwheel, createTrim, createVolumeKnob, createWellKnob,
-  formatDegrees, KEY_ICONS, MODE_ICONS, playSound, type JoystickValue, type ModeSwitchItem, type SoundName, type TactoControl,
+  createButton, createChannelFader, createCheckbox, createDial, createDpad, createDropdown, createEncoder, createFader, createFunctionKey, createInput, createJoystick, createKey, createKeyStepper, createModeSwitch, createPadKey, createPlayButton, createProgress, createRadioGroup, createRocker,
+  createRockerStepper, createRuler, createScreen, createSlideSwitch, createSlotFader, createSwitch, createSynthKnob, createTabs, createTextarea, createThumbwheel, createTrim, createVolumeKnob, createWellKnob,
+  formatDegrees, KEY_ICONS, MODE_ICONS, PAD_KEY_GLYPHS, playSound, type JoystickValue, type ModeSwitchItem, type SoundName, type TactoControl,
 } from '../src/index.js';
 import { mountCutStation } from './cut-station.js';
 import { mountCalculator } from './calculator.js';
@@ -100,6 +100,7 @@ const TILES: ReadonlyArray<TileSpec<unknown>> = [
   tile({ code: 'KN3', name: 'Gauge dial', make: () => createDial({ label: 'Gauge dial', value: 0 }), read: formatDegrees }),
   tile({ code: 'KN5', name: 'Trim', make: () => createTrim({ label: 'Trim', finish: 'accent', value: 30, size: 56 }), read: (value: number) => String(Math.round(value)) }),
   tile({ code: 'FD4', name: 'Channel fader', make: () => createChannelFader({ label: 'Channel fader', value: 70, length: 130 }), read: (value: number) => String(Math.round(value)) }),
+  tile({ code: 'FD5', name: 'Slot fader', make: () => createSlotFader({ label: 'Slot fader', value: 60, length: 130 }), read: (value: number) => String(Math.round(value)) }),
   tile({ code: 'KN4', name: 'Synth knob', make: () => createSynthKnob({ label: 'Synth knob', value: 6 }), read: (value: number) => value.toFixed(1) }),
   tile({ code: 'MS1', name: 'Mode switch', size: 'strip', make: () => createModeSwitch({ label: 'Mode', items: MODE_ITEMS, value: 'saw' }), read: titleCase }),
   tile({ code: 'BT1', name: 'Play button', size: 'half', make: () => createPlayButton({ label: 'Play' }), read: (playing: boolean) => (playing ? 'Playing' : 'Stopped') }),
@@ -110,6 +111,9 @@ const TILES: ReadonlyArray<TileSpec<unknown>> = [
   tile({ code: 'KY3', name: 'Pill key', make: () => createKey({ variant: 'pill', label: 'Pill key' }), read: (down: boolean) => (down ? 'Down' : 'Up') }),
   tile({ code: 'KY4', name: 'Round key', make: () => createKey({ variant: 'round', label: 'Round key', icon: KEY_ICONS.repeat }), read: (down: boolean) => (down ? 'Down' : 'Up') }),
   tile({ code: 'KY5', name: 'Lamp key', make: () => createKey({ variant: 'raised', mode: 'latching', label: 'Lamp key', text: '1', lamp: true, value: true }), read: (down: boolean) => (down ? 'Latched' : 'Up') }),
+  tile({ code: 'KY6', name: 'Pad key', make: () => createPadKey({ label: 'Pad key', text: '7', caption: 'Level', lamp: true, size: 64 }), read: (down: boolean) => (down ? 'Down' : 'Up') }),
+  tile({ code: 'KY7', name: 'Function key', make: () => createFunctionKey({ text: 'Main', subText: 'Commit', strip: 'accent', size: 72 }), read: (down: boolean) => (down ? 'Down' : 'Up') }),
+  tile({ code: 'KY8', name: 'Plate pad key', make: () => createPadKey({ label: 'Plate pad key', text: 'B', glyph: PAD_KEY_GLYPHS.undo, finish: 'plate', mode: 'latching', size: 64 }), read: (down: boolean) => (down ? 'Latched' : 'Up') }),
   tile({ code: 'DP1', name: 'Direction pad', make: () => createDpad({ label: 'Direction pad' }), read: (value: string | null) => value ?? 'rest' }),
   tile({ code: 'KN6', name: 'Well knob', make: () => createWellKnob({ label: 'Well knob', value: 40 }), read: (value: number) => String(Math.round(value)) }),
   tile({ code: 'JS1', name: 'Joystick', make: () => createJoystick({ label: 'Joystick' }), read: stickText }),

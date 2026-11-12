@@ -61,6 +61,7 @@ interface TactoControl<V> {
 | Platter | `createPlatter` | degrees turned | a big flat disc a motor can spin, scrubbed by hand like a turntable |
 | Trim | `createTrim` | a number | a small raised-key cap with the slide switch's red keyhole, dragged like the volume knob |
 | Channel fader | `createChannelFader` | a number | the level fader stood upright, for mixer channels |
+| Slot fader | `createSlotFader` | a number | a narrow dark slot with a centre tick and a round grey cap |
 | Well knob | `createWellKnob` | a number | a knurled knob in the joystick's round well, dragged like the volume knob |
 | Joystick | `createJoystick` | `{ x, y }` | springs back to centre, or holds |
 | Screen | `createScreen` | `string` | caption, value and note on glass |
@@ -77,6 +78,8 @@ interface TactoControl<V> {
 | Thumbwheel | `createThumbwheel` | `number` | |
 | Ruler | `createRuler` | `number` | |
 | Key | `createKey` | `boolean` | `raised`, `dished`, `pill`, `round` |
+| Pad key | `createPadKey` | `boolean` | a square sampler pad in a thin dark rim, corner numeral and glyph, LED and caption above |
+| Function key | `createFunctionKey` | `boolean` | a raised key over a flat printed strip for its second function |
 | Volume knob | `createVolumeKnob` | `number` | |
 | Encoder | `createEncoder` | `number` | |
 | Dial | `createDial` | `number` (degrees) | |
