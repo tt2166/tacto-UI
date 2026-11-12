@@ -78,7 +78,7 @@ interface TactoControl<V> {
 | Thumbwheel | `createThumbwheel` | `number` | |
 | Ruler | `createRuler` | `number` | |
 | Key | `createKey` | `boolean` | `raised`, `dished`, `pill`, `round` |
-| Pad key | `createPadKey` | `boolean` | a square sampler pad in a thin dark rim, corner numeral and glyph, LED and caption above |
+| Pad key | `createPadKey` | `boolean` | a square sampler pad in a thin keybed rim, corner numeral and glyph, LED and caption above |
 | Function key | `createFunctionKey` | `boolean` | a raised key over a flat printed strip for its second function |
 | Volume knob | `createVolumeKnob` | `number` | |
 | Encoder | `createEncoder` | `number` | |

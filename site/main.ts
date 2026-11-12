@@ -113,7 +113,7 @@ const TILES: ReadonlyArray<TileSpec<unknown>> = [
   tile({ code: 'KY5', name: 'Lamp key', make: () => createKey({ variant: 'raised', mode: 'latching', label: 'Lamp key', text: '1', lamp: true, value: true }), read: (down: boolean) => (down ? 'Latched' : 'Up') }),
   tile({ code: 'KY6', name: 'Pad key', make: () => createPadKey({ label: 'Pad key', text: '7', caption: 'Level', lamp: true, size: 64 }), read: (down: boolean) => (down ? 'Down' : 'Up') }),
   tile({ code: 'KY7', name: 'Function key', make: () => createFunctionKey({ text: 'Main', subText: 'Commit', strip: 'accent', size: 72 }), read: (down: boolean) => (down ? 'Down' : 'Up') }),
-  tile({ code: 'KY8', name: 'Plate pad key', make: () => createPadKey({ label: 'Plate pad key', text: 'B', glyph: PAD_KEY_GLYPHS.undo, finish: 'plate', mode: 'latching', size: 64 }), read: (down: boolean) => (down ? 'Latched' : 'Up') }),
+  tile({ code: 'KY8', name: 'Grey pad key', make: () => createPadKey({ label: 'Grey pad key', text: 'B', glyph: PAD_KEY_GLYPHS.undo, finish: 'grey', mode: 'latching', size: 64 }), read: (down: boolean) => (down ? 'Latched' : 'Up') }),
   tile({ code: 'DP1', name: 'Direction pad', make: () => createDpad({ label: 'Direction pad' }), read: (value: string | null) => value ?? 'rest' }),
   tile({ code: 'KN6', name: 'Well knob', make: () => createWellKnob({ label: 'Well knob', value: 40 }), read: (value: number) => String(Math.round(value)) }),
   tile({ code: 'JS1', name: 'Joystick', make: () => createJoystick({ label: 'Joystick' }), read: stickText }),

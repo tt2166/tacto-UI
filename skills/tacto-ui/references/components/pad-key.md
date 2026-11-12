@@ -2,15 +2,15 @@
 
 `createPadKey(options): PadKeyControl` — value: `true` while held (momentary) or while latched.
 
-A square sampler pad. The keycap sits in a thin dark rim, lit from the top left with a long soft shadow falling down and to the right, and sinks into the rim when pressed. Its legend is a numeral in the top-left corner with an optional small glyph under it, a short word in the middle, or one large sign. A caption row above the key can hold an LED and a word; the LED is the app's to light.
+A square sampler pad. The keycap sits in a thin keybed rim, lit from the top left with a long soft shadow falling down and to the right, and sinks into the rim when pressed. Its legend is a numeral in the top-left corner with an optional small glyph under it, a short word in the middle, or one large sign. A caption row above the key can hold an LED and a word; the LED is the app's to light.
 
 ```ts
 import { createPadKey, PAD_KEY_GLYPHS } from 'tacto-ui';
 
 const seven = createPadKey({ text: '7', caption: 'Level', lamp: true });
-const bank = createPadKey({ text: 'A', glyph: PAD_KEY_GLYPHS.star, finish: 'plate', lamp: true, caption: '' });
+const bank = createPadKey({ text: 'A', glyph: PAD_KEY_GLYPHS.star, finish: 'grey', lamp: true, caption: '' });
 const record = createPadKey({ legend: 'centre', text: 'Record', finish: 'accent', mode: 'latching' });
-const plus = createPadKey({ legend: 'sign', text: '+', finish: 'white' });
+const plus = createPadKey({ legend: 'sign', text: '+' });
 seven.onChange((down) => seven.setLit(down));
 ```
 
@@ -19,7 +19,7 @@ seven.onChange((down) => seven.setLit(down));
 | `text` | `string` | | the legend |
 | `glyph` | `string` | | SVG markup in a 12 × 12 box, stroked in the legend colour; `PAD_KEY_GLYPHS` has `star`, `undo`, `up`, `down`, `dot` |
 | `legend` | `'corner' \| 'centre' \| 'sign'` | `'corner'` | numeral top left, small capitals centred, or one large character |
-| `finish` | `'ink' \| 'grey' \| 'plate' \| 'white' \| 'accent'` | `'ink'` | cap colour |
+| `finish` | `'plate' \| 'ink' \| 'grey' \| 'accent'` | `'plate'` | cap colour, as `createKey`: plate is the light keycap with an ink legend |
 | `caption` | `string` | | a word above the key; `''` keeps the row empty so keys line up |
 | `lamp` | `boolean` | `false` | an LED at the start of the caption row |
 | `lit` | `boolean` | `false` | LED lit at start |

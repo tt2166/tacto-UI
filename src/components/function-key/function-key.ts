@@ -3,8 +3,8 @@ import { applyBase, h, span } from '../../core/dom.js';
 import type { ControlOptions, TactoControl } from '../../core/types.js';
 import { attachKeyPress, type KeyPressMode } from '../key/press.js';
 
-export type FunctionKeyFinish = 'ink' | 'grey' | 'plate' | 'white' | 'accent';
-export type FunctionKeyStrip = 'white' | 'grey' | 'accent';
+export type FunctionKeyFinish = 'plate' | 'ink' | 'grey' | 'accent';
+export type FunctionKeyStrip = 'grey' | 'plate' | 'ink' | 'accent';
 
 export interface FunctionKeyOptions extends ControlOptions<boolean> {
   readonly text?: string;
@@ -27,9 +27,9 @@ export function createFunctionKey(options: FunctionKeyOptions = {}): FunctionKey
   const el = h('span');
   applyBase(el, 'tacto-function-key', { className: options.className });
   el.dataset.mode = mode;
-  el.dataset.finish = options.finish ?? 'ink';
+  el.dataset.finish = options.finish ?? 'plate';
   el.dataset.variant = options.subText ? 'split' : 'cap';
-  if (options.subText) el.dataset.strip = options.strip ?? 'white';
+  if (options.subText) el.dataset.strip = options.strip ?? 'grey';
   if (options.size) el.style.setProperty('--tacto-function-key-size', `${options.size}px`);
 
   const text = span('tacto-function-key__text', [options.text ?? '']);

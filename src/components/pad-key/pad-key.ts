@@ -3,7 +3,7 @@ import { applyBase, h, span, svgFromMarkup } from '../../core/dom.js';
 import type { ControlOptions, TactoControl } from '../../core/types.js';
 import { attachKeyPress, type KeyPressMode } from '../key/press.js';
 
-export type PadKeyFinish = 'ink' | 'grey' | 'plate' | 'white' | 'accent';
+export type PadKeyFinish = 'plate' | 'ink' | 'grey' | 'accent';
 export type PadKeyLegend = 'corner' | 'centre' | 'sign';
 
 export interface PadKeyOptions extends ControlOptions<boolean> {
@@ -43,7 +43,7 @@ export function createPadKey(options: PadKeyOptions = {}): PadKeyControl {
   applyBase(el, 'tacto-pad-key', { className: options.className });
   el.dataset.variant = legend;
   el.dataset.mode = mode;
-  el.dataset.finish = options.finish ?? 'ink';
+  el.dataset.finish = options.finish ?? 'plate';
   if (options.size) el.style.setProperty('--tacto-pad-key-size', `${options.size}px`);
 
   const face = span('tacto-pad-key__face');

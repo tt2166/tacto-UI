@@ -23,7 +23,7 @@ const PADS: ReadonlyArray<Pad> = ROWS.flatMap((voice, row) => LEGENDS[row]!.map(
   pitch: column === 0 ? 12 : PITCHES[column]!,
   legend,
   caption: CAPTIONS[row]![column]!,
-  finish: column === 0 ? 'plate' : 'ink',
+  finish: column === 0 ? 'grey' : legend === 'Enter' ? 'ink' : 'plate',
   style: legend === 'Enter' ? 'centre' : 'corner',
   glyph: column === 0 ? GLYPHS[row] : undefined,
 })));
@@ -67,9 +67,9 @@ export function mountPadMachine(mount: HTMLElement): void {
   screen.el.classList.add('pad-machine__screen');
   device.add(screen, { span: [7, 1], fitHeight: true });
 
-  const bed = (part: TactoPart | HTMLElement, text?: string): TactoPart => createPanel({ content: part, text, textPlace: 'top', inset: 0, tone: 2, className: 'pad-machine__bed' });
+  const bed = (part: TactoPart | HTMLElement, text?: string): TactoPart => createPanel({ content: part, text, textPlace: 'top', inset: 0, className: 'pad-machine__bed' });
   const record = createPadKey({ legend: 'centre', mode: 'latching', text: 'Record', label: 'Record', finish: 'accent', caption: '' });
-  const play = createPadKey({ legend: 'centre', mode: 'latching', text: 'Play', label: 'Play', finish: 'grey', caption: '' });
+  const play = createPadKey({ legend: 'centre', mode: 'latching', text: 'Play', label: 'Play', finish: 'ink', caption: '' });
   const showStatus = (detail?: string): void => {
     if (detail !== undefined) lastPad = detail;
     screen.setCaption(`${playing ? '▶ Play' : '■ Stop'}${record.value ? '  ● Rec' : ''}   ${tempo} BPM${swing ? `   Swing ${swing}` : ''}`);
@@ -84,7 +84,7 @@ export function mountPadMachine(mount: HTMLElement): void {
   const volume = createTrim({ label: 'Volume', body: 'plate', finish: 'ink', value: 70, size: 40 });
   volume.onChange((value, detail) => { synth.setVolume(value / 100); if (detail.source !== 'api') showStatus(`Volume ${value}`); });
   synth.setVolume(0.7);
-  device.add(createPanel({ content: volume, text: 'Volume', textPlace: 'top', inset: 6, tone: 2, className: 'pad-machine__knob' }), { at: [1, 4] });
+  device.add(createPanel({ content: volume, text: 'Volume', textPlace: 'top', inset: 6, className: 'pad-machine__knob' }), { at: [1, 4] });
 
   const modes = [
     createFunctionKey({ text: 'Sound', subText: 'Edit', label: 'Sound' }),
@@ -96,15 +96,15 @@ export function mountPadMachine(mount: HTMLElement): void {
   const swingKnob = createTrim({ label: 'Swing', body: 'ink', finish: 'plate', min: 0, max: 50, value: 0, size: 40, format: (value) => `${value}%` });
   tempoKnob.onChange((value, detail) => { tempo = value; if (detail.source !== 'api') showStatus('Tempo'); });
   swingKnob.onChange((value, detail) => { swing = value; if (detail.source !== 'api') showStatus('Swing'); });
-  device.add(createPanel({ content: tempoKnob, text: 'BPM', textPlace: 'top', inset: 6, tone: 2, className: 'pad-machine__knob' }), { at: [6, 4] });
-  device.add(createPanel({ content: swingKnob, text: 'Swing', textPlace: 'top', inset: 6, tone: 2, className: 'pad-machine__knob' }), { at: [7, 4] });
-  device.add(createPanel({ tone: 2 }), { at: [5, 4] });
+  device.add(createPanel({ content: tempoKnob, text: 'BPM', textPlace: 'top', inset: 6, className: 'pad-machine__knob' }), { at: [6, 4] });
+  device.add(createPanel({ content: swingKnob, text: 'Swing', textPlace: 'top', inset: 6, className: 'pad-machine__knob' }), { at: [7, 4] });
+  device.add(createPanel(), { at: [5, 4] });
 
   const fader = createSlotFader({ label: 'Filter', value: 100, length: 140 });
   fader.onChange((value, detail) => { if (detail.source !== 'api') showStatus(`Filter ${value}`); });
   device.add(bed(createFunctionKey({ text: 'Keys', label: 'Keys' })), { at: [1, 5] });
   device.add(bed(fader, 'Fader'), { span: [1, 2], at: [1, 6] });
-  device.add(bed(createFunctionKey({ text: 'Shift', label: 'Shift', finish: 'plate' })), { at: [1, 8] });
+  device.add(bed(createFunctionKey({ text: 'Shift', label: 'Shift', finish: 'grey' })), { at: [1, 8] });
 
   const sound = (pad: Pad, when: number): void => {
     synth.setVoice(pad.voice, { pitch: pad.pitch });
@@ -130,14 +130,14 @@ export function mountPadMachine(mount: HTMLElement): void {
   });
 
   const side = [
-    createFunctionKey({ text: 'Sample', subText: 'Chop', label: 'Sample', finish: 'accent' }),
+    createFunctionKey({ text: 'Sample', subText: 'Chop', label: 'Sample', finish: 'accent', strip: 'plate' }),
     createFunctionKey({ text: 'Timing', subText: 'Correct', label: 'Timing' }),
     createFunctionKey({ text: 'FX', subText: 'Output', label: 'FX' }),
-    createFunctionKey({ text: 'Erase', subText: 'System', label: 'Erase the pattern', finish: 'white' }),
+    createFunctionKey({ text: 'Erase', subText: 'System', label: 'Erase the pattern', strip: 'ink' }),
   ];
   side.forEach((key, index) => device.add(bed(key), { at: [6 + (index % 2), 5 + Math.floor(index / 2)] }));
-  const minus = createPadKey({ legend: 'sign', text: '−', label: 'Slower', finish: 'white', caption: '' });
-  const plus = createPadKey({ legend: 'sign', text: '+', label: 'Faster', finish: 'white', caption: '' });
+  const minus = createPadKey({ legend: 'sign', text: '−', label: 'Slower', caption: '' });
+  const plus = createPadKey({ legend: 'sign', text: '+', label: 'Faster', caption: '' });
   device.add(bed(minus), { at: [6, 7] });
   device.add(bed(plus), { at: [7, 7] });
   device.add(bed(record), { at: [6, 8] });

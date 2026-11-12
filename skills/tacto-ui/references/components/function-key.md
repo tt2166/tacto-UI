@@ -2,22 +2,22 @@
 
 `createFunctionKey(options): FunctionKeyControl` — value: `true` while held (momentary) or while latched.
 
-A rectangular key with its second function printed underneath. A raised rounded cap sits over a flat strip, both on one dark backing: the cap carries the main word and casts its shadow onto the strip, the strip carries the shifted word. Only the cap moves when pressed. Without `subText` it is the cap alone, a short bar key.
+A rectangular key with its second function printed underneath. A raised rounded cap sits over a flat strip, both on one keybed backing: the cap carries the main word and casts its shadow onto the strip, the strip carries the shifted word. Only the cap moves when pressed. Without `subText` it is the cap alone, a short bar key.
 
 ```ts
 import { createFunctionKey } from 'tacto-ui';
 
 const main = createFunctionKey({ text: 'Main', subText: 'Commit', strip: 'accent' });
-const sample = createFunctionKey({ text: 'Sample', subText: 'Chop', finish: 'accent' });
-const shift = createFunctionKey({ text: 'Shift', finish: 'plate', mode: 'latching' });
+const sample = createFunctionKey({ text: 'Sample', subText: 'Chop', finish: 'accent', strip: 'plate' });
+const shift = createFunctionKey({ text: 'Shift', finish: 'grey', mode: 'latching' });
 ```
 
 | Option | Type | Default | |
 |---|---|---|---|
 | `text` | `string` | | the word on the cap |
 | `subText` | `string` | | the word on the strip; leave it out for a cap-only key |
-| `finish` | `'ink' \| 'grey' \| 'plate' \| 'white' \| 'accent'` | `'ink'` | cap colour |
-| `strip` | `'white' \| 'grey' \| 'accent'` | `'white'` | strip colour |
+| `finish` | `'plate' \| 'ink' \| 'grey' \| 'accent'` | `'plate'` | cap colour |
+| `strip` | `'grey' \| 'plate' \| 'ink' \| 'accent'` | `'grey'` | strip colour |
 | `mode` | `'momentary' \| 'latching'` | `'momentary'` | |
 | `size` | `number` | `52` | width in pixels; the height follows |
 | `label` | `string` | `text, subText` | accessible name |
