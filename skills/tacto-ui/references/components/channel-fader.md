@@ -2,7 +2,7 @@
 
 `createChannelFader(options): ChannelFaderControl` — value: a number from `min` to `max`, top is `max`.
 
-A vertical fader for a mixer channel: a narrow dark slot cut into the plate, with fine tick marks either side, and a small round cap with a level line that rides in it. The cap is lit top-left and throws a shadow down-right. Grab the cap and it follows your finger from where you held it; press anywhere else on the slot and the cap jumps there.
+A vertical fader for a mixer channel, made like the level fader stood upright: a rounded track recessed into the plate with a thin groove down it, an accent level that fills from the bottom up to the cap, and the level fader's round cap with its sunk red dot. It has no tick marks. Grab the cap and it follows your finger from where you held it; press anywhere else on the track and the cap glides there.
 
 ```ts
 import { createChannelFader } from 'tacto-ui';
@@ -22,6 +22,6 @@ device.add(createPanel({ content: level, inset: 6 }), { span: [1, 3] });
 | `label` | `string` | `'Channel fader'` | accessible name |
 | `sound`, `disabled`, `className`, `onChange` | | | as every control |
 
-Keyboard: arrows, Page Up and Down, Home and End. Element: `div` with `role="slider"` and `aria-orientation="vertical"`. Styling hooks: `data-dragging`; the position is on `--tacto-channel-fader-p` (0 to 1), the travel on `--tacto-channel-fader-length`.
+Keyboard: arrows, Page Up and Down, Home and End. Element: `div` with `role="slider"` and `aria-orientation="vertical"`. Styling hooks: `data-dragging`; the size is 40 px wide by `length` + 40 px tall; the position is on `--tacto-channel-fader-p` (0 to 1), the travel on `--tacto-channel-fader-length`.
 
 Sound: the `grain` tick across eleven steps of travel. Pass `sound: false` to mute it; see `../sound.md`.

@@ -1,5 +1,6 @@
 import { createCore, exposeControl } from '../../core/control.js';
-import { applyBase, h, span } from '../../core/dom.js';
+import { applyBase, h, span, svg } from '../../core/dom.js';
+import { ensureFilters } from '../../core/filters.js';
 import { onDrag } from '../../core/pointer.js';
 import { controlSound, travelSound } from '../../core/sound/control-sound.js';
 import type { ChangeSource, ControlOptions, TactoControl } from '../../core/types.js';
@@ -28,9 +29,12 @@ export function createChannelFader(options: ChannelFaderOptions = {}): ChannelFa
   applyBase(el, 'tacto-channel-fader', { label: options.label ?? 'Channel fader', className: options.className });
   el.tabIndex = 0;
   if (options.length) el.style.setProperty('--tacto-channel-fader-length', `${options.length}px`);
-  const slot = span('tacto-channel-fader__slot');
-  const cap = span('tacto-channel-fader__cap', [span('tacto-channel-fader__cap-face')]);
-  el.append(span('tacto-channel-fader__ticks'), slot, cap);
+  ensureFilters();
+  const slot = span('tacto-channel-fader__groove');
+  const pointer = svg('svg', { class: 'tacto-channel-fader__pointer', viewBox: '0 0 34 34', 'aria-hidden': 'true', focusable: 'false' });
+  svg('circle', { cx: 17, cy: 17, r: 5 }, pointer);
+  const cap = span('tacto-channel-fader__cap', [span('tacto-channel-fader__rim'), span('tacto-channel-fader__face'), pointer]);
+  el.append(span('tacto-channel-fader__cut'), slot, span('tacto-channel-fader__level'), cap);
 
   const normalise = (value: number): number => clamp(Math.round((Number.isFinite(value) ? value : min) / step) * step, min, max);
   const fractionOf = (value: number): number => (max === min ? 0 : (value - min) / (max - min));

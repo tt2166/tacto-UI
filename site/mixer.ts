@@ -9,7 +9,6 @@ interface Channel {
 }
 
 const CHANNELS: ReadonlyArray<Channel> = [
-  { voice: 'kick', name: 'Kick', steps: 'x...x...x...x..x' },
   { voice: 'snare', name: 'Snare', steps: '....x.......x...' },
   { voice: 'hat', name: 'Hat', steps: 'x.xxx.x.x.xxx.x.' },
   { voice: 'tone', name: 'Bass', steps: 'x..x..x...x.x..x' },
@@ -36,7 +35,7 @@ export function mountMixer(mount: HTMLElement): void {
   const muted = new Set<DrumVoice>();
   const levels = new Map<DrumVoice, number>();
 
-  const device = createDevice({ columns: 5, width: 320, fit: true, finish: 'flat', label: 'Four-channel mixer built from the library' });
+  const device = createDevice({ columns: 4, width: 320, fit: true, finish: 'flat', label: 'Three-channel mixer built from the library' });
   const screen = createScreen({ label: 'Mixer display', caption: '', value: '', note: '' });
   screen.el.classList.add('mixer__screen');
 
@@ -68,7 +67,7 @@ export function mountMixer(mount: HTMLElement): void {
 
   const applyLevel = (channel: Channel): void => synth.setVoice(channel.voice, { level: muted.has(channel.voice) ? 0 : (levels.get(channel.voice) ?? 0.8) });
   CHANNELS.forEach((channel, index) => {
-    const fader = createChannelFader({ label: `${channel.name} level`, value: 80, length: 150 });
+    const fader = createChannelFader({ label: `${channel.name} level`, value: 80, length: 170 });
     levels.set(channel.voice, 0.8);
     fader.onChange((value, detail) => { levels.set(channel.voice, value / 100); applyLevel(channel); if (detail.source !== 'api') say('Level', String(value), channel.name); });
     device.add(createPanel({ content: fader, inset: 6 }), { span: [1, 3], at: [index + 1, 4] });
@@ -76,10 +75,10 @@ export function mountMixer(mount: HTMLElement): void {
 
   const play = createKey({ variant: 'raised', mode: 'latching', icon: PLAY_ICON, label: 'Play', finish: 'accent' });
   const swingKey = createKey({ variant: 'raised', mode: 'latching', text: 'Swing', label: 'Swing', finish: 'ink', className: 'mixer__key' });
-  device.add(play, { at: [5, 4] });
-  device.add(swingKey, { at: [5, 5] });
+  device.add(play, { at: [4, 4] });
+  device.add(swingKey, { at: [4, 5] });
   const shuffle = createKey({ variant: 'raised', text: 'Rnd', label: 'Shuffle the settings', className: 'mixer__key' });
-  device.add(shuffle, { at: [5, 6] });
+  device.add(shuffle, { at: [4, 6] });
 
   CHANNELS.forEach((channel, index) => {
     const key = createKey({ variant: 'block', mode: 'latching', text: channel.name.slice(0, 1), label: `Mute ${channel.name}` });
@@ -93,8 +92,8 @@ export function mountMixer(mount: HTMLElement): void {
   });
   const model = document.createElement('span');
   model.className = 'mixer__model';
-  model.textContent = 'MX-4';
-  device.add(createPanel({ content: model, inset: 6 }), { at: [5, 7] });
+  model.textContent = 'MX-3';
+  device.add(createPanel({ content: model, inset: 6 }), { at: [4, 7] });
 
   const schedule = (): void => {
     if (!playing) return;
