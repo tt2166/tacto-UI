@@ -2,7 +2,7 @@
 
 `createPadKey(options): PadKeyControl` — value: `true` while held (momentary) or while latched.
 
-A square sampler pad. The keycap sits in a thin keybed rim, lit from the top left with a long soft shadow falling down and to the right, and sinks into the rim when pressed. Its legend is a numeral in the top-left corner with an optional small glyph under it, a short word in the middle, or one large sign. A caption row above the key can hold an LED and a word; the LED is the app's to light.
+A square sampler pad. The keycap sits in a thin keybed rim, lit from the top left with a long soft shadow falling down and to the right, and presses like the raised lamp key: the cap draws in on itself (scale .985) as its long shadow collapses to a tight one, quick going down and easing back up; latched, it rests part way. Its legend is a numeral in the top-left corner with an optional small glyph under it, a short word in the middle, or one large sign. A caption row above the key can hold an LED and a word; the LED is the app's to light.
 
 ```ts
 import { createPadKey, PAD_KEY_GLYPHS } from 'tacto-ui';
