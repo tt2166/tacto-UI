@@ -161,7 +161,7 @@ h2{font-size:clamp(28px,3vw,36px);line-height:1.1;letter-spacing:-.032em}
   .foot{margin-top:72px;flex-direction:column;align-items:flex-start}
 }
 
-.example{display:grid;grid-template-columns:repeat(2,minmax(0,440px));gap:16px;align-items:stretch;margin-top:8px}
+.example{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:16px;align-items:stretch;margin-top:8px}
 .tile.example-card{grid-column:auto;height:auto;display:grid;place-items:center;padding:48px 24px 96px}
 .example-device{min-width:0;max-width:100%}
 .example-device>.tacto-device{margin:0 auto}
@@ -171,7 +171,18 @@ h2{font-size:clamp(28px,3vw,36px);line-height:1.1;letter-spacing:-.032em}
 .cut-station__stats{display:grid;grid-template-columns:1.2fr .9fr 1.1fr;gap:calc(14px * var(--tacto-device-s,1))}
 .cut-station__stats .tacto-readout__value{word-spacing:-.28em}
 .cut-station__stats>*+*{padding-left:calc(14px * var(--tacto-device-s,1));box-shadow:inset 1px 0 0 color-mix(in srgb,currentColor 18%,transparent)}
-@media (max-width:920px){.example{grid-template-columns:minmax(0,1fr)}}
 .calculator__screen .tacto-screen__value{font-variant-numeric:tabular-nums;text-align:right;justify-self:end;white-space:nowrap}
 .calculator__screen .tacto-screen__caption{text-align:right;min-height:1.2em}
 .calculator__screen[data-long] .tacto-screen__value{font-size:.72em}
+.handheld__screen .tacto-screen__body{justify-content:stretch;padding:calc(6px * var(--tacto-device-s,1)) 0}
+.handheld__canvas{display:block;flex:1;width:100%;min-height:0;color:inherit;image-rendering:pixelated}
+.handheld__screen .tacto-screen__note{font-variant-numeric:tabular-nums;white-space:pre}
+.handheld__pad{display:grid;grid-template:repeat(3,52px) / repeat(3,52px);gap:0}
+.handheld__pad>[data-direction="up"]{grid-area:1 / 2}
+.handheld__pad>[data-direction="left"]{grid-area:2 / 1}
+.handheld__pad>[data-direction="right"]{grid-area:2 / 3}
+.handheld__pad>[data-direction="down"]{grid-area:3 / 2}
+.handheld__actions{display:grid;grid-template:repeat(2,66px) / repeat(2,66px);gap:0 4px}
+.handheld__actions>[data-button="b"]{grid-area:2 / 1}
+.handheld__actions>[data-button="a"]{grid-area:1 / 2}
+.handheld__pad .tacto-key,.handheld__actions .tacto-key,.handheld__pad .tacto-key__button,.handheld__actions .tacto-key__button,.handheld__pad .tacto-key[data-down] .tacto-key__button,.handheld__actions .tacto-key[data-down] .tacto-key__button{background:none;box-shadow:none;overflow:visible}

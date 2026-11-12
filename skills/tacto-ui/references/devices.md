@@ -63,7 +63,7 @@ A panel scales its control to fit, never above the control's natural size at a 9
 
 ## Examples
 
-The index page builds three: the drum machine in its hero (`site/groovebox.ts`) and the cut station in its Examples section (`site/cut-station.ts`), a mitre saw panel with a typed length on its screen, a segment bar of the cut plan, readouts, a trim thumbwheel, mitre and bevel dials, a key stepper for parts and a red pill key to cut (it has no action); and a calculator (`site/calculator.ts`), a screen over a 4 × 5 matrix of raised keys, digits plain, operators `finish: 'ink'` and equals `finish: 'accent'`, that also takes the keyboard. Read them for how a real device wires its parts together.
+The index page builds four: the drum machine in its hero (`site/groovebox.ts`) and the cut station in its Examples section (`site/cut-station.ts`), a mitre saw panel with a typed length on its screen, a segment bar of the cut plan, readouts, a trim thumbwheel, mitre and bevel dials, a key stepper for parts and a red pill key to cut (it has no action); and a calculator (`site/calculator.ts`), a screen over a 4 × 5 matrix of raised keys, digits plain, operators `finish: 'ink'` and equals `finish: 'accent'`, that also takes the keyboard; and a handheld (`site/handheld.ts`), a 4 × 3 screen running Snake on a canvas in the screen's ink, a panel holding a four-key direction pad, a panel of A and B keys, and Select and Start pill keys. Read them for how a real device wires its parts together.
 
 ## Laying one out well
 
