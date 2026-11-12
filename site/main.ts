@@ -8,6 +8,7 @@ import { mountCalculator } from './calculator.js';
 import { mountHandheld } from './handheld.js';
 import { mountMusicPlayer } from './music-player.js';
 import { mountMixer } from './mixer.js';
+import { mountPadMachine } from './pad-machine.js';
 import { mountGroovebox } from './groovebox.js';
 import { mountChrome } from './chrome.js';
 
@@ -156,6 +157,8 @@ function mountExamples(): void {
   if (musicPlayer) mountMusicPlayer(musicPlayer);
   const mixer = document.getElementById('mixer');
   if (mixer) mountMixer(mixer);
+  const padMachine = document.getElementById('padMachine');
+  if (padMachine) mountPadMachine(padMachine);
 }
 
 interface VoiceCard {

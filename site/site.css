@@ -195,3 +195,11 @@ h2{font-size:clamp(28px,3vw,36px);line-height:1.1;letter-spacing:-.032em}
 .mixer__screen .tacto-screen__value{font-size:20px;letter-spacing:-.05em}
 .mixer__screen .tacto-screen__caption,.mixer__screen .tacto-screen__note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mixer__key .tacto-key__text{font:600 9px/1 var(--tacto-f-label);letter-spacing:.1em;text-indent:.1em;text-transform:uppercase}
+.pad-machine__steps{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;padding:6px 0 2px}
+.pad-machine__steps>i{display:block;height:10px;border-radius:2px;background:color-mix(in srgb,currentColor 14%,transparent)}
+.pad-machine__steps>i[data-state="hit"]{background:color-mix(in srgb,currentColor 55%,transparent)}
+.pad-machine__steps>i[data-state="now"]{background:currentColor}
+.pad-machine__steps>i:nth-child(4n+1){box-shadow:inset 0 -2px 0 color-mix(in srgb,currentColor 35%,transparent)}
+.pad-machine__screen .tacto-screen__note{font-variant-numeric:tabular-nums}
+.pad-machine__pad .tacto-key__text{font:600 10px/1 var(--tacto-f-label);letter-spacing:.08em}
+.pad-machine__pad[data-hit] .tacto-key__pip{background:var(--tacto-accent);box-shadow:var(--tacto-glow)}
