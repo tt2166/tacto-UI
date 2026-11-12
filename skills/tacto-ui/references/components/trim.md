@@ -2,7 +2,7 @@
 
 `createTrim(options): TrimControl` — value: a number from `min` to `max`.
 
-A small round knob made in the slide switch's style, to sit in rows: one per channel, one row per setting. A round well is recessed into the plate like the slide switch's track, and the slide switch's round cap stands in it with the same keyhole mark sunk into its face, here pointing the way the knob is set. The cap and its lighting stay still; only the sunk keyhole turns, through 270°, so its shading always comes from the top-left. Drag up or round to turn it; it uses the same rotary handling as the other knobs.
+A small cylindrical knob standing proud of the plate, made to sit in rows: one per channel, one row per setting. Its knurled side shows as a darker band below the top and throws a shadow down-right. The top is a flat ring round a shallow dish, shaded on its top-left inner wall and lit at the bottom-right, with a keyhole-shaped inlay: a round dot in the middle of the dish and a stem out to the rim. Only the inlay turns, through 270°; the cylinder, the dish and their shading stay still, so the light always comes from the top-left. Drag up or round to turn it; it uses the same rotary handling as the other knobs.
 
 ```ts
 import { createTrim } from 'tacto-ui';
@@ -17,7 +17,7 @@ device.add(createPanel({ content: pitch, inset: 8 }));
 | `value` | `number` | the middle | |
 | `steps` | `number` | none | snap to this many positions |
 | `decimals` | `number` | `0` | |
-| `finish` | `'ink' \| 'accent' \| 'plate'` | `'ink'` | the keyhole's colour: ink, accent, or faint ink |
+| `finish` | `'ink' \| 'accent' \| 'plate'` | `'ink'` | the inlay's colour: the text colour, the accent, or white |
 | `size` | `number` | `40` | diameter in pixels |
 | `format` | `(value) => string` | the rounded value | `aria-valuetext` |
 | `label` | `string` | `'Trim'` | accessible name |
