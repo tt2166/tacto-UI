@@ -1,4 +1,4 @@
-import { createDevice, createEncoder, createKey, createPanel, createScreen, createThumbwheel } from '../src/index.js';
+import { createDevice, createKey, createKeyStepper, createPanel, createPlatter, createScreen } from '../src/index.js';
 import type { KeyControl } from '../src/index.js';
 import { createDrumSynth, type DrumVoice } from './drum-synth.js';
 
@@ -22,13 +22,8 @@ const VOICES: ReadonlyArray<DrumVoice> = ['kick', 'snare', 'hat', 'tone'];
 const STEPS_PER_BAR = 16;
 const SCHEDULE_AHEAD = 0.12;
 const TICK_MS = 25;
-const SCRUB_STEPS_PER_NOTCH = 2;
-const ICONS = {
-  previous: '<path class="tacto-key__ink" d="M8.5 8.5v9M17.5 8.5 11 13l6.5 4.5z"/>',
-  next: '<path class="tacto-key__ink" d="M17.5 8.5v9M8.5 8.5 15 13l-6.5 4.5z"/>',
-  play: '<path class="tacto-key__ink" d="M10 8.2v9.6l7.6-4.8z"/>',
-  stop: '<path class="tacto-key__ink" d="M9.2 9.2h7.6v7.6H9.2z"/>',
-} as const;
+const DEGREES_PER_STEP = 6;
+const DEGREES_PER_TRACK = 60;
 
 const wallClock = (): number => performance.now() / 1000;
 const clock = (seconds: number): string => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
@@ -40,40 +35,50 @@ export function mountMusicPlayer(mount: HTMLElement): void {
   let playing = false;
   let nextStepAt = 0;
   let timer = 0;
+  let lastAngle = 0;
 
   const track = (): Track => TRACKS[index]!;
   const stepSeconds = (): number => 60 / track().bpm / 4;
   const length = (): number => track().bars * STEPS_PER_BAR;
 
   const device = createDevice({ columns: 4, width: 320, fit: true, finish: 'flat', label: 'Music player built from the library' });
+  const model = document.createElement('span');
+  model.className = 'music-player__model';
+  model.textContent = 'TR-1';
+  device.add(createPanel({ content: model, fit: 'fill', inset: 14 }), { span: [2, 1] });
   const screen = createScreen({ label: 'Now playing', glass: 'oled', caption: '', value: '', note: '' });
   screen.el.classList.add('music-player__screen');
-  device.add(screen, { span: [4, 1], at: [1, 1], fitHeight: true });
+  device.add(screen, { span: [2, 1] });
 
-  const platter = createEncoder({ label: 'Scrub', min: 0, max: 1_000_000, value: 500_000, degreesPerStep: 6, format: () => clock(position * stepSeconds()) });
+  const platter = createPlatter({ label: 'Platter: turn to scrub, or to pick a track when stopped', size: 236, rpm: 20, marks: ['96 / 24', '3 ⦿ M'], format: () => clock(position * stepSeconds()) });
   const disc = document.createElement('div');
   disc.className = 'music-player__disc';
   const ring = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  ring.setAttribute('viewBox', '0 0 176 176');
+  ring.setAttribute('viewBox', '0 0 252 252');
   ring.setAttribute('aria-hidden', 'true');
-  ring.innerHTML = '<circle class="music-player__track" cx="88" cy="88" r="74"/><circle class="music-player__played" cx="88" cy="88" r="74" pathLength="100"/>';
+  ring.innerHTML = '<circle class="music-player__played" cx="126" cy="126" r="117.5" pathLength="100"/>';
   disc.append(ring, platter.el);
-  device.add(createPanel({ content: disc, fit: 1.2, inset: 8 }), { span: [4, 3] });
+  device.add(createPanel({ content: disc, inset: 6 }), { span: [4, 3] });
 
-  const previous = createKey({ variant: 'raised', icon: ICONS.previous, label: 'Previous track' });
-  const play = createKey({ variant: 'raised', mode: 'latching', icon: ICONS.play, label: 'Play', finish: 'accent', lamp: true });
-  const stop = createKey({ variant: 'raised', icon: ICONS.stop, label: 'Stop' });
-  const next = createKey({ variant: 'raised', icon: ICONS.next, label: 'Next track' });
-  [previous, play, stop, next].forEach((key) => device.add(key));
-
-  const volume = createThumbwheel({ label: 'Volume', orientation: 'horizontal', min: 0, max: 100, value: 60, format: (value) => `${value}%` });
-  device.add(createPanel({ content: volume, text: 'Volume', textPlace: 'top', fit: 'fill', inset: 11 }), { span: [4, 1] });
+  const RECORD_ICON = '<circle class="tacto-key__dot" cx="13" cy="13" r="3.6"/>';
+  const PLAY_ICON = '<path class="tacto-key__solid" d="M10.5 8.6v8.8l7-4.4z"/>';
+  const STOP_ICON = '<path class="tacto-key__solid" d="M9.6 9.6h6.8v6.8H9.6z"/>';
+  const record = createKey({ variant: 'block', mode: 'latching', icon: RECORD_ICON, label: 'Record' });
+  const play = createKey({ variant: 'block', icon: PLAY_ICON, label: 'Play or pause' });
+  const stop = createKey({ variant: 'block', icon: STOP_ICON, label: 'Stop' });
+  [record, play, stop].forEach((key) => device.add(key));
+  const volume = createKeyStepper({ label: 'Volume', min: 0, max: 10, value: 6, format: (level) => `Volume ${level}` });
+  device.add(createPanel({ content: volume, inset: 8 }), { span: [1, 1] });
+  let showVolumeUntil = 0;
 
   const render = (): void => {
     const seconds = position * stepSeconds();
-    const total = length() * stepSeconds();
-    screen.show(`${String(index + 1).padStart(2, '0')} / ${String(TRACKS.length).padStart(2, '0')}   ${track().bpm} BPM`, track().title, `${clock(seconds)} / ${clock(total)}${playing ? '' : '   ❚❚'}`);
+    const recording = record.value && playing;
+    const status = performance.now() < showVolumeUntil ? `Vol ${volume.value}` : `${String(index + 1).padStart(2, '0')}/${String(TRACKS.length).padStart(2, '0')} · ${track().bpm}`;
+    screen.show(recording ? '● Rec' : track().title, clock(seconds), status);
+    screen.el.toggleAttribute('data-recording', recording);
     disc.style.setProperty('--music-player-progress', String(Math.min(1, position / length())));
+    device.el.dataset.state = playing ? 'playing' : 'stopped';
   };
 
   const schedule = (): void => {
@@ -84,7 +89,6 @@ export function mountMusicPlayer(mount: HTMLElement): void {
       VOICES.forEach((voice) => { if (track()[voice][at] === 'x') synth.trigger(voice, synth.now() + Math.max(0, nextStepAt - now), Math.floor(position / 2)); });
       nextStepAt += stepSeconds();
       position += 1;
-      platter.set(platter.value + 1);
       if (position >= length()) { change(1); return; }
     }
     render();
@@ -95,18 +99,18 @@ export function mountMusicPlayer(mount: HTMLElement): void {
     nextStepAt = wallClock() + 0.05;
     window.clearInterval(timer);
     timer = window.setInterval(schedule, TICK_MS);
-    if (!play.value) play.set(true);
+    platter.spin(true);
     render();
   };
   const pause = (): void => {
     playing = false;
     window.clearInterval(timer);
-    if (play.value) play.set(false);
+    platter.spin(false);
     render();
   };
   const change = (direction: 1 | -1): void => {
-    if (direction < 0 && position > 8) position = 0;
-    else { index = (index + direction + TRACKS.length) % TRACKS.length; position = 0; }
+    index = (index + direction + TRACKS.length) % TRACKS.length;
+    position = 0;
     synth.setTune(track().tune);
     nextStepAt = wallClock() + 0.05;
     render();
@@ -115,24 +119,30 @@ export function mountMusicPlayer(mount: HTMLElement): void {
   const onPress = (key: KeyControl, act: () => void): void => {
     key.onChange((down, detail) => { if (down && detail.source !== 'api') act(); });
   };
-  play.onChange((on, detail) => { if (detail.committed && detail.source !== 'api') { if (on) start(); else pause(); } });
-  onPress(stop, () => { pause(); position = 0; render(); });
-  onPress(previous, () => change(-1));
-  onPress(next, () => change(1));
+  onPress(play, () => { if (playing) pause(); else start(); });
+  onPress(stop, () => { pause(); position = 0; if (record.value) record.set(false); render(); });
+  record.onChange(() => render());
 
-  let scrubFrom = platter.value;
-  platter.onChange((value, detail) => {
-    if (detail.source === 'api') { scrubFrom = value; return; }
-    position = Math.min(length() - 1, Math.max(0, position + (value - scrubFrom) * SCRUB_STEPS_PER_NOTCH));
-    scrubFrom = value;
-    nextStepAt = wallClock() + 0.03;
+  let turned = 0;
+  platter.onChange((_angle, detail) => {
+    if (detail.source === 'api') return;
+    const delta = platter.value - lastAngle;
+    lastAngle = platter.value;
+    if (playing) {
+      position = Math.min(length() - 1, Math.max(0, position + Math.round(delta / DEGREES_PER_STEP)));
+      nextStepAt = wallClock() + 0.03;
+    } else {
+      turned += delta;
+      if (Math.abs(turned) >= DEGREES_PER_TRACK) { change(turned > 0 ? 1 : -1); position = 0; turned = 0; }
+    }
     render();
   });
-  volume.onChange((value) => synth.setVolume(value / 100));
+  platter.onChange((_angle, detail) => { if (detail.source === 'api') lastAngle = platter.value; });
+  volume.onChange((level) => { synth.setVolume(level / 10); showVolumeUntil = performance.now() + 1400; render(); window.setTimeout(render, 1450); });
   synth.setVolume(0.6);
 
   device.el.addEventListener('keydown', (event) => {
-    if (event.target instanceof HTMLButtonElement || event.target === platter.el) return;
+    if (event.target instanceof HTMLButtonElement || event.target === platter.el || volume.el.contains(event.target as Node)) return;
     if (event.key === ' ') { event.preventDefault(); if (playing) pause(); else start(); }
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden && playing) pause(); });

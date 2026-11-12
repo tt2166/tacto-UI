@@ -6,6 +6,7 @@
 - `dished`: a concave dish in the key, its gradient the reverse of the face round it, with an engraved icon (a speaker by default, with `level` 0 to 3 showing its waves or a mute cross).
 - `pill`: a tall key (2.05 × the width) carrying a raised flat pill, lit round its top-left and casting down-right; pressing draws both in. Its `text` is printed like a panel label, in tracked Geist Mono capitals. Added straight to a device it becomes a long bar about a fifth of a cell in from its cells on every side, on a cell drawn like a panel; only the bar presses, and it springs back on release; with `finish: 'accent'` only the bar is accent, standing on the body-coloured cell with a crisp lit rim and a short down-right throw (`device.add(createKey({ variant: 'pill', finish: 'accent', text: 'Cut' }), { span: [4, 1] })`).
 - `round`: the pill made round and set in the square key, with an engraved icon (repeat by default).
+- `block`: a flat rectangular block with its icon or text printed on it and its front edge showing below, like a tape deck's transport keys. Pressed (or latched on) it drops most of the way down its edge. Added to a device it fills its cell, less a hairline gap each side. Print a red dot with `<circle class="tacto-key__dot" …/>` and a filled glyph with `class="tacto-key__solid"`.
 
 ```ts
 import { createKey, KEY_ICONS } from 'tacto-ui';

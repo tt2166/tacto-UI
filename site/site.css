@@ -163,7 +163,7 @@ h2{font-size:clamp(28px,3vw,36px);line-height:1.1;letter-spacing:-.032em}
 
 .example{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:16px;align-items:stretch;margin-top:8px}
 .tile.example-card{grid-column:auto;height:auto;display:grid;place-items:center;padding:48px 24px 96px}
-.example-device{min-width:0;max-width:100%}
+.example-device{width:100%;min-width:0;max-width:100%}
 .example-device>.tacto-device{margin:0 auto}
 .cut-station__body{display:flex;flex-direction:column;gap:calc(16px * var(--tacto-device-s,1));min-width:0}
 .cut-station__body .tacto-number-field{--tacto-number-field-size:calc(60px * var(--tacto-device-s,1))}
@@ -181,9 +181,11 @@ h2{font-size:clamp(28px,3vw,36px);line-height:1.1;letter-spacing:-.032em}
 .handheld__menu>span{display:grid;justify-items:center;gap:8px;min-width:46px;font:600 8.5px/1 var(--tacto-f-label);letter-spacing:.14em;text-indent:.14em;text-transform:uppercase;color:var(--tacto-text)}
 .handheld__menu .tacto-key__lamp{display:none}
 .handheld__control>.tacto-panel__text{position:absolute;top:0;left:0;z-index:1}
-.music-player__screen .tacto-screen__value{font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.music-player__screen .tacto-screen__note,.music-player__screen .tacto-screen__caption{font-variant-numeric:tabular-nums;white-space:pre}
-.music-player__disc{position:relative;width:176px;height:176px;display:grid;place-items:center}
-.music-player__disc>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:rotate(-90deg)}
-.music-player__track{fill:none;stroke:color-mix(in srgb,var(--tacto-text) 12%,transparent);stroke-width:2}
-.music-player__played{fill:none;stroke:var(--tacto-accent);stroke-width:2;stroke-linecap:butt;stroke-dasharray:calc(var(--music-player-progress,0) * 100) 100;transition:stroke-dasharray .2s linear}
+.music-player__model{display:block;width:100%;font:300 26px/1 var(--tacto-f-ui);letter-spacing:-.01em;color:var(--tacto-text-mute);text-align:left}
+.music-player__screen .tacto-screen__caption{text-transform:uppercase}
+.music-player__screen .tacto-screen__value{font-size:20px;font-variant-numeric:tabular-nums}
+.music-player__screen .tacto-screen__note{font-variant-numeric:tabular-nums;white-space:pre}
+.music-player__screen[data-recording] .tacto-screen__caption{color:var(--tacto-accent)}
+.music-player__disc{position:relative;width:252px;height:252px;display:grid;place-items:center}
+.music-player__disc>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:rotate(-90deg);pointer-events:none}
+.music-player__played{fill:none;stroke:var(--tacto-accent);stroke-width:2;stroke-dasharray:calc(var(--music-player-progress,0) * 100) 100;transition:stroke-dasharray .2s linear}

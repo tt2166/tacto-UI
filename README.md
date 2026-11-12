@@ -58,6 +58,7 @@ interface TactoControl<V> {
 | Segment bar | `createSegmentBar` | display | a total split into pieces, gaps and what's left |
 | Readout | `createReadout` | display | a labelled figure |
 | Direction pad | `createDpad` | `'up' \| 'down' \| 'left' \| 'right' \| null` | a one-piece cross that rocks toward the pressed arm |
+| Platter | `createPlatter` | degrees turned | a big flat disc a motor can spin, scrubbed by hand like a turntable |
 | Joystick | `createJoystick` | `{ x, y }` | springs back to centre, or holds |
 | Screen | `createScreen` | `string` | caption, value and note on glass |
 | Device | `createDevice` | layout | the chassis, bezel and grid; `fit`, `theme` |
