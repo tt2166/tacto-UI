@@ -6,7 +6,8 @@
 .tacto-dpad__arm{position:absolute;border-radius:var(--tacto-dpad-round)}
 .tacto-dpad__arm[data-axis="y"]{left:calc(50% - var(--tacto-dpad-arm) / 2);width:var(--tacto-dpad-arm);top:0;bottom:0}
 .tacto-dpad__arm[data-axis="x"]{top:calc(50% - var(--tacto-dpad-arm) / 2);height:var(--tacto-dpad-arm);left:0;right:0}
-.tacto-dpad__well .tacto-dpad__arm{background:var(--tacto-keybed);box-shadow:inset 1.5px 2px 3px rgb(var(--tacto-shadow-rgb) / calc(.4 * var(--tacto-shadow-k) / (1 + .4 * (var(--tacto-shadow-k) - 1)))),1px 1px 0 color-mix(in srgb,var(--tacto-highlight) 70%,transparent)}
+.tacto-dpad__well{filter:drop-shadow(1px 1px 0 color-mix(in srgb,var(--tacto-highlight) 70%,transparent))}
+.tacto-dpad__well .tacto-dpad__arm{background:var(--tacto-keybed)}
 .tacto-dpad__cap{inset:var(--tacto-dpad-lip);--tacto-dpad-span:calc(var(--tacto-dpad-size) - var(--tacto-dpad-lip) * 2);--tacto-dpad-cap-arm:calc(var(--tacto-dpad-arm) - var(--tacto-dpad-lip) * 2);--tacto-dpad-offset:calc((var(--tacto-dpad-span) - var(--tacto-dpad-cap-arm)) / 2);
   transform:perspective(calc(var(--tacto-dpad-size) * 3)) rotateX(calc(var(--tacto-dpad-ty) * 7deg)) rotateY(calc(var(--tacto-dpad-tx) * 7deg));transition:transform .3s var(--tacto-spring);
   filter:drop-shadow(1px 1.5px 1px rgb(var(--tacto-shadow-rgb) / calc(.3 * var(--tacto-shadow-k) / (1 + .3 * (var(--tacto-shadow-k) - 1))))) drop-shadow(4px 6px 6px rgb(var(--tacto-shadow-rgb) / calc(.22 * var(--tacto-shadow-k) / (1 + .22 * (var(--tacto-shadow-k) - 1)))))}

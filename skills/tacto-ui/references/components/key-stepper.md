@@ -17,6 +17,7 @@ panel.append(zoom.el);
 | `orientation` | `'diagonal' \| 'horizontal'` | `'diagonal'` | `horizontal` lays the cut flat, minus on the left and plus on the right (100 × 56) |
 | `showValue` | `boolean` | `false` | horizontal only: lengthens the cut (150 × 56) and prints the value on its floor between the keys. A horizontal stepper given another width (a panel with `fit: 'fill'`) stretches its cut to that width, with the keys seated in its rounded ends |
 | `keyText` | `[string, string]` | none | legends for the minus and plus keys in place of − and +, which also become their accessible names: `['B', 'A']` makes a pair of game buttons |
+| `finish` | `'plate' \| 'ink'` | `'plate'` | `ink` makes both keys the text colour with light legends, like the function keys elsewhere |
 | `format` | `(value) => string` | `String` | the printed value, and used in "Minus, 5" / "Plus, 5" |
 | `label` | `string` | `'Minus and plus keys'` | group name |
 | `disabled`, `className`, `onChange` | | | |

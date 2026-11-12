@@ -12,6 +12,7 @@ export interface KeyStepperOptions extends StepperOptions {
   readonly orientation?: KeyStepperOrientation;
   readonly showValue?: boolean;
   readonly keyText?: readonly [string, string];
+  readonly finish?: 'plate' | 'ink';
 }
 
 export type KeyStepperControl = TactoControl<number> & {
@@ -33,6 +34,7 @@ export function createKeyStepper(options: KeyStepperOptions = {}): KeyStepperCon
   const horizontal = options.orientation === 'horizontal';
   const showValue = horizontal && !!options.showValue;
   const reach = showValue ? 150 : 100;
+  if (options.finish === 'ink') el.dataset.finish = 'ink';
   el.dataset.variant = horizontal ? (showValue ? 'horizontal-value' : 'horizontal') : 'diagonal';
   const well = svg('svg', { class: 'tacto-key-stepper__well', viewBox: horizontal ? `0 0 ${reach} 56` : '0 0 100 100', 'aria-hidden': 'true', focusable: 'false' });
   const floor = horizontal ? svg('line', { class: 'tacto-key-stepper__floor', x1: 28, y1: 28, x2: reach - 28, y2: 28 }, well) : null;

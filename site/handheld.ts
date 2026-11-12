@@ -169,7 +169,7 @@ export function mountHandheld(mount: HTMLElement): void {
   const pad = createDpad({ label: 'Direction pad', size: 110 });
   pad.onChange((direction, detail) => { if (direction && detail.source !== 'api') steer(direction); });
   let lastPress = 0;
-  const buttons = createKeyStepper({ label: 'A and B', keyText: ['B', 'A'], min: -1e9, max: 1e9, value: 0 });
+  const buttons = createKeyStepper({ label: 'A and B', keyText: ['B', 'A'], finish: 'ink', min: -1e9, max: 1e9, value: 0 });
   buttons.onChange((value, detail) => {
     if (detail.source === 'api') return;
     if (value > lastPress) aButton();

@@ -24,3 +24,7 @@
 .tacto-key-stepper[data-stretch] .tacto-key-stepper__key[data-key="minus"]{left:20px}
 .tacto-key-stepper[data-stretch] .tacto-key-stepper__key[data-key="plus"]{left:calc(100% - 20px)}
 .tacto-key-stepper__legend{position:relative;font:600 13px/1 var(--tacto-f-label);letter-spacing:.02em;color:var(--tacto-ink);text-shadow:.5px .5px 0 var(--tacto-highlight)}
+.tacto-key-stepper[data-finish="ink"] .tacto-key-stepper__key{background:color-mix(in srgb,var(--tacto-text) 82%,var(--tacto-body))}
+.tacto-key-stepper[data-finish="ink"] .tacto-key-stepper__key::before{background:linear-gradient(var(--tacto-light-angle),color-mix(in srgb,var(--tacto-bg-surface) 16%,transparent),transparent 60%),var(--tacto-text)}
+.tacto-key-stepper[data-finish="ink"] .tacto-key-stepper__key svg{stroke:var(--tacto-bg-surface);filter:none}
+.tacto-key-stepper[data-finish="ink"] .tacto-key-stepper__legend{color:var(--tacto-bg-surface);text-shadow:none}
