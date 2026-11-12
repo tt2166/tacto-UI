@@ -4,6 +4,7 @@ import {
   formatDegrees, KEY_ICONS, MODE_ICONS, playSound, type JoystickValue, type ModeSwitchItem, type SoundName, type TactoControl,
 } from '../src/index.js';
 import { mountCutStation } from './cut-station.js';
+import { mountCalculator } from './calculator.js';
 import { mountGroovebox } from './groovebox.js';
 import { mountChrome } from './chrome.js';
 
@@ -140,6 +141,8 @@ function mountHero(): void {
 function mountExamples(): void {
   const mount = document.getElementById('cutStation');
   if (mount) mountCutStation(mount);
+  const calculator = document.getElementById('calculator');
+  if (calculator) mountCalculator(calculator);
 }
 
 interface VoiceCard {
