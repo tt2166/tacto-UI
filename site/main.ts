@@ -9,7 +9,6 @@ import { mountHandheld } from './handheld.js';
 import { mountMusicPlayer } from './music-player.js';
 import { mountMixer } from './mixer.js';
 import { mountPadMachine } from './pad-machine.js';
-import { mountGroovebox } from './groovebox.js';
 import { mountChrome } from './chrome.js';
 
 type TileSize = 'tile' | 'wide' | 'half' | 'strip';
@@ -75,14 +74,12 @@ function tile<V>(spec: TileSpec<V>): TileSpec<unknown> {
 
 interface TileGroup {
   readonly title: string;
-  readonly note: string;
   readonly tiles: ReadonlyArray<TileSpec<unknown>>;
 }
 
 const GROUPS: ReadonlyArray<TileGroup> = [
   {
     title: 'Keys',
-    note: 'Pressed and let go, or latched.',
     tiles: [
     tile({ code: 'KY1', name: 'Raised key', make: () => createKey({ variant: 'raised', mode: 'latching', label: 'Raised key' }), read: (down: boolean) => (down ? 'Latched' : 'Up') }),
     tile({ code: 'KY2', name: 'Dished key', make: () => createKey({ variant: 'dished', label: 'Dished key', icon: KEY_ICONS.speaker }), read: (down: boolean) => (down ? 'Down' : 'Up') }),
@@ -96,7 +93,6 @@ const GROUPS: ReadonlyArray<TileGroup> = [
   },
   {
     title: 'Switches and toggles',
-    note: 'Two positions, or a few, that stay where you leave them.',
     tiles: [
     tile({ code: 'SW1', name: 'Switch', make: () => createSwitch({ label: 'Switch' }), read: onOff }),
     tile({ code: 'SW2', name: 'Lamp switch', make: () => createSwitch({ variant: 'lamp', label: 'Lamp switch' }), read: onOff }),
@@ -110,7 +106,6 @@ const GROUPS: ReadonlyArray<TileGroup> = [
   },
   {
     title: 'Steppers',
-    note: 'A step up or down with each press.',
     tiles: [
     tile({ code: 'ST1', name: 'Rocker stepper', size: 'wide', make: () => createRockerStepper({ label: 'Rocker stepper', value: 4 }), read: String }),
     tile({ code: 'ST2', name: 'Key stepper', size: 'wide', make: () => createKeyStepper({ label: 'Key stepper', value: 5 }), read: String }),
@@ -119,7 +114,6 @@ const GROUPS: ReadonlyArray<TileGroup> = [
   },
   {
     title: 'Knobs and wheels',
-    note: 'Turned for a value.',
     tiles: [
     tile({ code: 'KN1', name: 'Volume knob', make: () => createVolumeKnob({ label: 'Volume', value: 35 }), read: percent }),
     tile({ code: 'KN2', name: 'Endless encoder', make: () => createEncoder({ label: 'Endless encoder', value: 40 }), read: String }),
@@ -133,7 +127,6 @@ const GROUPS: ReadonlyArray<TileGroup> = [
   },
   {
     title: 'Faders and sticks',
-    note: 'Slid along a track, or pushed in any direction.',
     tiles: [
     tile({ code: 'FD1', name: 'Dish fader', size: 'wide', make: () => createFader({ variant: 'dish', label: 'Dish fader', value: 40 }), read: percent }),
     tile({ code: 'FD2', name: 'Grip fader', size: 'wide', make: () => createFader({ variant: 'grip', label: 'Grip fader', value: 55 }), read: percent }),
@@ -146,7 +139,6 @@ const GROUPS: ReadonlyArray<TileGroup> = [
   },
   {
     title: 'Form controls',
-    note: 'The everyday inputs, in the same materials.',
     tiles: [
     tile({ code: 'BN1', name: 'Button', size: 'wide', make: () => createButton({ text: 'Add part' }), read: (down: boolean) => (down ? 'Down' : 'Up') }),
     tile({ code: 'BN2', name: 'Solid button', size: 'wide', make: () => createButton({ text: 'Save project', variant: 'solid' }), read: (down: boolean) => (down ? 'Down' : 'Up') }),
@@ -160,7 +152,6 @@ const GROUPS: ReadonlyArray<TileGroup> = [
   },
   {
     title: 'Readouts',
-    note: 'Show a value back.',
     tiles: [
     tile({ code: 'SC1', name: 'Screen', size: 'half', make: demoScreen, read: (text: string) => text }),
     tile({ code: 'PG1', name: 'Progress bar', size: 'half', make: cyclingProgress, read: percent }),
@@ -200,23 +191,16 @@ function renderGroup(group: TileGroup): HTMLElement {
   head.className = 'tile-group__head';
   const title = document.createElement('h3');
   title.textContent = group.title;
-  const note = document.createElement('p');
-  note.textContent = group.note;
   const count = document.createElement('span');
   count.className = 'tile-group__count';
   count.textContent = String(group.tiles.length).padStart(2, '0');
-  head.append(title, note, count);
+  head.append(title, count);
   const tiles = document.createElement('div');
   tiles.className = 'grid';
   tiles.append(...group.tiles.map(renderTile));
   section.setAttribute('aria-label', group.title);
   section.append(head, tiles);
   return section;
-}
-
-function mountHero(): void {
-  const mount = document.getElementById('heroDevice');
-  if (mount) mountGroovebox(mount);
 }
 
 function mountExamples(): void {
@@ -325,7 +309,6 @@ panel.append(power.el, level.el);
 setSound({ volume: 0.7 });`;
 
 mountChrome();
-mountHero();
 mountExamples();
 mountVoices();
 const grid = document.getElementById('grid');

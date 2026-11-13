@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tacto UI</title>
-<meta name="description" content="Tactile hardware controls for the web. Switches, faders, knobs and keys, lit by one light. Framework-free TypeScript, no dependencies, and a Claude skill to build your own.">
+<meta name="description" content="Tactile hardware controls for the web.">
 <link rel="stylesheet" href="../src/tacto.css">
 <link rel="stylesheet" href="./site.css">
 </head>
@@ -30,31 +30,17 @@
 <main id="top">
   <section class="hero">
     <div class="hero-copy">
-      <p class="kicker"><b>Tacto UI</b><span>Tactile controls for the web</span></p>
       <h1>Hardware controls<br>you can almost feel.</h1>
-      <p class="lede">Switches, faders, knobs and keys that behave like the real thing. One light from the top-left, shadows that fall the right way, keys that sink, and a sound for every press.</p>
       <div class="install" id="install">
         <code><span class="prompt">$</span> <span id="installCmd">npm i github:tt2166/tacto-ui</span></code>
         <button class="copy" type="button" data-copy="installCmd" aria-label="Copy install command">Copy</button>
       </div>
-      <div class="cta">
-        <a class="btn primary" href="#components">See the components<svg class="arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2.5v9M3 7.5l4 4 4-4"/></svg></a>
-        <a class="btn" href="#skill">Use the Claude skill</a>
-      </div>
-      <p class="meta"><span>Framework-free TypeScript</span><span>No dependencies</span><span>Light and dark</span></p>
     </div>
-    <div class="hero-device" id="heroDevice"></div>
-  </section>
-
-  <section class="principles" aria-label="Principles">
-    <div><span class="num">01</span><h3>One light</h3><p>Every control is lit from the top-left. Raised parts cast shadows down and to the right, cuts are shaded on their top-left walls, and the light never turns when a knob does.</p></div>
-    <div><span class="num">02</span><h3>Only tokens</h3><p>Colour, depth and motion all come from <code>--tacto-*</code> tokens. Swap the accent, switch to graphite, or scale every control from compact to large in one attribute.</p></div>
-    <div><span class="num">03</span><h3>No framework</h3><p>Each control is a typed <code>createX()</code> that returns its element and a small API. Works in plain TypeScript, React, Svelte or a single HTML file.</p></div>
   </section>
 
   <section class="section" id="components">
     <div class="section-head">
-      <div><p class="kicker"><b>01</b><span>Library</span></p><h2>Components</h2><p class="section-sub">Every control is live. Drag, press and turn them.</p></div>
+      <div><p class="kicker"><b>01</b><span>Library</span></p><h2>Components</h2></div>
       <div class="size seg" id="sizeSeg" role="radiogroup" aria-label="Size">
         <button role="radio" data-v="compact" aria-checked="false">Compact</button><button role="radio" data-v="ios" aria-checked="true">iOS</button><button role="radio" data-v="large" aria-checked="false">Large</button>
       </div>
@@ -64,7 +50,7 @@
 
   <section class="section examples" id="examples">
     <div class="section-head">
-      <div><p class="kicker"><b>02</b><span>Examples</span></p><h2>Things to make</h2><p class="section-sub">Whole tools built from the library on the device grid. Each one works.</p></div>
+      <div><p class="kicker"><b>02</b><span>Examples</span></p><h2>Things to make</h2></div>
     </div>
     <article class="example">
       <div class="tile example-card">
@@ -96,7 +82,7 @@
 
   <section class="section sound" id="sound">
     <div class="section-head">
-      <div><p class="kicker"><b>03</b><span>Feedback</span></p><h2>Sound</h2><p class="section-sub">Every control has a voice, made in code and built in, so nothing is fetched. Ticks climb in pitch with the value, and a switch lands when its knob does.</p></div>
+      <div><p class="kicker"><b>03</b><span>Feedback</span></p><h2>Sound</h2></div>
     </div>
     <div class="voices" id="voices"></div>
   </section>
@@ -108,12 +94,6 @@
     </div>
     <div class="usage-col">
       <p class="kicker"><b>05</b><span>Agents</span></p><h2>The Claude skill</h2>
-      <p>Two skills come with the library. <code>tacto-ui</code> teaches Claude the tokens, the lighting rules and every component, so it wires controls into your app properly. <code>tacto-create</code> designs new controls from an idea or a photo of real hardware, and checks them against the same light.</p>
-      <ol class="steps">
-        <li>Add the skills to your project with the command below, or copy <code>skills/tacto-ui</code> and <code>skills/tacto-create</code> into <code>.claude/skills/</code>.</li>
-        <li>Ask Claude for a control: <em>"add a Tacto fader for the saw's feed rate"</em> or <em>"/tacto-create a cassette-deck eject key"</em>.</li>
-        <li>Claude reads the references, uses <code>createX()</code> and the tokens, and checks the lighting rules.</li>
-      </ol>
       <div class="install">
         <code><span class="prompt">$</span> <span id="skillCmd">npx skills add tt2166/tacto-ui</span></code>
         <button class="copy" type="button" data-copy="skillCmd" aria-label="Copy skill install command">Copy</button>
