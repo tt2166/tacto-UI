@@ -40,6 +40,7 @@ export { createPlayButton, PLAY_BUTTON_ICONS, type PlayButtonOptions, type PlayB
 export { createFader, FADER_GEOMETRY, type FaderOptions, type FaderControl, type FaderVariant } from './components/fader/fader.js';
 export { createThumbwheel, type ThumbwheelOrientation, type ThumbwheelOptions, type ThumbwheelControl } from './components/thumbwheel/thumbwheel.js';
 export { createRuler, type RulerOptions, type RulerControl } from './components/ruler/ruler.js';
+export { createArcRuler, type ArcRulerOptions, type ArcRulerControl } from './components/arc-ruler/arc-ruler.js';
 export { createKey, KEY_ICONS, type KeyOptions, type KeyControl, type KeyVariant, type KeyMode, type KeyFinish, type KeyShape } from './components/key/key.js';
 export { createRotary, attachRotary, KNOB_BOX, type RotaryOptions, type RotaryConfig, type RotaryHandle, type RotaryMark, type RotaryScaleContext, type RotaryMarkLighting } from './components/knob/rotary.js';
 export { createVolumeKnob, type VolumeKnobOptions, type VolumeKnobControl } from './components/volume-knob/volume-knob.js';

@@ -1,5 +1,5 @@
 import {
-  createButton, createChannelFader, createCheckbox, createDial, createDpad, createDropdown, createEncoder, createFader, createFunctionKey, createInput, createJoystick, createKey, createKeyStepper, createModeSwitch, createPadKey, createPlayButton, createProgress, createRadioGroup, createRocker,
+  createArcRuler, createButton, createChannelFader, createCheckbox, createDial, createDpad, createDropdown, createEncoder, createFader, createFunctionKey, createInput, createJoystick, createKey, createKeyStepper, createModeSwitch, createPadKey, createPlayButton, createProgress, createRadioGroup, createRocker,
   createRockerStepper, createRuler, createScreen, createSlideSwitch, createSlotFader, createSwitch, createSynthKnob, createTabs, createTextarea, createThumbwheel, createTrim, createVolumeKnob, createWellKnob,
   formatDegrees, KEY_ICONS, MODE_ICONS, PAD_KEY_GLYPHS, playSound, type JoystickValue, type ModeSwitchItem, type SoundName, type TactoControl,
 } from '../src/index.js';
@@ -151,8 +151,9 @@ const GROUPS: ReadonlyArray<TileGroup> = [
   {
     title: 'Readouts',
     tiles: [
-    tile({ code: 'SC1', name: 'Screen', size: 'half', make: demoScreen, read: (text: string) => text }),
-    tile({ code: 'PG1', name: 'Progress bar', size: 'half', make: cyclingProgress, read: percent }),
+    tile({ code: 'SC1', name: 'Screen', size: 'wide', make: demoScreen, read: (text: string) => text }),
+    tile({ code: 'PG1', name: 'Progress bar', size: 'wide', make: cyclingProgress, read: percent }),
+    tile({ code: 'RL2', name: 'Arc ruler', size: 'wide', make: () => createArcRuler({ label: 'Arc ruler', value: 200 }), read: (value: number) => String(Math.round(value)) }),
     tile({ code: 'RL1', name: 'Ruler', size: 'strip', fill: true, make: () => createRuler({ label: 'Ruler', value: 100, unit: 'mm' }), read: (value: number) => `${Math.round(value)} mm` }),
     ],
   },

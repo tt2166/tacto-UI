@@ -115,6 +115,7 @@ Grouped by how you use them, in the same order as the page.
 | Segment bar | `createSegmentBar` | display | a total split into pieces, gaps and what's left |
 | Progress bar | `createProgress` | `number` | `indeterminate` |
 | Ruler | `createRuler` | `number` | |
+| Arc ruler | `createArcRuler` | `number` | a ruler bent into a meter's arc, with an accent pointer in a groove |
 
 ### Layout
 
