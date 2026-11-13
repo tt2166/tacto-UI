@@ -28,6 +28,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .links a:hover{color:var(--tacto-text);background:color-mix(in srgb,var(--tacto-text) 5%,transparent)}
 .prefs{margin-left:auto;display:flex;align-items:center;gap:16px}
 .prefs{--site-pref-h:26px}
+.prefs>*{display:flex;align-items:center;flex:none;height:var(--site-pref-h);line-height:0}
 .accent-picker{display:flex;align-items:center;height:var(--site-pref-h)}
 .accent-picker .tacto-radio{zoom:calc(var(--site-pref-h) / 34px);gap:0;border-radius:17px;background:var(--site-pref-track);box-shadow:var(--tacto-recess-soft)}
 .accent-picker .tacto-radio__dot{display:none}
@@ -37,6 +38,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .accent-picker .tacto-radio__well{background:none;box-shadow:none}
 .accent-picker .tacto-radio__cap,.accent-picker .tacto-radio__option[aria-checked="true"] .tacto-radio__cap,.accent-picker .tacto-radio__option[data-pressed] .tacto-radio__cap{inset:4px;background:var(--sw);box-shadow:none;transform:none}
 .accent-picker .tacto-radio__option[data-pressed] .tacto-radio__cap{transform:scale(.92)}
+.pref-theme .tacto-switch__rim{box-shadow:var(--tacto-shadow-soft)}
 .pref-theme .tacto-switch{zoom:calc(var(--site-pref-h) / 40px)}
 .pref-sound{display:flex}
 .pref-sound .tacto-play-button{zoom:calc(var(--site-pref-h) / 76px)}
