@@ -169,20 +169,9 @@ function renderTile(spec: TileSpec<unknown>): HTMLElement {
 
 function renderGroup(group: TileGroup): HTMLElement {
   const section = document.createElement('section');
-  section.className = 'tile-group';
-  const head = document.createElement('header');
-  head.className = 'tile-group__head';
-  const title = document.createElement('h3');
-  title.textContent = group.title;
-  const count = document.createElement('span');
-  count.className = 'tile-group__count';
-  count.textContent = String(group.tiles.length).padStart(2, '0');
-  head.append(title, count);
-  const tiles = document.createElement('div');
-  tiles.className = 'grid';
-  tiles.append(...group.tiles.map(renderTile));
+  section.className = 'tile-group grid';
   section.setAttribute('aria-label', group.title);
-  section.append(head, tiles);
+  section.append(...group.tiles.map(renderTile));
   return section;
 }
 
