@@ -11,6 +11,7 @@ export function mountHeroActions(): void {
   const install = createButton({
     variant: 'solid',
     text: INSTALL_TEXT,
+    className: 'hero-button',
     label: `Copy the install command: ${INSTALL_COMMAND}`,
     onPress: () => {
       navigator.clipboard.writeText(INSTALL_COMMAND).then(() => {
@@ -23,6 +24,7 @@ export function mountHeroActions(): void {
   install.button.title = INSTALL_COMMAND;
   const skills = createButton({
     text: 'Skills',
+    className: 'hero-button',
     onPress: () => document.getElementById('skill')?.scrollIntoView({ behavior: 'smooth' }),
   });
   host.append(install.el, skills.el);
