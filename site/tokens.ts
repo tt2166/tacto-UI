@@ -1,34 +1,44 @@
-type TokenSample = 'fill' | 'raise' | 'sink' | 'type';
+type TokenSample = 'fill' | 'face' | 'raise' | 'sink' | 'type' | 'motion' | 'glow';
 
 interface TokenSwatch {
   readonly token: string;
   readonly label: string;
   readonly sample: TokenSample;
   readonly glyph?: string;
+  readonly note?: string;
 }
 
 interface TokenGroup {
   readonly name: string;
-  readonly kind: string;
+  readonly span: 3 | 6 | 12;
+  readonly kind?: string;
   readonly swatches: ReadonlyArray<TokenSwatch>;
 }
 
-const fill = (token: string, label: string): TokenSwatch => ({ token, label, sample: 'fill' });
+const swatch = (sample: TokenSample) => (token: string, label: string, note?: string): TokenSwatch => ({ token, label, sample, ...(note ? { note } : {}) });
+const fill = swatch('fill');
+const face = swatch('face');
+const raise = swatch('raise');
+const sink = swatch('sink');
+const motion = swatch('motion');
 const GREY_STEPS = ['0', '50', '100', '150', '200', '250', '300', '400', '500', '600', '700', '900'];
 
 const GROUPS: ReadonlyArray<TokenGroup> = [
-  { name: 'Accent', kind: 'accent', swatches: [fill('accent', 'Accent'), fill('red-500', 'Red'), fill('orange-500', 'Orange'), fill('purple-500', 'Purple'), fill('green-500', 'Green'), fill('blue-500', 'Blue')] },
-  { name: 'Type', kind: 'type', swatches: [{ token: 'f-ui', label: 'UI', sample: 'type', glyph: 'Aa' }, { token: 'f-label', label: 'Label', sample: 'type', glyph: 'AB' }, { token: 'f-mono', label: 'Figures', sample: 'type', glyph: '12' }] },
-  { name: 'Glass', kind: 'glass', swatches: [fill('lcd', 'LCD'), fill('oled', 'OLED'), fill('keybed', 'Keybed')] },
-  { name: 'Grey', kind: 'grey', swatches: GREY_STEPS.map((step) => fill(`grey-${step}`, step)) },
-  { name: 'Surface and text', kind: 'surface', swatches: [fill('bg-page', 'Page'), fill('bg-surface', 'Surface'), fill('track', 'Track'), fill('text', 'Text'), fill('text-mute', 'Mute'), fill('text-faint', 'Faint')] },
-  { name: 'Shadow', kind: 'shadow', swatches: [{ token: 'shadow-soft', label: 'Soft', sample: 'raise' }, { token: 'shadow-knob', label: 'Knob', sample: 'raise' }, { token: 'shadow-raised', label: 'Raised', sample: 'raise' }] },
-  { name: 'Recess', kind: 'recess', swatches: [{ token: 'recess-soft', label: 'Soft', sample: 'sink' }, { token: 'recess-well', label: 'Well', sample: 'sink' }, { token: 'recess', label: 'Cut', sample: 'sink' }] },
+  { name: 'Accent', span: 6, swatches: [fill('accent', 'Accent'), fill('red-500', 'Red'), fill('orange-500', 'Orange'), fill('purple-500', 'Purple'), fill('green-500', 'Green'), fill('blue-500', 'Blue')] },
+  { name: 'Glass', span: 3, swatches: [fill('lcd', 'LCD'), fill('oled', 'OLED'), fill('keybed', 'Keybed')] },
+  { name: 'Type', span: 3, swatches: [{ token: 'f-ui', label: 'UI', sample: 'type', glyph: 'Aa', note: 'Geist' }, { token: 'f-label', label: 'Label', sample: 'type', glyph: 'AB', note: 'caps' }, { token: 'f-mono', label: 'Figures', sample: 'type', glyph: '12', note: 'tabular' }] },
+  { name: 'Grey', span: 12, kind: 'grey', swatches: GREY_STEPS.map((step) => fill(`grey-${step}`, step)) },
+  { name: 'Surface and text', span: 6, swatches: [fill('bg-page', 'Page'), fill('bg-surface', 'Surface'), fill('track', 'Track'), fill('text', 'Text'), fill('text-mute', 'Mute'), fill('text-faint', 'Faint')] },
+  { name: 'Faces', span: 3, swatches: [face('body-face', 'Face', 'gradient'), face('body-rim', 'Rim', 'gradient'), face('turn', 'Turn', 'gradient')] },
+  { name: 'Light', span: 3, swatches: [{ token: 'glow', label: 'Glow', sample: 'glow', note: 'accent' }, face('crest', 'Crest', 'highlight'), face('plate-sheen', 'Sheen', 'gradient')] },
+  { name: 'Elevation', span: 6, swatches: [raise('shadow-soft', 'Soft'), raise('shadow-knob', 'Knob'), raise('shadow-raised', 'Raised'), raise('shadow-handle', 'Handle'), raise('shadow-cap', 'Cap'), raise('shadow-cap-down', 'Cap down')] },
+  { name: 'Bevel', span: 3, swatches: [raise('bevel', 'Bevel'), raise('bevel-crisp', 'Crisp'), raise('bevel-deep', 'Deep')] },
+  { name: 'Motion', span: 3, swatches: [motion('ease', 'Ease'), motion('ease-out', 'Out'), motion('spring', 'Spring')] },
+  { name: 'Recess', span: 6, swatches: [sink('recess-soft', 'Soft'), sink('recess-well', 'Well'), sink('recess', 'Cut'), sink('recess-deep', 'Deep'), sink('dish-edge', 'Dish'), sink('recess-ring', 'Ring')] },
+  { name: 'Key edges', span: 6, swatches: [raise('key-bevel', 'Bevel'), raise('key-stand', 'Stand'), raise('pill-edge', 'Pill edge'), raise('pill-lift', 'Pill lift'), raise('dot-inset', 'Dot'), raise('tile-ring', 'Tile ring')] },
 ];
 
 const COPIED_MS = 1200;
-const LIGHT_INK_BELOW = 0.42;
-const SAMPLE_NOTE: Record<Exclude<TokenSample, 'fill'>, string> = { raise: 'Shadow', sink: 'Inset', type: 'Geist' };
 
 const readChannels = (probe: HTMLElement, token: string): [number, number, number] => {
   probe.style.color = `var(--tacto-${token})`;
@@ -40,71 +50,72 @@ const readChannels = (probe: HTMLElement, token: string): [number, number, numbe
 
 const toHex = (channels: ReadonlyArray<number>): string => `#${channels.map((value) => Math.round(value).toString(16).padStart(2, '0')).join('').toUpperCase()}`;
 
-const luminance = (channels: ReadonlyArray<number>): number => {
-  const linear = channels.map((value) => { const c = value / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
-  return 0.2126 * (linear[0] ?? 0) + 0.7152 * (linear[1] ?? 0) + 0.0722 * (linear[2] ?? 0);
+const readRaw = (token: string): string => getComputedStyle(document.documentElement).getPropertyValue(`--tacto-${token}`).trim();
+
+const describe = (probe: HTMLElement, item: TokenSwatch): string => {
+  if (item.note) return item.note;
+  if (item.sample === 'fill') return toHex(readChannels(probe, item.token));
+  if (item.sample === 'motion') return readRaw(item.token).replace(/^cubic-bezier\((.*)\)$/, '$1').replace(/\s+/g, '');
+  return readRaw(item.token).startsWith('inset') ? 'inset' : 'shadow';
 };
 
-function renderGroup(group: TokenGroup): { section: HTMLElement; tiles: HTMLButtonElement[] } {
+function renderSwatch(item: TokenSwatch): HTMLButtonElement {
+  const tile = document.createElement('button');
+  tile.type = 'button';
+  tile.className = 'token';
+  tile.dataset.sample = item.sample;
+  tile.dataset.token = item.token;
+  tile.title = `--tacto-${item.token}`;
+  tile.setAttribute('aria-label', `Copy var(--tacto-${item.token})`);
+  const block = document.createElement('span');
+  block.className = 'token__block';
+  const variable = `var(--tacto-${item.token})`;
+  if (item.sample === 'fill' || item.sample === 'face') block.style.background = variable;
+  if (item.sample !== 'fill' && item.sample !== 'face') {
+    const sample = document.createElement('span');
+    sample.className = 'token__sample';
+    if (item.sample === 'type') { sample.style.fontFamily = variable; sample.textContent = item.glyph ?? ''; }
+    if (item.sample === 'raise' || item.sample === 'sink') sample.style.boxShadow = variable;
+    if (item.sample === 'motion') sample.style.animationTimingFunction = variable;
+    block.append(sample);
+  }
+  const name = document.createElement('span');
+  name.className = 'token__name';
+  name.textContent = item.label;
+  const value = document.createElement('span');
+  value.className = 'token__value';
+  tile.append(block, name, value);
+  return tile;
+}
+
+function renderGroup(group: TokenGroup): HTMLElement {
   const section = document.createElement('section');
   section.className = 'token-group';
-  section.dataset.kind = group.kind;
+  section.dataset.span = String(group.span);
+  if (group.kind) section.dataset.kind = group.kind;
   section.setAttribute('aria-label', group.name);
   const label = document.createElement('h3');
   label.className = 'token-group__name';
   label.textContent = group.name;
-  const tiles = group.swatches.map(renderSwatch);
-  section.append(label, ...tiles);
-  return { section, tiles };
-}
-
-function renderSwatch(swatch: TokenSwatch): HTMLButtonElement {
-  const tile = document.createElement('button');
-  tile.type = 'button';
-  tile.className = 'token';
-  tile.dataset.sample = swatch.sample;
-  tile.dataset.token = swatch.token;
-  tile.setAttribute('aria-label', `Copy var(--tacto-${swatch.token})`);
-  tile.title = `--tacto-${swatch.token}`;
-  if (swatch.sample === 'fill') tile.style.background = `var(--tacto-${swatch.token})`;
-  else {
-    const sample = document.createElement('span');
-    sample.className = 'token__sample';
-    if (swatch.sample === 'type') { sample.style.fontFamily = `var(--tacto-${swatch.token})`; sample.textContent = swatch.glyph ?? ''; }
-    else sample.style.boxShadow = `var(--tacto-${swatch.token})`;
-    tile.append(sample);
-  }
-  const name = document.createElement('span');
-  name.className = 'token__name';
-  name.textContent = swatch.label;
-  const value = document.createElement('span');
-  value.className = 'token__value';
-  const text = document.createElement('span');
-  text.className = 'token__text';
-  text.append(name, value);
-  tile.append(text);
-  return tile;
+  section.append(label, ...group.swatches.map(renderSwatch));
+  return section;
 }
 
 export function mountTokens(): void {
   const host = document.getElementById('tokens');
   if (!host) return;
-  const groups = GROUPS.map(renderGroup);
-  const tiles = groups.flatMap((group) => group.tiles);
-  host.append(...groups.map((group) => group.section));
+  host.append(...GROUPS.map(renderGroup));
   const probe = document.createElement('span');
   probe.hidden = true;
   host.append(probe);
+  const items = new Map(GROUPS.flatMap((group) => group.swatches).map((item) => [item.token, item]));
 
   const showValues = (): void => {
-    tiles.forEach((tile) => {
+    host.querySelectorAll<HTMLButtonElement>('.token').forEach((tile) => {
+      const item = items.get(tile.dataset.token ?? '');
       const value = tile.querySelector<HTMLElement>('.token__value');
-      const sample = tile.dataset.sample as TokenSample;
-      if (!value) return;
-      if (sample !== 'fill') { if (tile.dataset.state !== 'copied') value.textContent = SAMPLE_NOTE[sample]; return; }
-      const channels = readChannels(probe, tile.dataset.token ?? '');
-      tile.dataset.ink = luminance(channels) < LIGHT_INK_BELOW ? 'light' : 'dark';
-      if (tile.dataset.state !== 'copied') value.textContent = toHex(channels);
+      if (!item || !value || tile.dataset.state === 'copied') return;
+      value.textContent = describe(probe, item);
     });
   };
   showValues();
