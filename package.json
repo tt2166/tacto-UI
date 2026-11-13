@@ -5,7 +5,9 @@
   "license": "MIT",
   "type": "module",
   "sideEffects": [
-    "*.css"
+    "*.css",
+    "./site/skill-runtime.ts",
+    "./skills/*/examples/**/*.js"
   ],
   "main": "./dist/tacto.js",
   "module": "./dist/tacto.js",

@@ -202,8 +202,6 @@ h2{font-size:clamp(28px,3vw,36px);line-height:1.1;letter-spacing:-.032em}
 .skill__note{margin:18px 0 0;font-size:13.5px;line-height:1.5;color:var(--site-text-3);max-width:540px}
 .skill__note code{font-size:12.5px}
 .skill__demo{position:sticky;top:24px;margin:0;border-radius:24px;overflow:hidden;background:var(--tacto-bg-surface);box-shadow:var(--tacto-tile-ring)}
-.skill__demo iframe{display:block;width:100%;height:480px;border:0;background:var(--tacto-bg-page)}
-.skill__demo--device iframe{height:560px}
 .skill__demo figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-top:1px solid var(--site-rule);font-size:13px}
 .skill__demo figcaption span{display:flex;align-items:baseline;gap:10px;min-width:0;overflow:hidden;white-space:nowrap}
 .skill__demo figcaption b{font-weight:600}
@@ -211,11 +209,10 @@ h2{font-size:clamp(28px,3vw,36px);line-height:1.1;letter-spacing:-.032em}
 .skill__demo figcaption a{flex:none;font:500 11.5px/1 var(--tacto-f-label);text-decoration:none;color:var(--tacto-text);padding:8px 12px;border-radius:9px;background:var(--tacto-body-face);box-shadow:var(--tacto-bevel),var(--tacto-shadow-soft)}
 .skill-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-top:24px}
 .skill-card{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:var(--tacto-bg-surface);box-shadow:var(--tacto-tile-ring)}
-.skill-card iframe{display:block;width:100%;height:520px;border:0;background:var(--tacto-bg-page)}
+.skill-card__stage{display:grid;place-items:center;min-height:520px;padding:32px 24px}
 .skill-card__text{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:26px 28px 28px}
 .skill-card .skill__line{margin:10px 0 18px;font-size:15px;line-height:1.5;min-height:3em}
 .skill-card .skill__ask{align-self:stretch;font-size:12.5px;white-space:pre-wrap}
-.skill-card iframe{order:1;border-top:1px solid var(--site-rule)}
+.skill-card__stage{order:1;border-top:1px solid var(--site-rule)}
 @media (max-width:900px){.skill-cards{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:1000px){.skill{grid-template-columns:minmax(0,1fr);gap:36px;padding-top:72px}.skill__demo{position:relative;top:0}}
-@media (max-width:640px){.skill__demo iframe{height:520px}.skill__demo--device iframe{height:600px}}

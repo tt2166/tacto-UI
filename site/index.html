@@ -7,6 +7,7 @@
 <meta name="description" content="Tactile UI components and Claude skills. Open source. Inspired by Teenage Engineering and early iOS.">
 <link rel="stylesheet" href="../src/tacto.css">
 <link rel="stylesheet" href="./site.css">
+<link rel="stylesheet" href="../skills/tacto-create/examples/time-disc/time-disc.css">
 </head>
 <body>
 <div class="prefs fab" aria-label="Display">
@@ -80,7 +81,7 @@
     </div>
     <div class="skill-cards">
       <article class="skill-card" id="home-create" aria-labelledby="homeCreateTitle">
-        <iframe data-src="./examples/tacto-time-disc.html" title="Time disc, made with /tacto-create" data-demo></iframe>
+        <div class="skill-card__stage" id="skillDemoCreate"></div>
         <div class="skill-card__text">
           <p class="skill__tag">New control</p>
           <h3 class="skill__name" id="homeCreateTitle"><code>/tacto-create</code></h3>
@@ -89,7 +90,7 @@
         </div>
       </article>
       <article class="skill-card" id="home-device" aria-labelledby="homeDeviceTitle">
-        <iframe data-src="./examples/tacto-kids-timer.html" title="Kid’s timer, made with /tacto-device" data-demo></iframe>
+        <div class="skill-card__stage" id="skillDemoDevice"></div>
         <div class="skill-card__text">
           <p class="skill__tag">Whole device</p>
           <h3 class="skill__name" id="homeDeviceTitle"><code>/tacto-device</code></h3>

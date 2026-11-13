@@ -10,7 +10,7 @@ import { mountMusicPlayer } from './music-player.js';
 import { mountMixer } from './mixer.js';
 import { mountPadMachine } from './pad-machine.js';
 import { mountChrome } from './chrome.js';
-import { mountDemos } from './demos.js';
+import { mountSkillDemos } from './skill-demos.js';
 import { mountSkillsKey } from './hero.js';
 import { mountInstallBoxes } from './install-box.js';
 
@@ -270,7 +270,7 @@ function mountVoices(): void {
 mountChrome();
 mountInstallBoxes();
 mountSkillsKey();
-mountDemos();
+mountSkillDemos();
 mountExamples();
 mountVoices();
 const grid = document.getElementById('grid');
