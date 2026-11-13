@@ -47,7 +47,6 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .prefs .tacto-switch[data-state="off"] .tacto-switch__track,.pref-theme .tacto-switch[data-state="on"] .tacto-switch__track{background-color:var(--site-pref-track)}
 .pref-theme svg{position:absolute;inset:0;margin:auto;width:20px;height:20px;fill:none;stroke:var(--tacto-text);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.72;transition:opacity .3s var(--tacto-ease),transform .45s var(--tacto-spring)}
 .pref-theme .tacto-switch[data-state="on"] .pref-theme__sun,.pref-theme .tacto-switch[data-state="off"] .pref-theme__moon{opacity:0;transform:rotate(-90deg) scale(.6)}
-.subhead{margin:16px 0 36px;color:var(--site-text-2);font-size:18px;line-height:1.5;letter-spacing:-.008em}
 
 main,.foot{max-width:var(--site-width);margin:0 auto}
 .kicker{display:flex;align-items:center;gap:10px;margin:0 0 18px;font:500 11.5px/1 var(--tacto-f-label);letter-spacing:.09em;text-transform:uppercase;color:var(--site-text-3)}
@@ -55,7 +54,9 @@ main,.foot{max-width:var(--site-width);margin:0 auto}
 .kicker::after{content:"";flex:none;width:28px;height:1px;background:var(--site-rule);order:1}
 .kicker span{order:2}
 
-.hero{padding:112px 0 24px}
+.hero{padding:56px 0 8px}
+.hero-copy{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap}
+.hero .install{margin:0}
 .hero h1{margin:0}
 .hero-title{display:flex;align-items:center;gap:.28em;font-size:clamp(52px,8vw,112px);line-height:1;letter-spacing:-.045em}
 .hero-title__name{white-space:nowrap}
@@ -129,7 +130,7 @@ h2{font-size:clamp(28px,3vw,36px);line-height:1.1;letter-spacing:-.032em}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}}
 
 @media (max-width:1000px){
-  .hero{padding:64px 0 16px}
+  .hero{padding:40px 0 8px}
   .tile{grid-column:span 6}.tile.wide{grid-column:span 6}
   .voices{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(9,auto)}
   .usage{grid-template-columns:minmax(0,1fr);gap:72px}
@@ -141,7 +142,7 @@ h2{font-size:clamp(28px,3vw,36px);line-height:1.1;letter-spacing:-.032em}
   body{font-size:15.5px}
   .nav-inner{gap:12px;height:56px}
   .ver{display:none}
-  .hero{padding:44px 0 8px}
+  .hero{padding:28px 0 4px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .tile{grid-column:span 1;height:calc(96px + 150px * var(--tacto-s));border-radius:20px}
   .tile.wide,.tile.half,.tile.strip{grid-column:1 / -1}
