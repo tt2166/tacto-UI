@@ -1,3 +1,4 @@
+import { focusQuietly } from '../../core/focus.js';
 import { createCore, exposeControl } from '../../core/control.js';
 import { applyBase, h, span } from '../../core/dom.js';
 import { onDrag } from '../../core/pointer.js';
@@ -18,7 +19,6 @@ export type SlotFaderControl = TactoControl<number>;
 
 const NOTCHES = 11;
 const BEVEL_OVERRUN = 0.06;
-const QUIET_FOCUS: FocusOptions = Object.assign({ preventScroll: true }, { focusVisible: false });
 const clamp = (value: number, low: number, high: number): number => Math.min(high, Math.max(low, value));
 
 export function createSlotFader(options: SlotFaderOptions = {}): SlotFaderControl {
@@ -67,7 +67,7 @@ export function createSlotFader(options: SlotFaderOptions = {}): SlotFaderContro
   const stopDrag = onDrag(el, {
     canStart: () => !core.disabled,
     start: (event) => {
-      el.focus(QUIET_FOCUS);
+      focusQuietly(el);
       el.setAttribute('data-dragging', '');
       const capBox = cap.getBoundingClientRect();
       const onCap = event.clientY >= capBox.top && event.clientY <= capBox.bottom;

@@ -7,6 +7,7 @@ export { setSound, getSound, onSoundChange, playSound, armSound, setVoiceSamples
 export { VOICES, SOUND_NAMES, renderVoice, type SoundName, type VoiceRecipe, type ContactShape, type VoiceContact, type VoiceFinish } from './core/sound/voices.js';
 export { controlSound, travelSound, pitchForFraction, landingDelay, GRAIN_NOTCHES, SPRING_LANDING_FRACTION, ROCK_LANDING_FRACTION, type Glide, type GlideCurve, type ControlSound, type TravelSound, type TravelSoundOptions } from './core/sound/control-sound.js';
 export { createCore, exposeControl, type ControlCore, type ControlParts } from './core/control.js';
+export { focusQuietly, watchInputMode, QUIET_FOCUS } from './core/focus.js';
 export { h, span, svg, svgFromMarkup, applyBase, setState } from './core/dom.js';
 export { onDrag, holdToRepeat, trackPress, angleFromCentre, distanceFromCentre, type DragHandlers } from './core/pointer.js';
 export { attachKeyPress, type KeyPressMode, type KeyPressConfig, type KeyPressHandle } from './components/key/press.js';

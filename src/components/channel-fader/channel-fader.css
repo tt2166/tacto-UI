@@ -10,7 +10,7 @@
 .tacto-channel-fader__pointer{position:absolute;inset:0;width:34px;height:34px;display:block;filter:url(#tacto-sunk-mark)}
 .tacto-channel-fader__pointer circle{fill:var(--tacto-accent)}
 .tacto-channel-fader[data-dragging] .tacto-channel-fader__cap,.tacto-channel-fader[data-dragging] .tacto-channel-fader__level{transition-duration:0s}
-.tacto-channel-fader:focus-visible .tacto-channel-fader__cut{outline:2px solid color-mix(in srgb,var(--tacto-text) 45%,transparent);outline-offset:3px}
+.tacto-channel-fader:focus-visible .tacto-channel-fader__cut{outline:var(--tacto-focus-width) solid color-mix(in srgb,var(--tacto-text) 45%,transparent);outline-offset:3px}
 .tacto-channel-fader[data-dragging] .tacto-channel-fader__cut{outline:none}
 .tacto-channel-fader[data-disabled]{opacity:.5;cursor:default}
 @media (prefers-reduced-motion:reduce){.tacto-channel-fader__cap,.tacto-channel-fader__level{transition:none}}

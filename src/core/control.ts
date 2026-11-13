@@ -1,3 +1,4 @@
+import { watchInputMode } from './focus.js';
 import { CHANGE_EVENT, type ChangeDetail, type ChangeHandler, type ChangeSource, type SetOptions, type TactoControl } from './types.js';
 
 export interface ControlCore<V> {
@@ -10,6 +11,7 @@ export interface ControlCore<V> {
 }
 
 export function createCore<V>(el: HTMLElement, initial: V, onChange?: ChangeHandler<V>): ControlCore<V> {
+  watchInputMode();
   const handlers = new Set<ChangeHandler<V>>();
   const cleanups: Array<() => void> = [];
   if (onChange) handlers.add(onChange);

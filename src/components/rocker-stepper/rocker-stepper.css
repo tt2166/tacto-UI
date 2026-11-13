@@ -18,6 +18,6 @@
 .tacto-rocker-stepper[data-variant="horizontal"] .tacto-rocker-stepper__key[data-key="down"]{border-radius:22.5px 3px 3px 22.5px}
 .tacto-rocker-stepper[data-variant="horizontal"] .tacto-rocker-stepper__key[data-key="up"]{border-radius:3px 22.5px 22.5px 3px}
 .tacto-rocker-stepper__key:focus{outline:none}
-.tacto-rocker-stepper__key:focus-visible{outline:2px solid var(--tacto-accent);outline-offset:-4px}
+.tacto-rocker-stepper__key:focus-visible{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:-4px}
 .tacto-rocker-stepper[data-disabled]{opacity:.5}
 .tacto-rocker-stepper[data-disabled] .tacto-rocker-stepper__key{cursor:default}

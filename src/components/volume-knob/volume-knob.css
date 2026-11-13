@@ -12,4 +12,4 @@
 .tacto-volume[data-dragging] .tacto-dome__rotor{transition:none}
 .tacto-volume__dot{position:absolute;width:10px;height:10px;top:5px;left:50%;transform:translateX(-50%);border-radius:500px;background:var(--tacto-indicator);box-shadow:var(--tacto-dot-inset)}
 .tacto-volume:focus{outline:none}
-.tacto-volume:focus-visible{outline:2px solid var(--tacto-accent);outline-offset:6px}
+.tacto-volume:focus-visible{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:6px}

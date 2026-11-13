@@ -6,4 +6,4 @@
 .tacto-lamp-button[data-down] .tacto-lamp-button__cap{transform:scale(.985);box-shadow:var(--tacto-key-bevel-down),var(--tacto-shadow-cap-down);transition-duration:.07s}
 .tacto-lamp-button[data-state="on"]:not([data-down]) .tacto-lamp-button__cap{box-shadow:var(--tacto-key-bevel),var(--tacto-shadow-cap-low)}
 .tacto-lamp-button__icon{width:42%;height:42%;fill:none;stroke:var(--tacto-ink);stroke-width:1.8;stroke-linecap:round}
-.tacto-lamp-button__button:focus-visible .tacto-lamp-button__cap{outline:2px solid var(--tacto-accent);outline-offset:6px}
+.tacto-lamp-button__button:focus-visible .tacto-lamp-button__cap{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:6px}

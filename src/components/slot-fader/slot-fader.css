@@ -16,6 +16,6 @@
   transition:top .45s var(--tacto-ease)}
 .tacto-slot-fader__cap::before{content:"";position:absolute;inset:6%;border-radius:50%;background:var(--tacto-body-face)}
 .tacto-slot-fader[data-dragging] .tacto-slot-fader__cap{transition-duration:0s}
-.tacto-slot-fader:focus-visible .tacto-slot-fader__cap{outline:2px solid color-mix(in srgb,var(--tacto-text) 45%,transparent);outline-offset:3px}
+.tacto-slot-fader:focus-visible .tacto-slot-fader__cap{outline:var(--tacto-focus-width) solid color-mix(in srgb,var(--tacto-text) 45%,transparent);outline-offset:3px}
 .tacto-slot-fader[data-disabled]{opacity:.5;cursor:default}
 @media (prefers-reduced-motion:reduce){.tacto-slot-fader__cap{transition:none}}

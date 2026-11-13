@@ -37,6 +37,7 @@ The helpers fire a `tacto-theme` event; canvas-drawn controls redraw on it (`onT
 | Keys | `keybed`, `keybed-gap`, `keybed-inset`, `key-round`, `key-circle`, `key-face`, `key-bevel(-down)`, `key-stand(-down)`, `key-face-dished`, `dish`, `dish-edge`, `pill-face`, `pill-edge`, `pill-lift(-down)`, `pill-face-dark`, `pill-lift-dark(-down)`, `black-key`, `black-key-bevel(-down)`, `key-grey` (the grey key finish, shared by `createKey`, `createPadKey` and `createFunctionKey`) |
 | Display | `lcd`, `lcd-ink` |
 | Type | `f-ui` (Geist), `f-label` (Geist Mono, component labels), `f-mono` (Geist Mono, readouts) |
+| Focus | `focus-width`: the width of every focus ring, `2px`, and `0px` while `<html data-tacto-input="pointer">`, which the library sets on any pointer press and clears to `keyboard` on any key. Rings are for the keyboard only; a click or drag never leaves one |
 | Motion | `ease` (symmetric, for presses and colour), `ease-out` (settling glides), `spring` (a knob overshooting into place; `landingDelay` assumes this curve) |
 
 ## Writing a shadow

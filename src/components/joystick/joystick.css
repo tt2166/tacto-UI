@@ -26,6 +26,6 @@
              inset calc(-2px - var(--tacto-joystick-light) * 2px) calc(-2px - var(--tacto-joystick-light) * 2px) calc(8px + var(--tacto-joystick-light) * 4px) color-mix(in srgb,var(--tacto-highlight) 65%,transparent),
              inset calc(4px - var(--tacto-joystick-light) * 2px) calc(4px - var(--tacto-joystick-light) * 2px) calc(12px - var(--tacto-joystick-light) * 4px) rgb(var(--tacto-shadow-rgb) / calc(.3 * var(--tacto-shadow-k) / (1 + .3 * (var(--tacto-shadow-k) - 1))))}
 .tacto-joystick:focus{outline:none}
-.tacto-joystick:focus-visible{outline:2px solid color-mix(in srgb,var(--tacto-text) 45%,transparent);outline-offset:3px}
+.tacto-joystick:focus-visible{outline:var(--tacto-focus-width) solid color-mix(in srgb,var(--tacto-text) 45%,transparent);outline-offset:3px}
 .tacto-joystick[data-disabled]{opacity:.5;cursor:default}
 @media (prefers-reduced-motion:reduce){.tacto-joystick{transition:none}}

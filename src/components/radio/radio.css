@@ -12,7 +12,7 @@
 .tacto-radio__text{font:500 15px/1.2 var(--tacto-f-ui);letter-spacing:-.01em;color:var(--tacto-text-mute);transition:color .2s var(--tacto-ease)}
 .tacto-radio__option[aria-checked="true"] .tacto-radio__text{color:var(--tacto-text)}
 .tacto-radio__option:focus{outline:none}
-.tacto-radio__option:focus-visible .tacto-radio__well{outline:2px solid var(--tacto-accent);outline-offset:4px}
+.tacto-radio__option:focus-visible .tacto-radio__well{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:4px}
 .tacto-radio[data-disabled]{opacity:.5}
 .tacto-radio[data-disabled] .tacto-radio__option{cursor:default}
 @media (prefers-reduced-motion:reduce){.tacto-radio__cap,.tacto-radio__dot{transition:none}}

@@ -1,7 +1,7 @@
 .tacto-dial{cursor:pointer}
 .tacto-dial[data-turning]{cursor:grabbing}
 .tacto-dial__marker{display:block}
-.tacto-dial:focus-visible .tacto-dial__plate{outline:2px solid var(--tacto-accent);outline-offset:8px}
+.tacto-dial:focus-visible .tacto-dial__plate{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:8px}
 .tacto-dial .tacto-knob__scale line{stroke:var(--tacto-scale-mark-major);stroke-width:1.2}
 .tacto-dial__plate{position:absolute;left:50%;top:50%;width:108px;height:108px;margin:-54px 0 0 -54px;border-radius:50%;pointer-events:none;background:var(--tacto-track);
   box-shadow:inset 1px 2px 4px rgb(var(--tacto-shadow-rgb) / calc(.05 * var(--tacto-shadow-k) / (1 + .05 * (var(--tacto-shadow-k) - 1)))),inset -1px -1px 2px color-mix(in srgb,var(--tacto-highlight) 60%,transparent),0 1px 0 color-mix(in srgb,var(--tacto-highlight) 70%,transparent)}

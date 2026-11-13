@@ -12,7 +12,7 @@ p{margin:0;text-wrap:pretty}
 h1,h2,h3{margin:0;font-weight:600;text-wrap:balance}
 code{font-family:var(--tacto-f-mono);font-size:.875em;letter-spacing:-.01em}
 button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:2px solid var(--tacto-accent);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:3px;border-radius:6px}
 ::selection{background:color-mix(in srgb,var(--tacto-accent) 22%,transparent)}
 
 .nav{position:sticky;top:0;z-index:10;margin:0 calc(-1 * var(--site-gutter));padding:env(safe-area-inset-top,0px) var(--site-gutter) 0;

@@ -23,6 +23,41 @@ if (!playwright) {
   process.exit(0);
 }
 
+async function ringsAfterPointer(tab) {
+  const found = [];
+  const count = await tab.evaluate(() => {
+    const controls = [...document.querySelectorAll('.tp-stage [tabindex="0"], .tp-stage button, .tp-stage [role="slider"], .tp-stage [role="switch"], .tp-stage [role="checkbox"], .tp-stage [role="radio"], .tp-stage [role="tab"]')]
+      .filter((el) => el.getBoundingClientRect().width > 4);
+    controls.forEach((el, index) => el.setAttribute('data-look-ring', String(index)));
+    return controls.length;
+  });
+  for (let index = 0; index < count; index += 1) {
+    const target = tab.locator(`[data-look-ring="${index}"]`);
+    await target.scrollIntoViewIfNeeded();
+    const box = await target.boundingBox();
+    if (!box) continue;
+    const x = box.x + box.width / 2;
+    const y = box.y + box.height / 2;
+    await tab.mouse.move(x, y);
+    await tab.mouse.down();
+    await tab.mouse.move(x + 8, y - 8, { steps: 4 });
+    await tab.mouse.up();
+    await tab.waitForTimeout(80);
+    const ring = await tab.evaluate(() => {
+      const focused = document.querySelector(':focus-visible');
+      if (!focused || focused.matches('input, textarea, [contenteditable]')) return '';
+      const part = focused.closest('[class*="tacto-"]') ?? focused;
+      const drawn = [part, ...part.querySelectorAll('*')].find((el) => {
+        const style = getComputedStyle(el);
+        return style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) > 0;
+      });
+      return drawn ? (focused.getAttribute('aria-label') || focused.className.baseVal || focused.className || focused.tagName) : '';
+    });
+    if (ring) found.push(`focus ring left after a click or drag on ${ring}: take focus with Tacto.focusQuietly(el) and draw rings with var(--tacto-focus-width)`);
+  }
+  return found;
+}
+
 const browser = await playwright.chromium.launch();
 const stem = page.replace(/\.html$/, '');
 const problems = [];
@@ -45,6 +80,7 @@ for (const theme of ['light', 'dark']) {
       await tab.mouse.up();
     } else problems.push(`${theme}: nothing matched ${pressSelector}`);
   }
+  if (theme === 'light') problems.push(...await ringsAfterPointer(tab));
   const outside = await tab.evaluate(() => [...document.querySelectorAll('link[href^="http"],script[src^="http"],img[src^="http"]')].length);
   if (outside) problems.push(`${theme}: ${outside} element(s) load from outside the file`);
   await tab.close();
@@ -55,4 +91,4 @@ if (problems.length) {
   console.log(problems.join('\n'));
   process.exit(1);
 }
-console.log('no errors in the console, nothing loaded from outside');
+console.log('no errors in the console, nothing loaded from outside, no focus ring after a click or drag');

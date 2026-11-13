@@ -18,5 +18,5 @@
 .tacto-play-button[data-state="playing"] .tacto-play-button__play{display:none}
 .tacto-play-button[data-state="playing"] .tacto-play-button__pause{display:block}
 .tacto-play-button:focus{outline:none}
-.tacto-play-button:focus-visible{outline:2px solid var(--tacto-accent);outline-offset:8px}
+.tacto-play-button:focus-visible{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:8px}
 .tacto-play-button[data-disabled]{cursor:default;opacity:.5}

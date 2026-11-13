@@ -1,5 +1,6 @@
 :root{
   color-scheme: light;
+  --tacto-focus-width:2px;
   --tacto-filter-well-slide:url(#tacto-well-slide);
   --tacto-red-500:#E5372A;
   --tacto-orange-500:#FF611A;
@@ -257,3 +258,4 @@
   --tacto-ease-out:cubic-bezier(.22,1,.36,1);
   --tacto-spring:cubic-bezier(.3,1.35,.45,1);
 }
+:root[data-tacto-input="pointer"]{--tacto-focus-width:0px}

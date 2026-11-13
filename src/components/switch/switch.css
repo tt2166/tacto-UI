@@ -6,7 +6,7 @@
 .tacto-switch[data-state="on"] .tacto-switch__track{background-color:var(--tacto-track-active)}
 .tacto-switch[data-state="on"] .tacto-switch__knob{transform:translateX(39px)}
 .tacto-switch:focus{outline:none}
-.tacto-switch:focus-visible{outline:2px solid var(--tacto-accent);outline-offset:6px;border-radius:500px}
+.tacto-switch:focus-visible{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:6px;border-radius:500px}
 .tacto-switch[data-disabled]{cursor:default;opacity:.5}
 
 .tacto-switch[data-variant="lamp"][data-state="on"] .tacto-switch__track{background-color:var(--tacto-track)}

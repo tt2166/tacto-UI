@@ -19,5 +19,5 @@
   box-shadow:inset .8px .8px 0 color-mix(in srgb,var(--tacto-highlight) 100%,transparent),inset -.8px -1px 1px rgb(var(--tacto-shadow-rgb) / calc(.09 * var(--tacto-shadow-k) / (1 + .09 * (var(--tacto-shadow-k) - 1)))),0 0 0 .5px rgb(var(--tacto-shadow-rgb) / calc(.1 * var(--tacto-shadow-k) / (1 + .1 * (var(--tacto-shadow-k) - 1)))),-.5px -.5px 0 .5px color-mix(in srgb,var(--tacto-highlight) 50%,transparent)}
 .tacto-synth .tacto-knob__scale line{stroke-width:1.2;stroke:var(--tacto-scale-mark)}
 .tacto-synth .tacto-knob__scale line[data-state="on"]{stroke:var(--tacto-scale-mark-major)}
-.tacto-synth:focus-visible .tacto-synth__skirt{outline:2px solid var(--tacto-accent);outline-offset:6px}
+.tacto-synth:focus-visible .tacto-synth__skirt{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:6px}
 .tacto-synth__line{display:block}

@@ -9,6 +9,6 @@
 .tacto-checkbox[data-pressed] .tacto-checkbox__cap{box-shadow:var(--tacto-bevel);transform:scale(.94);transition-duration:.07s}
 .tacto-checkbox__text{font:500 15px/1.2 var(--tacto-f-ui);letter-spacing:-.01em;color:var(--tacto-text)}
 .tacto-checkbox:focus{outline:none}
-.tacto-checkbox:focus-visible .tacto-checkbox__well{outline:2px solid var(--tacto-accent);outline-offset:4px}
+.tacto-checkbox:focus-visible .tacto-checkbox__well{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:4px}
 .tacto-checkbox[data-disabled]{cursor:default;opacity:.5}
 @media (prefers-reduced-motion:reduce){.tacto-checkbox__cap,.tacto-checkbox__mark{transition:none}}

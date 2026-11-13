@@ -1,3 +1,4 @@
+import { focusQuietly } from '../../core/focus.js';
 import { createCore, exposeControl } from '../../core/control.js';
 import { applyBase, h, scaleOf, span } from '../../core/dom.js';
 import { onDrag } from '../../core/pointer.js';
@@ -21,7 +22,6 @@ export type JoystickControl = TactoControl<JoystickValue> & {
 };
 
 const TRAVEL = 26;
-const QUIET_FOCUS: FocusOptions = Object.assign({ preventScroll: true }, { focusVisible: false });
 const REACH_NOTCHES = 7;
 const RETURN_GAIN = -6;
 const RETURN_LANDING = 0.55;
@@ -90,7 +90,7 @@ export function createJoystick(options: JoystickOptions = {}): JoystickControl {
     canStart: () => !core.disabled,
     start: (event) => {
       el.setAttribute('data-dragging', '');
-      el.focus(QUIET_FOCUS);
+      focusQuietly(el);
       const scale = scaleOf(el) || 1;
       grabX = event.clientX - core.value.x * TRAVEL * scale;
       grabY = event.clientY + core.value.y * TRAVEL * scale;

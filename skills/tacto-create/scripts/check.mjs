@@ -37,6 +37,8 @@ for (const file of files) {
     if (isScript && /https?:\/\/(?!www\.w3\.org)/.test(line)) note(file, at, 'outside URL: a Tacto page fetches nothing');
     if (isCss && /url\(\s*['"]?https?:/.test(line)) note(file, at, 'outside URL in CSS: a Tacto page fetches nothing');
     if (isCss && /:active\b/.test(line)) note(file, at, ':active does not fire for touches in iOS Safari: set data-pressed with trackPress() and style that');
+    if (isCss && /:focus-visible/.test(line) && /(outline|box-shadow):[^;}]*\b[1-9]\d*(\.\d+)?px/.test(line) && !/--tacto-focus-width/.test(line)) note(file, at, 'focus ring with a fixed width: use var(--tacto-focus-width), which is 0 while the pointer is in use, so a click or drag never leaves a ring');
+    if (isScript && /\.focus\(/.test(line) && !/focusQuietly|QUIET_FOCUS/.test(line) && /start|pointerdown|onDrag|press/i.test(line)) note(file, at, 'focus taken during a pointer gesture: use focusQuietly(el), or the browser may draw the keyboard focus ring after a click or drag');
     if (isCss && /transition:[^;}]*\bfilter\b/.test(line)) note(file, at, 'animated filter: mobile WebKit flickers or drops it; animate a box-shadow on its own layer');
     if (/flood-color[^;"]*var\(/.test(line)) note(file, at, 'custom property inside an SVG filter primitive: it can resolve to black in WebKit; use fixed flood-color and flood-opacity with a light and a dark filter');
   });

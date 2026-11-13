@@ -166,7 +166,7 @@ setAccent('green');     // 'red' | 'orange' | 'purple' | 'green' | 'blue'
 setSize('large');       // 'compact' | 'ios' | 'large'
 ```
 
-These set `data-tacto-theme`, `data-tacto-accent` and `data-tacto-size` on `<html>` (or on the element you pass). Wrap a control in `<span class="tacto-scale">` for it to follow the size. The lighting rules every control follows are in `skills/tacto-ui/references/lighting.md`, and every token is listed in `skills/tacto-ui/references/tokens.md`.
+These set `data-tacto-theme`, `data-tacto-accent` and `data-tacto-size` on `<html>` (or on the element you pass). Wrap a control in `<span class="tacto-scale">` for it to follow the size. Focus rings show only for the keyboard: the library marks `<html data-tacto-input="pointer">` on any press, which sets `--tacto-focus-width` to 0, so a click or drag never leaves a ring. The lighting rules every control follows are in `skills/tacto-ui/references/lighting.md`, and every token is listed in `skills/tacto-ui/references/tokens.md`.
 
 ## Claude skills
 

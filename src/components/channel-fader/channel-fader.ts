@@ -1,3 +1,4 @@
+import { focusQuietly } from '../../core/focus.js';
 import { createCore, exposeControl } from '../../core/control.js';
 import { applyBase, h, span, svg } from '../../core/dom.js';
 import { ensureFilters } from '../../core/filters.js';
@@ -17,7 +18,6 @@ export interface ChannelFaderOptions extends ControlOptions<number> {
 export type ChannelFaderControl = TactoControl<number>;
 
 const NOTCHES = 11;
-const QUIET_FOCUS: FocusOptions = Object.assign({ preventScroll: true }, { focusVisible: false });
 const clamp = (value: number, low: number, high: number): number => Math.min(high, Math.max(low, value));
 
 export function createChannelFader(options: ChannelFaderOptions = {}): ChannelFaderControl {
@@ -65,7 +65,7 @@ export function createChannelFader(options: ChannelFaderOptions = {}): ChannelFa
   const stopDrag = onDrag(el, {
     canStart: () => !core.disabled,
     start: (event) => {
-      el.focus(QUIET_FOCUS);
+      focusQuietly(el);
       el.setAttribute('data-dragging', '');
       const capBox = cap.getBoundingClientRect();
       const onCap = event.clientY >= capBox.top && event.clientY <= capBox.bottom;

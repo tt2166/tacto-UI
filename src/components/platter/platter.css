@@ -15,5 +15,5 @@
 .tacto-platter__pin:nth-child(2){transform:rotate(120deg) translateY(-230%)}
 .tacto-platter__pin:nth-child(3){transform:rotate(240deg) translateY(-230%)}
 .tacto-platter:focus{outline:none}
-.tacto-platter:focus-visible{outline:2px solid color-mix(in srgb,var(--tacto-text) 45%,transparent);outline-offset:4px}
+.tacto-platter:focus-visible{outline:var(--tacto-focus-width) solid color-mix(in srgb,var(--tacto-text) 45%,transparent);outline-offset:4px}
 .tacto-platter[data-disabled]{opacity:.5;cursor:default}

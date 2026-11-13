@@ -23,7 +23,7 @@
 .tacto-rocker[data-state="on"] .tacto-rocker__face::before{opacity:1}
 .tacto-rocker[data-state="on"] .tacto-rocker__dot{background:var(--tacto-accent);bottom:15px}
 .tacto-rocker__paddle:focus{outline:none}
-.tacto-rocker__paddle:focus-visible .tacto-rocker__face{outline:2px solid var(--tacto-accent);outline-offset:-5px}
+.tacto-rocker__paddle:focus-visible .tacto-rocker__face{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:-5px}
 .tacto-rocker[data-variant="square"]{border-radius:11px}
 .tacto-rocker[data-variant="square"] .tacto-rocker__well{border-radius:calc(11px - var(--tacto-bevel-ring-w))}
 .tacto-rocker[data-variant="square"] .tacto-rocker__paddle,.tacto-rocker[data-variant="square"] .tacto-rocker__face{border-radius:calc(11px - var(--tacto-bevel-ring-w) - var(--tacto-keyline-w))}

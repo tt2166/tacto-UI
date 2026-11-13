@@ -34,7 +34,7 @@
 .tacto-mode-switch__key[aria-checked="true"] .tacto-mode-switch__lamp{background:var(--tacto-accent);box-shadow:inset 0 0 .5px color-mix(in srgb,var(--tacto-highlight) 60%,transparent),0 0 5px color-mix(in srgb,var(--tacto-accent) 55%,transparent);animation:tacto-lamp-on .45s var(--tacto-ease)}
 @keyframes tacto-lamp-on{0%{background:var(--tacto-dot-off);box-shadow:none}35%{background:var(--tacto-accent);box-shadow:0 0 9px 1px color-mix(in srgb,var(--tacto-accent) 75%,transparent)}100%{}}
 .tacto-mode-switch__key:focus{outline:none}
-.tacto-mode-switch__key:focus-visible .tacto-mode-switch__cap{outline:2px solid var(--tacto-accent);outline-offset:-4px}
+.tacto-mode-switch__key:focus-visible .tacto-mode-switch__cap{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:-4px}
 .tacto-mode-switch__text{display:block;white-space:nowrap}
 .tacto-mode-switch__key[aria-checked="true"] .tacto-mode-switch__cap{color:var(--tacto-text)}
 .tacto-mode-switch__key[aria-checked="true"] .tacto-mode-switch__text{font-weight:600}

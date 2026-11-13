@@ -29,7 +29,7 @@
 .tacto-pad-key[data-variant="centre"] .tacto-pad-key__face,.tacto-pad-key[data-variant="sign"] .tacto-pad-key__face{align-items:center;justify-content:center;padding:0}
 .tacto-pad-key[data-variant="centre"] .tacto-pad-key__legend{font:500 calc(var(--tacto-pad-key-size) * .165)/1 var(--tacto-f-label);letter-spacing:.06em;text-indent:.06em;text-transform:uppercase}
 .tacto-pad-key[data-variant="sign"] .tacto-pad-key__legend{font:200 calc(var(--tacto-pad-key-size) * .56)/1 var(--tacto-f-ui);letter-spacing:0;transform:translateY(-4%)}
-.tacto-pad-key__button:focus-visible .tacto-pad-key__cap{outline:2px solid color-mix(in srgb,var(--tacto-text) 45%,transparent);outline-offset:calc(var(--tacto-pad-key-size) * .07)}
+.tacto-pad-key__button:focus-visible .tacto-pad-key__cap{outline:var(--tacto-focus-width) solid color-mix(in srgb,var(--tacto-text) 45%,transparent);outline-offset:calc(var(--tacto-pad-key-size) * .07)}
 .tacto-pad-key[data-disabled]{opacity:.5}
 .tacto-pad-key[data-disabled] .tacto-pad-key__button{cursor:default}
 @media (prefers-reduced-motion:reduce){.tacto-pad-key__cap,.tacto-pad-key__lamp{transition:none}}

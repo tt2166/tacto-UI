@@ -12,7 +12,7 @@
 .tacto-trim__keyhole path{fill:var(--tacto-trim-mark)}
 .tacto-trim[data-gliding] .tacto-trim__keyhole{transition:transform .55s var(--tacto-ease-out)}
 .tacto-trim[data-dragging] .tacto-trim__rim,.tacto-trim[data-turning] .tacto-trim__rim{box-shadow:var(--tacto-shadow-cap-low)}
-.tacto-trim:focus-visible{outline:2px solid var(--tacto-accent);outline-offset:3px}
+.tacto-trim:focus-visible{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:3px}
 .tacto-trim[data-disabled]{opacity:.5;cursor:default}
 @media (prefers-reduced-motion:reduce){.tacto-trim[data-gliding] .tacto-trim__keyhole{transition:none}}
 .tacto-trim[data-body="accent"]{--tacto-trim-body:var(--tacto-accent)}

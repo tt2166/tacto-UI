@@ -16,7 +16,7 @@
   box-shadow:inset 1px 1px 0 color-mix(in srgb,var(--tacto-highlight) 30%,transparent),inset -1px -1px 0 rgb(var(--tacto-shadow-rgb) / calc(.12 * var(--tacto-shadow-k) / (1 + .12 * (var(--tacto-shadow-k) - 1)))),inset 0 -1px 0 rgb(var(--tacto-shadow-rgb) / calc(.04 * var(--tacto-shadow-k) / (1 + .04 * (var(--tacto-shadow-k) - 1))))}
 .tacto-tabs__key[data-state="selected"][data-pressed]{box-shadow:inset 1.5px 2px 3px rgb(var(--tacto-shadow-rgb) / calc(.2 * var(--tacto-shadow-k) / (1 + .2 * (var(--tacto-shadow-k) - 1)))),inset -1px -1px 0 color-mix(in srgb,var(--tacto-highlight) 45%,transparent)}
 .tacto-tabs__key:focus{outline:none}
-.tacto-tabs__key:focus-visible{outline:2px solid color-mix(in srgb,var(--tacto-text) 45%,transparent);outline-offset:-5px}
+.tacto-tabs__key:focus-visible{outline:var(--tacto-focus-width) solid color-mix(in srgb,var(--tacto-text) 45%,transparent);outline-offset:-5px}
 .tacto-tabs[data-disabled]{opacity:.5}
 .tacto-tabs[data-disabled] .tacto-tabs__key{cursor:default}
 @media (prefers-reduced-motion:reduce){.tacto-tabs__key,.tacto-tabs__text{transition:none}}

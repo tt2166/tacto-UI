@@ -8,7 +8,7 @@
 .tacto-fader[data-dragging] .tacto-fader__knob,.tacto-fader[data-dragging] .tacto-fader__mask i,.tacto-fader[data-dragging] .tacto-fader__fill,.tacto-fader[data-dragging] .tacto-fader__level{transition-duration:0s}
 .tacto-fader[data-dragging] .tacto-fader__grip{transform:scale(1.015)}
 .tacto-fader:focus{outline:none}
-.tacto-fader:focus-visible .tacto-fader__grip{outline:2px solid var(--tacto-accent);outline-offset:4px}
+.tacto-fader:focus-visible .tacto-fader__grip{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:4px}
 .tacto-fader[data-disabled]{cursor:default;opacity:.5}
 .tacto-fader[data-disabled] .tacto-fader__knob{cursor:default}
 
@@ -59,4 +59,4 @@
 .tacto-fader__tick{position:absolute;top:0;left:calc(20px + var(--tacto-fader-tick) * 19px - .7px);width:1.4px;height:4px;border-radius:1px;background:var(--tacto-ink-faint)}
 .tacto-fader__tick--major{height:8px;background:var(--tacto-text-mute)}
 .tacto-fader[data-variant="level"]:focus-visible .tacto-fader__grip{outline:none}
-.tacto-fader[data-variant="level"]:focus-visible .tacto-fader__cut{outline:2px solid var(--tacto-accent);outline-offset:6px}
+.tacto-fader[data-variant="level"]:focus-visible .tacto-fader__cut{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:6px}

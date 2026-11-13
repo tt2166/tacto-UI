@@ -10,6 +10,7 @@ Tacto UI is a library of tactile hardware controls for the web, framework-free T
 - Only tokens: components read `--tacto-*` custom properties from `src/styles/tokens.css`, never raw colours, except the theme-independent white/black used inside a token's own definition. A new value that more than one control needs becomes a token.
 - Every control sounds through `controlSound(options.sound)`, from the one palette in `src/core/sound/voices.ts`, following `skills/tacto-ui/references/sound.md`. Only user sources sound.
 - One light, from the top-left. Follow the lighting rules in `skills/tacto-ui/references/lighting.md`. Shading that must stay true while a part turns sits on a non-rotating layer, or is counter-rotated (`--lx`, `--ly`, `calc(var(--tacto-light-angle) - var(--a))`).
+- Focus rings are for the keyboard only: draw them with `var(--tacto-focus-width)` on `:focus-visible` and take focus in a pointer handler with `focusQuietly(el)` (`src/core/focus.ts`). A click or drag never leaves a ring; `look.mjs` and `check.mjs` fail on one.
 - Class names are BEM under `tacto-<block>`: `.tacto-fader__cap`. State goes on `data-state`, look on `data-variant`, never on extra class names.
 
 ## Layout

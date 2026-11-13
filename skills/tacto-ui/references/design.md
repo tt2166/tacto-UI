@@ -13,7 +13,7 @@ Never copy a real product, its name, its logo or its exact layout. Take the prin
 6. **Print is small and exact.** Legends are `--tacto-f-label` capitals at 9 to 11px with open tracking (`.08em` to `.12em`), or a single figure in `--tacto-f-ui` light. One line, short words: ON, OFF, A, B, 1, 2. A scale is fine hairlines and a few numbers.
 7. **Proportion and alignment.** Sizes come from one variable and simple ratios (1/2, 1/3, 2/3). Centres line up; gaps repeat. The part sits on a square or 2:1 footprint so it drops into a device cell.
 8. **Generous emptiness.** The face around a control is part of the design. Do not fill space with texture or extra rings.
-9. **Behaviour you can read.** The state is visible from across the room: a lamp, a filled track, a key that stays down, a flag in a window. A running device says so at once: its main key shows what pressing it will do now (Pause while running). Motion is short and mechanical: a press, a click from detent to detent, a spring back.
+9. **Behaviour you can read.** The state is visible from across the room: a lamp, a filled track, a key that stays down, a flag in a window. No focus ring after a click, a press or a drag: the ring is for someone moving by keyboard, and only then. A running device says so at once: its main key shows what pressing it will do now (Pause while running). Motion is short and mechanical: a press, a click from detent to detent, a spring back.
 10. **Playful in one place only.** A colour, a sound or a motion can be the surprise. The form stays calm.
 
 ## Who it is for sets the scale
@@ -52,7 +52,7 @@ Score every build before handing it over, each 0 (fails), 1 (weak) or 2 (right),
 | 4 | Materials | only library materials; no metal, texture, extra rings or ornament |
 | 5 | Fit | nothing cramped, clipped or floating in dead space; edges and centres line up |
 | 6 | Signature | one deliberate memorable detail, named |
-| 7 | Works | the behaviour is proven by driving it and reading the result |
+| 7 | Works | the behaviour is proven by driving it and reading the result; no focus ring after a click or drag, a ring when tabbed to |
 | 8 | Family | beside library parts it looks like the same designer's work, light and dark |
 
 ## Smells that mean start again

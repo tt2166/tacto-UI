@@ -36,7 +36,7 @@ What makes a good layout (`design.md`): one hero part (the screen, a big knob, t
 ## 3. Check it
 1. `node ../tacto-create/scripts/check.mjs <folder>` for the script and any CSS.
 2. `node ../tacto-ui/scripts/page.mjs [--script <part>.js] --script <name>.js [--style <part>.css] --style <name>.css --title "<Name>" --kind createDevice --mode device`.
-3. `node ../tacto-ui/scripts/look.mjs tacto-<name>.html`: screenshots in light and dark, no console errors, nothing fetched.
+3. `node ../tacto-ui/scripts/look.mjs tacto-<name>.html`: screenshots in light and dark, no console errors, nothing fetched, and no focus ring left on any control after it is pressed or dragged (a ring belongs to the keyboard only).
 4. **Critique pass** (`design.md`): look at both screenshots beside one of the library's own devices (the calculator or the mixer on the Tacto UI page) and answer: what can be removed, is there one hero and one accent, does every legend fit its key in small capitals, does the screen say only what matters (a caption word, the value; no instructions), is the grid whole. Fix, rebuild, look again until a pass changes nothing, then score the rubric in `design.md`; anything below 2 is fixed and scored again.
 5. Drive it with a short script (Playwright, when it is there): press, turn, wait, and read the screen's text to prove the behaviour, as `examples/kids-timer` was checked (Home then up: 1 minute; a click at three o'clock: 15; a drag round to six: 30; Start, and the key turns to Pause and the wedge shrinks; Reset puts it back).
 

@@ -8,5 +8,5 @@
 .tacto-thumbwheel__lip{position:absolute;inset:0;pointer-events:none;border-radius:2.5px;background:var(--tacto-cast-deep)}
 .tacto-thumbwheel[data-variant="horizontal"] .tacto-thumbwheel__lip{background:var(--tacto-cast-deep-side)}
 .tacto-thumbwheel:focus{outline:none}
-.tacto-thumbwheel:focus-visible{outline:2px solid var(--tacto-accent);outline-offset:6px}
+.tacto-thumbwheel:focus-visible{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:6px}
 .tacto-thumbwheel[data-disabled]{cursor:default;opacity:.5}

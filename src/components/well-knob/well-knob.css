@@ -13,5 +13,5 @@
 .tacto-well-knob__top{--tacto-well-knob-top:calc(var(--tacto-well-knob-cap) * .9);width:var(--tacto-well-knob-top);height:var(--tacto-well-knob-top);margin:calc(var(--tacto-well-knob-top) / -2) 0 0 calc(var(--tacto-well-knob-top) / -2);
   background:radial-gradient(circle at 36% 32%,color-mix(in srgb,var(--tacto-highlight) 80%,transparent),transparent 62%),var(--tacto-body-face);
   box-shadow:inset 1px 1px 0 color-mix(in srgb,var(--tacto-highlight) 85%,transparent),inset -1.5px -2px 3px rgb(var(--tacto-shadow-rgb) / calc(.12 * var(--tacto-shadow-k) / (1 + .12 * (var(--tacto-shadow-k) - 1)))),.5px .75px 1px rgb(var(--tacto-shadow-rgb) / calc(.22 * var(--tacto-shadow-k) / (1 + .22 * (var(--tacto-shadow-k) - 1))))}
-.tacto-well-knob:focus-visible{outline:2px solid color-mix(in srgb,var(--tacto-text) 45%,transparent);outline-offset:3px}
+.tacto-well-knob:focus-visible{outline:var(--tacto-focus-width) solid color-mix(in srgb,var(--tacto-text) 45%,transparent);outline-offset:3px}
 .tacto-well-knob[data-disabled]{opacity:.5;cursor:default}

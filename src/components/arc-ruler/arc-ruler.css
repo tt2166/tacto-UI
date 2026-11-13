@@ -4,5 +4,5 @@
 .tacto-arc-ruler__marker{position:absolute;left:50%;top:calc(var(--tacto-arc-ruler-top,8px) - 14px);height:calc(23.5px * var(--tacto-s) / .775 + 14px);width:2px;margin-left:-1px;border-radius:1px;background:var(--tacto-accent);pointer-events:none}
 .tacto-arc-ruler__marker::before{content:"";position:absolute;left:50%;top:0;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--tacto-accent);box-shadow:var(--tacto-dot-inset)}
 .tacto-arc-ruler:focus{outline:none}
-.tacto-arc-ruler:focus-visible{outline:2px solid var(--tacto-accent);outline-offset:8px;border-radius:6px}
+.tacto-arc-ruler:focus-visible{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:8px;border-radius:6px}
 .tacto-arc-ruler[data-disabled]{cursor:default;opacity:.5}

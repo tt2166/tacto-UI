@@ -19,5 +19,5 @@
 .tacto-slide-switch__mark svg{display:block;width:12px;height:10px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round}
 .tacto-slide-switch__mark[data-state="on"]{color:var(--tacto-ink)}
 .tacto-slide-switch:focus{outline:none}
-.tacto-slide-switch:focus-visible .tacto-slide-switch__track{outline:2px solid var(--tacto-accent);outline-offset:6px}
+.tacto-slide-switch:focus-visible .tacto-slide-switch__track{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:6px}
 .tacto-slide-switch[data-disabled]{cursor:default;opacity:.5}

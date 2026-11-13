@@ -51,7 +51,7 @@
     };
     var stopDrag = T.onDrag(el, {
       canStart: function () { return !core.disabled; },
-      start: function (event) { el.setAttribute('data-dragging', ''); el.focus({ preventScroll: true }); move(valueAt(event), 'pointer', false); },
+      start: function (event) { el.setAttribute('data-dragging', ''); T.focusQuietly(el); move(valueAt(event), 'pointer', false); },
       move: function (event) { move(valueAt(event), 'pointer', false); },
       end: function () { el.removeAttribute('data-dragging'); core.emit('pointer', true); },
     });
