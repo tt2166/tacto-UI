@@ -13,10 +13,10 @@ It lands in one of two places, decided by where you are:
 
 Script and file paths here are relative to this skill's folder (for example `.claude/skills/tacto-create/`); generated files go in the working directory.
 
-Read first, in this order, from the sibling skill: `../tacto-ui/references/design.md` (how a Tacto part should feel; the critique pass), `../tacto-ui/references/lighting.md`, `../tacto-ui/references/tokens.md`, `../tacto-ui/references/authoring.md`. Then the reference of the library part nearest to what you are making in `../tacto-ui/references/components/`, and the worked example `examples/counter/`.
+Read first, in this order, from the sibling skill: `../tacto-ui/references/design.md` (how a Tacto part should feel; the critique pass), `../tacto-ui/references/lighting.md`, `../tacto-ui/references/tokens.md`, `../tacto-ui/references/authoring.md`. Then the reference of the library part nearest to what you are making in `../tacto-ui/references/components/`, and the worked examples in `examples/` (`time-disc`, `lamp-button`).
 
 ## 1. Settle the object
-Offer two or three concepts, one line each: the object, its one material move (a keycap in a keybed, a cap in a well, figures behind glass), what moves, what shows its state, and where the single accent goes. Say which library part each one starts from. Recommend the one with fewest new parts. If the request settles it, or the person says "just make it", take the recommendation.
+Name the audience, then offer two or three concepts, one line each: the object, its one material move (a keycap in a keybed, a cap in a well, figures behind glass), what moves, what shows its state, where the single accent goes, and its signature detail. Say which library part each one starts from. Recommend the one with fewest new parts. If the request settles it, or the person says "just make it", take the recommendation.
 
 From a photo: say what you read (parts, how it moves, its legends), then reduce it: keep the gesture and the logic, drop the brand, the materials and the ornament. Build it from Tacto's materials, never trace it, and say so if it carries a trademark.
 
@@ -24,7 +24,7 @@ Reject any concept that needs metal, a photographic texture, a new material or m
 
 ## 2. Build the object, nothing else
 - Start from the nearest library part's recipe: copy how it draws its cap, cut, well or glass, and change only what the new object needs.
-- Script: `createX(options)` from `createCore`, `exposeControl` and `controlSound` (`authoring.md`). In a checkout, strict TypeScript exporting `XOptions` and `XControl`; anywhere else `<name>.js` against the `Tacto` global, ending with `TactoPage.mount(createX({...}), { read })`. Mount library parts beside it when the object needs a companion (the counter's zero key is a library round key).
+- Script: `createX(options)` from `createCore`, `exposeControl` and `controlSound` (`authoring.md`). In a checkout, strict TypeScript exporting `XOptions` and `XControl`; anywhere else `<name>.js` against the `Tacto` global, ending with `TactoPage.mount(createX({...}), { read })`. Mount library parts beside it when the object needs a companion. Mount the demo only `if (TactoPage.solo)`, so a device can reuse the file.
 - Style: `<name>.css`, BEM under `.tacto-<name>`, one size variable `--tacto-<name>-size` with everything else a simple ratio of it, only tokens, shadows on the material curve.
 - Behaviour: the right role, an `aria-label`, keys (Space/Enter, arrows, Page Up/Down, Home/End where there is a range), drag with capture, wheel where it turns or rolls, `onChange(value, { source, committed })`.
 - Motion: short and mechanical. Presses are quick, releases spring, steps click from mark to mark.
@@ -33,12 +33,12 @@ Reject any concept that needs metal, a photographic texture, a new material or m
 ## 3. Check, then critique
 1. `node scripts/check.mjs <folder>`: comments, raw colours, unknown tokens, shadows off the curve, `:active`, `!important`, outside URLs, and (in a checkout) a missing export.
 2. Build the page: `node ../tacto-ui/scripts/page.mjs --script <name>.js --style <name>.css --title "<Name>" --kind createX`, and `node ../tacto-ui/scripts/look.mjs tacto-<name>.html --press "<selector>"`. In a checkout: `npm run check`, `npm run build`, and screenshot the tile.
-3. **Critique pass** (`design.md`): build a second page with the new part beside the two nearest library parts, screenshot it light and dark, and answer the six questions in writing. Remove what can go; replace anything that reads as metal, texture or ornament; fix the print. Rebuild and look again. Repeat until a pass changes nothing. Do not hand over the first build.
+3. **Critique pass** (`design.md`): build a second page with the new part beside the two nearest library parts, screenshot it light and dark, and answer the six questions in writing. Remove what can go; replace anything that reads as metal, texture or ornament; fix the print. Rebuild and look again. Repeat until a pass changes nothing, then score the rubric in `design.md`; anything below 2 is fixed and scored again. Do not hand over the first build.
 4. Work it: drag, click, keys, wheel. Read `aria-valuenow` or `aria-checked` to prove the value moved, and check the companion parts do their job.
 5. Sound can't be judged from a screenshot: say which voices play on which events, and that a person has to listen.
 
 ## 4. Hand over
-Give the file (or the component's path), then a few lines: the object, the library part it grew from, where the accent is and why, its voices, its options and methods, what the critique removed, and what is not verified (touch, sound by ear). In a checkout also write `../tacto-ui/references/components/<name>.md` in the shape of the others.
+Give the file (or the component's path), the rubric table, then a few lines: the object, the library part it grew from, where the accent is and why, its voices, its options and methods, what the critique removed, and what is not verified (touch, sound by ear). In a checkout also write `../tacto-ui/references/components/<name>.md` in the shape of the others.
 
 ## 5. Take changes
 Edit the same files, rebuild, run the check and one critique pass before handing back.

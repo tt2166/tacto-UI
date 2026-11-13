@@ -7,18 +7,20 @@ Everything the library's own controls are built from is public, so a new control
 `scripts/page.mjs` (in this skill) turns a script, and optionally a stylesheet, into one self-contained HTML file: the fonts, `tacto.css` and `tacto.iife.js` are inlined from `assets/`, so the page opens from disk and fetches nothing.
 
 ```sh
-node <skills>/tacto-ui/scripts/page.mjs --script counter.js --style counter.css --title "Tape counter" --kind createCounter
-node <skills>/tacto-ui/scripts/page.mjs --script kitchen-timer.js --style kitchen-timer.css --title "Kitchen timer" --kind createDevice --mode device
+node <skills>/tacto-ui/scripts/page.mjs --script time-disc.js --style time-disc.css --title "Time disc" --kind createTimeDisc
+node <skills>/tacto-ui/scripts/page.mjs --script time-disc.js --script kids-timer.js --style time-disc.css --title "Kid's timer" --kind createDevice --mode device
 ```
 
 It writes `tacto-<title>.html` in the working directory (`--out` to choose). The page has a bar with the name, a sun and moon theme switch and a sound button (both made from the library), and one card: the stage and a footer line. `?theme=light|dark` and `?size=compact|ios|large` in the URL set the look, which is how screenshots and links show a theme; `?embed` drops the bar, the footer and the card's frame for showing the page inside another (an iframe).
+
+`--script` and `--style` can be given more than once: a device made with `/tacto-device` passes the script of a part made with `/tacto-create` first, then its own. Scripts run in that order.
 
 Your script runs after the library, with two globals:
 
 | Global | What it is |
 |---|---|
 | `Tacto` | the whole library: every `createX`, the tokens helpers, and the authoring kit below |
-| `TactoPage` | `mount(part, { read })` puts `part.el` in the stage and, given `read(value) => string`, keeps the footer readout in step; `say(text)` sets the readout; `stage` is the element |
+| `TactoPage` | `mount(part, { read })` puts `part.el` in the stage and, given `read(value) => string`, keeps the footer readout in step; `say(text)` sets the readout; `stage` is the element; `solo` is true when this is the only script, so a control's file mounts its own demo only `if (TactoPage.solo)` and a device can reuse the file |
 
 Wrap the script in a function (`(function () { ... })();`) so its names stay local.
 
@@ -79,7 +81,7 @@ Wrap the script in a function (`(function () { ... })();`) so its names stay loc
 })();
 ```
 
-The worked examples are `../tacto-create/examples/counter/` (a tape counter: keycap drums in a dark keybed window, the curve's shading on a still layer while the figures roll, the accent only on the live units drum, a library round key beside it to zero it) and `../tacto-device/examples/kitchen-timer/` (a working timer on the grid). Read `design.md` before either.
+The worked examples are `../tacto-create/examples/time-disc/` (a kid's time disc: a round well with the minutes left printed as one accent wedge, a minute scale round it, a still hub; drag round it, keys, wheel), `../tacto-create/examples/lamp-button/` (a big latching button whose ring fills with the accent and glows when on) and `../tacto-device/examples/kids-timer/` (the time disc as the hero of a 3 × 4 device with two symbol keys and a speaker). Each scored 2 on every line of the rubric in `design.md`. Read `design.md` before building anything.
 
 ## Styling rules that the check enforces
 - Classes are BEM under `tacto-<block>`; state on `data-state`, look on `data-variant`.
@@ -89,8 +91,10 @@ The worked examples are `../tacto-create/examples/counter/` (a tape counter: key
 - No `:active`, no animated `filter`, no `!important`, no comments, no outside URLs.
 
 ## Lessons from building with it
-- Shading that must stay true while a part moves sits on a layer that does not move: the counter's drum curve is an overlay above the rolling figures.
+- Shading that must stay true while a part moves sits on a layer that does not move: the time disc's wedge is flat print inside a still well, and the hub over it never turns.
 - A first try at this kit, a chrome bat-handle toggle with a knurled nut, was rejected as out of family: imitation metal and decorative texture. Build from the library's matte materials and critique against its parts (`design.md`).
-- Words on a raised key are too big at the key's own legend size: give the key a `className` and set `.your-class .tacto-key__text` in small mono capitals, as the mixer and the timer do.
+- Keys carry symbols (`KEY_ICONS`). A word on a raised key is too big at the key's own legend size: give the key a `className` and set `.your-class .tacto-key__text` in small mono capitals.
+- Keys go straight into a device's grid, where the bezel is their keybed. Put inside a panel, a raised key draws its own square bed and the row turns heavy (tried and rejected in the kid's timer).
+- A hero sized to its cells: the time disc first floated in its panel with its figures cramped at the edge; it reads as a product once its panel inset is 2 and its scale sits inside the disc's own box.
 - A knob's arrow key moves at least one step, and the pull-turn knobs move a little more: test with `aria-valuenow`, not by counting presses.
 - Leave room for travel: anything that swings or slides needs its whole path inside the element, or it draws over its neighbours.

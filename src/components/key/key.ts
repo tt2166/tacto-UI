@@ -33,11 +33,18 @@ export type KeyControl = TactoControl<boolean> & {
   setLevel(level: number): void;
   setCue(cued: boolean): void;
   setText(text: string): void;
+  setIcon(markup: string, label?: string): void;
 };
 
 export const KEY_ICONS = {
   speaker: '<path class="tacto-key__ink" d="M4.5 10h3.6l5.4-4.3v14.6l-5.4-4.3H4.5z"/><path class="tacto-key__ink tacto-key__wave tacto-key__wave--1" d="M16.6 10.4a3.6 3.6 0 0 1 0 5.2"/><path class="tacto-key__ink tacto-key__wave tacto-key__wave--2" d="M18.9 8.2a6.8 6.8 0 0 1 0 9.6"/><path class="tacto-key__ink tacto-key__wave tacto-key__wave--3" d="M21.2 6a10 10 0 0 1 0 14"/><path class="tacto-key__ink tacto-key__mute" d="M17 10.5l4.5 5M21.5 10.5l-4.5 5"/>',
   repeat: '<path class="tacto-key__ink" d="M6.5 11.5a6.5 6.5 0 0 1 11.6-3.6"/><path class="tacto-key__ink" d="M19.5 14.5a6.5 6.5 0 0 1-11.6 3.6"/><path class="tacto-key__ink" d="M18.6 4.6v3.6H15"/><path class="tacto-key__ink" d="M7.4 21.4v-3.6H11"/>',
+  play: '<path class="tacto-key__ink tacto-key__solid" d="M9.5 7.2v11.6l9.2-5.8z"/>',
+  pause: '<path class="tacto-key__ink" d="M10 7.5v11M16 7.5v11"/>',
+  stop: '<rect class="tacto-key__ink tacto-key__solid" x="8" y="8" width="10" height="10" rx="1.2"/>',
+  reset: '<path class="tacto-key__ink" d="M7.2 10.5a6.6 6.6 0 1 1-.4 5.2"/><path class="tacto-key__ink" d="M6.4 6.2v4.6H11"/>',
+  plus: '<path class="tacto-key__ink" d="M13 7v12M7 13h12"/>',
+  minus: '<path class="tacto-key__ink" d="M7 13h12"/>',
 } as const;
 
 const ICON_VIEWBOX = '0 0 26 26';
@@ -120,6 +127,11 @@ export function createKey(options: KeyOptions = {}): KeyControl {
       const mark = el.querySelector('.tacto-key__text');
       if (mark) mark.textContent = next;
       if (!options.label) button.setAttribute('aria-label', next);
+    },
+    setIcon: (markup: string, label?: string) => {
+      const current = el.querySelector('.tacto-key__icon');
+      if (current) current.replaceWith(icon(markup));
+      if (label) button.setAttribute('aria-label', label);
     },
   });
   if (options.disabled) control.setDisabled(true);

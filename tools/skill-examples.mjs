@@ -6,11 +6,14 @@ const root = resolve(new URL('..', import.meta.url).pathname);
 const out = join(root, 'dist-site/examples');
 mkdirSync(out, { recursive: true });
 const page = join(root, 'skills/tacto-ui/scripts/page.mjs');
+const create = 'skills/tacto-create/examples';
+const device = 'skills/tacto-device/examples';
 const examples = [
-  { dir: 'skills/tacto-create/examples/counter', name: 'counter', out: 'tape-counter', title: 'Tape counter', kind: 'createCounter', mode: 'control' },
-  { dir: 'skills/tacto-device/examples/kitchen-timer', name: 'kitchen-timer', title: 'Kitchen timer', kind: 'createDevice', mode: 'device' },
+  { out: 'time-disc', title: 'Time disc', kind: 'createTimeDisc', mode: 'control', scripts: [`${create}/time-disc/time-disc.js`], styles: [`${create}/time-disc/time-disc.css`] },
+  { out: 'lamp-button', title: 'Lamp button', kind: 'createLampButton', mode: 'control', scripts: [`${create}/lamp-button/lamp-button.js`], styles: [`${create}/lamp-button/lamp-button.css`] },
+  { out: 'kids-timer', title: 'Kid\u2019s timer', kind: 'createDevice', mode: 'device', scripts: [`${create}/time-disc/time-disc.js`, `${device}/kids-timer/kids-timer.js`], styles: [`${create}/time-disc/time-disc.css`] },
 ];
 for (const example of examples) {
-  const source = join(root, example.dir);
-  execFileSync('node', [page, '--script', join(source, `${example.name}.js`), '--style', join(source, `${example.name}.css`), '--title', example.title, '--kind', example.kind, '--mode', example.mode, '--out', join(out, `tacto-${example.out ?? example.name}.html`)], { stdio: 'inherit' });
+  const files = [...example.scripts.flatMap((path) => ['--script', join(root, path)]), ...example.styles.flatMap((path) => ['--style', join(root, path)])];
+  execFileSync('node', [page, ...files, '--title', example.title, '--kind', example.kind, '--mode', example.mode, '--out', join(out, `tacto-${example.out}.html`)], { stdio: 'inherit' });
 }

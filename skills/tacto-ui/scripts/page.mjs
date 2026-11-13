@@ -9,12 +9,13 @@ const option = (name, fallback) => {
   return index >= 0 && args[index + 1] !== undefined ? args[index + 1] : fallback;
 };
 
-const scriptPath = option('script', '');
-if (!scriptPath || !existsSync(scriptPath)) {
-  console.error('usage: node page.mjs --script control.js [--style control.css] --title "Eject key" [--kind "createEjectKey"] [--mode control|device] [--out tacto-eject-key.html]');
+const every = (name) => args.flatMap((value, index) => (args[index - 1] === `--${name}` ? [value] : []));
+const scriptPaths = every('script');
+if (!scriptPaths.length || scriptPaths.some((path) => !existsSync(path))) {
+  console.error('usage: node page.mjs --script control.js [--script more.js] [--style control.css] [--style more.css] --title "Eject key" [--kind "createEjectKey"] [--mode control|device] [--out tacto-eject-key.html]');
   process.exit(1);
 }
-const stylePath = option('style', '');
+const stylePaths = every('style');
 const title = option('title', 'Tacto control');
 const kind = option('kind', '');
 const mode = option('mode', 'control') === 'device' ? 'device' : 'control';
@@ -33,8 +34,8 @@ const fonts = read(join(assets, 'tacto-fonts.css')).replace(/url\(\.\/fonts\/([^
 const library = read(join(assets, 'tacto.iife.js'));
 const tactoCss = read(join(assets, 'tacto.css'));
 const version = existsSync(join(assets, 'VERSION')) ? read(join(assets, 'VERSION')).trim() : '';
-const userCss = stylePath ? read(stylePath) : '';
-const userScript = read(scriptPath);
+const userCss = stylePaths.map(read).join('\n');
+const userScripts = scriptPaths.map(read);
 
 const pageCss = `
 html,body{margin:0}
@@ -95,6 +96,7 @@ const chrome = `
   var stage = document.getElementById('tpStage');
   var output = document.getElementById('tpOutput');
   window.TactoPage = {
+    solo: ${scriptPaths.length === 1},
     stage: stage,
     say: function (text) { output.textContent = text; },
     mount: function (part, options) {
@@ -136,7 +138,7 @@ ${userCss ? `<style>${safeStyle(userCss)}</style>` : ''}
 </main>
 <script>${safeScript(library)}</script>
 <script>${safeScript(chrome)}</script>
-<script>${safeScript(userScript)}</script>
+${userScripts.map((script) => `<script>${safeScript(script)}</script>`).join('\n')}
 </body>
 </html>
 `;

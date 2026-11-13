@@ -22,7 +22,7 @@ keypad.append(record.el, volume.el, loop.el);
 |---|---|---|---|
 | `variant` | `'raised' \| 'dished' \| 'pill' \| 'round'` | `'raised'` | |
 | `mode` | `'momentary' \| 'latching'` | `'momentary'` | momentary: `true` while held; latching: each press toggles (`aria-pressed`) |
-| `icon` | `string` | per variant | SVG markup for a `0 0 26 26` viewBox; give strokes `class="tacto-key__ink"` to engrave them |
+| `icon` | `string` | per variant | SVG markup for a `0 0 26 26` viewBox; give strokes `class="tacto-key__ink"` to engrave them ; `KEY_ICONS` has `speaker`, `repeat`, `play`, `pause`, `stop`, `reset`, `plus` and `minus` |
 | `text` | `string` | none | one or two characters on the face instead of an icon, in light figures sized from the key |
 | `lamp` | `boolean` | `false` | a small lamp at the top of the face: a dark hole that lights in the accent colour while the key is on (held, or latched). On a `raised` key with `text` or an `icon` this keeps the raised cap and adds the light above the mark |
 | `tone` | `1 \| 2 \| 3 \| 4 \| 5` | body colour | mould the whole key in a plate tone, darkest to lightest, to match a device's panels |
@@ -38,7 +38,7 @@ keypad.append(record.el, volume.el, loop.el);
 | `onPress` | `(presses) => void` | | after each completed press, with the running count |
 | `value`, `disabled`, `className`, `onChange` | | | as every control |
 
-Control: `value`, `set`, `setDisabled`, `onChange`, `destroy`, plus `button` (the focusable element), `presses()`, `setLevel(level)` and `setCue(on)`, `setText(text)` (changes the face text, and the spoken name when no `label` was given), which rings the key's lamp to mark it as the current one in a sequence (the step being played); it needs `lamp: true`. `KEY_ICONS` has `speaker` and `repeat`.
+Control: `value`, `set`, `setDisabled`, `onChange`, `destroy`, plus `button` (the focusable element), `presses()`, `setLevel(level)`, `setCue(on)` (rings the key's lamp to mark it as the current one in a sequence, the step being played; it needs `lamp: true`), `setText(text)` (changes the face text, and the spoken name when no `label` was given) and `setIcon(markup, label?)` (swaps the symbol, and the spoken name when a label is given: a Start key that becomes Pause while it runs).
 
 In a device: add a key straight to the grid (`device.add(key, { span })`) and it becomes a grid part. It drops its own keybed and outline, fills its cells edge to edge with the bezel floor as its bed, takes the grid's corner radius, and sizes its cap, icon, text and lamp from the cell. `size` is ignored there. See `../devices.md`.
 

@@ -13,8 +13,20 @@ Never copy a real product, its name, its logo or its exact layout. Take the prin
 6. **Print is small and exact.** Legends are `--tacto-f-label` capitals at 9 to 11px with open tracking (`.08em` to `.12em`), or a single figure in `--tacto-f-ui` light. One line, short words: ON, OFF, A, B, 1, 2. A scale is fine hairlines and a few numbers.
 7. **Proportion and alignment.** Sizes come from one variable and simple ratios (1/2, 1/3, 2/3). Centres line up; gaps repeat. The part sits on a square or 2:1 footprint so it drops into a device cell.
 8. **Generous emptiness.** The face around a control is part of the design. Do not fill space with texture or extra rings.
-9. **Behaviour you can read.** The state is visible from across the room: a lamp, a filled track, a key that stays down, a flag in a window. Motion is short and mechanical: a press, a click from detent to detent, a spring back.
+9. **Behaviour you can read.** The state is visible from across the room: a lamp, a filled track, a key that stays down, a flag in a window. A running device says so at once: its main key shows what pressing it will do now (Pause while running). Motion is short and mechanical: a press, a click from detent to detent, a spring back.
 10. **Playful in one place only.** A colour, a sound or a motion can be the surprise. The form stays calm.
+
+## Who it is for sets the scale
+Decide the audience first and let it set sizes. A child, a cook with wet hands or someone across a room needs fewer controls, bigger targets (a key is at least a whole grid cell), figures they can read at arm's length (12px or more at the medium size, the hero's figures larger), and symbols instead of words. A studio tool can be denser and finer. Say the audience in the concept line.
+
+## Symbols before words
+A key says what it does with one symbol where one exists: `KEY_ICONS.play`, `pause`, `stop`, `reset`, `plus`, `minus`, `repeat`, `speaker`. A word is the fallback, one short word, in small capitals. Never a word that crowds its cap.
+
+## The hero
+A device has one hero (the display, the big dial, the pads). It takes the most cells, at least half the face, and fills them: its panel's inset is small and the part is sized to its cells, not floating in empty plate. Everything else is smaller, simpler and grouped under or beside it.
+
+## One signature
+A product has one detail you remember: the colour of the one accent part, an unexpected proportion, a motion, a sound. Choose it on purpose and name it in the concept. A small engraved model name (two or three letters and a number) on the plate is allowed, never a real brand.
 
 ## Before building: the concepts
 Each concept is one line: the object, its one material move (raised, sunk, glass), what moves, what shows its state, and where the accent goes. Prefer the concept that needs fewest new parts. A concept that needs metal, a photo-real texture or a new material is the wrong concept.
@@ -27,7 +39,21 @@ After the first build, put the new part next to two library parts that are neare
 - Does any part read as metal, texture or ornament? Replace it with a library material.
 - Is every legend short, in small capitals, and aligned?
 - Would it sit in one or two grid cells of a device?
-Fix what fails, rebuild, and look again. Hand over only after a pass with no fixes, and keep the comparison screenshots out of the final page.
+Fix what fails, rebuild, and look again. Then score the rubric below. Hand over only after a pass with no fixes and a full score, and keep the comparison screenshots out of the final page.
+
+## The rubric
+Score every build before handing it over, each 0 (fails), 1 (weak) or 2 (right), and write the table in the hand-over. Anything below 2 gets fixed and the build is scored again; hand over only at 2 across the board.
+
+| # | Criterion | 2 means |
+|---|---|---|
+| 1 | Hero | one hero, at least half the face, filling its cells |
+| 2 | Accent | exactly one accent part, and it means something |
+| 3 | Print | symbols on keys; words are one short word in small capitals that fit with room; figures readable for the audience |
+| 4 | Materials | only library materials; no metal, texture, extra rings or ornament |
+| 5 | Fit | nothing cramped, clipped or floating in dead space; edges and centres line up |
+| 6 | Signature | one deliberate memorable detail, named |
+| 7 | Works | the behaviour is proven by driving it and reading the result |
+| 8 | Family | beside library parts it looks like the same designer's work, light and dark |
 
 ## Smells that mean start again
 - Gradients with more than three stops, or any that try to look shiny.
@@ -35,3 +61,6 @@ Fix what fails, rebuild, and look again. Hand over only after a pass with no fix
 - A part that only makes sense in close-up: Tacto parts are read at arm's length.
 - Several sizes of text, or text inside the moving part.
 - An accent used for decoration, or two accents.
+- A word on a key where a symbol exists, or a word that touches its cap's edge.
+- A hero part floating in a panel with more empty plate than part.
+- A device that could be anything: no audience, no signature.
