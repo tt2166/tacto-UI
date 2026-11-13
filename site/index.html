@@ -9,26 +9,16 @@
 <link rel="stylesheet" href="./site.css">
 </head>
 <body>
-<header class="nav"><div class="nav-inner">
-  <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Tacto UI <span class="ver" id="version">v0.1.0</span></a>
-  <nav class="links" aria-label="Sections">
-    <a href="#examples">Devices</a>
-    <a href="#components">Components</a>
-    <a href="#sound">Sound</a>
-    <a href="#skill">Skills</a>
-    <a href="https://github.com/tt2166/tacto-ui">GitHub</a>
-  </nav>
-  <div class="prefs" aria-label="Display">
-    <div class="accent-picker" id="accentSeg" data-state="closed"></div>
-    <span class="pref-theme" id="themePref"></span>
-    <span class="pref-sound" id="soundPref"></span>
-  </div>
-</div></header>
+<div class="prefs fab" aria-label="Display">
+  <div class="accent-picker" id="accentSeg" data-state="closed"></div>
+  <span class="pref-theme" id="themePref"></span>
+  <span class="pref-sound" id="soundPref"></span>
+</div>
 
 <main id="top">
   <section class="hero">
     <div class="hero-copy">
-      <h1 class="hero-title">Tacto UI</h1>
+      <h1 class="hero-title"><span class="hero-title__name">Tacto UI</span><span class="hero-title__ver">v0.1.0</span></h1>
       <p class="hero-sub"><span>Open-source components and Claude skills for tactile interfaces.</span> <span>Inspired by Teenage Engineering and early iOS.</span></p>
       <div class="hero-actions" id="heroActions"></div>
     </div>
