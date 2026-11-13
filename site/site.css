@@ -59,6 +59,8 @@ main,.foot{max-width:var(--site-width);margin:0 auto}
 .hero-copy{display:grid;justify-items:start;gap:22px}
 .hero-title{font-size:clamp(40px,6.2vw,76px);font-weight:500;line-height:1.02;letter-spacing:-.04em;text-wrap:balance;max-width:9.5em}
 .hero-sub{margin:0;max-width:40em;font-size:clamp(16px,1.6vw,19px);line-height:1.45;color:var(--site-text-2);text-wrap:pretty}
+.hero-sub span{display:inline}
+@media (min-width:700px){.hero-sub span{display:block}}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 h1{font-size:clamp(38px,4.5vw,56px);line-height:1.03;letter-spacing:-.04em}
 .install{display:flex;align-items:center;gap:10px;max-width:440px;padding:6px 6px 6px 16px;border-radius:13px;background:var(--tacto-track);box-shadow:var(--tacto-recess-soft)}
