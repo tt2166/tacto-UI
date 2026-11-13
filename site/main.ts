@@ -11,6 +11,7 @@ import { mountMixer } from './mixer.js';
 import { mountPadMachine } from './pad-machine.js';
 import { mountChrome } from './chrome.js';
 import { mountDemos } from './demos.js';
+import { mountHeroActions } from './hero.js';
 
 type TileSize = 'tile' | 'wide' | 'half' | 'strip';
 
@@ -282,6 +283,7 @@ panel.append(power.el, level.el);
 setSound({ volume: 0.7 });`;
 
 mountChrome();
+mountHeroActions();
 mountDemos();
 mountExamples();
 mountVoices();
