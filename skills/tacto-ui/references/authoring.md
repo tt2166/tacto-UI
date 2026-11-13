@@ -86,7 +86,7 @@ The worked examples are `../tacto-create/examples/time-disc/` (a kid's time disc
 
 ## Styling rules that the check enforces
 - Classes are BEM under `tacto-<block>`; state on `data-state`, look on `data-variant`.
-- Colours only from `--tacto-*` tokens (`tokens.md`). The grey ladder is `0, 50, 100, 150, 200, 250, 300, 400, 600, 700, 900`; there is no 500 or 800, and an unknown token makes the whole declaration fall back silently, which is why the check names it.
+- Colours only from `--tacto-*` tokens (`tokens.md`). The grey ladder is `0, 50, 100, 150, 200, 250, 300, 400, 500, 600, 700, 900`; there is no 800, and an unknown token makes the whole declaration fall back silently, which is why the check names it.
 - A private custom property is `--tacto-<block>-<name>`, never a bare `--tilt`.
 - Every shadow alpha goes through the material curve; highlights are `--tacto-highlight` mixed with `transparent`.
 - A focus ring is drawn only for the keyboard: `outline: var(--tacto-focus-width) solid var(--tacto-accent)` on `:focus-visible`, never a fixed `2px`, and focus taken in a pointer handler goes through `focusQuietly(el)`. A plain `el.focus()` there makes the browser treat it as keyboard focus, and the ring stays on the part after a drag. `look.mjs` presses and drags every control on the page and fails if a ring is left.

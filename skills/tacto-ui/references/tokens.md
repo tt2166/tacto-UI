@@ -24,7 +24,7 @@ The helpers fire a `tacto-theme` event; canvas-drawn controls redraw on it (`onT
 ## Semantic
 | Group | Tokens |
 |---|---|
-| Surfaces and text | `bg-page`, `bg-surface`, `text`, `text-mute`, `text-faint`, `ink`, `ink-faint` |
+| Surfaces and text | `bg-page`, `bg-surface`, `text`, `text-mute`, `text-faint`, `ink`, `ink-faint`. In light, `text-mute`, `ink` and `scale-mark` are `grey-500` (about 3:1 on the page), and the faint pair sits between `grey-400` and `grey-600` (about 2:1); keep words that must be read in `text` or `text-mute` |
 | Plates | `tone-1` to `tone-5` (plate and key shades, darkest to lightest), `plate-sheen` (the top-left light across a plate), `lamp-off` (an unlit lamp or a hole) |
 | Screens | `lcd`, `lcd-ink` (grey LCD glass), `oled`, `oled-ink` (black OLED glass, the same in both themes) |
 | Accent | `accent`, `on-accent` (label and ink on an accent face: white, dark green on the green accent), `track-active`, `indicator`, `glow-color`, `glow` |

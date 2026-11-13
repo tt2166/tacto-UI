@@ -15,6 +15,7 @@
   --tacto-grey-250:#E3E3E3;
   --tacto-grey-300:#CFCFCF;
   --tacto-grey-400:#BDBDBD;
+  --tacto-grey-500:#868686;
   --tacto-grey-600:#999999;
   --tacto-grey-700:#4E4E4E;
   --tacto-grey-900:#1A1A1A;
@@ -43,11 +44,11 @@
   --tacto-bg-page:var(--tacto-grey-150);
   --tacto-bg-surface:var(--tacto-grey-50);
   --tacto-text:var(--tacto-grey-900);
-  --tacto-text-mute:var(--tacto-grey-600);
-  --tacto-text-faint:var(--tacto-grey-400);
-  --tacto-ink:var(--tacto-grey-600);
-  --tacto-ink-faint:var(--tacto-grey-400);
-  --tacto-scale-mark:var(--tacto-grey-600);
+  --tacto-text-mute:var(--tacto-grey-500);
+  --tacto-text-faint:color-mix(in srgb,var(--tacto-grey-400) 55%,var(--tacto-grey-600));
+  --tacto-ink:var(--tacto-grey-500);
+  --tacto-ink-faint:color-mix(in srgb,var(--tacto-grey-400) 55%,var(--tacto-grey-600));
+  --tacto-scale-mark:var(--tacto-grey-500);
   --tacto-scale-mark-major:var(--tacto-ink-500);
   --tacto-scale-figure:var(--tacto-grey-700);
   --tacto-accent:var(--tacto-red-500);
@@ -145,6 +146,7 @@
   --tacto-grey-250:#2E2E2E;
   --tacto-grey-300:#272727;
   --tacto-grey-400:#212121;
+  --tacto-grey-500:#1D1D1D;
   --tacto-grey-600:#1A1A1A;
   --tacto-grey-900:#111111;
   --tacto-shade-rgb:0 0 0;
@@ -153,9 +155,9 @@
   --tacto-highlight:rgb(255 255 255 / .15);
   --tacto-text:var(--tacto-ink-100);
   --tacto-text-mute:var(--tacto-ink-300);
-  --tacto-text-faint:var(--tacto-ink-500);
+  --tacto-text-faint:color-mix(in srgb,var(--tacto-ink-500) 75%,var(--tacto-ink-300));
   --tacto-ink:var(--tacto-ink-400);
-  --tacto-ink-faint:var(--tacto-ink-500);
+  --tacto-ink-faint:color-mix(in srgb,var(--tacto-ink-500) 75%,var(--tacto-ink-300));
   --tacto-scale-mark:var(--tacto-ink-400);
   --tacto-scale-mark-major:var(--tacto-ink-300);
   --tacto-scale-figure:var(--tacto-ink-300);
@@ -183,6 +185,7 @@
   --tacto-grey-250:#2E2E2E;
   --tacto-grey-300:#272727;
   --tacto-grey-400:#212121;
+  --tacto-grey-500:#1D1D1D;
   --tacto-grey-600:#1A1A1A;
   --tacto-grey-900:#111111;
   --tacto-shade-rgb:0 0 0;
@@ -191,9 +194,9 @@
   --tacto-highlight:rgb(255 255 255 / .15);
   --tacto-text:var(--tacto-ink-100);
   --tacto-text-mute:var(--tacto-ink-300);
-  --tacto-text-faint:var(--tacto-ink-500);
+  --tacto-text-faint:color-mix(in srgb,var(--tacto-ink-500) 75%,var(--tacto-ink-300));
   --tacto-ink:var(--tacto-ink-400);
-  --tacto-ink-faint:var(--tacto-ink-500);
+  --tacto-ink-faint:color-mix(in srgb,var(--tacto-ink-500) 75%,var(--tacto-ink-300));
   --tacto-scale-mark:var(--tacto-ink-400);
   --tacto-scale-mark-major:var(--tacto-ink-300);
   --tacto-scale-figure:var(--tacto-ink-300);
@@ -235,6 +238,7 @@
   --tacto-grey-250:#E3E3E3;
   --tacto-grey-300:#CFCFCF;
   --tacto-grey-400:#BDBDBD;
+  --tacto-grey-500:#868686;
   --tacto-grey-600:#999999;
   --tacto-grey-700:#4E4E4E;
   --tacto-grey-900:#1A1A1A;
