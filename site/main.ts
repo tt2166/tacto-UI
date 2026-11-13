@@ -1,5 +1,5 @@
 import {
-  createArcRuler, createButton, createChannelFader, createCheckbox, createDial, createDpad, createDropdown, createEncoder, createFader, createFunctionKey, createInput, createJoystick, createKey, createKeyStepper, createModeSwitch, createPadKey, createPlayButton, createProgress, createRadioGroup, createRocker,
+  createArcRuler, createButton, createChannelFader, createCheckbox, createDial, createDpad, createDropdown, createEncoder, createFader, createFunctionKey, createInput, createJoystick, createKey, createKeyStepper, createModeSwitch, createPadKey, createPlayButton, createRadioGroup, createRocker,
   createRockerStepper, createRuler, createScreen, createSlideSwitch, createSlotFader, createSwitch, createSynthKnob, createTabs, createTextarea, createThumbwheel, createTrim, createVolumeKnob, createWellKnob,
   formatDegrees, KEY_ICONS, MODE_ICONS, PAD_KEY_GLYPHS, playSound, type JoystickValue, type ModeSwitchItem, type SoundName, type TactoControl,
 } from '../src/index.js';
@@ -32,21 +32,6 @@ const MODE_ITEMS: ReadonlyArray<ModeSwitchItem> = [
 ];
 
 const titleCase = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
-
-const PROGRESS_STEP_MS = 420;
-const PROGRESS_REST_STEPS = 5;
-
-function cyclingProgress(): TactoControl<number> {
-  const progress = createProgress({ label: 'Progress', value: 64 });
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return progress;
-  let rest = 0;
-  window.setInterval(() => {
-    if (progress.value >= 100 && rest < PROGRESS_REST_STEPS) { rest += 1; return; }
-    rest = 0;
-    progress.set(progress.value >= 100 ? 0 : Math.min(100, progress.value + 4 + Math.round(Math.random() * 8)));
-  }, PROGRESS_STEP_MS);
-  return progress;
-}
 
 const SCREEN_WORDS: ReadonlyArray<string> = ['Ready', '120 bpm', 'Bank 2', '64 %'];
 const SCREEN_STEP_MS = 2200;
@@ -152,9 +137,8 @@ const GROUPS: ReadonlyArray<TileGroup> = [
     title: 'Readouts',
     tiles: [
     tile({ code: 'SC1', name: 'Screen', size: 'wide', make: demoScreen, read: (text: string) => text }),
-    tile({ code: 'PG1', name: 'Progress bar', size: 'wide', make: cyclingProgress, read: percent }),
-    tile({ code: 'RL2', name: 'Arc ruler', size: 'wide', make: () => createArcRuler({ label: 'Arc ruler', value: 100, unit: 'mm' }), read: (value: number) => `${Math.round(value)} mm` }),
-    tile({ code: 'RL1', name: 'Ruler', size: 'strip', fill: true, make: () => createRuler({ label: 'Ruler', value: 100, unit: 'mm' }), read: (value: number) => `${Math.round(value)} mm` }),
+    tile({ code: 'RL1', name: 'Ruler', size: 'wide', fill: true, make: () => createRuler({ label: 'Ruler', value: 100, unit: 'mm' }), read: (value: number) => `${Math.round(value)} mm` }),
+    tile({ code: 'RL2', name: 'Arc ruler', size: 'wide', fill: true, make: () => createArcRuler({ label: 'Arc ruler', value: 100, unit: 'mm' }), read: (value: number) => `${Math.round(value)} mm` }),
     ],
   },
 ];

@@ -25,6 +25,12 @@ const IDLE_BEFORE_RELEASE_MS = 80;
 const RADIUS_PER_WIDTH = 0.6;
 const TOP_INSET = 8;
 const EDGE_ANGLE = 0.78;
+const MAJOR_TICK = 23.5;
+const MID_TICK = 15.7;
+const MINOR_TICK = 9.5;
+const FIGURE_GAP = 5;
+const FIGURE_SIZE = 10;
+const figureHeight = (k: number): number => FIGURE_SIZE * k;
 
 export function createArcRuler(options: ArcRulerOptions = {}): ArcRulerControl {
   const min = options.min ?? 0;
@@ -67,12 +73,15 @@ export function createArcRuler(options: ArcRulerOptions = {}): ArcRulerControl {
     const value = core.value;
     const radius = width * RADIUS_PER_WIDTH;
     const centreX = width / 2;
-    const centreY = TOP_INSET * k + radius;
+    const contentHeight = radius * (1 - Math.cos(EDGE_ANGLE * 0.8)) + (MAJOR_TICK + FIGURE_GAP) * k + figureHeight(k);
+    const topInset = Math.max(TOP_INSET * k, (height - contentHeight) / 2);
+    el.style.setProperty('--tacto-arc-ruler-top', `${topInset.toFixed(1)}px`);
+    const centreY = topInset + radius;
     const radiansPerUnit = unitPx / radius;
     const reach = Math.ceil(EDGE_ANGLE / radiansPerUnit) + 1;
     const first = Math.max(Math.ceil(min), Math.floor(value) - reach);
     const last = Math.min(Math.floor(max), Math.ceil(value) + reach);
-    const figureSize = Math.round(10 * k);
+    const figureSize = Math.round(FIGURE_SIZE * k);
     context.font = `500 ${figureSize}px ${readToken(el, 'f-mono')}`;
     context.textAlign = 'center';
     context.textBaseline = 'top';
@@ -82,7 +91,7 @@ export function createArcRuler(options: ArcRulerOptions = {}): ArcRulerControl {
       if (Math.abs(angle) > EDGE_ANGLE) continue;
       const major = index % majorEvery === 0;
       const mid = index % midEvery === 0;
-      const length = (major ? 23.5 : mid ? 15.7 : 9.5) * k;
+      const length = (major ? MAJOR_TICK : mid ? MID_TICK : MINOR_TICK) * k;
       const sin = Math.sin(angle);
       const cos = Math.cos(angle);
       context.strokeStyle = major ? ink : faint;
@@ -92,7 +101,7 @@ export function createArcRuler(options: ArcRulerOptions = {}): ArcRulerControl {
       context.lineTo(centreX + (radius - length) * sin, centreY - (radius - length) * cos);
       context.stroke();
       if (major) {
-        const figureRadius = radius - length - 5 * k;
+        const figureRadius = radius - length - FIGURE_GAP * k;
         context.save();
         context.translate(centreX + figureRadius * sin, centreY - figureRadius * cos);
         context.rotate(angle);

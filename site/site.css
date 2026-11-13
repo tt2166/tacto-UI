@@ -94,6 +94,7 @@ h2{font-size:clamp(28px,3vw,36px);line-height:1.1;letter-spacing:-.032em}
 .stage>.tacto-scale{transition:transform .35s var(--site-ease)}
 .tile.strip .stage{inset:0 28px 48px}
 .tile.strip .stage>.fill{width:100%}
+.tile:not(.strip) .stage>.fill{justify-self:stretch;min-width:0;padding:0 24px;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
 .tile footer{position:absolute;left:20px;right:20px;bottom:0;height:48px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none;border-top:1px solid color-mix(in srgb,var(--tacto-text) 5%,transparent)}
 .tile footer .name{display:flex;align-items:baseline;gap:9px;min-width:0;font:500 12px/1 var(--tacto-f-label);letter-spacing:-.005em;color:var(--tacto-text);white-space:nowrap}
 .tile footer em{font-style:normal;font:400 10.5px/1 var(--tacto-f-mono);letter-spacing:.04em;color:var(--site-text-3)}
