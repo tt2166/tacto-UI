@@ -205,7 +205,7 @@ function renderGroup(group: TileGroup): HTMLElement {
 
 function mountHeroKnob(): void {
   const mount = document.getElementById('heroKnob');
-  if (mount) mount.append(createTrim({ label: 'Tacto UI', size: 30, value: 62 }).el);
+  if (mount) mount.append(createTrim({ label: 'Tacto UI', value: 62 }).el);
 }
 
 function mountExamples(): void {
