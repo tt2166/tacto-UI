@@ -24,7 +24,7 @@ header.append(tabs.el);
 | `items` | `ReadonlyArray<{ value, label, panel? }>` | required | the tabs, in order |
 | `value` | `string` | the first item | selected tab |
 | `label` | `string` | `'Tabs'` | accessible name of the tab list |
-| `size` | `number` | `54` | height in pixels; `44` matches a horizontal key stepper beside it. Inside a device the legends are set like panel labels (mono capitals) |
+| `size` | `number` | `54` | height in pixels; `44` matches a horizontal key stepper beside it. Inside a device the legends are set like panel labels (tracked Geist capitals) |
 | `sound`, `disabled`, `className`, `onChange` | | | as every control |
 
 Panels: give an item a `panel` element and the control shows it only while its tab is selected (`hidden` on the rest), and sets `role="tabpanel"`, `aria-labelledby` and the tab's `aria-controls`; a panel with no id gets one. You place the panels in the page yourself. Leave `panel` out to switch content from `onChange` instead.

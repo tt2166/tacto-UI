@@ -1,6 +1,6 @@
 # Mode switch (`createModeSwitch`)
 
-A row of latching transport keys, like a Walkman's, set in the slide switch's cut and seen from a little above. Each raised key shows its top (the plus/minus key's rim and face, an engraved icon, a Geist Mono uppercase label and a lamp) and its shaded front wall below, and throws a layered shadow; the tops stand up out of the cut. Exactly one key is down: its top drops straight down over its front (the foot never moves), it takes the held look (flatter edges, scale .97, throw drawn in), its label darkens and its lamp strikes bright then settles to an accent glow. A press dips in 60ms; release springs back with a little overshoot.
+A row of latching transport keys, like a Walkman's, set in the slide switch's cut and seen from a little above. Each raised key shows its top (the plus/minus key's rim and face, an engraved icon, a tracked Geist capital label and a lamp) and its shaded front wall below, and throws a layered shadow; the tops stand up out of the cut. Exactly one key is down: its top drops straight down over its front (the foot never moves), it takes the held look (flatter edges, scale .97, throw drawn in), its label darkens and its lamp strikes bright then settles to an accent glow. A press dips in 60ms; release springs back with a little overshoot.
 
 ```ts
 import { createModeSwitch, MODE_ICONS } from 'tacto-ui';

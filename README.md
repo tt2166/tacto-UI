@@ -3,7 +3,7 @@
 Tactile hardware controls for the web: switches, rockers, faders, knobs, keys, a ruler, a mode switch, and the web's standard button, checkbox, radio group, tabs, dropdown, input field, text area and progress bar, all lit by one light from the top-left. Shadows fall the right way, cuts read as cuts, pressed keys sink, and nothing's lighting turns when a knob does.
 
 - **Framework-free TypeScript.** Every control is a typed `createX(options)` that returns its element and a small API. Use it from plain TypeScript, React, Svelte, or a single HTML file.
-- **No dependencies, nothing fetched.** Geist and Geist Mono are bundled under the SIL Open Font Licence.
+- **No dependencies, nothing fetched.** One typeface, Geist, bundled under the SIL Open Font Licence.
 - **Only tokens.** Colour, depth and motion come from `--tacto-*` custom properties: light and graphite-dark materials, five accents, three sizes.
 - **Two Claude skills.** `tacto-ui` wires controls into an app; `tacto-create` designs new ones that obey the same light.
 
@@ -186,7 +186,7 @@ Each skill offers two or three concepts first, builds only the object, then chec
 
 ## Use in The Offcut
 
-The Offcut vendors Tacto's script build, types, CSS and Geist Mono like it vendors three.js. Step by step: `skills/tacto-ui/references/offcut.md`.
+The Offcut vendors Tacto's script build, types and CSS like it vendors three.js; it already has Geist, the one font Tacto uses. Step by step: `skills/tacto-ui/references/offcut.md`.
 
 ## Develop
 
@@ -202,4 +202,4 @@ Code has no comments, by the same rule as The Offcut. Explanations live in the s
 
 ## Licence
 
-MIT. Geist and Geist Mono: SIL Open Font Licence 1.1 (`src/fonts/`).
+MIT. Geist: SIL Open Font Licence 1.1 (`src/fonts/`).

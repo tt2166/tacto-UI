@@ -16,7 +16,7 @@
 .tacto-key-stepper:not([data-variant="diagonal"]) .tacto-key-stepper__well{width:100%;height:100%}
 .tacto-key-stepper:not([data-variant="diagonal"]) .tacto-key-stepper__key[data-key="minus"]{left:28px;top:28px}
 .tacto-key-stepper:not([data-variant="diagonal"]) .tacto-key-stepper__key[data-key="plus"]{left:calc(100% - 28px);top:28px}
-.tacto-key-stepper__value{position:absolute;left:50%;top:50%;transform:translate(-50%,-44%);font:500 17px/1 var(--tacto-f-mono);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--tacto-text);text-shadow:.5px .5px 0 var(--tacto-highlight);pointer-events:none}
+.tacto-key-stepper__value{position:absolute;left:50%;top:50%;transform:translate(-50%,-44%);font:500 17px/1 var(--tacto-f-mono);letter-spacing:0;font-variant-numeric:tabular-nums;color:var(--tacto-text);text-shadow:.5px .5px 0 var(--tacto-highlight);pointer-events:none}
 .tacto-key-stepper__key:focus{outline:none}
 .tacto-key-stepper__key:focus-visible{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:3px}
 .tacto-key-stepper[data-disabled]{opacity:.5}

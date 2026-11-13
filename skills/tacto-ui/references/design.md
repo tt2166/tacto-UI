@@ -10,7 +10,7 @@ Never copy a real product, its name, its logo or its exact layout. Take the prin
 3. **The library's materials only.** A plate (`body`, `body-face`, `tone-*`), a keycap (`key-face`, `key-bevel`, `key-stand`), a dark cut or keybed (`keybed`, `keyline-*`, `recess`), a well (`track`, `recess-soft`), glass (`lcd`, `oled`), print (`ink`, `text`, `text-mute`). Reuse an existing part's recipe before writing a new one: a new knob starts from the trim or well knob, a new key from the key or pad key, a new slot from the slot fader.
 4. **No imitation metal.** No chrome, no brushed steel, no knurling, no metallic multi-stop gradients, no screws. Tacto materials are matte plastic, painted plate and glass. One soft gradient along the light is the most a face gets.
 5. **One accent, used for meaning.** The accent marks the one thing that matters: what is on, what is live, the main action. Everything else is plate, ink and grey. Never two accent things competing in one control.
-6. **Print is small and exact.** Legends are `--tacto-f-label` capitals at 9 to 11px with open tracking (`.08em` to `.12em`), or a single figure in `--tacto-f-ui` light. One line, short words: ON, OFF, A, B, 1, 2. A scale is fine hairlines and a few numbers.
+6. **One typeface, small and exact.** Every word and figure on every control is Geist, the one sans-serif; no mono, no second family. Legends are `--tacto-f-label` capitals at 9 to 11px with open tracking (`.08em` to `.12em`), or a single figure in `--tacto-f-ui` light; figures are tabular. One line, short words: ON, OFF, A, B, 1, 2. A scale is fine hairlines and a few numbers.
 7. **Proportion and alignment.** Sizes come from one variable and simple ratios (1/2, 1/3, 2/3). Centres line up; gaps repeat. The part sits on a square or 2:1 footprint so it drops into a device cell.
 8. **Generous emptiness.** The face around a control is part of the design. Do not fill space with texture or extra rings.
 9. **Behaviour you can read.** The state is visible from across the room: a lamp, a filled track, a key that stays down, a flag in a window. No focus ring after a click, a press or a drag: the ring is for someone moving by keyboard, and only then. A running device says so at once: its main key shows what pressing it will do now (Pause while running). Motion is short and mechanical: a press, a click from detent to detent, a spring back.
@@ -48,7 +48,7 @@ Score every build before handing it over, each 0 (fails), 1 (weak) or 2 (right),
 |---|---|---|
 | 1 | Hero | one hero, at least half the face, filling its cells |
 | 2 | Accent | exactly one accent part, and it means something |
-| 3 | Print | symbols on keys; words are one short word in small capitals that fit with room; figures readable for the audience |
+| 3 | Print | one typeface (Geist) throughout; symbols on keys; words are one short word in small capitals that fit with room; figures tabular and readable for the audience |
 | 4 | Materials | only library materials; no metal, texture, extra rings or ornament |
 | 5 | Fit | nothing cramped, clipped or floating in dead space; edges and centres line up |
 | 6 | Signature | one deliberate memorable detail, named |
@@ -59,7 +59,7 @@ Score every build before handing it over, each 0 (fails), 1 (weak) or 2 (right),
 - Gradients with more than three stops, or any that try to look shiny.
 - Repeating patterns (knurls, ribs, threads) as decoration.
 - A part that only makes sense in close-up: Tacto parts are read at arm's length.
-- Several sizes of text, or text inside the moving part.
+- Several sizes of text, a second typeface (a mono, a system font), or text inside the moving part.
 - An accent used for decoration, or two accents.
 - A word on a key where a symbol exists, or a word that touches its cap's edge.
 - A hero part floating in a panel with more empty plate than part.

@@ -62,7 +62,7 @@ export function mountHandheld(mount: HTMLElement): void {
       dot(food, pixels * 0.16);
       context.clearRect(left + food.x * pixels + pixels * 0.36, top + food.y * pixels + pixels * 0.36, pixels * 0.28, pixels * 0.28);
     }
-    const family = getComputedStyle(document.documentElement).getPropertyValue('--tacto-f-label').trim() || 'monospace';
+    const family = getComputedStyle(document.documentElement).getPropertyValue('--tacto-f-label').trim() || 'sans-serif';
     const banner = (title: string, line: string): void => {
       context.fillStyle = getComputedStyle(screen.glass).backgroundColor;
       context.globalAlpha = 0.86;

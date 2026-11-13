@@ -11,8 +11,8 @@ From a checkout of tacto-ui at the version you want, after `npm ci && npm run bu
    declare const Tacto: typeof import('../vendor/tacto/types/index.js');
    ```
 3. **Styles.** Copy `dist/tacto.css` to `src/styles/tacto.css` and add `@@ styles/tacto.css` in `src/index.html` before `@@ styles/controls.css`. It has no comments and no `!important`, so the comment and CSS checks pass.
-4. **Fonts.** The Offcut already vendors Geist. Copy `src/fonts/geist-mono-latin-wght-normal.woff2`, `geist-mono-latin-ext-wght-normal.woff2` and `LICENSE-geist-mono.txt` into `vendor/fonts/`, and add their two `@font-face` rules from `src/styles/fonts.css` to `src/styles/fonts.css`, with `url(vendor-data:fonts/geist-mono-latin-wght-normal.woff2)` in place of the relative URL.
-5. **Checksums and sources.** Add a line for every new vendored file to `tools/vendor.sha256` (`cd vendor && sha256sum ./tacto/tacto.iife.js ./tacto/types/*.d.ts ...`), and rows to `vendor/SOURCES.md` naming `tacto-ui@<version>` and `@fontsource-variable/geist-mono@5.3.0`.
+4. **Fonts.** Nothing to copy: Tacto uses one typeface, Geist, which The Offcut already vendors.
+5. **Checksums and sources.** Add a line for every new vendored file to `tools/vendor.sha256` (`cd vendor && sha256sum ./tacto/tacto.iife.js ./tacto/types/*.d.ts ...`), and rows to `vendor/SOURCES.md` naming `tacto-ui@<version>`.
 6. Run `npm run check` and `npm run test:offline`.
 
 ## Use it

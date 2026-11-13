@@ -90,6 +90,7 @@ The worked examples are `../tacto-create/examples/time-disc/` (a kid's time disc
 - A private custom property is `--tacto-<block>-<name>`, never a bare `--tilt`.
 - Every shadow alpha goes through the material curve; highlights are `--tacto-highlight` mixed with `transparent`.
 - A focus ring is drawn only for the keyboard: `outline: var(--tacto-focus-width) solid var(--tacto-accent)` on `:focus-visible`, never a fixed `2px`, and focus taken in a pointer handler goes through `focusQuietly(el)`. A plain `el.focus()` there makes the browser treat it as keyboard focus, and the ring stays on the part after a drag. `look.mjs` presses and drags every control on the page and fails if a ring is left.
+- One typeface: fonts come only from `var(--tacto-f-ui)`, `--tacto-f-label` or `--tacto-f-mono`, all Geist, never a named family; figures carry `font-variant-numeric: tabular-nums`. A canvas reads the family with `readToken(el, 'f-ui')`.
 - No `:active`, no animated `filter`, no `!important`, no comments, no outside URLs.
 
 ## Lessons from building with it

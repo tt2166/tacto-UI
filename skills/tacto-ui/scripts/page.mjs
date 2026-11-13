@@ -42,7 +42,7 @@ html,body{margin:0}
 body{min-height:100vh;display:grid;grid-template-rows:auto 1fr;background:var(--tacto-bg-page);color:var(--tacto-text);font-family:var(--tacto-f-ui);-webkit-font-smoothing:antialiased;transition:background-color .3s var(--tacto-ease),color .3s var(--tacto-ease)}
 .tp-bar{display:flex;align-items:center;gap:14px;padding:14px 20px;min-height:36px}
 .tp-name{font:600 15px/1 var(--tacto-f-ui);letter-spacing:-.015em;white-space:nowrap}
-.tp-kind{font:400 11px/1 var(--tacto-f-mono);color:var(--tacto-text-faint);padding:4px 7px;border-radius:999px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tacto-text) 12%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tp-kind{font:400 11px/1 var(--tacto-f-ui);font-variant-numeric:tabular-nums;color:var(--tacto-text-faint);padding:4px 7px;border-radius:999px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tacto-text) 12%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .tp-prefs{margin-left:auto;display:flex;align-items:center;gap:14px;--tp-h:26px}
 .tp-prefs>*{display:flex;align-items:center;height:var(--tp-h);line-height:0}
 .tp-prefs .tacto-switch{zoom:calc(var(--tp-h) / 40px)}

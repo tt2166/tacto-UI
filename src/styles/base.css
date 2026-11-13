@@ -3,6 +3,6 @@
 .tacto,.tacto *{-webkit-tap-highlight-color:transparent}
 .tacto button,button.tacto{font:inherit;color:inherit}
 .tacto-scale{display:inline-block;transform:scale(var(--tacto-s));transform-origin:center}
-.tacto-label{font-family:var(--tacto-f-label);font-size:11px;letter-spacing:.02em;color:var(--tacto-text-mute)}
+.tacto-label{font-family:var(--tacto-f-label);font-size:11px;letter-spacing:.04em;color:var(--tacto-text-mute)}
 .tacto-readout{font-family:var(--tacto-f-mono);font-size:11.5px;color:var(--tacto-text);font-variant-numeric:tabular-nums}
 .tacto-key__button,.tacto-key-stepper__key,.tacto-rocker-stepper__key,.tacto-play-button,.tacto-mode-switch__key{touch-action:none}

@@ -26,6 +26,7 @@ What makes a good layout (`design.md`): one hero part (the screen, a big knob, t
 ## 2. Build it
 - `<name>.js` against the `Tacto` global, wrapped in a function. `Tacto.createDevice({ columns, width, fit: true, finish: 'flat', label })`, then `device.add(part, { span, at })` for every part: keys straight into the grid, every other control inside `createPanel({ content, text, textPlace, inset })`, readouts in `createScreen`, holes in `createGrille`. Every cell is covered; nothing is placed by pixels.
 - Make it work. Real state, real behaviour: the timer counts, the calculator calculates, the sampler plays. Use `performance.now()` for time, not frame counts. Keep the screen to a one-word caption (SET, RUN, DONE) and the value; it shows state, never instructions. Mirror the essentials to `TactoPage.say(...)`.
+- One typeface: every word and figure is Geist (`--tacto-f-ui`, `f-label`, `f-mono`); figures tabular. Never a mono or a named font in the device's CSS.
 - Keys carry a symbol from `Tacto.KEY_ICONS` (`play`, `pause`, `stop`, `reset`, `plus`, `minus`) where one exists. Where a word is needed, give the key a `className` and set `.your-class .tacto-key__text` in small capitals in `<name>.css`, and check it fits with room.
 - A key shows what pressing it will do now: while the device runs, Start becomes Pause (`key.setIcon(Tacto.KEY_ICONS.pause, 'Pause')`), and it goes back when it stops. A running state must be readable at a glance, not only from something that moves slowly.
 - The hero's panel has a small inset and the hero is sized to fill its cells.

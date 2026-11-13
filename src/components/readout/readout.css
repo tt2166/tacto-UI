@@ -1,7 +1,7 @@
 .tacto-readout{display:grid;gap:5px;min-width:0;color:inherit;line-height:1}
 .tacto-readout__label{font:600 calc(11px * var(--tacto-device-s,1))/1.2 var(--tacto-f-label);letter-spacing:.07em;text-transform:uppercase;opacity:.82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tacto-readout__line{display:flex;align-items:baseline;gap:calc(3px * var(--tacto-device-s,1));min-width:0}
-.tacto-readout__value{font:500 calc(20px * var(--tacto-device-s,1))/1.1 var(--tacto-f-mono);letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tacto-readout__value{font:500 calc(20px * var(--tacto-device-s,1))/1.1 var(--tacto-f-mono);letter-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tacto-readout__unit{font:500 calc(10px * var(--tacto-device-s,1))/1 var(--tacto-f-label);letter-spacing:.04em;opacity:.75}
 .tacto-readout__unit:empty{display:none}
 .tacto-readout[data-state="alert"] .tacto-readout__value{color:var(--tacto-accent)}

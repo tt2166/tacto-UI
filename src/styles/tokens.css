@@ -32,8 +32,8 @@
   --tacto-key-round:.095;
   --tacto-key-circle:66%;
   --tacto-f-ui:"Geist","Helvetica Neue",Helvetica,Arial,sans-serif;
-  --tacto-f-label:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
-  --tacto-f-mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --tacto-f-label:var(--tacto-f-ui);
+  --tacto-f-mono:var(--tacto-f-ui);
   --tacto-ease:cubic-bezier(.44,0,.56,1);
   --tacto-ease-out:cubic-bezier(.22,1,.36,1);
   --tacto-spring:cubic-bezier(.3,1.35,.45,1);
@@ -252,8 +252,8 @@
   --tacto-key-round:.095;
   --tacto-key-circle:66%;
   --tacto-f-ui:"Geist","Helvetica Neue",Helvetica,Arial,sans-serif;
-  --tacto-f-label:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
-  --tacto-f-mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --tacto-f-label:var(--tacto-f-ui);
+  --tacto-f-mono:var(--tacto-f-ui);
   --tacto-ease:cubic-bezier(.44,0,.56,1);
   --tacto-ease-out:cubic-bezier(.22,1,.36,1);
   --tacto-spring:cubic-bezier(.3,1.35,.45,1);

@@ -2,7 +2,8 @@
   --site-text-2:color-mix(in srgb,var(--tacto-text) 68%,var(--tacto-bg-page));
   --site-text-3:color-mix(in srgb,var(--tacto-text) 46%,var(--tacto-bg-page));
   --site-rule:color-mix(in srgb,var(--tacto-text) 9%,transparent);
-  --site-ease:var(--tacto-ease-out)}
+  --site-ease:var(--tacto-ease-out);
+  --site-f-code:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box}
 html{background:var(--tacto-bg-page);scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--tacto-bg-page);color:var(--tacto-text);font:400 16px/1.6 var(--tacto-f-ui);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;
@@ -10,7 +11,7 @@ body{margin:0;background:var(--tacto-bg-page);color:var(--tacto-text);font:400 1
 a{color:inherit}
 p{margin:0;text-wrap:pretty}
 h1,h2,h3{margin:0;font-weight:600;text-wrap:balance}
-code{font-family:var(--tacto-f-mono);font-size:.875em;letter-spacing:-.01em}
+code{font-family:var(--site-f-code);font-size:.875em;letter-spacing:-.01em}
 button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:3px;border-radius:6px}
 ::selection{background:color-mix(in srgb,var(--tacto-accent) 22%,transparent)}
@@ -177,7 +178,6 @@ h2{font-size:clamp(28px,3vw,36px);line-height:1.1;letter-spacing:-.032em}
 .cut-station__body .tacto-number-field{--tacto-number-field-size:calc(60px * var(--tacto-device-s,1))}
 .cut-station__body .tacto-segment-bar__track{height:calc(34px * var(--tacto-device-s,1))}
 .cut-station__stats{display:grid;grid-template-columns:1.2fr .9fr 1.1fr;gap:calc(14px * var(--tacto-device-s,1))}
-.cut-station__stats .tacto-readout__value{word-spacing:-.28em}
 .cut-station__stats>*+*{padding-left:calc(14px * var(--tacto-device-s,1));box-shadow:inset 1px 0 0 color-mix(in srgb,currentColor 18%,transparent)}
 .calculator__screen .tacto-screen__value{font-variant-numeric:tabular-nums;text-align:right;justify-self:end;white-space:nowrap}
 .calculator__screen .tacto-screen__caption{text-align:right;min-height:1.2em}

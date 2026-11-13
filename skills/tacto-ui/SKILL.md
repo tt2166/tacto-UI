@@ -8,7 +8,7 @@ description: Add Tacto UI controls (switches, rockers, faders, knobs, keys, rule
 Tacto UI is a framework-free TypeScript library of tactile controls lit by one light from the top-left. Every control is `createX(options)` and returns `{ el, value, set, setDisabled, onChange, destroy }` plus a few control-specific methods. Styles come from `tacto.css`; everything visual reads `--tacto-*` tokens.
 
 ## 1. Find how the project has it
-- **npm**: `tacto-ui` in `package.json`. Import from `'tacto-ui'` and add `import 'tacto-ui/tacto.css'` (and `'tacto-ui/tacto-fonts.css'` unless the page already loads Geist and Geist Mono).
+- **npm**: `tacto-ui` in `package.json`. Import from `'tacto-ui'` and add `import 'tacto-ui/tacto.css'` (and `'tacto-ui/tacto-fonts.css'` unless the page already loads Geist, the one typeface every control uses).
 - **Vendored script**: a `Tacto` global from `tacto.iife.js` (The Offcut does this). Use `Tacto.createX(...)`. For The Offcut read `references/offcut.md` first: it has rules about comments, dependencies, checksums and units that override defaults here.
 - **One HTML file**: `<script>` the bundled `assets/tacto.iife.js` and `<link>` `assets/tacto.css`, or let `scripts/page.mjs` inline both.
 - **Not installed**: install with `npm i github:tt2166/tacto-ui`, or follow `references/offcut.md` for a vendored setup. Ask before adding a dependency if the project's instructions say to.
