@@ -1,7 +1,7 @@
 :root{--site-width:1160px;--site-gutter:max(20px,env(safe-area-inset-left,0px));
-  --site-text-2:color-mix(in srgb,var(--tacto-text) 72%,var(--tacto-bg-page));
-  --site-text-3:color-mix(in srgb,var(--tacto-text) 56%,var(--tacto-bg-page));
-  --site-rule:color-mix(in srgb,var(--tacto-text) 12.5%,transparent);
+  --site-text-2:color-mix(in srgb,var(--tacto-text) 77%,var(--tacto-bg-page));
+  --site-text-3:color-mix(in srgb,var(--tacto-text) 63%,var(--tacto-bg-page));
+  --site-rule:color-mix(in srgb,var(--tacto-text) 16%,transparent);
   --site-ease:var(--tacto-ease-out);
   --site-f-code:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box}
