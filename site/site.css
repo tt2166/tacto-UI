@@ -244,6 +244,14 @@ h2{font-size:clamp(28px,3vw,36px);line-height:1.1;letter-spacing:-.032em}
 .skill__name{margin:0;font-size:clamp(24px,2.4vw,30px);line-height:1.1;font-weight:600}
 .skill__tag{margin:0 0 12px;font:500 11.5px/1 var(--tacto-f-label);letter-spacing:.09em;text-transform:uppercase;color:var(--site-text-3)}
 .skills-home .skill:first-of-type{padding-top:24px}
+.size-pref .tacto-tabs{height:40px;padding:0;border-radius:20px}
+.size-pref .tacto-tabs__well{gap:2px;padding:3px;border:0;border-radius:20px;overflow:visible;background:var(--tacto-track);
+  box-shadow:inset 2px 4px 4.4px rgb(var(--tacto-shadow-rgb) / calc(.24 * var(--tacto-shadow-k) / (1 + .24 * (var(--tacto-shadow-k) - 1)))),inset .5px 1px 1px rgb(var(--tacto-shadow-rgb) / calc(.12 * var(--tacto-shadow-k) / (1 + .12 * (var(--tacto-shadow-k) - 1)))),inset -1px -1.5px .8px color-mix(in srgb,var(--tacto-highlight) 95%,transparent),-.5px -.5px 0 rgb(var(--tacto-shadow-rgb) / calc(.04 * var(--tacto-shadow-k) / (1 + .04 * (var(--tacto-shadow-k) - 1)))),.5px 1px 0 color-mix(in srgb,var(--tacto-highlight) 85%,transparent)}
+.size-pref .tacto-tabs__key,.size-pref .tacto-tabs__key:first-child,.size-pref .tacto-tabs__key:last-child{padding:0 16px;border-radius:17px;background:none;box-shadow:none}
+.size-pref .tacto-tabs__text{font-size:13.5px;text-shadow:.5px .5px 0 var(--tacto-highlight)}
+.size-pref .tacto-tabs__key[data-state="selected"]{background:var(--tacto-body-face);
+  box-shadow:inset 1px 1px 0 color-mix(in srgb,var(--tacto-highlight) 90%,transparent),inset -1px -1.5px 1.5px rgb(var(--tacto-shadow-rgb) / calc(.12 * var(--tacto-shadow-k) / (1 + .12 * (var(--tacto-shadow-k) - 1)))),.5px 1px 1px rgb(var(--tacto-shadow-rgb) / calc(.22 * var(--tacto-shadow-k) / (1 + .22 * (var(--tacto-shadow-k) - 1)))),2px 3px 4px rgb(var(--tacto-shadow-rgb) / calc(.14 * var(--tacto-shadow-k) / (1 + .14 * (var(--tacto-shadow-k) - 1)))),4px 6px 10px rgb(var(--tacto-shadow-rgb) / calc(.08 * var(--tacto-shadow-k) / (1 + .08 * (var(--tacto-shadow-k) - 1))))}
+.size-pref .tacto-tabs__key[data-state="selected"][data-pressed]{transform:scale(.985);box-shadow:inset 1px 1px 0 color-mix(in srgb,var(--tacto-highlight) 35%,transparent),inset -1px -1px 1px rgb(var(--tacto-shadow-rgb) / calc(.1 * var(--tacto-shadow-k) / (1 + .1 * (var(--tacto-shadow-k) - 1)))),.3px .5px .5px rgb(var(--tacto-shadow-rgb) / calc(.2 * var(--tacto-shadow-k) / (1 + .2 * (var(--tacto-shadow-k) - 1)))),.8px 1.2px 1.5px rgb(var(--tacto-shadow-rgb) / calc(.12 * var(--tacto-shadow-k) / (1 + .12 * (var(--tacto-shadow-k) - 1))))}
 .skills-home .section-head .skill-install{display:flex;flex:0 1 auto;min-width:0}
 @media (max-width:640px){.skills-home .section-head .skill-install{width:100%}}
 .skill h3:not(.skill__name),.skill h4{margin:30px 0 12px;font:500 11.5px/1 var(--tacto-f-label);letter-spacing:.09em;text-transform:uppercase;color:var(--site-text-3)}
