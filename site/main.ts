@@ -10,6 +10,7 @@ import { mountMusicPlayer } from './music-player.js';
 import { mountMixer } from './mixer.js';
 import { mountPadMachine } from './pad-machine.js';
 import { mountChrome } from './chrome.js';
+import { mountDemos } from './demos.js';
 
 type TileSize = 'tile' | 'wide' | 'half' | 'strip';
 
@@ -281,6 +282,7 @@ panel.append(power.el, level.el);
 setSound({ volume: 0.7 });`;
 
 mountChrome();
+mountDemos();
 mountExamples();
 mountVoices();
 const grid = document.getElementById('grid');

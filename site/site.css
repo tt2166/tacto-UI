@@ -213,8 +213,14 @@ h2{font-size:clamp(28px,3vw,36px);line-height:1.1;letter-spacing:-.032em}
 .skills-lede{margin:0;max-width:620px;color:var(--site-text-2);font-size:17px;line-height:1.55}
 .skill{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:56px;align-items:start;padding:96px 0 0}
 .skill--plain{grid-template-columns:minmax(0,1fr)}
-.skill h2 code{font-size:inherit;letter-spacing:-.04em;color:var(--tacto-text)}
-.skill h3{margin:30px 0 12px;font:500 11.5px/1 var(--tacto-f-label);letter-spacing:.09em;text-transform:uppercase;color:var(--site-text-3)}
+.skill h2 code,.skill__name code{font-size:inherit;letter-spacing:-.04em;color:var(--tacto-text)}
+.skill__name{margin:0;font-size:clamp(24px,2.4vw,30px);line-height:1.1;font-weight:600}
+.skill__tag{margin:0 0 12px;font:500 11.5px/1 var(--tacto-f-label);letter-spacing:.09em;text-transform:uppercase;color:var(--site-text-3)}
+.skills-home .skill:first-of-type{padding-top:24px}
+.skills-home .section-head .install{flex:0 1 440px}
+#code.usage{grid-template-columns:minmax(0,1fr)}
+#code .usage-col pre{max-width:760px}
+.skill h3:not(.skill__name),.skill h4{margin:30px 0 12px;font:500 11.5px/1 var(--tacto-f-label);letter-spacing:.09em;text-transform:uppercase;color:var(--site-text-3)}
 .skill__line{margin:14px 0 0;color:var(--site-text-2);font-size:16.5px;line-height:1.5;max-width:520px}
 .skill__ask{margin:0;padding:16px 18px;border-radius:14px;background:var(--tacto-track);box-shadow:var(--tacto-recess-soft);overflow:auto;font-size:13px;line-height:1.75}
 .skill__ask code{color:var(--tacto-text)}

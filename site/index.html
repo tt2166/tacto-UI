@@ -15,7 +15,7 @@
     <a href="#examples">Devices</a>
     <a href="#components">Components</a>
     <a href="#sound">Sound</a>
-    <a href="./skills.html">Skills</a>
+    <a href="#skill">Skills</a>
     <a href="https://github.com/tt2166/tacto-ui">GitHub</a>
   </nav>
   <div class="prefs" aria-label="Display">
@@ -81,23 +81,84 @@
     <div class="voices" id="voices"></div>
   </section>
 
-  <section class="section usage" id="skill">
+  <section class="section usage" id="code">
     <div class="usage-col">
       <p class="kicker"><b>03</b><span>Code</span></p><h2>Use it</h2>
       <pre><code id="usageCode"></code></pre>
     </div>
-    <div class="usage-col">
-      <p class="kicker"><b>04</b><span>Agents</span></p><h2>Claude skills</h2>
+  </section>
+
+  <section class="section skills-home" id="skill">
+    <div class="section-head">
+      <div><p class="kicker"><b>04</b><span>Agents</span></p><h2>Claude skills</h2></div>
       <div class="install">
         <code><span class="prompt">$</span> <span id="skillCmd">npx skills add tt2166/tacto-ui</span></code>
         <button class="copy" type="button" data-copy="skillCmd" aria-label="Copy skill install command">Copy</button>
       </div>
-      <ul class="skill-links">
-        <li><a href="./skills.html#create"><code>/tacto-create</code><span>a new control</span></a></li>
-        <li><a href="./skills.html#device"><code>/tacto-device</code><span>a working device</span></a></li>
-        <li><a href="./skills.html#use"><code>tacto-ui</code><span>use it in your app</span></a></li>
-      </ul>
     </div>
+    <section class="skill" id="home-create" aria-labelledby="homeCreateTitle">
+      <div class="skill__text">
+        <p class="skill__tag">New control</p>
+        <h3 class="skill__name" id="homeCreateTitle"><code>/tacto-create</code></h3>
+        <p class="skill__line">An idea or a photo of real hardware becomes a new control.</p>
+        <h4>How to use it</h4>
+        <pre class="skill__ask"><code>/tacto-create a bat-handle toggle switch
+/tacto-create &lt;photo of a cassette deck&gt; the eject key</code></pre>
+        <h4>How it works</h4>
+        <ol class="skill__steps">
+          <li>Offers two or three objects: what it is made of, how it moves, where it is raised and where it is cut in.</li>
+          <li>Builds only that object, from the library's tokens, under one top-left light.</li>
+          <li>Runs the check (tokens, shadows, comments, outside URLs) and looks at it in light and dark.</li>
+          <li>Hands over the page, its voices and its API, and says what still needs a person: the ear, the thumb.</li>
+          <li>Takes changes on the same files.</li>
+        </ol>
+        <p class="skill__note">Inside a tacto-ui checkout it adds a component instead: <code>src/components/&lt;name&gt;</code>, exported, with a tile.</p>
+      </div>
+      <figure class="skill__demo">
+        <iframe src="./examples/tacto-toggle-lever.html?embed&amp;theme=light" title="Toggle lever, made with /tacto-create" loading="lazy" data-demo></iframe>
+        <figcaption><span><b>Toggle lever</b> <code>/tacto-create a bat-handle toggle switch</code></span><a href="./examples/tacto-toggle-lever.html" target="_blank" rel="noopener">Open</a></figcaption>
+      </figure>
+    </section>
+
+    <section class="skill" id="home-device" aria-labelledby="homeDeviceTitle">
+      <div class="skill__text">
+        <p class="skill__tag">Whole device</p>
+        <h3 class="skill__name" id="homeDeviceTitle"><code>/tacto-device</code></h3>
+        <p class="skill__line">A working machine on the device grid: screen, panels, keys and real behaviour.</p>
+        <h4>How to use it</h4>
+        <pre class="skill__ask"><code>/tacto-device a kitchen timer
+/tacto-device a pocket metronome with a tap key</code></pre>
+        <h4>How it works</h4>
+        <ol class="skill__steps">
+          <li>Sketches two or three layouts as grids of cells.</li>
+          <li>Lays the parts out in whole cells and makes it work: it counts, plays, calculates.</li>
+          <li>Checks the script, builds the page and screenshots both themes.</li>
+          <li>Drives it with a script and reads the screen to prove it works.</li>
+          <li>Hands over the grid, what each control does and which sounds play when.</li>
+        </ol>
+      </div>
+      <figure class="skill__demo skill__demo--device">
+        <iframe src="./examples/tacto-kitchen-timer.html?embed&amp;theme=light" title="Kitchen timer, made with /tacto-device" loading="lazy" data-demo></iframe>
+        <figcaption><span><b>Kitchen timer</b> <code>/tacto-device a kitchen timer</code></span><a href="./examples/tacto-kitchen-timer.html" target="_blank" rel="noopener">Open</a></figcaption>
+      </figure>
+    </section>
+
+    <section class="skill skill--plain" id="home-use" aria-labelledby="homeUseTitle">
+      <div class="skill__text">
+        <p class="skill__tag">In your app</p>
+        <h3 class="skill__name" id="homeUseTitle"><code>tacto-ui</code></h3>
+        <p class="skill__line">Picked up on its own when a request mentions Tacto or a tactile, hardware-style control.</p>
+        <h4>What it knows</h4>
+        <ul class="skill__knows">
+          <li><b>Every component</b><span>options, events, keys and sounds for all of them</span></li>
+          <li><b>Tokens</b><span>colour, depth, motion and size, light and dark</span></li>
+          <li><b>Lighting</b><span>the one-light rules every control follows</span></li>
+          <li><b>Sound</b><span>the voice palette and when each plays</span></li>
+          <li><b>The grid</b><span>how a device lays out in whole cells</span></li>
+          <li><b>Pages</b><span>a builder that inlines the library into one HTML file</span></li>
+        </ul>
+      </div>
+    </section>
   </section>
 </main>
 
