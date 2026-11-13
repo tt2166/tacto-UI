@@ -13,24 +13,23 @@
   <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Tacto UI <span class="ver" id="version">v0.1.0</span></a>
   <nav class="links" aria-label="Sections">
     <a href="#components">Components</a>
-    <a href="#examples">Examples</a>
+    <a href="#examples">Devices</a>
     <a href="#sound">Sound</a>
     <a href="#skill">Skill</a>
     <a href="https://github.com/tt2166/tacto-ui">GitHub</a>
   </nav>
   <div class="prefs" aria-label="Display">
-    <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="body" d="M3.5 7.8h2.8L10.5 4.5v11l-4.2-3.3H3.5z"/><path class="wave" d="M13.2 7.6a3.4 3.4 0 0 1 0 4.8"/><path class="wave" d="M15.4 5.6a6.2 6.2 0 0 1 0 8.8"/><path class="mute" d="M13.4 7.8l4 4.4M17.4 7.8l-4 4.4"/></svg></button>
-    <div class="seg" id="themeSeg" role="radiogroup" aria-label="Theme">
-      <button role="radio" data-v="auto" aria-checked="true">Auto</button><button role="radio" data-v="light" aria-checked="false">Light</button><button role="radio" data-v="dark" aria-checked="false">Dark</button>
-    </div>
-    <div class="swatches" id="accentSeg" role="radiogroup" aria-label="Accent"></div>
+    <span class="pref-sound" id="soundPref"></span>
+    <span id="themePref"></span>
+    <div class="accent-picker" id="accentSeg" role="radiogroup" aria-label="Accent colour" data-state="closed"></div>
   </div>
 </div></header>
 
 <main id="top">
   <section class="hero">
     <div class="hero-copy">
-      <h1>Hardware controls<br>you can almost feel.</h1>
+      <h1>Tactile controls for the web.</h1>
+      <p class="subhead">Keys, switches, knobs and faders that press, click and glide like the real thing.</p>
       <div class="install" id="install">
         <code><span class="prompt">$</span> <span id="installCmd">npm i github:tt2166/tacto-ui</span></code>
         <button class="copy" type="button" data-copy="installCmd" aria-label="Copy install command">Copy</button>
@@ -41,16 +40,14 @@
   <section class="section" id="components">
     <div class="section-head">
       <div><p class="kicker"><b>01</b><span>Library</span></p><h2>Components</h2></div>
-      <div class="size seg" id="sizeSeg" role="radiogroup" aria-label="Size">
-        <button role="radio" data-v="compact" aria-checked="false">Compact</button><button role="radio" data-v="ios" aria-checked="true">iOS</button><button role="radio" data-v="large" aria-checked="false">Large</button>
-      </div>
+      <span class="size-pref" id="sizePref"></span>
     </div>
     <div class="tile-groups" id="grid"></div>
   </section>
 
   <section class="section examples" id="examples">
     <div class="section-head">
-      <div><p class="kicker"><b>02</b><span>Examples</span></p><h2>Things to make</h2></div>
+      <div><p class="kicker"><b>02</b><span>Built with it</span></p><h2>Devices</h2></div>
     </div>
     <article class="example">
       <div class="tile example-card">
@@ -93,7 +90,7 @@
       <pre><code id="usageCode"></code></pre>
     </div>
     <div class="usage-col">
-      <p class="kicker"><b>05</b><span>Agents</span></p><h2>The Claude skill</h2>
+      <p class="kicker"><b>05</b><span>Agents</span></p><h2>Claude skill</h2>
       <div class="install">
         <code><span class="prompt">$</span> <span id="skillCmd">npx skills add tt2166/tacto-ui</span></code>
         <button class="copy" type="button" data-copy="skillCmd" aria-label="Copy skill install command">Copy</button>
