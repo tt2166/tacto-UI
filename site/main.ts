@@ -265,23 +265,6 @@ function mountVoices(): void {
   }
 }
 
-const USAGE = `import { createFader, createSwitch, setSound } from 'tacto-ui';
-import 'tacto-ui/tacto.css';
-import 'tacto-ui/tacto-fonts.css';
-
-const power = createSwitch({ variant: 'lamp', label: 'Power' });
-const level = createFader({
-  variant: 'level',
-  label: 'Level',
-  value: 40,
-  onChange: (value, { committed }) => {
-    if (committed) save(value);
-  },
-});
-
-panel.append(power.el, level.el);
-setSound({ volume: 0.7 });`;
-
 mountChrome();
 mountHeroActions();
 mountDemos();
@@ -289,5 +272,3 @@ mountExamples();
 mountVoices();
 const grid = document.getElementById('grid');
 if (grid) grid.append(...GROUPS.map(renderGroup));
-const usage = document.getElementById('usageCode');
-if (usage) usage.textContent = USAGE;

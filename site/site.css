@@ -28,7 +28,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .links a{text-decoration:none;padding:6px 10px;border-radius:8px;transition:color .2s var(--site-ease),background-color .2s var(--site-ease)}
 .links a:hover{color:var(--tacto-text);background:color-mix(in srgb,var(--tacto-text) 5%,transparent)}
 .prefs{margin-left:auto;display:flex;align-items:center;gap:16px}
-.fab{position:fixed;z-index:10;top:max(16px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));gap:14px;padding:9px 12px 9px 9px;border-radius:999px;background:color-mix(in srgb,var(--tacto-bg-surface) 88%,transparent);backdrop-filter:saturate(1.4) blur(16px);-webkit-backdrop-filter:saturate(1.4) blur(16px);box-shadow:var(--tacto-shadow-raised),0 0 0 1px var(--site-rule);transition:background-color .35s var(--site-ease)}
+.fab{position:fixed;z-index:10;top:max(16px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));gap:14px;padding:9px 12px 9px 9px;border-radius:999px;background:var(--tacto-bg-surface);box-shadow:var(--tacto-shadow-raised),0 0 0 1px var(--site-rule);transition:background-color .35s var(--site-ease)}
 .prefs{--site-pref-h:26px}
 .prefs>*{display:flex;align-items:center;flex:none;height:var(--site-pref-h);line-height:0}
 .accent-picker{display:flex;align-items:center;height:var(--site-pref-h)}
@@ -232,8 +232,6 @@ h2{font-size:clamp(28px,3vw,36px);line-height:1.1;letter-spacing:-.032em}
 .skill__tag{margin:0 0 12px;font:500 11.5px/1 var(--tacto-f-label);letter-spacing:.09em;text-transform:uppercase;color:var(--site-text-3)}
 .skills-home .skill:first-of-type{padding-top:24px}
 .skills-home .section-head .install{flex:0 1 440px}
-#code.usage{grid-template-columns:minmax(0,1fr)}
-#code .usage-col pre{max-width:760px}
 .skill h3:not(.skill__name),.skill h4{margin:30px 0 12px;font:500 11.5px/1 var(--tacto-f-label);letter-spacing:.09em;text-transform:uppercase;color:var(--site-text-3)}
 .skill__line{margin:14px 0 0;color:var(--site-text-2);font-size:16.5px;line-height:1.5;max-width:520px}
 .skill__ask{margin:0;padding:16px 18px;border-radius:14px;background:var(--tacto-track);box-shadow:var(--tacto-recess-soft);overflow:auto;font-size:13px;line-height:1.75}
