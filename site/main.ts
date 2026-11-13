@@ -153,7 +153,7 @@ const GROUPS: ReadonlyArray<TileGroup> = [
     tiles: [
     tile({ code: 'SC1', name: 'Screen', size: 'wide', make: demoScreen, read: (text: string) => text }),
     tile({ code: 'PG1', name: 'Progress bar', size: 'wide', make: cyclingProgress, read: percent }),
-    tile({ code: 'RL2', name: 'Arc ruler', size: 'wide', make: () => createArcRuler({ label: 'Arc ruler', value: 200 }), read: (value: number) => String(Math.round(value)) }),
+    tile({ code: 'RL2', name: 'Arc ruler', size: 'wide', make: () => createArcRuler({ label: 'Arc ruler', value: 100, unit: 'mm' }), read: (value: number) => `${Math.round(value)} mm` }),
     tile({ code: 'RL1', name: 'Ruler', size: 'strip', fill: true, make: () => createRuler({ label: 'Ruler', value: 100, unit: 'mm' }), read: (value: number) => `${Math.round(value)} mm` }),
     ],
   },

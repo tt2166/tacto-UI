@@ -1,14 +1,9 @@
-.tacto-arc-ruler{position:relative;display:block;width:calc(340px * var(--tacto-s) / .775);max-width:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;outline:none}
+.tacto-arc-ruler{position:relative;display:block;width:calc(340px * var(--tacto-s) / .775);max-width:100%;aspect-ratio:2.6 / 1;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .tacto-arc-ruler[data-dragging]{cursor:grabbing}
-.tacto-arc-ruler__face{display:block;width:100%;height:auto;overflow:visible}
-.tacto-arc-ruler__groove{fill:none;stroke:var(--tacto-track);stroke-width:10.5;stroke-linecap:round}
-.tacto-arc-ruler__wall{fill:none;stroke:rgb(var(--tacto-shadow-rgb) / calc(.22 * var(--tacto-shadow-k) / (1 + .22 * (var(--tacto-shadow-k) - 1))));stroke-width:2;stroke-linecap:round}
-.tacto-arc-ruler__lip{fill:none;stroke:color-mix(in srgb,var(--tacto-highlight) 90%,transparent);stroke-width:1.2;stroke-linecap:round}
-.tacto-arc-ruler__tick{fill:none;stroke:var(--tacto-ink-faint);stroke-width:1.4;stroke-linecap:round}
-.tacto-arc-ruler__tick--major{stroke:var(--tacto-text);stroke-width:2.8}
-.tacto-arc-ruler__figure{fill:var(--tacto-text);font:500 17px/1 var(--tacto-f-mono);letter-spacing:.02em;text-anchor:middle;dominant-baseline:auto}
-.tacto-arc-ruler__pointer{fill:var(--tacto-accent)}
-.tacto-arc-ruler__pointer-lit{fill:color-mix(in srgb,var(--tacto-highlight) 30%,transparent);pointer-events:none}
-.tacto-arc-ruler__pointer-shadow{fill:rgb(var(--tacto-shadow-rgb) / calc(.22 * var(--tacto-shadow-k) / (1 + .22 * (var(--tacto-shadow-k) - 1))))}
-.tacto-arc-ruler:focus-visible{outline:2px solid var(--tacto-accent);outline-offset:6px;border-radius:12px}
+.tacto-arc-ruler__scale{position:absolute;inset:0;width:100%;height:100%;display:block;
+  -webkit-mask-image:linear-gradient(90deg,transparent 2%,black 20%,black 80%,transparent 98%);mask-image:linear-gradient(90deg,transparent 2%,black 20%,black 80%,transparent 98%)}
+.tacto-arc-ruler__marker{position:absolute;left:50%;top:-6px;height:calc(8px * var(--tacto-s) / .775 + 23.5px * var(--tacto-s) / .775 + 6px);width:2px;margin-left:-1px;border-radius:1px;background:var(--tacto-accent);pointer-events:none}
+.tacto-arc-ruler__marker::before{content:"";position:absolute;left:50%;top:0;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--tacto-accent);box-shadow:var(--tacto-dot-inset)}
+.tacto-arc-ruler:focus{outline:none}
+.tacto-arc-ruler:focus-visible{outline:2px solid var(--tacto-accent);outline-offset:8px;border-radius:6px}
 .tacto-arc-ruler[data-disabled]{cursor:default;opacity:.5}

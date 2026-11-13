@@ -26,7 +26,7 @@ Read the matching file in `references/components/` before writing code: it lists
 | How far a task has got | `createProgress` (display only, or `indeterminate`) | `number` |
 | Step a number up and down | `createRockerStepper`, `createKeyStepper` | `number` |
 | A level along a line | `createFader` (`dish`, `grip`, `level`), `createRuler`, `createThumbwheel` | `number` |
-| A value read off a curved meter scale | `createArcRuler` | a number |
+| A ruler on a curve, spun under a fixed marker | `createArcRuler` | a number |
 | A level round a dial | `createVolumeKnob`, `createSynthKnob`, `createDial` (degrees, detents), `createEncoder` (endless) | `number` |
 | A momentary or latching key | `createKey` (`raised`, `dished`, `pill`, `round`; `text`, `lamp`, `tone`; fills a device's cell when added to its grid), `createPlayButton` | `boolean` |
 | One of four directions, held | `createDpad` (a rocking cross) | `'up' \| 'down' \| 'left' \| 'right' \| null` |
