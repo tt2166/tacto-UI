@@ -39,8 +39,8 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .accent-picker .tacto-radio__option[data-pressed] .tacto-radio__cap{transform:scale(.92)}
 .pref-theme .tacto-switch{zoom:calc(var(--site-pref-h) / 40px)}
 .pref-sound{display:flex}
-.pref-sound .tacto-play-button{zoom:calc(var(--site-pref-h) / 72px)}
-.pref-sound .tacto-play-button svg{width:46px;height:46px}
+.pref-sound .tacto-play-button{zoom:calc(var(--site-pref-h) / 76px)}
+.pref-sound .tacto-play-button svg{width:48px;height:48px}
 .prefs{--site-pref-track:color-mix(in srgb,var(--tacto-text) 6%,var(--tacto-track))}
 .prefs .tacto-switch[data-state="off"] .tacto-switch__track,.pref-theme .tacto-switch[data-state="on"] .tacto-switch__track{background-color:var(--site-pref-track)}
 .pref-theme svg{position:absolute;inset:0;margin:auto;width:20px;height:20px;fill:none;stroke:var(--tacto-text);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.72;transition:opacity .3s var(--tacto-ease),transform .45s var(--tacto-spring)}
