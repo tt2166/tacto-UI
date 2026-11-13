@@ -203,6 +203,11 @@ function renderGroup(group: TileGroup): HTMLElement {
   return section;
 }
 
+function mountHeroKnob(): void {
+  const mount = document.getElementById('heroKnob');
+  if (mount) mount.append(createTrim({ label: 'Tacto UI', size: 30, value: 62 }).el);
+}
+
 function mountExamples(): void {
   const mount = document.getElementById('cutStation');
   if (mount) mountCutStation(mount);
@@ -309,6 +314,7 @@ panel.append(power.el, level.el);
 setSound({ volume: 0.7 });`;
 
 mountChrome();
+mountHeroKnob();
 mountExamples();
 mountVoices();
 const grid = document.getElementById('grid');
