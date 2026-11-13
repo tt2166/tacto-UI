@@ -36,7 +36,7 @@ export { createRocker, type RockerOptions, type RockerControl, type RockerVarian
 export { createRockerStepper, stepperRange, type RockerStepperOrientation, type RockerStepperOptions, type RockerStepperControl, type StepperOptions, type StepperRange } from './components/rocker-stepper/rocker-stepper.js';
 export { createKeyStepper, type KeyStepperOrientation, type KeyStepperOptions, type KeyStepperControl } from './components/key-stepper/key-stepper.js';
 export { createModeSwitch, MODE_ICONS, type ModeSwitchOptions, type ModeSwitchControl, type ModeSwitchItem, type ModeIconName } from './components/mode-switch/mode-switch.js';
-export { createPlayButton, type PlayButtonOptions, type PlayButtonControl } from './components/play-button/play-button.js';
+export { createPlayButton, PLAY_BUTTON_ICONS, type PlayButtonOptions, type PlayButtonControl } from './components/play-button/play-button.js';
 export { createFader, FADER_GEOMETRY, type FaderOptions, type FaderControl, type FaderVariant } from './components/fader/fader.js';
 export { createThumbwheel, type ThumbwheelOrientation, type ThumbwheelOptions, type ThumbwheelControl } from './components/thumbwheel/thumbwheel.js';
 export { createRuler, type RulerOptions, type RulerControl } from './components/ruler/ruler.js';

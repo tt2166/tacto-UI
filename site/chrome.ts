@@ -1,4 +1,4 @@
-import { ACCENTS, createSwitch, createTabs, setAccent, setSize, setSound, setTheme, type TactoAccent, type TactoSize, type TactoTheme } from '../src/index.js';
+import { ACCENTS, createPlayButton, createSwitch, PLAY_BUTTON_ICONS, createTabs, setAccent, setSize, setSound, setTheme, type TactoAccent, type TactoSize, type TactoTheme } from '../src/index.js';
 
 const STORE_KEY = 'tacto-site';
 
@@ -36,7 +36,6 @@ const SIZE_ITEMS: ReadonlyArray<{ value: TactoSize; label: string }> = [
   { value: 'ios', label: 'Medium' },
   { value: 'large', label: 'Large' },
 ];
-const SPEAKER_ICON = '<svg viewBox="0 0 20 20"><path class="body" d="M3.5 7.8h2.8L10.5 4.5v11l-4.2-3.3H3.5z"/><path d="M13.2 7.6a3.4 3.4 0 0 1 0 4.8M15.4 5.4a6.5 6.5 0 0 1 0 9.2"/></svg>';
 
 function mountAccentPicker(picker: HTMLElement, prefs: SitePrefs): void {
   const swatches = ACCENTS.map((accent) => {
@@ -81,18 +80,14 @@ export function mountChrome(): void {
 
   const soundPref = document.getElementById('soundPref');
   if (soundPref) {
-    const sound = createSwitch({ label: 'Sound', value: prefs.sound });
+    const sound = createPlayButton({ value: prefs.sound, icon: PLAY_BUTTON_ICONS.mute, activeIcon: PLAY_BUTTON_ICONS.speaker, playLabel: 'Turn sound on', pauseLabel: 'Turn sound off' });
     sound.onChange((on, detail) => {
       if (!detail.committed) return;
       prefs.sound = on;
       setSound({ enabled: on });
       writePrefs(prefs);
     });
-    const icon = document.createElement('span');
-    icon.className = 'pref-sound__icon';
-    icon.setAttribute('aria-hidden', 'true');
-    icon.innerHTML = SPEAKER_ICON;
-    soundPref.append(icon, sound.el);
+    soundPref.append(sound.el);
   }
 
   const themePref = document.getElementById('themePref');

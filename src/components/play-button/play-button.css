@@ -11,6 +11,7 @@
 .tacto-play-button[data-held] .tacto-play-button__cap{transition-duration:.07s}
 .tacto-play-button svg{position:relative;display:block;filter:drop-shadow(.5px .5px 0 var(--tacto-highlight))}
 .tacto-play-button__ink{fill:var(--tacto-ink)}
+.tacto-play-button__line{fill:none;stroke:var(--tacto-ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .tacto-play-button .tacto-play-button__pause{display:none}
 .tacto-play-button[data-state="playing"]{--tacto-play-depth:.5}
 .tacto-play-button[data-held]{--tacto-play-depth:1}

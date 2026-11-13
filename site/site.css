@@ -27,10 +27,9 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .links a{text-decoration:none;padding:6px 10px;border-radius:8px;transition:color .2s var(--site-ease),background-color .2s var(--site-ease)}
 .links a:hover{color:var(--tacto-text);background:color-mix(in srgb,var(--tacto-text) 5%,transparent)}
 .prefs{margin-left:auto;display:flex;align-items:center;gap:16px}
-.pref-sound{display:flex;align-items:center;gap:8px;color:var(--site-text-2)}
-.pref-sound__icon svg{display:block;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.pref-sound__icon .body{fill:currentColor;stroke:none}
-.pref-sound .tacto-switch,.pref-theme .tacto-switch{zoom:.62}
+.pref-theme .tacto-switch{zoom:.62}
+.pref-sound{display:flex}
+.pref-sound .tacto-play-button{zoom:.5}
 .prefs{--site-pref-track:color-mix(in srgb,var(--tacto-text) 13%,var(--tacto-track))}
 .prefs .tacto-switch[data-state="off"] .tacto-switch__track,.pref-theme .tacto-switch[data-state="on"] .tacto-switch__track{background-color:var(--site-pref-track)}
 .pref-theme svg{position:absolute;inset:0;margin:auto;width:20px;height:20px;fill:none;stroke:var(--tacto-text);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.72;transition:opacity .3s var(--tacto-ease),transform .45s var(--tacto-spring)}

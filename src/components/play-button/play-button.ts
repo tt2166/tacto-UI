@@ -6,12 +6,19 @@ import type { ChangeSource, ControlOptions, TactoControl } from '../../core/type
 export interface PlayButtonOptions extends ControlOptions<boolean> {
   readonly playLabel?: string;
   readonly pauseLabel?: string;
+  readonly icon?: string;
+  readonly activeIcon?: string;
 }
 
 export type PlayButtonControl = TactoControl<boolean> & { toggle(): void };
 
 const PLAY_GLYPH = '<path class="tacto-play-button__ink" d="M7 4.6v10.8c0 .7.8 1.1 1.4.7l8.4-5.4c.5-.3.5-1.1 0-1.4L8.4 3.9C7.8 3.5 7 3.9 7 4.6z"/>';
 const PAUSE_GLYPH = '<rect class="tacto-play-button__ink" x="5.5" y="4.5" width="3.2" height="11" rx="1"/><rect class="tacto-play-button__ink" x="11.3" y="4.5" width="3.2" height="11" rx="1"/>';
+export const PLAY_BUTTON_ICONS = {
+  speaker: '<path class="tacto-play-button__ink" d="M3.5 7.6h2.9l4.4-3.5v11.8l-4.4-3.5H3.5z"/><path class="tacto-play-button__line" d="M13.4 7.4a3.6 3.6 0 0 1 0 5.2M15.6 5.2a6.8 6.8 0 0 1 0 9.6"/>',
+  mute: '<path class="tacto-play-button__ink" d="M3.5 7.6h2.9l4.4-3.5v11.8l-4.4-3.5H3.5z"/><path class="tacto-play-button__line" d="M13.4 8l4 4M17.4 8l-4 4"/>',
+} as const;
+
 const ACTIVATION_KEYS = new Set([' ', 'Enter']);
 
 function glyph(markup: string, className: string): SVGSVGElement {
@@ -26,7 +33,7 @@ export function createPlayButton(options: PlayButtonOptions = {}): PlayButtonCon
   const pauseLabel = options.pauseLabel ?? 'Pause';
   const el = h('button', undefined, { type: 'button' });
   applyBase(el, 'tacto-play-button', { className: options.className });
-  el.append(span('tacto-play-button__cut'), span('tacto-play-button__cap'), glyph(PLAY_GLYPH, 'tacto-play-button__play'), glyph(PAUSE_GLYPH, 'tacto-play-button__pause'));
+  el.append(span('tacto-play-button__cut'), span('tacto-play-button__cap'), glyph(options.icon ?? PLAY_GLYPH, 'tacto-play-button__play'), glyph(options.activeIcon ?? PAUSE_GLYPH, 'tacto-play-button__pause'));
 
   const core = createCore<boolean>(el, !!options.value, options.onChange);
   const sound = controlSound(options.sound, el);

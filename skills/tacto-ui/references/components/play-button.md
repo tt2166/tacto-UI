@@ -13,6 +13,7 @@ panel.append(transport.el);
 |---|---|---|---|
 | `value` | `boolean` | `false` | playing |
 | `playLabel`, `pauseLabel` | `string` | `'Play'`, `'Pause'` | accessible name in each state (`label` also sets the play label) |
+| `icon`, `activeIcon` | `string` | play, pause | SVG markup in a 20 × 20 box for the off and on states; class `tacto-play-button__ink` fills, `tacto-play-button__line` strokes. `PLAY_BUTTON_ICONS` has `speaker` and `mute`, so `createPlayButton({ icon: PLAY_BUTTON_ICONS.mute, activeIcon: PLAY_BUTTON_ICONS.speaker })` is a sound toggle |
 | `disabled`, `className`, `onChange` | | | |
 
 Extra API: `toggle()`. It is a native `<button>` with `aria-pressed`; Space/Enter press it.
