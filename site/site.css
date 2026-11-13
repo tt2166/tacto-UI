@@ -143,8 +143,12 @@ h2{font-size:clamp(28px,3vw,36px);line-height:1.1;letter-spacing:-.032em}
 .usage p{color:var(--site-text-2)}
 
 .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:112px;padding:28px 0 max(40px,env(safe-area-inset-bottom,0px));font-size:13px;color:var(--site-text-3);border-top:1px solid var(--site-rule)}
-.foot a{text-decoration:none;color:var(--site-text-2)}
+.foot{font-size:14px;color:var(--site-text-2)}
+.foot__notes{display:flex;flex-wrap:wrap;gap:8px 32px}
+.foot a{text-decoration:none;color:var(--site-text-2);transition:color .2s var(--site-ease)}
 .foot a:hover{color:var(--tacto-text)}
+.foot__by a{display:inline-flex;align-items:center;gap:3px;color:var(--tacto-text)}
+.foot__by svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 
 @media (prefers-reduced-motion:no-preference){
   .hero-copy>*{animation:rise .7s var(--site-ease) both}
