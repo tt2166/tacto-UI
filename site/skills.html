@@ -9,30 +9,19 @@
 <link rel="stylesheet" href="./site.css">
 </head>
 <body>
-<header class="nav"><div class="nav-inner">
-  <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true"></span>Tacto UI <span class="ver" id="version">v0.1.0</span></a>
-  <nav class="links" aria-label="Sections">
-    <a href="./index.html#examples">Devices</a>
-    <a href="./index.html#components">Components</a>
-    <a href="./index.html#sound">Sound</a>
-    <a href="./skills.html" aria-current="page">Skills</a>
-    <a href="https://github.com/tt2166/tacto-ui">GitHub</a>
-  </nav>
-  <div class="prefs" aria-label="Display">
-    <div class="accent-picker" id="accentSeg" data-state="closed"></div>
-    <span class="pref-theme" id="themePref"></span>
-    <span class="pref-sound" id="soundPref"></span>
-  </div>
-</div></header>
+<div class="prefs fab" aria-label="Display">
+  <div class="accent-picker" id="accentSeg" data-state="closed"></div>
+  <span class="pref-theme" id="themePref"></span>
+  <span class="pref-sound" id="soundPref"></span>
+  <span class="pref-sound pref-github" id="githubPref"></span>
+</div>
 
 <main id="top" class="skills-page">
   <section class="hero skills-hero">
     <div class="hero-copy">
+      <a class="hero-back" href="./index.html">Tacto UI</a>
       <h1 class="hero-title"><span class="hero-title__name">Skills</span><span class="hero-title__ver">for Claude</span></h1>
-      <div class="install">
-        <code><span class="prompt">$</span> <span id="skillsCmd">npx skills add tt2166/tacto-ui</span></code>
-        <button class="copy" type="button" data-copy="skillsCmd" aria-label="Copy the skills install command">Copy</button>
-      </div>
+      <div data-install="npx skills add tt2166/tacto-ui"></div>
     </div>
     <p class="skills-lede">One command adds three skills. Ask for a control or a machine and get back one HTML file that opens from disk: lit from one light, with sound, keys and touch.</p>
   </section>

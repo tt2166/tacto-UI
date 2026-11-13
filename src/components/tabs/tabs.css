@@ -21,7 +21,7 @@
 .tacto-tabs[data-disabled] .tacto-tabs__key{cursor:default}
 .tacto-tabs[data-variant="pill"]{height:var(--tacto-tabs-h,40px);padding:0;border-radius:999px}
 .tacto-tabs[data-variant="pill"] .tacto-tabs__well{gap:2px;padding:3px;border:0;border-radius:999px;overflow:visible;background:var(--tacto-track);
-  box-shadow:inset 2px 4px 4.4px rgb(var(--tacto-shadow-rgb) / calc(.24 * var(--tacto-shadow-k) / (1 + .24 * (var(--tacto-shadow-k) - 1)))),inset .5px 1px 1px rgb(var(--tacto-shadow-rgb) / calc(.12 * var(--tacto-shadow-k) / (1 + .12 * (var(--tacto-shadow-k) - 1)))),inset -1px -1.5px .8px color-mix(in srgb,var(--tacto-highlight) 95%,transparent),-.5px -.5px 0 rgb(var(--tacto-shadow-rgb) / calc(.04 * var(--tacto-shadow-k) / (1 + .04 * (var(--tacto-shadow-k) - 1)))),.5px 1px 0 color-mix(in srgb,var(--tacto-highlight) 85%,transparent)}
+  box-shadow:var(--tacto-recess-well)}
 .tacto-tabs[data-variant="pill"] .tacto-tabs__key,.tacto-tabs[data-variant="pill"] .tacto-tabs__key:first-child,.tacto-tabs[data-variant="pill"] .tacto-tabs__key:last-child{padding:0 16px;border-radius:999px;background:none;box-shadow:none}
 .tacto-tabs[data-variant="pill"] .tacto-tabs__text{font-size:13.5px;text-shadow:.5px .5px 0 var(--tacto-highlight)}
 .tacto-tabs[data-variant="pill"] .tacto-tabs__key[data-state="selected"]{background:var(--tacto-body-face);

@@ -126,16 +126,4 @@ export function mountChrome(): void {
 
   const accentPicker = document.getElementById('accentSeg');
   if (accentPicker) mountAccentPicker(accentPicker, prefs);
-
-  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const source = document.getElementById(button.dataset.copy ?? '');
-      if (!source) return;
-      navigator.clipboard.writeText(source.textContent ?? '').then(() => {
-        button.dataset.state = 'copied';
-        button.textContent = 'Copied';
-        window.setTimeout(() => { button.dataset.state = ''; button.textContent = 'Copy'; }, 1400);
-      }, (error: unknown) => console.warn('tacto site: copy failed', error));
-    });
-  });
 }

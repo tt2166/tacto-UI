@@ -21,7 +21,10 @@
     <div class="hero-copy">
       <h1 class="hero-title"><span class="hero-title__name">Tacto UI</span><span class="hero-title__ver">v0.1.0</span></h1>
       <p class="hero-sub"><span>Tactile UI components and Claude skills. Open source.</span> <span>Inspired by Teenage Engineering and early iOS.</span></p>
-      <div class="hero-actions" id="heroActions"></div>
+      <div class="hero-actions">
+        <div data-install="npm i github:tt2166/tacto-ui"></div>
+        <span id="skillsKey"></span>
+      </div>
     </div>
   </section>
 
@@ -73,7 +76,7 @@
   <section class="section skills-home" id="skill">
     <div class="section-head">
       <div><p class="kicker"><b>03</b><span>Agents</span></p><h2>Skills</h2></div>
-      <div class="skill-install" id="skillInstall"></div>
+      <div data-install="npx skills add tt2166/tacto-ui"></div>
     </div>
     <div class="skill-cards">
       <article class="skill-card" id="home-create" aria-labelledby="homeCreateTitle">

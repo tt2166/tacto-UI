@@ -11,9 +11,10 @@ import { mountMixer } from './mixer.js';
 import { mountPadMachine } from './pad-machine.js';
 import { mountChrome } from './chrome.js';
 import { mountDemos } from './demos.js';
-import { mountHeroActions } from './hero.js';
+import { mountSkillsKey } from './hero.js';
+import { mountInstallBoxes } from './install-box.js';
 
-type TileSize = 'tile' | 'wide' | 'half' | 'strip';
+type TileSize = 'tile' | 'wide';
 
 interface TileSpec<V> {
   readonly code: string;
@@ -267,7 +268,8 @@ function mountVoices(): void {
 }
 
 mountChrome();
-mountHeroActions();
+mountInstallBoxes();
+mountSkillsKey();
 mountDemos();
 mountExamples();
 mountVoices();
