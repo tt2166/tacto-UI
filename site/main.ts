@@ -29,8 +29,6 @@ const MODE_ITEMS: ReadonlyArray<ModeSwitchItem> = [
   { value: 'arrange', label: 'Arrange', icon: MODE_ICONS.arrange },
   { value: 'saw', label: 'Saw', icon: MODE_ICONS.saw },
   { value: 'shape', label: 'Shape', icon: MODE_ICONS.shape },
-  { value: 'join', label: 'Join', icon: MODE_ICONS.join },
-  { value: 'finish', label: 'Finish', icon: MODE_ICONS.finish },
 ];
 
 const titleCase = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
