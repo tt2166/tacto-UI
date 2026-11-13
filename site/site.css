@@ -65,7 +65,12 @@ main,.foot{max-width:var(--site-width);margin:0 auto}
 .hero-sub{margin:0;max-width:40em;font-size:clamp(16px,1.6vw,19px);line-height:1.45;color:var(--site-text-2);text-wrap:pretty}
 .hero-sub span{display:inline}
 @media (min-width:700px){.hero-sub span{display:block}}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:6px}
+.install-box{position:relative;display:flex;align-items:center;gap:14px;height:40px;margin:8px 0;padding:0 3px 0 20px;max-width:100%;border-radius:20px;background:var(--tacto-track);
+  box-shadow:inset 2px 4px 4.4px rgb(var(--tacto-shadow-rgb) / calc(.24 * var(--tacto-shadow-k) / (1 + .24 * (var(--tacto-shadow-k) - 1)))),inset .5px 1px 1px rgb(var(--tacto-shadow-rgb) / calc(.12 * var(--tacto-shadow-k) / (1 + .12 * (var(--tacto-shadow-k) - 1)))),inset -1px -1.5px .8px color-mix(in srgb,var(--tacto-highlight) 95%,transparent),-.5px -.5px 0 rgb(var(--tacto-shadow-rgb) / calc(.04 * var(--tacto-shadow-k) / (1 + .04 * (var(--tacto-shadow-k) - 1)))),.5px 1px 0 color-mix(in srgb,var(--tacto-highlight) 85%,transparent)}
+.install-box__command{position:relative;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 14px/1 var(--tacto-f-ui);letter-spacing:0;color:var(--tacto-text);text-shadow:.5px .5px 0 var(--tacto-highlight);user-select:all;-webkit-user-select:all}
+.install-box .install-box__key{position:relative;left:auto;top:auto;margin:0;flex:none}
+.install-box[data-state="copied"] .install-box__key svg{stroke:var(--tacto-accent)}
 .hero-button.tacto-button .tacto-button__text{font:600 12px/1 var(--tacto-f-label);letter-spacing:.14em;text-indent:.14em;text-transform:uppercase}
 .hero-button.tacto-button[data-variant="solid"] .tacto-button__key{background:linear-gradient(var(--tacto-light-angle),color-mix(in srgb,var(--tacto-on-accent) 9%,transparent),transparent 50%,rgb(var(--tacto-shadow-rgb) / calc(.06 * var(--tacto-shadow-k) / (1 + .06 * (var(--tacto-shadow-k) - 1))))),var(--tacto-accent);
   box-shadow:inset 1px 1px 0 color-mix(in srgb,var(--tacto-on-accent) 50%,transparent),inset -1px -1px 0 rgb(var(--tacto-shadow-rgb) / calc(.16 * var(--tacto-shadow-k) / (1 + .16 * (var(--tacto-shadow-k) - 1)))),inset -3px -4px 8px -3px rgb(var(--tacto-shadow-rgb) / calc(.14 * var(--tacto-shadow-k) / (1 + .14 * (var(--tacto-shadow-k) - 1))))}
