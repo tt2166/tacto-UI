@@ -29,13 +29,14 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .prefs{margin-left:auto;display:flex;align-items:center;gap:16px}
 .prefs{--site-pref-h:26px}
 .accent-picker{display:flex;align-items:center;height:var(--site-pref-h)}
-.accent-picker .tacto-radio{zoom:calc(var(--site-pref-h) / 34px);gap:0}
+.accent-picker .tacto-radio{zoom:calc(var(--site-pref-h) / 34px);gap:0;border-radius:17px;background:var(--site-pref-track);box-shadow:var(--tacto-recess-soft)}
 .accent-picker .tacto-radio__text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.accent-picker .tacto-radio__option{max-width:34px;transition:max-width .3s var(--site-ease),margin .3s var(--site-ease),opacity .2s var(--site-ease)}
-.accent-picker .tacto-radio__option+.tacto-radio__option{margin-left:10px}
-.accent-picker[data-state="closed"] .tacto-radio__option[aria-checked="false"]{overflow:hidden;max-width:0;margin-left:0;opacity:0;pointer-events:none}
-.accent-picker .tacto-radio__dot{background:var(--sw);transform:scale(.8)}
-.accent-picker .tacto-radio__option[aria-checked="true"] .tacto-radio__dot{background:var(--sw);box-shadow:var(--tacto-dot-inset),0 0 6px -1px var(--sw);transform:scale(1.15)}
+.accent-picker .tacto-radio__option{max-width:34px;transition:max-width .32s var(--site-ease),opacity .2s var(--site-ease)}
+.accent-picker[data-state="closed"] .tacto-radio__option[aria-checked="false"]{overflow:hidden;max-width:0;opacity:0;pointer-events:none}
+.accent-picker .tacto-radio__well{background:none;box-shadow:none}
+.accent-picker .tacto-radio__cap{background:var(--sw)}
+.accent-picker .tacto-radio__dot{background:var(--tacto-on-accent);box-shadow:none;transform:scale(0)}
+.accent-picker .tacto-radio__option[aria-checked="true"] .tacto-radio__dot{background:var(--tacto-on-accent);box-shadow:none;transform:scale(.55)}
 .pref-theme .tacto-switch{zoom:calc(var(--site-pref-h) / 40px)}
 .pref-sound{display:flex}
 .pref-sound .tacto-play-button{zoom:calc(var(--site-pref-h) / 72px)}
