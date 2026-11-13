@@ -1,0 +1,37 @@
+# Design: how a Tacto part should feel
+
+Tacto parts belong to the tradition of Dieter Rams's Braun products and of today's small, playful music hardware: honest, quiet, exact objects made of a few materials, with one colour that means something. A new control or device is judged against the library's own parts on the same page. If it would look out of place next to the raised key, the trim and the level fader, it is wrong, however much work went into it.
+
+Never copy a real product, its name, its logo or its exact layout. Take the principles, not the object.
+
+## Principles
+1. **As little design as possible.** Every part earns its place. If a groove, a ring, a texture or a label could be removed without losing meaning, remove it.
+2. **Built from primitives.** Circles, rounded rectangles, pills and straight lines on a grid. No organic shapes, no bevels for their own sake, no ornament.
+3. **The library's materials only.** A plate (`body`, `body-face`, `tone-*`), a keycap (`key-face`, `key-bevel`, `key-stand`), a dark cut or keybed (`keybed`, `keyline-*`, `recess`), a well (`track`, `recess-soft`), glass (`lcd`, `oled`), print (`ink`, `text`, `text-mute`). Reuse an existing part's recipe before writing a new one: a new knob starts from the trim or well knob, a new key from the key or pad key, a new slot from the slot fader.
+4. **No imitation metal.** No chrome, no brushed steel, no knurling, no metallic multi-stop gradients, no screws. Tacto materials are matte plastic, painted plate and glass. One soft gradient along the light is the most a face gets.
+5. **One accent, used for meaning.** The accent marks the one thing that matters: what is on, what is live, the main action. Everything else is plate, ink and grey. Never two accent things competing in one control.
+6. **Print is small and exact.** Legends are `--tacto-f-label` capitals at 9 to 11px with open tracking (`.08em` to `.12em`), or a single figure in `--tacto-f-ui` light. One line, short words: ON, OFF, A, B, 1, 2. A scale is fine hairlines and a few numbers.
+7. **Proportion and alignment.** Sizes come from one variable and simple ratios (1/2, 1/3, 2/3). Centres line up; gaps repeat. The part sits on a square or 2:1 footprint so it drops into a device cell.
+8. **Generous emptiness.** The face around a control is part of the design. Do not fill space with texture or extra rings.
+9. **Behaviour you can read.** The state is visible from across the room: a lamp, a filled track, a key that stays down, a flag in a window. Motion is short and mechanical: a press, a click from detent to detent, a spring back.
+10. **Playful in one place only.** A colour, a sound or a motion can be the surprise. The form stays calm.
+
+## Before building: the concepts
+Each concept is one line: the object, its one material move (raised, sunk, glass), what moves, what shows its state, and where the accent goes. Prefer the concept that needs fewest new parts. A concept that needs metal, a photo-real texture or a new material is the wrong concept.
+
+## The critique pass (not optional)
+After the first build, put the new part next to two library parts that are nearest to it (the page builder's stage can hold several: mount a `Tacto.createKey` and a `Tacto.createTrim` beside it) and screenshot light and dark. Then answer, in writing, before handing over:
+- Does it look like the same family as its neighbours: the same plate, the same shadow depth, the same print size?
+- What can be removed? Remove it.
+- Is there exactly one accent thing, and does it mean something?
+- Does any part read as metal, texture or ornament? Replace it with a library material.
+- Is every legend short, in small capitals, and aligned?
+- Would it sit in one or two grid cells of a device?
+Fix what fails, rebuild, and look again. Hand over only after a pass with no fixes, and keep the comparison screenshots out of the final page.
+
+## Smells that mean start again
+- Gradients with more than three stops, or any that try to look shiny.
+- Repeating patterns (knurls, ribs, threads) as decoration.
+- A part that only makes sense in close-up: Tacto parts are read at arm's length.
+- Several sizes of text, or text inside the moving part.
+- An accent used for decoration, or two accents.

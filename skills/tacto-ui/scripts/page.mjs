@@ -53,7 +53,7 @@ body{min-height:100vh;display:grid;grid-template-rows:auto 1fr;background:var(--
 .tp-theme .tacto-switch[data-state="on"] .tp-sun,.tp-theme .tacto-switch[data-state="off"] .tp-moon{opacity:0;transform:rotate(-90deg) scale(.6)}
 main{display:grid;place-items:center;padding:24px 16px 56px}
 .tp-card{position:relative;box-sizing:border-box;width:min(560px,100%);display:grid;grid-template-rows:1fr auto;border-radius:24px;background:var(--tacto-bg-surface);box-shadow:var(--tacto-tile-ring)}
-.tp-stage{display:grid;place-items:center;min-height:300px;padding:48px 32px}
+.tp-stage{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:40px;min-height:300px;padding:48px 32px}
 body[data-mode="device"] .tp-card{width:min(720px,100%)}
 body[data-mode="device"] .tp-stage{padding:36px 24px}
 .tp-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;height:48px;margin:0 24px;border-top:1px solid color-mix(in srgb,var(--tacto-text) 8%,transparent);font:400 12px/1 var(--tacto-f-mono)}

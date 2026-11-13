@@ -7,7 +7,7 @@ Everything the library's own controls are built from is public, so a new control
 `scripts/page.mjs` (in this skill) turns a script, and optionally a stylesheet, into one self-contained HTML file: the fonts, `tacto.css` and `tacto.iife.js` are inlined from `assets/`, so the page opens from disk and fetches nothing.
 
 ```sh
-node <skills>/tacto-ui/scripts/page.mjs --script toggle-lever.js --style toggle-lever.css --title "Toggle lever" --kind createToggleLever
+node <skills>/tacto-ui/scripts/page.mjs --script counter.js --style counter.css --title "Tape counter" --kind createCounter
 node <skills>/tacto-ui/scripts/page.mjs --script kitchen-timer.js --style kitchen-timer.css --title "Kitchen timer" --kind createDevice --mode device
 ```
 
@@ -79,7 +79,7 @@ Wrap the script in a function (`(function () { ... })();`) so its names stay loc
 })();
 ```
 
-The worked examples are `../tacto-create/examples/toggle-lever/` (a bat-handle toggle: a lever that tips through the viewer, its shading on a non-rotating layer and its shadow kept down-right as it flips) and `../tacto-device/examples/kitchen-timer/` (a working timer on the grid).
+The worked examples are `../tacto-create/examples/counter/` (a tape counter: keycap drums in a dark keybed window, the curve's shading on a still layer while the figures roll, the accent only on the live units drum, a library round key beside it to zero it) and `../tacto-device/examples/kitchen-timer/` (a working timer on the grid). Read `design.md` before either.
 
 ## Styling rules that the check enforces
 - Classes are BEM under `tacto-<block>`; state on `data-state`, look on `data-variant`.
@@ -89,7 +89,8 @@ The worked examples are `../tacto-create/examples/toggle-lever/` (a bat-handle t
 - No `:active`, no animated `filter`, no `!important`, no comments, no outside URLs.
 
 ## Lessons from building with it
-- Shading that must stay true while a part moves sits on a layer that does not turn. A part that flips through the viewer can use `scaleY(-1..1)` with a horizontal gradient: the gradient survives the flip. Its shadow takes `translate(...) scaleY(...)`, translate first in the list, so it stays down and to the right.
+- Shading that must stay true while a part moves sits on a layer that does not move: the counter's drum curve is an overlay above the rolling figures.
+- A first try at this kit, a chrome bat-handle toggle with a knurled nut, was rejected as out of family: imitation metal and decorative texture. Build from the library's matte materials and critique against its parts (`design.md`).
 - Words on a raised key are too big at the key's own legend size: give the key a `className` and set `.your-class .tacto-key__text` in small mono capitals, as the mixer and the timer do.
 - A knob's arrow key moves at least one step, and the pull-turn knobs move a little more: test with `aria-valuenow`, not by counting presses.
 - Leave room for travel: anything that swings or slides needs its whole path inside the element, or it draws over its neighbours.

@@ -178,7 +178,7 @@ One command adds all three (or copy the three folders in `skills/` into your pro
 
 | Skill | Ask | You get |
 |---|---|---|
-| `tacto-create` | `/tacto-create a bat-handle toggle switch`, or a photo of hardware | a new control as one HTML file that opens from disk; inside a tacto-ui checkout, a new component in `src/components/` |
+| `tacto-create` | `/tacto-create a tape counter with three drums`, or a photo of hardware | a new control as one HTML file that opens from disk; inside a tacto-ui checkout, a new component in `src/components/` |
 | `tacto-device` | `/tacto-device a kitchen timer` | a working device on the grid as one HTML file |
 | `tacto-ui` | picked up when a request mentions Tacto or a tactile control | the right control, wired with the typed API and tokens, checked against the lighting rules |
 

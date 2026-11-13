@@ -6,7 +6,7 @@
   var ALARM_GAP_MS = 420;
 
   var device = T.createDevice({ columns: 3, width: 300, fit: true, finish: 'flat', label: 'Kitchen timer' });
-  var screen = T.createScreen({ label: 'Timer display', caption: 'Set', value: '05:00', note: 'Turn the knob' });
+  var screen = T.createScreen({ label: 'Timer display', caption: 'Set', value: '05:00', note: '' });
   device.add(screen, { span: [3, 1], at: [1, 1], fitHeight: true });
 
   var dial = T.createWellKnob({ label: 'Minutes', min: 0, max: MAX_MINUTES, value: 5, format: function (v) { return v + ' min'; } });
@@ -31,7 +31,7 @@
   var show = function (caption, note) { screen.show(caption, clock(remainingMs), note); TactoPage.say(caption + ' ' + clock(remainingMs)); };
   var stop = function () { window.clearInterval(timer); timer = 0; };
   var ring = function () {
-    if (ringing >= ALARM_RINGS) { ringing = 0; show('Done', 'Reset to go again'); return; }
+    if (ringing >= ALARM_RINGS) { ringing = 0; show('Done', ''); return; }
     ringing += 1;
     T.playSound('latch-on', { pitch: 1.4 });
     T.playSound('latch-on', { pitch: 1.4, delay: 120 });
@@ -42,18 +42,18 @@
     if (remainingMs <= 0) {
       stop();
       start.set(false, { silent: true });
-      show('Time', 'Ringing');
+      show('Time', '');
       ring();
       return;
     }
-    show('Running', 'Press Start to pause');
+    show('Run', '');
   };
 
   dial.onChange(function (minutes, detail) {
     if (detail.source === 'api') return;
     if (timer) { stop(); start.set(false, { silent: true }); }
     remainingMs = minutes * 60000;
-    show('Set', 'Press Start');
+    show('Set', '');
   });
   start.onChange(function (on, detail) {
     if (!detail.committed || detail.source === 'api') return;
@@ -61,11 +61,11 @@
       endsAt = performance.now() + remainingMs;
       stop();
       timer = window.setInterval(tick, TICK_MS);
-      show('Running', 'Press Start to pause');
+      show('Run', '');
     } else {
       stop();
       if (on) start.set(false, { silent: true });
-      show(remainingMs > 0 ? 'Paused' : 'Set', remainingMs > 0 ? 'Press Start' : 'Turn the knob');
+      show(remainingMs > 0 ? 'Pause' : 'Set', '');
     }
   });
   reset.onChange(function (down, detail) {
@@ -74,10 +74,10 @@
     ringing = ALARM_RINGS;
     start.set(false, { silent: true });
     remainingMs = dial.value * 60000;
-    show('Set', 'Press Start');
+    show('Set', '');
   });
   document.addEventListener('visibilitychange', function () { if (!document.hidden && timer) tick(); });
 
-  show('Set', 'Press Start');
+  show('Set', '');
   TactoPage.mount(device);
 })();

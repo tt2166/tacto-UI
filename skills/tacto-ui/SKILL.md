@@ -46,7 +46,7 @@ Read the matching file in `references/components/` before writing code: it lists
 | A whole piece of hardware | `createDevice` with `createPanel`, `createScreen`, `createGrille` and keys: read `references/devices.md` first | layout parts |
 
 ## A page of its own
-No project to add it to? `scripts/page.mjs` builds one self-contained HTML file around any script that uses the `Tacto` global (the library, fonts and styles are inlined from `assets/`), and `scripts/look.mjs` screenshots it in light and dark. See `references/authoring.md`; `/tacto-create` and `/tacto-device` use the same two scripts.
+No project to add it to? `scripts/page.mjs` builds one self-contained HTML file around any script that uses the `Tacto` global (the library, fonts and styles are inlined from `assets/`), and `scripts/look.mjs` screenshots it in light and dark. See `references/authoring.md`; `/tacto-create` and `/tacto-device` use the same two scripts. Anything new you design for a page follows `references/design.md`.
 
 ## 3. Wire it
 ```ts
