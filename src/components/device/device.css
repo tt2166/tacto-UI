@@ -24,7 +24,8 @@
 .tacto-device[data-variant="flat"] .tacto-screen .tacto-segment-bar__segment[data-state="over"] .tacto-segment-bar__label{color:inherit}
 .tacto-device[data-variant="flat"] .tacto-screen .tacto-segment-bar__gap{background:var(--tacto-glass);opacity:1}
 .tacto-device[data-variant="flat"] .tacto-screen .tacto-readout[data-state="alert"] .tacto-readout__value{color:inherit}
-.tacto-device .tacto-tabs__text{font:600 11.5px/1.2 var(--tacto-f-label);letter-spacing:.07em;text-indent:.07em;text-transform:uppercase}
+.tacto-device .tacto-tabs__text{font:500 11.5px/1.2 var(--tacto-f-label);letter-spacing:.07em;text-indent:.07em;text-transform:uppercase}
+.tacto-device .tacto-tabs__key[data-state="selected"] .tacto-tabs__text{font-weight:700}
 .tacto-device .tacto-tabs__key,.tacto-device .tacto-tabs__key:first-child,.tacto-device .tacto-tabs__key:last-child{padding:0 8px}
 .tacto-device[data-variant="flat"] .tacto-number-field__well{box-shadow:inset 0 0 0 1px var(--tacto-keyline)}
 .tacto-device[data-variant="flat"] .tacto-number-field[data-variant="well"] .tacto-number-field__well:focus-within{box-shadow:inset 0 0 0 1.5px var(--tacto-lcd-ink)}
