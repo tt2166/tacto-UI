@@ -27,16 +27,16 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .links a{text-decoration:none;padding:6px 10px;border-radius:8px;transition:color .2s var(--site-ease),background-color .2s var(--site-ease)}
 .links a:hover{color:var(--tacto-text);background:color-mix(in srgb,var(--tacto-text) 5%,transparent)}
 .prefs{margin-left:auto;display:flex;align-items:center;gap:16px}
-.prefs{--site-pref-h:32px}
+.prefs{--site-pref-h:26px}
 .pref-theme .tacto-switch{zoom:calc(var(--site-pref-h) / 40px)}
 .pref-sound{display:flex}
 .pref-sound .tacto-play-button{zoom:calc(var(--site-pref-h) / 72px)}
-.pref-sound .tacto-play-button svg{width:44px;height:44px}
+.pref-sound .tacto-play-button svg{width:46px;height:46px}
 .prefs{--site-pref-track:color-mix(in srgb,var(--tacto-text) 13%,var(--tacto-track))}
 .prefs .tacto-switch[data-state="off"] .tacto-switch__track,.pref-theme .tacto-switch[data-state="on"] .tacto-switch__track{background-color:var(--site-pref-track)}
 .pref-theme svg{position:absolute;inset:0;margin:auto;width:20px;height:20px;fill:none;stroke:var(--tacto-text);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.72;transition:opacity .3s var(--tacto-ease),transform .45s var(--tacto-spring)}
 .pref-theme .tacto-switch[data-state="on"] .pref-theme__sun,.pref-theme .tacto-switch[data-state="off"] .pref-theme__moon{opacity:0;transform:rotate(-90deg) scale(.6)}
-.accent-picker{--site-swatch:22px;display:flex;align-items:center;height:var(--site-pref-h)}
+.accent-picker{--site-swatch:var(--site-pref-h);display:flex;align-items:center;height:var(--site-pref-h)}
 .accent-picker__swatch{flex:none;width:var(--site-swatch);height:var(--site-swatch);margin-left:0;border:0;padding:0;border-radius:50%;cursor:pointer;background:var(--sw);--site-swatch-bevel:inset 1px 1px 0 color-mix(in srgb,var(--tacto-highlight) 60%,transparent),inset -1px -1px 0 rgb(var(--tacto-shadow-rgb) / calc(.32 * var(--tacto-shadow-k) / (1 + .32 * (var(--tacto-shadow-k) - 1))));box-shadow:var(--site-swatch-bevel);transition:width .28s var(--site-ease),margin .28s var(--site-ease),opacity .2s var(--site-ease),box-shadow .2s var(--site-ease)}
 .accent-picker[data-state="closed"] .accent-picker__swatch[aria-checked="false"]{width:0;opacity:0;pointer-events:none}
 .accent-picker[data-state="open"] .accent-picker__swatch+.accent-picker__swatch{margin-left:9px}
