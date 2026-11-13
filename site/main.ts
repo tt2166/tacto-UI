@@ -11,6 +11,7 @@ import { mountMixer } from './mixer.js';
 import { mountPadMachine } from './pad-machine.js';
 import { mountChrome } from './chrome.js';
 import { mountSkillDemos } from './skill-demos.js';
+import { mountTokens } from './tokens.js';
 import { mountSkillsKey } from './hero.js';
 import { mountInstallBoxes } from './install-box.js';
 
@@ -271,6 +272,7 @@ mountChrome();
 mountInstallBoxes();
 mountSkillsKey();
 mountSkillDemos();
+mountTokens();
 mountExamples();
 mountVoices();
 const grid = document.getElementById('grid');
