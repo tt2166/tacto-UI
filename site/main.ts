@@ -130,9 +130,10 @@ const GROUPS: ReadonlyArray<TileGroup> = [
     tile({ code: 'CB1', name: 'Checkbox', size: 'wide', make: () => createCheckbox({ text: 'Remember me', value: true }), read: (checked: boolean) => (checked ? 'Checked' : 'Unchecked') }),
     tile({ code: 'RD1', name: 'Radio group', size: 'wide', make: () => createRadioGroup({ label: 'Plan', items: [{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }, { value: 'month', label: 'Month' }], value: 'week' }), read: titleCase }),
     tile({ code: 'TB1', name: 'Tabs', size: 'wide', make: () => createTabs({ label: 'View', items: [{ value: 'parts', label: 'Parts' }, { value: 'cuts', label: 'Cuts' }, { value: 'notes', label: 'Notes' }], value: 'parts' }), read: titleCase }),
+    tile({ code: 'TB2', name: 'Pill tabs', size: 'wide', make: () => createTabs({ label: 'Size', variant: 'pill', items: [{ value: 'small', label: 'Small' }, { value: 'medium', label: 'Medium' }, { value: 'large', label: 'Large' }], value: 'large' }), read: titleCase }),
     tile({ code: 'DD1', name: 'Dropdown', size: 'wide', make: () => createDropdown({ label: 'Range', items: [{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }, { value: 'month', label: 'Month' }, { value: 'year', label: 'Year' }], value: 'week' }), read: titleCase }),
-    tile({ code: 'IN1', name: 'Input field', size: 'half', make: () => createInput({ label: 'Name', placeholder: 'Your name' }), read: (text: string) => (text ? `${text.length} chars` : 'Empty') }),
-    tile({ code: 'TA1', name: 'Text area', size: 'half', make: () => createTextarea({ label: 'Notes', placeholder: 'Notes for the cut list' }), read: (text: string) => (text ? `${text.length} chars` : 'Empty') }),
+    tile({ code: 'IN1', name: 'Input field', size: 'wide', make: () => createInput({ label: 'Name', placeholder: 'Your name' }), read: (text: string) => (text ? `${text.length} chars` : 'Empty') }),
+    tile({ code: 'TA1', name: 'Text area', size: 'wide', make: () => createTextarea({ label: 'Notes', placeholder: 'Notes for the cut list' }), read: (text: string) => (text ? `${text.length} chars` : 'Empty') }),
     ],
   },
   {

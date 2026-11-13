@@ -13,7 +13,7 @@ export { onDrag, holdToRepeat, trackPress, angleFromCentre, distanceFromCentre, 
 export { attachKeyPress, type KeyPressMode, type KeyPressConfig, type KeyPressHandle } from './components/key/press.js';
 export { attachPullTurn, type PullTurnConfig } from './components/knob/pull-turn.js';
 export { createCheckbox, type CheckboxOptions, type CheckboxControl } from './components/checkbox/checkbox.js';
-export { createTabs, type TabsOptions, type TabsControl, type TabItem } from './components/tabs/tabs.js';
+export { createTabs, type TabsOptions, type TabsControl, type TabItem, type TabsVariant } from './components/tabs/tabs.js';
 export { createDropdown, type DropdownOptions, type DropdownControl, type DropdownItem } from './components/dropdown/dropdown.js';
 export { createButton, type ButtonOptions, type ButtonControl, type ButtonVariant, type ButtonType } from './components/button/button.js';
 export { createTextarea, type TextareaOptions, type TextareaControl } from './components/textarea/textarea.js';

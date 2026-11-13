@@ -24,6 +24,7 @@ header.append(tabs.el);
 | `items` | `ReadonlyArray<{ value, label, panel? }>` | required | the tabs, in order |
 | `value` | `string` | the first item | selected tab |
 | `label` | `string` | `'Tabs'` | accessible name of the tab list |
+| `variant` | `'keys' \| 'pill'` | `'keys'` | `pill` is the quiet segmented look: one sunken track (the flat key stepper's well, drawn in CSS), the options as plain muted words, and the selected one on a raised pill cap that casts down-right like a stepper key; 40px tall by default, the height of an install box or a 40px button cut. Use it for a view or size switch above content; use `keys` on a device |
 | `size` | `number` | `54` | height in pixels; `44` matches a horizontal key stepper beside it. Inside a device the legends are set like panel labels (tracked Geist capitals) |
 | `sound`, `disabled`, `className`, `onChange` | | | as every control |
 

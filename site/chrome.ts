@@ -30,7 +30,6 @@ const ACCENT_TOKENS: Record<TactoAccent, string> = {
 };
 
 const THEME_ICONS = '<svg class="pref-theme__sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.2"/><path d="M10 2.8v1.8M10 15.4v1.8M2.8 10h1.8M15.4 10h1.8M4.9 4.9l1.3 1.3M13.8 13.8l1.3 1.3M4.9 15.1l1.3-1.3M13.8 6.2l1.3-1.3"/></svg><svg class="pref-theme__moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.6 12.4A6 6 0 0 1 7.6 4.4a6 6 0 1 0 8 8z"/></svg>';
-const SIZE_TABS_HEIGHT = 36;
 const SIZE_ITEMS: ReadonlyArray<{ value: TactoSize; label: string }> = [
   { value: 'compact', label: 'Small' },
   { value: 'ios', label: 'Medium' },
@@ -120,7 +119,7 @@ export function mountChrome(): void {
 
   const sizePref = document.getElementById('sizePref');
   if (sizePref) {
-    const size = createTabs({ label: 'Control size', size: SIZE_TABS_HEIGHT, value: prefs.size, items: SIZE_ITEMS });
+    const size = createTabs({ label: 'Control size', variant: 'pill', value: prefs.size, items: SIZE_ITEMS });
     size.onChange((value) => { prefs.size = value as TactoSize; setSize(prefs.size); writePrefs(prefs); });
     sizePref.append(size.el);
   }

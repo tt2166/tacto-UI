@@ -101,7 +101,7 @@ Grouped by how you use them, in the same order as the page.
 | Input field | `createInput` | `string` | a real `<input>` in a well |
 | Text area | `createTextarea` | `string` | a real `<textarea>` in a well |
 | Number field | `createNumberField` | `number` | `well`, `display`; typed, with a unit |
-| Tabs | `createTabs` | `string` | `items`, optional `panel` per tab |
+| Tabs | `createTabs` | `string` | `items`, optional `panel` per tab; `variant: 'pill'` for a sunken track with a raised selected pill |
 | Dropdown | `createDropdown` | `string` | `items`; the menu floats above the page |
 | Checkbox | `createCheckbox` | `boolean` | optional `text` label |
 | Radio group | `createRadioGroup` | `string` | `items`, `row` or `column` |

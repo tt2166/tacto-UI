@@ -20,7 +20,7 @@ Read the matching file in `references/components/` before writing code: it lists
 |---|---|---|
 | On/off | `createSwitch` (`track`, `lamp`, `ribbed`), `createRocker` (`round`, `square`) | `boolean` |
 | A few named stops | `createSlideSwitch` (3 stops), `createModeSwitch` (radio keys with icons and lamps) | `0 \| 1 \| 2`, `string` |
-| Switch between views | `createTabs` (the rocker stepper's keys in a row; shows each tab's `panel`) | `string` |
+| Switch between views | `createTabs` (the rocker stepper's keys in a row, or `variant: 'pill'`: a sunken track with the selected option on a raised pill; shows each tab's `panel`) | `string` |
 | Pick one from a longer list | `createDropdown` (a keycap in the pill cut that opens a raised menu) | `string` |
 | An action with a text label | `createButton` (`plain`, `solid`) | `boolean` while held; `onPress` |
 | Typed text | `createInput` (one line), `createTextarea` (several) | `string` |
