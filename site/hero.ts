@@ -1,4 +1,4 @@
-import { createKey } from '../src/index.js';
+import { createButton } from '../src/index.js';
 
 const INSTALL_COMMAND = 'npm i github:tt2166/tacto-ui';
 const INSTALL_TEXT = 'Copy install';
@@ -8,11 +8,9 @@ export function mountHeroActions(): void {
   const host = document.getElementById('heroActions');
   if (!host) return;
   let resetTimer = 0;
-  const install = createKey({
-    variant: 'pill',
-    finish: 'accent',
+  const install = createButton({
+    variant: 'solid',
     text: INSTALL_TEXT,
-    className: 'hero-key',
     label: `Copy the install command: ${INSTALL_COMMAND}`,
     onPress: () => {
       navigator.clipboard.writeText(INSTALL_COMMAND).then(() => {
@@ -23,10 +21,8 @@ export function mountHeroActions(): void {
     },
   });
   install.button.title = INSTALL_COMMAND;
-  const skills = createKey({
-    variant: 'pill',
+  const skills = createButton({
     text: 'Skills',
-    className: 'hero-key',
     onPress: () => document.getElementById('skill')?.scrollIntoView({ behavior: 'smooth' }),
   });
   host.append(install.el, skills.el);
