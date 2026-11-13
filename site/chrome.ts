@@ -1,4 +1,4 @@
-import { ACCENTS, createPlayButton, createSwitch, PLAY_BUTTON_ICONS, createTabs, setAccent, setSize, setSound, setTheme, type TactoAccent, type TactoSize, type TactoTheme } from '../src/index.js';
+import { ACCENTS, createPlayButton, createRadioGroup, createSwitch, PLAY_BUTTON_ICONS, createTabs, setAccent, setSize, setSound, setTheme, type TactoAccent, type TactoSize, type TactoTheme } from '../src/index.js';
 
 const STORE_KEY = 'tacto-site';
 
@@ -37,38 +37,36 @@ const SIZE_ITEMS: ReadonlyArray<{ value: TactoSize; label: string }> = [
   { value: 'large', label: 'Large' },
 ];
 
+const ACCENT_NAMES: Record<TactoAccent, string> = { red: 'Red', orange: 'Orange', purple: 'Purple', green: 'Green', blue: 'Blue' };
+
 function mountAccentPicker(picker: HTMLElement, prefs: SitePrefs): void {
-  const swatches = ACCENTS.map((accent) => {
-    const swatch = document.createElement('button');
-    swatch.type = 'button';
-    swatch.className = 'accent-picker__swatch';
-    swatch.setAttribute('role', 'radio');
-    swatch.setAttribute('aria-label', `${accent.charAt(0).toUpperCase()}${accent.slice(1)}`);
-    swatch.dataset.v = accent;
-    swatch.style.setProperty('--sw', ACCENT_TOKENS[accent]);
-    picker.append(swatch);
-    return swatch;
+  const radio = createRadioGroup({ label: 'Accent colour', value: prefs.accent, items: ACCENTS.map((accent) => ({ value: accent, label: ACCENT_NAMES[accent] })) });
+  radio.el.querySelectorAll<HTMLElement>('.tacto-radio__option').forEach((option) => {
+    const accent = option.dataset.value as TactoAccent | undefined;
+    if (accent) option.style.setProperty('--sw', ACCENT_TOKENS[accent]);
   });
   const isOpen = (): boolean => picker.dataset.state === 'open';
-  const mark = (): void => swatches.forEach((swatch) => {
-    const chosen = swatch.dataset.v === prefs.accent;
-    swatch.setAttribute('aria-checked', String(chosen));
-    swatch.tabIndex = chosen || isOpen() ? 0 : -1;
-  });
-  const setOpen = (open: boolean): void => {
-    picker.dataset.state = open ? 'open' : 'closed';
-    mark();
-  };
-  swatches.forEach((swatch) => swatch.addEventListener('click', () => {
-    if (!isOpen()) { setOpen(true); return; }
-    prefs.accent = (swatch.dataset.v ?? prefs.accent) as TactoAccent;
+  const setOpen = (open: boolean): void => { picker.dataset.state = open ? 'open' : 'closed'; };
+  let justPicked = false;
+  radio.onChange((value, detail) => {
+    if (!detail.committed) return;
+    justPicked = true;
+    prefs.accent = value as TactoAccent;
     setAccent(prefs.accent);
     writePrefs(prefs);
     setOpen(false);
-  }));
+  });
+  radio.el.addEventListener('click', (event) => {
+    const option = (event.target as Element).closest<HTMLElement>('.tacto-radio__option');
+    if (!option) return;
+    if (justPicked) { justPicked = false; return; }
+    if (!isOpen()) setOpen(true);
+    else if (option.dataset.value === prefs.accent) setOpen(false);
+  });
   document.addEventListener('pointerdown', (event) => { if (isOpen() && !picker.contains(event.target as Node)) setOpen(false); });
-  picker.addEventListener('keydown', (event) => { if (event.key === 'Escape' && isOpen()) { setOpen(false); swatches.find((swatch) => swatch.dataset.v === prefs.accent)?.focus(); } });
-  mark();
+  picker.addEventListener('keydown', (event) => { justPicked = false; if (event.key === 'Escape') setOpen(false); });
+  picker.addEventListener('focusout', (event) => { if (!picker.contains(event.relatedTarget as Node | null)) setOpen(false); });
+  picker.append(radio.el);
 }
 
 export function mountChrome(): void {
