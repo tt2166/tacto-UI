@@ -1,23 +1,37 @@
 import { onThemeChange } from '../src/index.js';
 
+const LOAD_AHEAD = '800px 0px';
+
 const pageIsDark = (): boolean => {
   const chosen = document.documentElement.getAttribute('data-tacto-theme');
   return chosen ? chosen === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
 };
 
-const syncDemos = (): void => {
-  const theme = pageIsDark() ? 'dark' : 'light';
-  document.querySelectorAll<HTMLIFrameElement>('iframe[data-demo]').forEach((frame) => {
-    const base = frame.dataset.src ?? '';
-    const next = `${base}?embed&theme=${theme}`;
-    if (frame.getAttribute('src') === next) return;
-    const loaded = frame.getAttribute('src') !== null ? frame.contentWindow : null;
-    if (loaded) loaded.location.replace(next);
-    frame.setAttribute('src', next);
-  });
+const demoUrl = (frame: HTMLIFrameElement): string => `${frame.dataset.src ?? ''}?embed&theme=${pageIsDark() ? 'dark' : 'light'}`;
+
+const show = (frame: HTMLIFrameElement): void => {
+  const next = demoUrl(frame);
+  if (frame.getAttribute('src') === next) return;
+  frame.setAttribute('src', next);
 };
 
 export function mountDemos(): void {
-  syncDemos();
-  onThemeChange(syncDemos);
+  const frames = [...document.querySelectorAll<HTMLIFrameElement>('iframe[data-demo]')];
+  frames.forEach((frame) => frame.removeAttribute('loading'));
+  const wanted = new Set<HTMLIFrameElement>();
+  if ('IntersectionObserver' in window) {
+    const watcher = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const frame = entry.target as HTMLIFrameElement;
+        wanted.add(frame);
+        watcher.unobserve(frame);
+        show(frame);
+      });
+    }, { rootMargin: LOAD_AHEAD });
+    frames.forEach((frame) => watcher.observe(frame));
+  } else {
+    frames.forEach((frame) => { wanted.add(frame); show(frame); });
+  }
+  onThemeChange(() => wanted.forEach(show));
 }

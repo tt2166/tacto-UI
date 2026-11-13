@@ -1,6 +1,6 @@
 import { ACCENTS, createPlayButton, createRadioGroup, createSwitch, PLAY_BUTTON_ICONS, createTabs, setAccent, setSize, setSound, setTheme, type TactoAccent, type TactoSize, type TactoTheme } from '../src/index.js';
 
-const STORE_KEY = 'tacto-site';
+const STORE_KEY = 'tacto-site-2';
 
 interface SitePrefs {
   theme: TactoTheme;
@@ -9,7 +9,7 @@ interface SitePrefs {
   sound: boolean;
 }
 
-const DEFAULT_PREFS: SitePrefs = { theme: 'auto', accent: 'red', size: 'ios', sound: true };
+const DEFAULT_PREFS: SitePrefs = { theme: 'auto', accent: 'red', size: 'large', sound: true };
 
 function readPrefs(): SitePrefs {
   try {
