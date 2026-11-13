@@ -10,24 +10,32 @@ function filesUnder(path) {
   return readdirSync(path).flatMap((name) => filesUnder(join(path, name)));
 }
 
-const files = filesUnder(target).filter((file) => file.endsWith('.ts') || file.endsWith('.css'));
+const tokenSources = [join(repoRoot, 'src/styles/tokens.css'), resolve(new URL('../../tacto-ui/assets/tacto.css', import.meta.url).pathname)].filter((path) => existsSync(path));
+const knownTokens = new Set(tokenSources.flatMap((path) => [...readFileSync(path, 'utf8').matchAll(/(--tacto-[a-z0-9-]+)\s*:/g)].map((m) => m[1])));
+
+const files = filesUnder(target).filter((file) => /\.(ts|js|mjs|css)$/.test(file));
+const ownTokens = new Set(files.flatMap((file) => [...readFileSync(file, 'utf8').matchAll(/(--tacto-[a-z0-9-]+)\s*[:,'"`]/g)].map((m) => m[1])));
 const note = (file, line, message) => findings.push(`${file.replace(repoRoot + '/', '')}:${line}  ${message}`);
 
 for (const file of files) {
   const text = readFileSync(file, 'utf8');
   const lines = text.split('\n');
   const isCss = file.endsWith('.css');
+  const isScript = !isCss;
   lines.forEach((line, index) => {
     const at = index + 1;
     if (isCss && /\/\*/.test(line)) note(file, at, 'comment in CSS');
-    if (!isCss && /(^|[^:'"`])\/\/(?![^'"`]*['"`])/.test(line.replace(/https?:\/\/\S+/g, ''))) note(file, at, 'line comment in TypeScript');
-    if (!isCss && /\/\*/.test(line)) note(file, at, 'block comment in TypeScript');
+    if (isScript && /(^|[^:'"`])\/\/(?![^'"`]*['"`])/.test(line.replace(/https?:\/\/\S+/g, ''))) note(file, at, 'line comment in script');
+    if (isScript && /\/\*/.test(line)) note(file, at, 'block comment in script');
+    if (knownTokens.size) for (const m of line.matchAll(/var\((--tacto-[a-z0-9-]+)/g)) if (!knownTokens.has(m[1]) && !ownTokens.has(m[1])) note(file, at, `unknown token ${m[1]}: see tokens.md`);
     if (isCss && /!important/.test(line)) note(file, at, '!important');
     if (isCss && /#[0-9a-fA-F]{3,8}\b/.test(line)) note(file, at, 'raw hex colour: use a --tacto-* token');
     if (isCss && /rgba?\((?!var\(--tacto-shadow-rgb\)|var\(--tacto-shade-rgb\)|255 255 255 \/)/.test(line)) note(file, at, 'raw rgb colour: use --tacto-shadow-rgb through the curve, or a token');
     if (isCss && /rgb\(var\(--tacto-shadow-rgb\) \/ (?!calc\()/.test(line) && !/--tacto-sunk-deep|--tacto-cast-deep/.test(line)) note(file, at, 'shadow alpha not on the material curve (use calc(X * k / (1 + X * (k - 1))))');
     if (isCss && /var\(--(?!tacto-)[a-z]/.test(line) && !/var\(--(a|lx|ly|ca|sa|p|i|n|s|fit|drop|lift|wall|h|kw|pitch|t|v|sw)\b/.test(line)) note(file, at, 'custom property without the --tacto- prefix');
-    if (!isCss && /:\s*any\b|<any>|as any\b/.test(line)) note(file, at, 'any type');
+    if (file.endsWith('.ts') && /:\s*any\b|<any>|as any\b/.test(line)) note(file, at, 'any type');
+    if (isScript && /https?:\/\/(?!www\.w3\.org)/.test(line)) note(file, at, 'outside URL: a Tacto page fetches nothing');
+    if (isCss && /url\(\s*['"]?https?:/.test(line)) note(file, at, 'outside URL in CSS: a Tacto page fetches nothing');
     if (isCss && /:active\b/.test(line)) note(file, at, ':active does not fire for touches in iOS Safari: set data-pressed with trackPress() and style that');
     if (isCss && /transition:[^;}]*\bfilter\b/.test(line)) note(file, at, 'animated filter: mobile WebKit flickers or drops it; animate a box-shadow on its own layer');
     if (/flood-color[^;"]*var\(/.test(line)) note(file, at, 'custom property inside an SVG filter primitive: it can resolve to black in WebKit; use fixed flood-color and flood-opacity with a light and a dark filter');
@@ -37,7 +45,7 @@ for (const file of files) {
 const entry = join(repoRoot, 'src/index.ts');
 if (existsSync(entry)) {
   const index = readFileSync(entry, 'utf8');
-  for (const file of files.filter((f) => f.endsWith('.ts') && !f.includes('/core/'))) {
+  for (const file of files.filter((f) => f.endsWith('.ts') && f.startsWith(join(repoRoot, 'src/components')))) {
     const exported = [...readFileSync(file, 'utf8').matchAll(/export function (create[A-Z]\w*)/g)].map((m) => m[1]);
     for (const name of exported) if (!index.includes(name)) note(file, 1, `${name} is not exported from src/index.ts`);
   }

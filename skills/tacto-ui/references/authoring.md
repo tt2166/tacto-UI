@@ -1,0 +1,95 @@
+# Authoring: new controls and whole pages
+
+Everything the library's own controls are built from is public, so a new control or a device can be written anywhere: in TypeScript inside a tacto-ui checkout, or in plain JavaScript against the `Tacto` global in one page. This file is what `tacto-create` and `tacto-device` build with.
+
+## The page builder
+
+`scripts/page.mjs` (in this skill) turns a script, and optionally a stylesheet, into one self-contained HTML file: the fonts, `tacto.css` and `tacto.iife.js` are inlined from `assets/`, so the page opens from disk and fetches nothing.
+
+```sh
+node <skills>/tacto-ui/scripts/page.mjs --script toggle-lever.js --style toggle-lever.css --title "Toggle lever" --kind createToggleLever
+node <skills>/tacto-ui/scripts/page.mjs --script kitchen-timer.js --style kitchen-timer.css --title "Kitchen timer" --kind createDevice --mode device
+```
+
+It writes `tacto-<title>.html` in the working directory (`--out` to choose). The page has a bar with the name, a sun and moon theme switch and a sound button (both made from the library), and one card: the stage and a footer line. `?theme=light|dark` and `?size=compact|ios|large` in the URL set the look, which is how screenshots and links show a theme; `?embed` drops the bar, the footer and the card's frame for showing the page inside another (an iframe).
+
+Your script runs after the library, with two globals:
+
+| Global | What it is |
+|---|---|
+| `Tacto` | the whole library: every `createX`, the tokens helpers, and the authoring kit below |
+| `TactoPage` | `mount(part, { read })` puts `part.el` in the stage and, given `read(value) => string`, keeps the footer readout in step; `say(text)` sets the readout; `stage` is the element |
+
+Wrap the script in a function (`(function () { ... })();`) so its names stay local.
+
+`scripts/look.mjs page.html [--press "<selector>"]` opens it in Chromium (when Playwright is installed), saves `-light.png` and `-dark.png` (and a held-down pair with `--press`), and fails on any console error or anything loaded from outside. Without Playwright it says so, and the page must be opened by hand.
+
+## The authoring kit
+
+| Helper | Use |
+|---|---|
+| `createCore(el, initial, onChange)` | the value, `disabled`, `emit(source, committed)`, `addCleanup(fn)` |
+| `exposeControl({ el, core, render, normalise, applyDisabled }, extra)` | turns the core into the public control: `value`, `set(value, { silent })`, `setDisabled`, `onChange`, `destroy`, plus `extra` |
+| `applyBase(el, 'tacto-<block>', { label, className })` | the block class, `aria-label`, `tabindex` |
+| `h(tag, className, attrs, children)`, `span(className, children)`, `svg(tag, attrs, parent)`, `svgFromMarkup(viewBox, markup, className)` | elements |
+| `onDrag(el, { canStart, start, move, end })` | pointer drag with capture; returns a stop function |
+| `trackPress(el, onPress)` | sets `data-pressed` while held (use instead of `:active`, which iOS Safari ignores) |
+| `holdToRepeat(button, step)` | press and hold to repeat, speeding up |
+| `angleFromCentre(el, event)`, `distanceFromCentre(el, event)` | for anything turned |
+| `attachKeyPress(el, button, core, { mode, sound, onPress })` | the whole key behaviour: momentary or latching, pointer and Space/Enter, sounds, `data-down` and `data-state` |
+| `attachPullTurn(el, core, { min, max, step, pullRange, sound, format })` | the volume knob's pull-to-turn drag, keys and ticks for any knob |
+| `createRotary(options)` | a complete turning control to restyle |
+| `controlSound(options.sound, el)` | `play(name, { delay, pitch, gain })`; `delay` is in milliseconds |
+| `travelSound(sound, fraction, { notches, voice })` | `move(fraction, audible)` and `step(fraction)`: ticks between notches and `stop` at the ends |
+| `tween(from, to, ms, onFrame, ease)` | one animation; returns `{ cancel }` |
+| `landingDelay(part)` | when a spring transition lands, for the landing sound |
+
+`source` is `'pointer' | 'keyboard' | 'wheel' | 'api'`. Only user sources sound and only they should change anything outside the control; `set()` never emits unless asked.
+
+## The shape of a control
+
+```js
+(function () {
+  var T = window.Tacto;
+  function createThing(options) {
+    options = options || {};
+    var el = T.h('button', undefined, { type: 'button', role: 'switch' });
+    T.applyBase(el, 'tacto-thing', { label: options.label || 'Thing', className: options.className });
+    var core = T.createCore(el, !!options.value, options.onChange);
+    var sound = T.controlSound(options.sound, el);
+    var render = function () {
+      el.setAttribute('aria-checked', String(core.value));
+      el.dataset.state = core.value ? 'on' : 'off';
+    };
+    var flip = function (source) {
+      if (core.disabled) return;
+      core.value = !core.value;
+      sound.play(core.value ? 'switch-on' : 'switch-off');
+      render();
+      core.emit(source, true);
+    };
+    var onClick = function (event) { flip(event.detail === 0 ? 'keyboard' : 'pointer'); };
+    el.addEventListener('click', onClick);
+    core.addCleanup(function () { el.removeEventListener('click', onClick); });
+    render();
+    return T.exposeControl({ el: el, core: core, render: render, normalise: Boolean, applyDisabled: function (off) { el.disabled = off; } }, {});
+  }
+  window.createThing = createThing;
+  TactoPage.mount(createThing({ label: 'Power' }), { read: function (on) { return on ? 'On' : 'Off'; } });
+})();
+```
+
+The worked examples are `../tacto-create/examples/toggle-lever/` (a bat-handle toggle: a lever that tips through the viewer, its shading on a non-rotating layer and its shadow kept down-right as it flips) and `../tacto-device/examples/kitchen-timer/` (a working timer on the grid).
+
+## Styling rules that the check enforces
+- Classes are BEM under `tacto-<block>`; state on `data-state`, look on `data-variant`.
+- Colours only from `--tacto-*` tokens (`tokens.md`). The grey ladder is `0, 50, 100, 150, 200, 250, 300, 400, 600, 700, 900`; there is no 500 or 800, and an unknown token makes the whole declaration fall back silently, which is why the check names it.
+- A private custom property is `--tacto-<block>-<name>`, never a bare `--tilt`.
+- Every shadow alpha goes through the material curve; highlights are `--tacto-highlight` mixed with `transparent`.
+- No `:active`, no animated `filter`, no `!important`, no comments, no outside URLs.
+
+## Lessons from building with it
+- Shading that must stay true while a part moves sits on a layer that does not turn. A part that flips through the viewer can use `scaleY(-1..1)` with a horizontal gradient: the gradient survives the flip. Its shadow takes `translate(...) scaleY(...)`, translate first in the list, so it stays down and to the right.
+- Words on a raised key are too big at the key's own legend size: give the key a `className` and set `.your-class .tacto-key__text` in small mono capitals, as the mixer and the timer do.
+- A knob's arrow key moves at least one step, and the pull-turn knobs move a little more: test with `aria-valuenow`, not by counting presses.
+- Leave room for travel: anything that swings or slides needs its whole path inside the element, or it draws over its neighbours.

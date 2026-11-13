@@ -174,10 +174,15 @@ These set `data-tacto-theme`, `data-tacto-accent` and `data-tacto-size` on `<htm
 npx skills add tt2166/tacto-ui
 ```
 
-or copy `skills/tacto-ui` and `skills/tacto-create` into your project's `.claude/skills/`.
+One command adds all three (or copy the three folders in `skills/` into your project's `.claude/skills/`). They run in Claude Code and any agent that reads skills, and need Node only for their scripts. The skills page on the site shows what they made.
 
-- **tacto-ui**: picks the right control, wires it with the typed API and tokens, and checks it against the lighting rules.
-- **tacto-create**: designs a new control from an idea or a photo of hardware, builds it to the contract, and runs `skills/tacto-create/scripts/check.mjs` (no comments, no raw colours, shadows on the material curve, exported).
+| Skill | Ask | You get |
+|---|---|---|
+| `tacto-create` | `/tacto-create a bat-handle toggle switch`, or a photo of hardware | a new control as one HTML file that opens from disk; inside a tacto-ui checkout, a new component in `src/components/` |
+| `tacto-device` | `/tacto-device a kitchen timer` | a working device on the grid as one HTML file |
+| `tacto-ui` | picked up when a request mentions Tacto or a tactile control | the right control, wired with the typed API and tokens, checked against the lighting rules |
+
+Each skill offers two or three concepts first, builds only the object, then checks it: `skills/tacto-create/scripts/check.mjs` (no comments, no raw colours or unknown tokens, shadows on the material curve, nothing fetched) and `skills/tacto-ui/scripts/look.mjs` (screenshots in light and dark, no console errors). `skills/tacto-ui/scripts/page.mjs` builds the page, inlining the library, styles and fonts from `skills/tacto-ui/assets/`, which `npm run build` refreshes. Worked examples live in each skill's `examples/`; `references/authoring.md` is the kit they build with.
 
 ## Use in The Offcut
 

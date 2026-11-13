@@ -10,6 +10,7 @@ Tacto UI is a framework-free TypeScript library of tactile controls lit by one l
 ## 1. Find how the project has it
 - **npm**: `tacto-ui` in `package.json`. Import from `'tacto-ui'` and add `import 'tacto-ui/tacto.css'` (and `'tacto-ui/tacto-fonts.css'` unless the page already loads Geist and Geist Mono).
 - **Vendored script**: a `Tacto` global from `tacto.iife.js` (The Offcut does this). Use `Tacto.createX(...)`. For The Offcut read `references/offcut.md` first: it has rules about comments, dependencies, checksums and units that override defaults here.
+- **One HTML file**: `<script>` the bundled `assets/tacto.iife.js` and `<link>` `assets/tacto.css`, or let `scripts/page.mjs` inline both.
 - **Not installed**: install with `npm i github:tt2166/tacto-ui`, or follow `references/offcut.md` for a vendored setup. Ask before adding a dependency if the project's instructions say to.
 
 ## 2. Pick the control
@@ -43,6 +44,9 @@ Read the matching file in `references/components/` before writing code: it lists
 | A labelled figure | `createReadout` | display |
 | A readout | `createScreen` (caption, value, note on glass) | `string` |
 | A whole piece of hardware | `createDevice` with `createPanel`, `createScreen`, `createGrille` and keys: read `references/devices.md` first | layout parts |
+
+## A page of its own
+No project to add it to? `scripts/page.mjs` builds one self-contained HTML file around any script that uses the `Tacto` global (the library, fonts and styles are inlined from `assets/`), and `scripts/look.mjs` screenshots it in light and dark. See `references/authoring.md`; `/tacto-create` and `/tacto-device` use the same two scripts.
 
 ## 3. Wire it
 ```ts

@@ -1,3 +1,4 @@
+import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
@@ -10,5 +11,6 @@ export default defineConfig({
     emptyOutDir: true,
     reportCompressedSize: false,
     assetsInlineLimit: 0,
+    rollupOptions: { input: { main: resolve(import.meta.dirname, 'site/index.html'), skills: resolve(import.meta.dirname, 'site/skills.html') } },
   },
 });

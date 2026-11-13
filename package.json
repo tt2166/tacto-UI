@@ -43,9 +43,9 @@
   "scripts": {
     "dev": "node tools/build-css.mjs --entry-only && vite --config vite.site.config.ts",
     "build": "npm run build:lib && npm run build:types && npm run build:site",
-    "build:lib": "vite build --config vite.lib.config.ts && vite build --config vite.iife.config.ts && node tools/build-css.mjs",
+    "build:lib": "vite build --config vite.lib.config.ts && vite build --config vite.iife.config.ts && node tools/build-css.mjs && node tools/skill-assets.mjs",
     "build:types": "tsc -p tsconfig.types.json",
-    "build:site": "node tools/build-css.mjs --entry-only && vite build --config vite.site.config.ts",
+    "build:site": "node tools/build-css.mjs --entry-only && vite build --config vite.site.config.ts && node tools/skill-examples.mjs",
     "check": "tsc -p tsconfig.json --noEmit"
   },
   "devDependencies": {

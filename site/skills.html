@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tacto skills</title>
+<meta name="description" content="Claude skills that design tactile controls and working devices, one HTML file each.">
+<link rel="stylesheet" href="../src/tacto.css">
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<header class="nav"><div class="nav-inner">
+  <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true"></span>Tacto UI <span class="ver" id="version">v0.1.0</span></a>
+  <nav class="links" aria-label="Sections">
+    <a href="./index.html#examples">Devices</a>
+    <a href="./index.html#components">Components</a>
+    <a href="./index.html#sound">Sound</a>
+    <a href="./skills.html" aria-current="page">Skills</a>
+    <a href="https://github.com/tt2166/tacto-ui">GitHub</a>
+  </nav>
+  <div class="prefs" aria-label="Display">
+    <div class="accent-picker" id="accentSeg" data-state="closed"></div>
+    <span class="pref-theme" id="themePref"></span>
+    <span class="pref-sound" id="soundPref"></span>
+  </div>
+</div></header>
+
+<main id="top" class="skills-page">
+  <section class="hero skills-hero">
+    <div class="hero-copy">
+      <h1 class="hero-title"><span class="hero-title__name">Skills</span><span class="hero-title__ver">for Claude</span></h1>
+      <div class="install">
+        <code><span class="prompt">$</span> <span id="skillsCmd">npx skills add tt2166/tacto-ui</span></code>
+        <button class="copy" type="button" data-copy="skillsCmd" aria-label="Copy the skills install command">Copy</button>
+      </div>
+    </div>
+    <p class="skills-lede">One command adds three skills. Ask for a control or a machine and get back one HTML file that opens from disk: lit from one light, with sound, keys and touch.</p>
+  </section>
+
+  <section class="skill" id="create" aria-labelledby="createTitle">
+    <div class="skill__text">
+      <p class="kicker"><b>01</b><span>New control</span></p>
+      <h2 id="createTitle"><code>/tacto-create</code></h2>
+      <p class="skill__line">An idea or a photo of real hardware becomes a new control.</p>
+      <h3>How to use it</h3>
+      <pre class="skill__ask"><code>/tacto-create a bat-handle toggle switch
+/tacto-create &lt;photo of a cassette deck&gt; the eject key</code></pre>
+      <h3>How it works</h3>
+      <ol class="skill__steps">
+        <li>Offers two or three objects: what it is made of, how it moves, where it is raised and where it is cut in.</li>
+        <li>Builds only that object, from the library's tokens, under one top-left light.</li>
+        <li>Runs the check (tokens, shadows, comments, outside URLs) and looks at it in light and dark.</li>
+        <li>Hands over the page, its voices and its API, and says what still needs a person: the ear, the thumb.</li>
+        <li>Takes changes on the same files.</li>
+      </ol>
+      <p class="skill__note">Inside a tacto-ui checkout it adds a component instead: <code>src/components/&lt;name&gt;</code>, exported, with a tile.</p>
+    </div>
+    <figure class="skill__demo">
+      <iframe src="./examples/tacto-toggle-lever.html?embed&amp;theme=light" title="Toggle lever, made with /tacto-create" loading="lazy" data-demo></iframe>
+      <figcaption><span><b>Toggle lever</b> <code>/tacto-create a bat-handle toggle switch</code></span><a href="./examples/tacto-toggle-lever.html" target="_blank" rel="noopener">Open</a></figcaption>
+    </figure>
+  </section>
+
+  <section class="skill" id="device" aria-labelledby="deviceTitle">
+    <div class="skill__text">
+      <p class="kicker"><b>02</b><span>Whole device</span></p>
+      <h2 id="deviceTitle"><code>/tacto-device</code></h2>
+      <p class="skill__line">A working machine on the device grid: screen, panels, keys and real behaviour.</p>
+      <h3>How to use it</h3>
+      <pre class="skill__ask"><code>/tacto-device a kitchen timer
+/tacto-device a pocket metronome with a tap key</code></pre>
+      <h3>How it works</h3>
+      <ol class="skill__steps">
+        <li>Sketches two or three layouts as grids of cells.</li>
+        <li>Lays the parts out in whole cells and makes it work: it counts, plays, calculates.</li>
+        <li>Checks the script, builds the page and screenshots both themes.</li>
+        <li>Drives it with a script and reads the screen to prove it works.</li>
+        <li>Hands over the grid, what each control does and which sounds play when.</li>
+      </ol>
+    </div>
+    <figure class="skill__demo skill__demo--device">
+      <iframe src="./examples/tacto-kitchen-timer.html?embed&amp;theme=light" title="Kitchen timer, made with /tacto-device" loading="lazy" data-demo></iframe>
+      <figcaption><span><b>Kitchen timer</b> <code>/tacto-device a kitchen timer</code></span><a href="./examples/tacto-kitchen-timer.html" target="_blank" rel="noopener">Open</a></figcaption>
+    </figure>
+  </section>
+
+  <section class="skill skill--plain" id="use" aria-labelledby="useTitle">
+    <div class="skill__text">
+      <p class="kicker"><b>03</b><span>In your app</span></p>
+      <h2 id="useTitle"><code>tacto-ui</code></h2>
+      <p class="skill__line">Picked up on its own when a request mentions Tacto or a tactile, hardware-style control.</p>
+      <h3>What it knows</h3>
+      <ul class="skill__knows">
+        <li><b>Every component</b><span>options, events, keys and sounds for all of them</span></li>
+        <li><b>Tokens</b><span>colour, depth, motion and size, light and dark</span></li>
+        <li><b>Lighting</b><span>the one-light rules every control follows</span></li>
+        <li><b>Sound</b><span>the voice palette and when each plays</span></li>
+        <li><b>The grid</b><span>how a device lays out in whole cells</span></li>
+        <li><b>Pages</b><span>a builder that inlines the library into one HTML file</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>MIT licence. Geist and Geist Mono under the SIL Open Font Licence.</span>
+  <span><a href="https://github.com/tt2166/tacto-ui/tree/main/skills">The skills on GitHub</a></span>
+</footer>
+<script type="module" src="./skills.ts"></script>
+</body>
+</html>

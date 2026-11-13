@@ -6,6 +6,11 @@ export { setTheme, setAccent, setSize, onThemeChange, readToken, resolveColor, A
 export { setSound, getSound, onSoundChange, playSound, armSound, setVoiceSamples, SOUND_EVENT, type SampleTake, type VoiceSamples, type SoundKit, type SoundSettings, type PlayOptions, type SoundChangeHandler } from './core/sound/engine.js';
 export { VOICES, SOUND_NAMES, renderVoice, type SoundName, type VoiceRecipe, type ContactShape, type VoiceContact, type VoiceFinish } from './core/sound/voices.js';
 export { controlSound, travelSound, pitchForFraction, landingDelay, GRAIN_NOTCHES, SPRING_LANDING_FRACTION, ROCK_LANDING_FRACTION, type Glide, type GlideCurve, type ControlSound, type TravelSound, type TravelSoundOptions } from './core/sound/control-sound.js';
+export { createCore, exposeControl, type ControlCore, type ControlParts } from './core/control.js';
+export { h, span, svg, svgFromMarkup, applyBase, setState } from './core/dom.js';
+export { onDrag, holdToRepeat, trackPress, angleFromCentre, distanceFromCentre, type DragHandlers } from './core/pointer.js';
+export { attachKeyPress, type KeyPressMode, type KeyPressConfig, type KeyPressHandle } from './components/key/press.js';
+export { attachPullTurn, type PullTurnConfig } from './components/knob/pull-turn.js';
 export { createCheckbox, type CheckboxOptions, type CheckboxControl } from './components/checkbox/checkbox.js';
 export { createTabs, type TabsOptions, type TabsControl, type TabItem } from './components/tabs/tabs.js';
 export { createDropdown, type DropdownOptions, type DropdownControl, type DropdownItem } from './components/dropdown/dropdown.js';

@@ -1,31 +1,40 @@
 ---
 name: tacto-create
-description: Design and build a new Tacto UI control (a switch, knob, fader, key or display that doesn't exist yet) that matches the library's tokens, one-light lighting rules and createX() contract, then check it. Use for "make a new Tacto ...", "add a control to tacto-ui", or turning a reference photo of hardware into a Tacto component.
+description: Design and build a new tactile control (a switch, lever, knob, fader, key, dial or readout that Tacto UI doesn't have) from an idea or a photo of real hardware, lit by one top-left light and made of --tacto-* tokens, with its own sounds, keyboard and touch. Hands over one self-contained HTML page, or a new component when run inside a tacto-ui checkout. Use for /tacto-create, "make a Tacto ...", "design a control like this photo", or adding a control to tacto-ui.
 ---
 
-# Creating a Tacto control
+# /tacto-create
 
-Work inside a checkout of tacto-ui (or a project that vendors its source). Read `../tacto-ui/references/lighting.md` and `../tacto-ui/references/tokens.md` first, then the closest existing component in `src/components/` and its reference in `../tacto-ui/references/components/`.
+`/tacto-create <idea>` or `/tacto-create <photo>`: one new control, as a real object under one light.
+
+It lands in one of two places, decided by where you are:
+- **Anywhere**: a single file, `tacto-<name>.html`, that opens from disk. It holds the control, a theme switch and a sound button, and fetches nothing.
+- **Inside a tacto-ui checkout** (there is a `src/components/` and `src/index.ts`): a new component, `src/components/<name>/<name>.ts` and `.css`, exported and given a tile on the index page.
+
+Script and file paths here are relative to this skill's folder (for example `.claude/skills/tacto-create/`); the generated files go in the working directory. Read first, from the sibling skill: `../tacto-ui/references/lighting.md`, `../tacto-ui/references/tokens.md` and `../tacto-ui/references/authoring.md`. Then the closest existing control's reference in `../tacto-ui/references/components/`, and the worked example `examples/toggle-lever/`.
 
 ## 1. Settle the object
-Offer two or three one-line concepts of the physical object (what it is, how it moves, what it's made of), unless the request or a reference image already settles it. A Tacto control is a real object under one light: say where it is raised, where it is cut in, and what moves when it's used.
+Offer two or three one-line concepts unless the request already settles it: what the object is, what it is made of, how it moves, and where it is raised and where it is cut in. One line each, then let the person pick. If they say "just make it", take the first.
 
-## 2. Build it
-- `src/components/<name>/<name>.ts`: `export function createX(options: XOptions = {}): XControl`. Use `createCore` and `exposeControl` from `src/core/control.ts`, `applyBase` and `h`/`svg` from `src/core/dom.ts`, `onDrag` and `holdToRepeat` from `src/core/pointer.ts`, `tween` from `src/core/motion.ts`, and the rotary helper (`createRotary`) for anything that turns. Strict types, no `any`, export the option and control types.
-- `src/components/<name>/<name>.css`: BEM classes under `.tacto-<name>`, state on `data-state`, look on `data-variant`. Only `--tacto-*` tokens. Write every new shadow through the material curve (see tokens.md). A value two controls need becomes a token in `src/styles/tokens.css`, in light and both dark blocks.
-- Interaction: the right role (`switch`, `slider`, `radiogroup`, `button`), an `aria-label`, keyboard (Space/Enter, arrows, Home/End), pointer drag with capture, `onChange(value, { source, committed })`.
-- Motion: press fast, release springy; stepped values click mark to mark; glides re-render lighting every frame.
-- Sound: give it a voice from the palette (`SoundName`), following `../tacto-ui/references/sound.md`. Create it with `controlSound(options.sound)` and call `sound.play(...)` on the physical events: the press on `pointerdown`, the release, a latch. Use `travelSound(...)` for anything with notches and end stops, so values tick and pitch with position. Only user sources sound, never `api`. If no voice fits, add one to `tools/sound-kit.json` from an existing character (or a new character tuned to a measured reference), then run `python3 tools/forge-sounds.py` (see sound.md, Changing the kit). Its loudness must rank it below the key it belongs to.
-- No comments in TypeScript or CSS (The Offcut rejects them). Names carry the meaning.
-- Export it from `src/index.ts` and add a tile to `site/main.ts`.
+From a photo: say what you read before building (the parts, the material, how it moves, the legends), then offer the gestures it supports (press, flip, turn, slide, latch). Build the object new from the library's materials; never trace the photo or reuse its branding, and say so if it carries a trademark.
+
+## 2. Build the object, nothing else
+- Script: `createX(options)` returning the control from `exposeControl`, with `createCore` for the value and `controlSound` for its voice (`authoring.md`). In a checkout this is TypeScript in `src/components/<name>/<name>.ts`, strict, no `any`, exporting `XOptions` and `XControl`; anywhere else it is `<name>.js` against the `Tacto` global, ending with `TactoPage.mount(createX({...}), { read })`.
+- Style: `<name>.css`, BEM under `.tacto-<name>`, only tokens, shadows on the material curve, a size variable `--tacto-<name>-size` that everything else is calculated from.
+- Light: one light from the top-left. Raised parts are lit top-left and cast down-right; cuts shade their top-left walls and catch light on their bottom-right lips; nothing's light turns with a turning part.
+- Behaviour: the right role (`switch`, `slider`, `button`, `radiogroup`), an `aria-label`, keys (Space/Enter, arrows, Home/End where there is a range), pointer and touch with capture, `onChange(value, { source, committed })`.
+- Motion: presses are quick, releases spring back; stepped values click from mark to mark.
+- Sound: pick voices from the palette in `../tacto-ui/references/sound.md` (`key-down`, `switch-leave` and `switch-on`, `grain`, `stop` ...). Play them on the physical events only, never on `api`. A new voice belongs to the library (`tools/sound-kit.json`), so outside a checkout use the closest existing one and say which.
 
 ## 3. Check it
-1. `node skills/tacto-create/scripts/check.mjs src/components/<name>`: fails on comments, raw colours, untokenised shadows, `!important`, and a missing export.
-2. `npm run check` (strict TypeScript) and `npm run build`.
-3. Check the sound by measuring the rendered takes. Check loudness and decay against sound.md (`earshot measure` if Earshot is installed). Say in the hand-over that a person still has to listen on a phone and on headphones.
-4. Look at it: `npm run dev`, then screenshot the tile in light and dark (and turned or pressed). Check each rule in lighting.md, especially that nothing's light turns with a rotating part, shadows fall down-right, and cuts shade their top-left walls.
+1. `node scripts/check.mjs <folder or file>`: comments, raw colours, unknown tokens, untokenised shadows, `:active`, `!important`, outside URLs, and (in a checkout) a missing export.
+2. Anywhere: `node ../tacto-ui/scripts/page.mjs --script <name>.js --style <name>.css --title "<Name>" --kind createX`, then `node ../tacto-ui/scripts/look.mjs tacto-<name>.html --press "<selector of the part you press>"`. In a checkout: `npm run check`, `npm run build`, and screenshot its tile.
+3. Look at the screenshots, light and dark, at rest and held: shadows fall down-right, cuts are shaded top-left, nothing clips or draws over its neighbours, text fits.
+4. Work it: click, drag, the keys. Read `aria-checked` or `aria-valuenow` to prove the value moved.
+5. Sound can't be judged from a screenshot: say which voices play on which events, and that a person has to listen.
 
 ## 4. Hand over
-Give the component's name, what object it is, which lighting rules it leans on, its voices, its API, and anything you could not verify (for example, how it feels on touch).
+Give the file (or the component's path), then in a few lines: what object it is, which lighting rules it leans on, its voices, its options and methods, and anything not verified (how it feels on touch, how it sounds). In a checkout also write `../tacto-ui/references/components/<name>.md` in the shape of the others.
 
-Then write `skills/tacto-ui/references/components/<name>.md` in the same shape as the others.
+## 5. Take changes
+Change requests edit the same files and rebuild the page; run the check and the look again before handing back.
