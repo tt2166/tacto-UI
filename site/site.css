@@ -64,7 +64,12 @@ main,.foot{max-width:var(--site-width);margin:0 auto}
 .hero-sub{margin:0;max-width:40em;font-size:clamp(16px,1.6vw,19px);line-height:1.45;color:var(--site-text-2);text-wrap:pretty}
 .hero-sub span{display:inline}
 @media (min-width:700px){.hero-sub span{display:block}}
-.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
+.hero-key.tacto-key{--tacto-key-size:72px;padding:0;background:none;box-shadow:none;border-radius:999px}
+.hero-key.tacto-key[data-variant] .tacto-key__button{width:auto;height:auto;padding:4px;border-radius:999px;overflow:visible;background:none;box-shadow:none;transform:none}
+.hero-key.tacto-key[data-variant] .tacto-key__pill{width:auto;height:46px;padding:0 28px;transition:box-shadow .32s var(--tacto-spring),transform .32s var(--tacto-spring)}
+.hero-key.tacto-key[data-variant][data-down] .tacto-key__pill{transform:scale(.985);transition-duration:.06s}
+.hero-key.tacto-key[data-variant] .tacto-key__text{font-size:12px;white-space:nowrap}
 h1{font-size:clamp(38px,4.5vw,56px);line-height:1.03;letter-spacing:-.04em}
 .install{display:flex;align-items:center;gap:10px;max-width:440px;padding:6px 6px 6px 16px;border-radius:13px;background:var(--tacto-track);box-shadow:var(--tacto-recess-soft)}
 .install code{flex:1;min-width:0;overflow:auto;white-space:nowrap;font-size:13px;color:var(--tacto-text);scrollbar-width:none}
