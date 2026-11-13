@@ -199,8 +199,9 @@ h2{font-size:clamp(28px,3vw,36px);line-height:1.1;letter-spacing:-.032em}
 .handheld__canvas{display:block;flex:1;width:100%;min-height:0;color:inherit;image-rendering:pixelated}
 .handheld__screen .tacto-screen__note{font-variant-numeric:tabular-nums;white-space:pre}
 .handheld__menu{display:flex;gap:28px;align-items:flex-start}
-.handheld__menu>span{display:grid;justify-items:center;gap:8px;min-width:46px;font:600 8.5px/1 var(--tacto-f-label);letter-spacing:.14em;text-indent:.14em;text-transform:uppercase;color:var(--tacto-text)}
+.handheld__menu>span{display:grid;justify-items:center;gap:11px;min-width:46px;font:600 8.5px/1 var(--tacto-f-label);letter-spacing:.14em;text-indent:.14em;text-transform:uppercase;color:var(--tacto-text)}
 .handheld__menu .tacto-key__lamp{display:none}
+.handheld__menu .tacto-key[data-plate="none"][data-shape="pill"] .tacto-key__button,.handheld__menu .tacto-key[data-plate="none"][data-shape="pill"][data-down] .tacto-key__button{box-sizing:border-box;border:var(--tacto-keyline-border);border-color:var(--tacto-keyline-tl) var(--tacto-keyline-br) var(--tacto-keyline-br) var(--tacto-keyline-tl);background:var(--tacto-keyline-br);box-shadow:var(--tacto-recess-ring);overflow:hidden}
 .handheld__control>.tacto-panel__text{position:absolute;top:0;left:0;z-index:1}
 .music-player__model{display:block;width:100%;font:300 26px/1 var(--tacto-f-ui);letter-spacing:-.01em;color:var(--tacto-text-mute);text-align:left}
 .music-player__screen .tacto-screen__caption{text-transform:uppercase}
