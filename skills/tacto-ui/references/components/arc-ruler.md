@@ -2,7 +2,7 @@
 
 `createArcRuler(options): ArcRulerControl` — value: a number from `min` to `max`, continuous like the ruler's.
 
-The ruler bent into an arc. The accent marker stays fixed at the top and the printed scale spins under it: a minor tick every unit, a longer one every `midEvery`, a numbered major tick every `majorEvery`, each tick pointing at the arc's centre and every figure turned to follow the curve. It is flush print like the ruler (rule 6), fading out towards both ends. Drag sideways to spin it, flick it and it glides to a stop; it takes the same options, keys, wheel and sound as `createRuler`.
+The ruler bent into an arc. The accent marker stays fixed at the top and the printed scale spins under it: a minor tick every unit, a longer one every `midEvery`, a numbered major tick every `majorEvery`, each tick pointing at the arc's centre and every figure turned to follow the curve. It is flush print like the ruler (rule 6), fading out along the curve towards both ends (drawn per tick, so the fade follows the arc rather than a straight mask). Drag sideways to spin it, flick it and it glides to a stop; it takes the same options, keys, wheel and sound as `createRuler`.
 
 ```ts
 import { createArcRuler } from 'tacto-ui';

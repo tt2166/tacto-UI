@@ -29,6 +29,7 @@ const MAJOR_TICK = 23.5;
 const MID_TICK = 15.7;
 const MINOR_TICK = 9.5;
 const FIGURE_GAP = 5;
+const FADE_FROM = 0.3;
 const FIGURE_SIZE = 10;
 const figureHeight = (k: number): number => FIGURE_SIZE * k;
 
@@ -92,6 +93,9 @@ export function createArcRuler(options: ArcRulerOptions = {}): ArcRulerControl {
       const major = index % majorEvery === 0;
       const mid = index % midEvery === 0;
       const length = (major ? MAJOR_TICK : mid ? MID_TICK : MINOR_TICK) * k;
+      const along = Math.abs(angle) / EDGE_ANGLE;
+      const fade = clamp((along - FADE_FROM) / (1 - FADE_FROM), 0, 1);
+      context.globalAlpha = 1 - fade * fade * (3 - 2 * fade);
       const sin = Math.sin(angle);
       const cos = Math.cos(angle);
       context.strokeStyle = major ? ink : faint;
@@ -110,6 +114,7 @@ export function createArcRuler(options: ArcRulerOptions = {}): ArcRulerControl {
         context.restore();
       }
     }
+    context.globalAlpha = 1;
   };
 
   const resize = (): void => {
