@@ -1,6 +1,9 @@
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 
+const page = process.env.TACTO_PAGE === 'skills' ? 'skills' : 'main';
+const entry = page === 'skills' ? 'site/skills.html' : 'site/index.html';
+
 export default defineConfig({
   root: 'site',
   base: './',
@@ -8,9 +11,9 @@ export default defineConfig({
   server: { port: 5174, open: false, fs: { allow: ['..'] } },
   build: {
     outDir: '../dist-site',
-    emptyOutDir: true,
+    emptyOutDir: page === 'main',
     reportCompressedSize: false,
     assetsInlineLimit: 0,
-    rollupOptions: { input: { main: resolve(import.meta.dirname, 'site/index.html'), skills: resolve(import.meta.dirname, 'site/skills.html') } },
+    rollupOptions: { input: { [page]: resolve(import.meta.dirname, entry) } },
   },
 });
