@@ -29,7 +29,7 @@ const ACCENT_TOKENS: Record<TactoAccent, string> = {
   red: 'var(--tacto-red-500)', orange: 'var(--tacto-orange-500)', purple: 'var(--tacto-purple-500)', green: 'var(--tacto-green-500)', blue: 'var(--tacto-blue-500)',
 };
 
-const NAV_TABS_HEIGHT = 32;
+const THEME_ICONS = '<svg class="pref-theme__sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.2"/><path d="M10 2.8v1.8M10 15.4v1.8M2.8 10h1.8M15.4 10h1.8M4.9 4.9l1.3 1.3M13.8 13.8l1.3 1.3M4.9 15.1l1.3-1.3M13.8 6.2l1.3-1.3"/></svg><svg class="pref-theme__moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.6 12.4A6 6 0 0 1 7.6 4.4a6 6 0 1 0 8 8z"/></svg>';
 const SIZE_TABS_HEIGHT = 36;
 const SIZE_ITEMS: ReadonlyArray<{ value: TactoSize; label: string }> = [
   { value: 'compact', label: 'Small' },
@@ -97,8 +97,16 @@ export function mountChrome(): void {
 
   const themePref = document.getElementById('themePref');
   if (themePref) {
-    const theme = createTabs({ label: 'Theme', size: NAV_TABS_HEIGHT, value: prefs.theme, items: [{ value: 'auto', label: 'Auto' }, { value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }] });
-    theme.onChange((value) => { prefs.theme = value as TactoTheme; setTheme(prefs.theme); writePrefs(prefs); });
+    const startsDark = prefs.theme === 'dark' || (prefs.theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    const theme = createSwitch({ label: 'Dark mode', value: startsDark });
+    theme.onChange((dark, detail) => {
+      if (!detail.committed) return;
+      prefs.theme = dark ? 'dark' : 'light';
+      setTheme(prefs.theme);
+      writePrefs(prefs);
+    });
+    const face = theme.el.querySelector('.tacto-switch__face');
+    if (face) face.insertAdjacentHTML('beforeend', THEME_ICONS);
     themePref.append(theme.el);
   }
 
