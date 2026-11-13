@@ -73,52 +73,100 @@ function tile<V>(spec: TileSpec<V>): TileSpec<unknown> {
   return spec as unknown as TileSpec<unknown>;
 }
 
-const TILES: ReadonlyArray<TileSpec<unknown>> = [
-  tile({ code: 'SW1', name: 'Switch', make: () => createSwitch({ label: 'Switch' }), read: onOff }),
-  tile({ code: 'SW2', name: 'Lamp switch', make: () => createSwitch({ variant: 'lamp', label: 'Lamp switch' }), read: onOff }),
-  tile({ code: 'SW3', name: 'Ribbed switch', make: () => createSwitch({ variant: 'ribbed', label: 'Ribbed switch' }), read: onOff }),
-  tile({ code: 'SL1', name: 'Slide switch', make: () => createSlideSwitch({ label: 'Slide switch' }), read: (position: number) => ['Off', 'I', 'II'][position] ?? '' }),
-  tile({ code: 'FD1', name: 'Dish fader', size: 'wide', make: () => createFader({ variant: 'dish', label: 'Dish fader', value: 40 }), read: percent }),
-  tile({ code: 'FD2', name: 'Grip fader', size: 'wide', make: () => createFader({ variant: 'grip', label: 'Grip fader', value: 55 }), read: percent }),
-  tile({ code: 'FD3', name: 'Level fader', size: 'wide', make: () => createFader({ variant: 'level', label: 'Level fader', value: 70 }), read: percent }),
-  tile({ code: 'CB1', name: 'Checkbox', size: 'wide', make: () => createCheckbox({ text: 'Remember me', value: true }), read: (checked: boolean) => (checked ? 'Checked' : 'Unchecked') }),
-  tile({ code: 'RD1', name: 'Radio group', size: 'wide', make: () => createRadioGroup({ label: 'Plan', items: [{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }, { value: 'month', label: 'Month' }], value: 'week' }), read: titleCase }),
-  tile({ code: 'PG1', name: 'Progress bar', size: 'wide', make: cyclingProgress, read: percent }),
-  tile({ code: 'IN1', name: 'Input field', size: 'half', make: () => createInput({ label: 'Name', placeholder: 'Your name' }), read: (text: string) => (text ? `${text.length} chars` : 'Empty') }),
-  tile({ code: 'TA1', name: 'Text area', size: 'half', make: () => createTextarea({ label: 'Notes', placeholder: 'Notes for the cut list' }), read: (text: string) => (text ? `${text.length} chars` : 'Empty') }),
-  tile({ code: 'TB1', name: 'Tabs', size: 'half', make: () => createTabs({ label: 'View', items: [{ value: 'parts', label: 'Parts' }, { value: 'cuts', label: 'Cuts' }, { value: 'notes', label: 'Notes' }], value: 'parts' }), read: titleCase }),
-  tile({ code: 'DD1', name: 'Dropdown', size: 'half', make: () => createDropdown({ label: 'Range', items: [{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }, { value: 'month', label: 'Month' }, { value: 'year', label: 'Year' }], value: 'week' }), read: titleCase }),
-  tile({ code: 'BN1', name: 'Button', size: 'half', make: () => createButton({ text: 'Add part' }), read: (down: boolean) => (down ? 'Down' : 'Up') }),
-  tile({ code: 'BN2', name: 'Solid button', size: 'half', make: () => createButton({ text: 'Save project', variant: 'solid' }), read: (down: boolean) => (down ? 'Down' : 'Up') }),
-  tile({ code: 'RK1', name: 'Rocker', make: () => createRocker({ label: 'Rocker' }), read: onOff }),
-  tile({ code: 'RK2', name: 'Square rocker', make: () => createRocker({ variant: 'square', label: 'Square rocker' }), read: onOff }),
-  tile({ code: 'ST1', name: 'Rocker stepper', make: () => createRockerStepper({ label: 'Rocker stepper', value: 4 }), read: String }),
-  tile({ code: 'ST2', name: 'Key stepper', make: () => createKeyStepper({ label: 'Key stepper', value: 5 }), read: String }),
-  tile({ code: 'ST3', name: 'Flat key stepper', make: () => createKeyStepper({ label: 'Flat key stepper', orientation: 'horizontal', showValue: true, value: 2 }), read: String }),
-  tile({ code: 'KN1', name: 'Volume knob', make: () => createVolumeKnob({ label: 'Volume', value: 35 }), read: percent }),
-  tile({ code: 'KN2', name: 'Endless encoder', make: () => createEncoder({ label: 'Endless encoder', value: 40 }), read: String }),
-  tile({ code: 'KN3', name: 'Gauge dial', make: () => createDial({ label: 'Gauge dial', value: 0 }), read: formatDegrees }),
-  tile({ code: 'KN5', name: 'Trim', make: () => createTrim({ label: 'Trim', finish: 'accent', value: 30, size: 56 }), read: (value: number) => String(Math.round(value)) }),
-  tile({ code: 'FD4', name: 'Channel fader', make: () => createChannelFader({ label: 'Channel fader', value: 70, length: 130 }), read: (value: number) => String(Math.round(value)) }),
-  tile({ code: 'FD5', name: 'Slot fader', make: () => createSlotFader({ label: 'Slot fader', value: 60, length: 130 }), read: (value: number) => String(Math.round(value)) }),
-  tile({ code: 'KN4', name: 'Synth knob', make: () => createSynthKnob({ label: 'Synth knob', value: 6 }), read: (value: number) => value.toFixed(1) }),
-  tile({ code: 'MS1', name: 'Mode switch', size: 'strip', make: () => createModeSwitch({ label: 'Mode', items: MODE_ITEMS, value: 'saw' }), read: titleCase }),
-  tile({ code: 'BT1', name: 'Play button', size: 'half', make: () => createPlayButton({ label: 'Play' }), read: (playing: boolean) => (playing ? 'Playing' : 'Stopped') }),
-  tile({ code: 'TW1', name: 'Thumbwheel', make: () => createThumbwheel({ label: 'Thumbwheel', value: 50 }), read: (value: number) => String(Math.round(value)) }),
-  tile({ code: 'TW2', name: 'Horizontal thumbwheel', make: () => createThumbwheel({ label: 'Horizontal thumbwheel', orientation: 'horizontal', value: 50 }), read: (value: number) => String(Math.round(value)) }),
-  tile({ code: 'KY1', name: 'Raised key', make: () => createKey({ variant: 'raised', mode: 'latching', label: 'Raised key' }), read: (down: boolean) => (down ? 'Latched' : 'Up') }),
-  tile({ code: 'KY2', name: 'Dished key', make: () => createKey({ variant: 'dished', label: 'Dished key', icon: KEY_ICONS.speaker }), read: (down: boolean) => (down ? 'Down' : 'Up') }),
-  tile({ code: 'KY3', name: 'Pill key', make: () => createKey({ variant: 'pill', label: 'Pill key' }), read: (down: boolean) => (down ? 'Down' : 'Up') }),
-  tile({ code: 'KY4', name: 'Round key', make: () => createKey({ variant: 'round', label: 'Round key', icon: KEY_ICONS.repeat }), read: (down: boolean) => (down ? 'Down' : 'Up') }),
-  tile({ code: 'KY5', name: 'Lamp key', make: () => createKey({ variant: 'raised', mode: 'latching', label: 'Lamp key', text: '1', lamp: true, value: true }), read: (down: boolean) => (down ? 'Latched' : 'Up') }),
-  tile({ code: 'KY6', name: 'Pad key', make: () => createPadKey({ label: 'Pad key', text: '7', caption: 'Level', lamp: true, size: 64 }), read: (down: boolean) => (down ? 'Down' : 'Up') }),
-  tile({ code: 'KY7', name: 'Function key', make: () => createFunctionKey({ text: 'Main', subText: 'Commit', strip: 'accent', size: 72 }), read: (down: boolean) => (down ? 'Down' : 'Up') }),
-  tile({ code: 'KY8', name: 'Grey pad key', make: () => createPadKey({ label: 'Grey pad key', text: 'B', glyph: PAD_KEY_GLYPHS.undo, finish: 'grey', mode: 'latching', size: 64 }), read: (down: boolean) => (down ? 'Latched' : 'Up') }),
-  tile({ code: 'DP1', name: 'Direction pad', make: () => createDpad({ label: 'Direction pad' }), read: (value: string | null) => value ?? 'rest' }),
-  tile({ code: 'KN6', name: 'Well knob', make: () => createWellKnob({ label: 'Well knob', value: 40 }), read: (value: number) => String(Math.round(value)) }),
-  tile({ code: 'JS1', name: 'Joystick', make: () => createJoystick({ label: 'Joystick' }), read: stickText }),
-  tile({ code: 'SC1', name: 'Screen', size: 'half', make: demoScreen, read: (text: string) => text }),
-  tile({ code: 'RL1', name: 'Ruler', size: 'strip', fill: true, make: () => createRuler({ label: 'Ruler', value: 100, unit: 'mm' }), read: (value: number) => `${Math.round(value)} mm` }),
+interface TileGroup {
+  readonly title: string;
+  readonly note: string;
+  readonly tiles: ReadonlyArray<TileSpec<unknown>>;
+}
+
+const GROUPS: ReadonlyArray<TileGroup> = [
+  {
+    title: 'Keys',
+    note: 'Pressed and let go, or latched.',
+    tiles: [
+    tile({ code: 'KY1', name: 'Raised key', make: () => createKey({ variant: 'raised', mode: 'latching', label: 'Raised key' }), read: (down: boolean) => (down ? 'Latched' : 'Up') }),
+    tile({ code: 'KY2', name: 'Dished key', make: () => createKey({ variant: 'dished', label: 'Dished key', icon: KEY_ICONS.speaker }), read: (down: boolean) => (down ? 'Down' : 'Up') }),
+    tile({ code: 'KY3', name: 'Pill key', make: () => createKey({ variant: 'pill', label: 'Pill key' }), read: (down: boolean) => (down ? 'Down' : 'Up') }),
+    tile({ code: 'KY4', name: 'Round key', make: () => createKey({ variant: 'round', label: 'Round key', icon: KEY_ICONS.repeat }), read: (down: boolean) => (down ? 'Down' : 'Up') }),
+    tile({ code: 'KY5', name: 'Lamp key', make: () => createKey({ variant: 'raised', mode: 'latching', label: 'Lamp key', text: '1', lamp: true, value: true }), read: (down: boolean) => (down ? 'Latched' : 'Up') }),
+    tile({ code: 'KY6', name: 'Pad key', make: () => createPadKey({ label: 'Pad key', text: '7', caption: 'Level', lamp: true, size: 64 }), read: (down: boolean) => (down ? 'Down' : 'Up') }),
+    tile({ code: 'KY7', name: 'Grey pad key', make: () => createPadKey({ label: 'Grey pad key', text: 'B', glyph: PAD_KEY_GLYPHS.undo, finish: 'grey', mode: 'latching', size: 64 }), read: (down: boolean) => (down ? 'Latched' : 'Up') }),
+    tile({ code: 'KY8', name: 'Function key', make: () => createFunctionKey({ text: 'Main', subText: 'Commit', strip: 'accent', size: 72 }), read: (down: boolean) => (down ? 'Down' : 'Up') }),
+    ],
+  },
+  {
+    title: 'Switches and toggles',
+    note: 'Two positions, or a few, that stay where you leave them.',
+    tiles: [
+    tile({ code: 'SW1', name: 'Switch', make: () => createSwitch({ label: 'Switch' }), read: onOff }),
+    tile({ code: 'SW2', name: 'Lamp switch', make: () => createSwitch({ variant: 'lamp', label: 'Lamp switch' }), read: onOff }),
+    tile({ code: 'SW3', name: 'Ribbed switch', make: () => createSwitch({ variant: 'ribbed', label: 'Ribbed switch' }), read: onOff }),
+    tile({ code: 'SW4', name: 'Slide switch', make: () => createSlideSwitch({ label: 'Slide switch' }), read: (position: number) => ['Off', 'I', 'II'][position] ?? '' }),
+    tile({ code: 'RK1', name: 'Rocker', make: () => createRocker({ label: 'Rocker' }), read: onOff }),
+    tile({ code: 'RK2', name: 'Square rocker', make: () => createRocker({ variant: 'square', label: 'Square rocker' }), read: onOff }),
+    tile({ code: 'BT1', name: 'Play button', make: () => createPlayButton({ label: 'Play' }), read: (playing: boolean) => (playing ? 'Playing' : 'Stopped') }),
+    tile({ code: 'MS1', name: 'Mode switch', make: () => createModeSwitch({ label: 'Mode', items: MODE_ITEMS, value: 'saw' }), read: titleCase }),
+    ],
+  },
+  {
+    title: 'Steppers',
+    note: 'A step up or down with each press.',
+    tiles: [
+    tile({ code: 'ST1', name: 'Rocker stepper', size: 'wide', make: () => createRockerStepper({ label: 'Rocker stepper', value: 4 }), read: String }),
+    tile({ code: 'ST2', name: 'Key stepper', size: 'wide', make: () => createKeyStepper({ label: 'Key stepper', value: 5 }), read: String }),
+    tile({ code: 'ST3', name: 'Flat key stepper', size: 'wide', make: () => createKeyStepper({ label: 'Flat key stepper', orientation: 'horizontal', showValue: true, value: 2 }), read: String }),
+    ],
+  },
+  {
+    title: 'Knobs and wheels',
+    note: 'Turned for a value.',
+    tiles: [
+    tile({ code: 'KN1', name: 'Volume knob', make: () => createVolumeKnob({ label: 'Volume', value: 35 }), read: percent }),
+    tile({ code: 'KN2', name: 'Endless encoder', make: () => createEncoder({ label: 'Endless encoder', value: 40 }), read: String }),
+    tile({ code: 'KN3', name: 'Synth knob', make: () => createSynthKnob({ label: 'Synth knob', value: 6 }), read: (value: number) => value.toFixed(1) }),
+    tile({ code: 'KN4', name: 'Trim', make: () => createTrim({ label: 'Trim', finish: 'accent', value: 30, size: 56 }), read: (value: number) => String(Math.round(value)) }),
+    tile({ code: 'KN5', name: 'Well knob', make: () => createWellKnob({ label: 'Well knob', value: 40 }), read: (value: number) => String(Math.round(value)) }),
+    tile({ code: 'KN6', name: 'Gauge dial', make: () => createDial({ label: 'Gauge dial', value: 0 }), read: formatDegrees }),
+    tile({ code: 'TW1', name: 'Thumbwheel', make: () => createThumbwheel({ label: 'Thumbwheel', value: 50 }), read: (value: number) => String(Math.round(value)) }),
+    tile({ code: 'TW2', name: 'Horizontal thumbwheel', make: () => createThumbwheel({ label: 'Horizontal thumbwheel', orientation: 'horizontal', value: 50 }), read: (value: number) => String(Math.round(value)) }),
+    ],
+  },
+  {
+    title: 'Faders and sticks',
+    note: 'Slid along a track, or pushed in any direction.',
+    tiles: [
+    tile({ code: 'FD1', name: 'Dish fader', size: 'wide', make: () => createFader({ variant: 'dish', label: 'Dish fader', value: 40 }), read: percent }),
+    tile({ code: 'FD2', name: 'Grip fader', size: 'wide', make: () => createFader({ variant: 'grip', label: 'Grip fader', value: 55 }), read: percent }),
+    tile({ code: 'FD3', name: 'Level fader', size: 'wide', make: () => createFader({ variant: 'level', label: 'Level fader', value: 70 }), read: percent }),
+    tile({ code: 'FD4', name: 'Channel fader', make: () => createChannelFader({ label: 'Channel fader', value: 70, length: 130 }), read: (value: number) => String(Math.round(value)) }),
+    tile({ code: 'FD5', name: 'Slot fader', make: () => createSlotFader({ label: 'Slot fader', value: 60, length: 130 }), read: (value: number) => String(Math.round(value)) }),
+    tile({ code: 'JS1', name: 'Joystick', make: () => createJoystick({ label: 'Joystick' }), read: stickText }),
+    tile({ code: 'DP1', name: 'Direction pad', make: () => createDpad({ label: 'Direction pad' }), read: (value: string | null) => value ?? 'rest' }),
+    ],
+  },
+  {
+    title: 'Form controls',
+    note: 'The everyday inputs, in the same materials.',
+    tiles: [
+    tile({ code: 'BN1', name: 'Button', size: 'wide', make: () => createButton({ text: 'Add part' }), read: (down: boolean) => (down ? 'Down' : 'Up') }),
+    tile({ code: 'BN2', name: 'Solid button', size: 'wide', make: () => createButton({ text: 'Save project', variant: 'solid' }), read: (down: boolean) => (down ? 'Down' : 'Up') }),
+    tile({ code: 'CB1', name: 'Checkbox', size: 'wide', make: () => createCheckbox({ text: 'Remember me', value: true }), read: (checked: boolean) => (checked ? 'Checked' : 'Unchecked') }),
+    tile({ code: 'RD1', name: 'Radio group', size: 'wide', make: () => createRadioGroup({ label: 'Plan', items: [{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }, { value: 'month', label: 'Month' }], value: 'week' }), read: titleCase }),
+    tile({ code: 'TB1', name: 'Tabs', size: 'wide', make: () => createTabs({ label: 'View', items: [{ value: 'parts', label: 'Parts' }, { value: 'cuts', label: 'Cuts' }, { value: 'notes', label: 'Notes' }], value: 'parts' }), read: titleCase }),
+    tile({ code: 'DD1', name: 'Dropdown', size: 'wide', make: () => createDropdown({ label: 'Range', items: [{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }, { value: 'month', label: 'Month' }, { value: 'year', label: 'Year' }], value: 'week' }), read: titleCase }),
+    tile({ code: 'IN1', name: 'Input field', size: 'half', make: () => createInput({ label: 'Name', placeholder: 'Your name' }), read: (text: string) => (text ? `${text.length} chars` : 'Empty') }),
+    tile({ code: 'TA1', name: 'Text area', size: 'half', make: () => createTextarea({ label: 'Notes', placeholder: 'Notes for the cut list' }), read: (text: string) => (text ? `${text.length} chars` : 'Empty') }),
+    ],
+  },
+  {
+    title: 'Readouts',
+    note: 'Show a value back.',
+    tiles: [
+    tile({ code: 'SC1', name: 'Screen', size: 'half', make: demoScreen, read: (text: string) => text }),
+    tile({ code: 'PG1', name: 'Progress bar', size: 'half', make: cyclingProgress, read: percent }),
+    tile({ code: 'RL1', name: 'Ruler', size: 'strip', fill: true, make: () => createRuler({ label: 'Ruler', value: 100, unit: 'mm' }), read: (value: number) => `${Math.round(value)} mm` }),
+    ],
+  },
 ];
 
 function renderTile(spec: TileSpec<unknown>): HTMLElement {
@@ -143,6 +191,27 @@ function renderTile(spec: TileSpec<unknown>): HTMLElement {
   footer.append(name, output);
   article.append(stage, footer);
   return article;
+}
+
+function renderGroup(group: TileGroup): HTMLElement {
+  const section = document.createElement('section');
+  section.className = 'tile-group';
+  const head = document.createElement('header');
+  head.className = 'tile-group__head';
+  const title = document.createElement('h3');
+  title.textContent = group.title;
+  const note = document.createElement('p');
+  note.textContent = group.note;
+  const count = document.createElement('span');
+  count.className = 'tile-group__count';
+  count.textContent = String(group.tiles.length).padStart(2, '0');
+  head.append(title, note, count);
+  const tiles = document.createElement('div');
+  tiles.className = 'grid';
+  tiles.append(...group.tiles.map(renderTile));
+  section.setAttribute('aria-label', group.title);
+  section.append(head, tiles);
+  return section;
 }
 
 function mountHero(): void {
@@ -260,6 +329,6 @@ mountHero();
 mountExamples();
 mountVoices();
 const grid = document.getElementById('grid');
-if (grid) grid.append(...TILES.map(renderTile));
+if (grid) grid.append(...GROUPS.map(renderGroup));
 const usage = document.getElementById('usageCode');
 if (usage) usage.textContent = USAGE;

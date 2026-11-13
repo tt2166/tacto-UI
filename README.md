@@ -43,47 +43,86 @@ interface TactoControl<V> {
 
 ## Components
 
+Grouped by how you use them, in the same order as the page.
+
+### Keys
+
+| Component | Function | Value | Variants |
+|---|---|---|---|
+| Key | `createKey` | `boolean` | `raised`, `dished`, `pill`, `round` |
+| Pad key | `createPadKey` | `boolean` | a square sampler pad in a thin keybed rim, corner numeral and glyph, LED and caption above |
+| Function key | `createFunctionKey` | `boolean` | a raised key over a flat printed strip for its second function |
+
+### Switches and toggles
+
 | Component | Function | Value | Variants |
 |---|---|---|---|
 | Switch | `createSwitch` | `boolean` | `track`, `lamp`, `ribbed` |
 | Slide switch | `createSlideSwitch` | `0 \| 1 \| 2` | |
-| Checkbox | `createCheckbox` | `boolean` | optional `text` label |
-| Radio group | `createRadioGroup` | `string` | `items`, `row` or `column` |
-| Tabs | `createTabs` | `string` | `items`, optional `panel` per tab |
-| Dropdown | `createDropdown` | `string` | `items`; the menu floats above the page |
-| Button | `createButton` | `boolean` (held down) | `plain`, `solid`; `onPress` |
-| Text area | `createTextarea` | `string` | a real `<textarea>` in a well |
-| Progress bar | `createProgress` | `number` | `indeterminate` |
-| Number field | `createNumberField` | `number` | `well`, `display`; typed, with a unit |
-| Segment bar | `createSegmentBar` | display | a total split into pieces, gaps and what's left |
-| Readout | `createReadout` | display | a labelled figure |
-| Direction pad | `createDpad` | `'up' \| 'down' \| 'left' \| 'right' \| null` | a one-piece cross that rocks toward the pressed arm |
-| Platter | `createPlatter` | degrees turned | a big flat disc a motor can spin, scrubbed by hand like a turntable |
+| Rocker | `createRocker` | `boolean` | `round`, `square` |
+| Play button | `createPlayButton` | `boolean` | |
+| Mode switch | `createModeSwitch` | `string` | |
+
+### Steppers
+
+| Component | Function | Value | Variants |
+|---|---|---|---|
+| Rocker stepper | `createRockerStepper` | `number` | |
+| Key stepper | `createKeyStepper` | `number` | |
+
+### Knobs and wheels
+
+| Component | Function | Value | Variants |
+|---|---|---|---|
+| Volume knob | `createVolumeKnob` | `number` | |
+| Encoder | `createEncoder` | `number` | |
+| Synth knob | `createSynthKnob` | `number` | |
 | Trim | `createTrim` | a number | a small raised-key cap with the slide switch's red keyhole, dragged like the volume knob |
+| Well knob | `createWellKnob` | a number | a knurled knob in the joystick's round well, dragged like the volume knob |
+| Dial | `createDial` | `number` (degrees) | |
+| Thumbwheel | `createThumbwheel` | `number` | |
+| Platter | `createPlatter` | degrees turned | a big flat disc a motor can spin, scrubbed by hand like a turntable |
+
+### Faders and sticks
+
+| Component | Function | Value | Variants |
+|---|---|---|---|
+| Fader | `createFader` | `number` | `dish`, `grip`, `level` |
 | Channel fader | `createChannelFader` | a number | the level fader stood upright, for mixer channels |
 | Slot fader | `createSlotFader` | a number | a narrow dark slot with a centre tick and a round body-coloured cap |
-| Well knob | `createWellKnob` | a number | a knurled knob in the joystick's round well, dragged like the volume knob |
 | Joystick | `createJoystick` | `{ x, y }` | springs back to centre, or holds |
+| Direction pad | `createDpad` | `'up' \| 'down' \| 'left' \| 'right' \| null` | a one-piece cross that rocks toward the pressed arm |
+
+### Form controls
+
+| Component | Function | Value | Variants |
+|---|---|---|---|
+| Button | `createButton` | `boolean` (held down) | `plain`, `solid`; `onPress` |
+| Input field | `createInput` | `string` | a real `<input>` in a well |
+| Text area | `createTextarea` | `string` | a real `<textarea>` in a well |
+| Number field | `createNumberField` | `number` | `well`, `display`; typed, with a unit |
+| Tabs | `createTabs` | `string` | `items`, optional `panel` per tab |
+| Dropdown | `createDropdown` | `string` | `items`; the menu floats above the page |
+| Checkbox | `createCheckbox` | `boolean` | optional `text` label |
+| Radio group | `createRadioGroup` | `string` | `items`, `row` or `column` |
+
+### Readouts
+
+| Component | Function | Value | Variants |
+|---|---|---|---|
 | Screen | `createScreen` | `string` | caption, value and note on glass |
+| Readout | `createReadout` | display | a labelled figure |
+| Segment bar | `createSegmentBar` | display | a total split into pieces, gaps and what's left |
+| Progress bar | `createProgress` | `number` | `indeterminate` |
+| Ruler | `createRuler` | `number` | |
+
+### Layout
+
+| Component | Function | Value | Variants |
+|---|---|---|---|
 | Device | `createDevice` | layout | the chassis, bezel and grid; `fit`, `theme` |
 | Panel | `createPanel` | layout | blank, text or one control; `tone` 1–5 |
 | Grille | `createGrille` | decorative | `round`, `square` |
-| Input field | `createInput` | `string` | a real `<input>` in a well |
-| Rocker | `createRocker` | `boolean` | `round`, `square` |
-| Rocker stepper | `createRockerStepper` | `number` | |
-| Key stepper | `createKeyStepper` | `number` | |
-| Mode switch | `createModeSwitch` | `string` | |
-| Play button | `createPlayButton` | `boolean` | |
-| Fader | `createFader` | `number` | `dish`, `grip`, `level` |
-| Thumbwheel | `createThumbwheel` | `number` | |
-| Ruler | `createRuler` | `number` | |
-| Key | `createKey` | `boolean` | `raised`, `dished`, `pill`, `round` |
-| Pad key | `createPadKey` | `boolean` | a square sampler pad in a thin keybed rim, corner numeral and glyph, LED and caption above |
-| Function key | `createFunctionKey` | `boolean` | a raised key over a flat printed strip for its second function |
-| Volume knob | `createVolumeKnob` | `number` | |
-| Encoder | `createEncoder` | `number` | |
-| Dial | `createDial` | `number` (degrees) | |
-| Synth knob | `createSynthKnob` | `number` | |
 
 Each one's options and events are in `skills/tacto-ui/references/components/`.
 
