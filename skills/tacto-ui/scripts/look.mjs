@@ -63,7 +63,7 @@ const browser = await playwright.chromium.launch();
 const stem = page.replace(/\.html$/, '');
 const problems = [];
 for (const theme of ['light', 'dark']) {
-  const tab = await browser.newPage({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 });
+  const tab = await browser.newPage({ viewport: { width: 1480, height: 900 }, deviceScaleFactor: 2 });
   tab.on('pageerror', (error) => problems.push(`${theme}: ${error.message}`));
   tab.on('console', (message) => { if (message.type() === 'error') problems.push(`${theme}: ${message.text()}`); });
   await tab.goto(`${pathToFileURL(page).href}?theme=${theme}`);

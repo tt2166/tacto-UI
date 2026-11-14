@@ -34,3 +34,6 @@
 .tacto-device[data-seams="none"]{--tacto-device-gap:0px;--tacto-device-bezel:0px}
 .tacto-device[data-seams="none"] .tacto-device__bezel{background:none;box-shadow:none}
 .tacto-device[data-seams="none"] .tacto-panel,.tacto-device[data-seams="none"] .tacto-screen{background:none;box-shadow:none}
+.tacto-device[data-seams="none"] .tacto-list-screen{padding:calc(6px * var(--tacto-device-s));background:none;box-shadow:none}
+.tacto-device[data-seams="none"] .tacto-list-screen__glass{border-radius:calc(18px * var(--tacto-device-s))}
+.tacto-device[data-seams="none"] .tacto-device__slot.tacto-key[data-variant="block"] .tacto-key__block{left:calc(7px * var(--tacto-device-s));right:calc(7px * var(--tacto-device-s));top:calc(6px * var(--tacto-device-s));bottom:calc(var(--tacto-block-edge) + 7px * var(--tacto-device-s));border-radius:calc(9px * var(--tacto-device-s))}

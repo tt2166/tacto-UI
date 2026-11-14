@@ -1,20 +1,22 @@
 (function () {
   var T = window.Tacto;
   var I = T.KEY_ICONS;
-  var AUTO_MS = 2400;
+  var BARS = 30;
+  var DAY = 1000;
   var FEEDS = [{ value: 'foryou', label: 'For you' }, { value: 'following', label: 'Following' }, { value: 'lists', label: 'Lists' }];
   var SORTS = [{ value: 'latest', label: 'Latest' }, { value: 'popular', label: 'Popular' }, { value: 'media', label: 'Media' }];
   var ZOOMS = [{ value: 'comfort', label: 'Comfort' }, { value: 'compact', label: 'Compact' }, { value: 'focus', label: 'Focus' }];
   var VIEW_TITLES = { search: 'Search', alerts: 'Alerts', messages: 'Messages', saved: 'Saved', profile: 'Profile' };
 
   var posts = [
-    { name: 'moss', handle: 'moss_01', age: 120, text: 'new field recording pack is up: rain, trains, and a faulty radiator', replies: 12, reposts: 64, likes: 487, thumb: 1, following: true, listed: true },
+    { name: 'moss', handle: 'moss_01', age: 120, text: 'new field recording pack is up: rain, trains, and a faulty radiator', replies: 12, reposts: 64, likes: 487, thumb: 3, following: true, listed: true },
     { name: 'studio north', handle: 'studionorth', age: 300, text: 'a small update to the sampler firmware. more details soon.', replies: 53, reposts: 302, likes: 2400, thumb: 4, following: true, listed: false },
     { name: 'rhea', handle: 'rhea_4', age: 480, text: 'good coffee, better loops.', replies: 9, reposts: 27, likes: 316, thumb: 2, following: false, listed: true },
     { name: 'tape club', handle: 'tapeclub', age: 35, text: 'tonight: four-track night. bring a cassette, leave with a song.', replies: 4, reposts: 18, likes: 96, following: true, listed: true },
     { name: 'ines', handle: 'ines_draws', age: 720, text: 'drew every knob on my desk instead of finishing the mix', replies: 31, reposts: 88, likes: 1210, thumb: 5, following: false, listed: false },
     { name: 'low tide', handle: 'lowtide_fm', age: 15, text: 'on air now. one hour of slow drum machines.', replies: 2, reposts: 11, likes: 73, following: true, listed: false },
     { name: 'pat', handle: 'patchbay', age: 960, text: 'reminder that a patch cable is just a very short tour', replies: 18, reposts: 140, likes: 905, following: false, listed: true },
+    { name: 'kazu', handle: 'kazu_', age: 700, text: 'mountains this weekend?', replies: 24, reposts: 11, likes: 89, thumb: 0, following: true, listed: false },
   ];
   var topics = [
     { title: '#fieldrecording', meta: '2.1K posts', word: 'field recording' },
@@ -37,8 +39,8 @@
   var feed = 'foryou';
   var sort = 'latest';
   var query = '';
+  var line = '';
   var shown = [];
-  var autoTimer = 0;
 
   var count = function (n) { return n >= 1000 ? (Math.round(n / 100) / 10) + 'K' : String(n); };
   var ago = function (minutes) { return minutes < 60 ? minutes + 'm' : Math.round(minutes / 60) + 'h'; };
@@ -51,19 +53,60 @@
   var homePosts = function () {
     var list = posts.filter(function (post) {
       if (post.hidden) return false;
-      if (query) return post.text.indexOf(query) >= 0;
+      if (query) return post.text.toLowerCase().indexOf(query) >= 0;
       return feed === 'foryou' || (feed === 'following' && post.following) || (feed === 'lists' && post.listed);
     });
     if (sort === 'media') list = list.filter(function (post) { return post.thumb !== undefined; });
     return list.slice().sort(function (a, b) { return sort === 'popular' ? b.likes - a.likes : a.age - b.age; });
   };
+  var activity = function () {
+    var bars = [];
+    var peak = 1;
+    for (var bar = 0; bar < BARS; bar += 1) {
+      var at = DAY - (bar / (BARS - 1)) * DAY;
+      var sum = 0;
+      posts.forEach(function (post) { if (!post.hidden) { var away = (post.age - at) / 110; sum += Math.sqrt(post.likes + 20) * Math.exp(-away * away); } });
+      bars.push(sum);
+      peak = Math.max(peak, sum);
+    }
+    return { meter: bars.map(function (value) { return value / peak; }) };
+  };
+  var strangers = function () {
+    var seen = {};
+    return posts.filter(function (post) { if (post.mine || seen[post.handle] || !post.suggested) return false; seen[post.handle] = true; return true; });
+  };
+  var people = function () {
+    var list = strangers();
+    return {
+      title: 'Who to follow',
+      items: list.map(function (post) { return { title: post.name, meta: '@' + post.handle, glyph: post.name.slice(0, 1), action: post.following ? 'Following' : 'Follow', on: post.following }; }),
+      onAction: function (index) {
+        var handle = list[index].handle;
+        var following = !list[index].following;
+        posts.forEach(function (post) { if (post.handle === handle) post.following = following; });
+        screen.setAside(2, people());
+        if (view === 'home' && feed === 'following') show(0);
+      },
+    };
+  };
+  posts.forEach(function (post) { post.suggested = !post.following; });
 
   var screen = T.createListScreen({
-    label: 'Feed', tabs: FEEDS.map(function (item) { return item.label; }), empty: 'Nothing here yet',
+    label: 'Feed', scale: 1.3, tabs: FEEDS.map(function (item) { return item.label; }), empty: 'Nothing here yet',
+    tools: [
+      { icon: 'search', label: 'Search posts', onPress: function () { go('search'); openLine('search'); } },
+      { icon: 'plus', label: 'New post', onPress: function () { closeLine(); openLine('post'); } },
+      { icon: 'more', label: 'Change zoom', onPress: function () { zoomKnob.set(ZOOMS[(ZOOMS.map(function (item) { return item.value; }).indexOf(zoomKnob.value) + 1) % ZOOMS.length].value); } },
+    ],
+    asides: [
+      activity(),
+      { title: 'What’s happening', items: topics.map(function (topic) { return { title: topic.title, meta: topic.meta }; }), onPick: function (index) { query = topics[index].word; go('home'); } },
+      people(),
+    ],
     onTab: function (tab) { feed = FEEDS[tab].value; feedKnob.set(feed, { silent: true }); query = ''; show(0); },
     onOpen: function (index) { open(index); },
     onSubmit: function () { submit(); },
-    onChange: function () { status(); wheel.set(screen.value, { silent: true }); },
+    onChange: function () { status(); },
   });
   var status = function () {
     var total = shown.length;
@@ -90,6 +133,7 @@
     change(post);
     if (view === 'saved' && !post.saved) show(screen.value);
     else screen.patch(screen.value, postItem(post));
+    screen.setAside(0, activity());
   };
 
   var navKey = function (id, icon, text) {
@@ -97,7 +141,7 @@
     key.onChange(function (on, detail) { if (detail.source !== 'api') { if (on || view === id) { if (id === 'home') query = ''; go(id); } } });
     return { id: id, key: key };
   };
-  var nav = [navKey('home', I.home, 'Home'), navKey('search', I.search, 'Search'), navKey('alerts', I.bell, 'Alerts'), navKey('messages', I.mail, 'Messages'), navKey('saved', I.bookmark, 'Saved'), navKey('profile', I.user, 'Profile')];
+  var nav = [navKey('home', I.home, 'Home'), navKey('search', I.search, 'Search'), navKey('alerts', I.bell, 'Alerts'), navKey('messages', I.mail, 'Messages'), navKey('profile', I.user, 'Profile'), navKey('saved', I.list, 'Saved')];
   var navOf = function (id) { return nav.filter(function (entry) { return entry.id === id; })[0].key; };
   var badges = function () {
     navOf('alerts').setCue(view !== 'alerts' && alerts.some(function (item) { return item.flag; }));
@@ -111,29 +155,17 @@
     badges();
   };
 
-  var KNOB = 84;
-  var feedKnob = T.createSelector({ title: 'Feed', items: FEEDS, value: feed, size: KNOB, onChange: function (value) { feed = value; query = ''; screen.setTab(FEEDS.map(function (item) { return item.value; }).indexOf(value)); if (view !== 'home') go('home'); else show(0); } });
-  var sortKnob = T.createSelector({ title: 'Sort', items: SORTS, value: sort, size: KNOB, body: 'ink', onChange: function (value) { sort = value; if (view === 'home') show(0); } });
-  var zoomKnob = T.createSelector({ title: 'Zoom', items: ZOOMS, value: 'comfort', size: KNOB, body: 'ink', onChange: function (value) { screen.setDensity(value); } });
+  var feedKnob = T.createSelector({ title: 'Feed', items: FEEDS, value: feed, legend: 'lamps', onChange: function (value) { feed = value; query = ''; screen.setTab(FEEDS.map(function (item) { return item.value; }).indexOf(value)); if (view !== 'home') go('home'); else show(0); } });
+  var sortKnob = T.createSelector({ title: 'Sort', items: SORTS, value: sort, legend: 'lamps', onChange: function (value) { sort = value; if (view === 'home') show(0); } });
+  var zoomKnob = T.createSelector({ title: 'Zoom', items: ZOOMS, value: 'comfort', legend: 'lamps', onChange: function (value) { screen.setDensity(value); } });
 
   var block = function (icon, label, press) { return T.createKey({ variant: 'block', icon: icon, label: label, onPress: press }); };
-  var hide = block(I.more, 'Hide this post', function () { act(function (post) { post.hidden = true; }); if (view === 'home') show(screen.value); });
-  var previous = block(I.previous, 'Previous', function () { screen.step(-1, 'pointer'); });
-  var next = block(I.next, 'Next', function () { screen.step(1, 'pointer'); });
-  var auto = T.createKey({ variant: 'block', mode: 'latching', icon: I.play, label: 'Play through the feed' });
-  auto.onChange(function (on) {
-    window.clearInterval(autoTimer);
-    auto.setIcon(on ? I.pause : I.play, on ? 'Pause' : 'Play through the feed');
-    if (on) autoTimer = window.setInterval(function () { if (shown.length) screen.set((screen.value + 1) % shown.length); }, AUTO_MS);
-  });
   var save = block(I.bookmark, 'Save', function () { act(function (post) { post.saved = !post.saved; }); });
   var repost = block(I.repost, 'Repost', function () { act(function (post) { post.reposted = !post.reposted; post.reposts += post.reposted ? 1 : -1; }); });
   var like = block(I.heart, 'Like', function () { act(function (post) { post.liked = !post.liked; post.likes += post.liked ? 1 : -1; }); });
-
-  var wheel = T.createThumbwheel({ orientation: 'horizontal', label: 'Scroll the feed', min: 0, max: 30, value: 0, onChange: function (value) { screen.set(Math.min(Math.max(0, shown.length - 1), Math.round(value))); } });
+  var hide = block(I.more, 'Hide this post', function () { act(function (post) { post.hidden = true; }); if (view === 'home') show(screen.value); });
 
   var compose = T.createKey({ variant: 'block', finish: 'accent', icon: I.compose, text: 'Post', label: 'Post' });
-  var line = '';
   var openLine = function (kind) {
     line = kind;
     screen.edit(kind === 'search' ? 'Search posts' : 'What is happening?');
@@ -162,49 +194,17 @@
     else { closeLine(); openLine('post'); }
   });
 
-  var shift = T.createKey({ variant: 'block', mode: 'latching', text: 'Shift', label: 'Shift' });
-  var spaced = false;
-  var letter = function (character) {
-    return T.createKey({ variant: 'block', text: character, label: character === ' ' ? 'Space' : character, onPress: function () {
-      if (character === ' ') { if (screen.editing) spaced = true; return; }
-      if (!screen.editing) openLine(view === 'search' ? 'search' : 'post');
-      screen.setText(screen.text() + (spaced ? ' ' : '') + (shift.value ? character.toUpperCase() : character));
-      spaced = false;
-    } });
-  };
-  var erase = block(I.back, 'Delete', function () { spaced = false; screen.setText(screen.text().slice(0, -1)); });
-  var enter = T.createKey({ variant: 'block', finish: 'ink', text: 'Enter', label: 'Enter', onPress: function () { if (screen.editing) submit(); else open(screen.value); } });
-  var escape = T.createKey({ variant: 'block', text: 'Esc', label: 'Escape', onPress: function () { closeLine(); } });
-  var arrow = function (icon, label, press) { return T.createKey({ variant: 'block', icon: icon, label: label, onPress: press }); };
-  var turnTab = function (delta) {
-    var index = (FEEDS.map(function (item) { return item.value; }).indexOf(feed) + delta + FEEDS.length) % FEEDS.length;
-    feedKnob.set(FEEDS[index].value);
-  };
-  var ARROW = function (rotation) { return '<path class="tacto-key__ink tacto-key__solid" transform="rotate(' + rotation + ' 13 13)" d="M13 8l5.5 9h-11z"/>'; };
-
-  var device = T.createDevice({ columns: 15, rows: 11, width: 1040, fit: true, finish: 'flat', label: 'Feed console' });
-  nav.forEach(function (entry, row) { device.add(entry.key, { at: [1, row + 1] }); });
-  device.add(screen, { span: [11, 6], at: [2, 1] });
-  [feedKnob, sortKnob, zoomKnob].forEach(function (knob, index) { device.add(T.createPanel({ content: knob, inset: 10 }), { span: [3, 2], at: [13, 1 + index * 2] }); });
-
-  [previous, auto, next].forEach(function (key, column) { device.add(key, { at: [column + 1, 7] }); });
-  device.add(T.createPanel({ content: wheel, fit: 'fill', inset: 11 }), { span: [4, 1], at: [4, 7] });
-  [hide, save, repost, like].forEach(function (key, column) { device.add(key, { at: [column + 8, 7] }); });
-  device.add(compose, { span: [4, 1], at: [12, 7] });
-
-  var place = function (keys, row, column) { keys.forEach(function (entry) { device.add(entry.key, { span: [entry.wide || 1, 1], at: [column, row] }); column += entry.wide || 1; }); };
-  var letters = function (text) { return text.split('').map(function (character) { return { key: letter(character) }; }); };
-  place([{ key: escape }].concat(letters('qwertyuiop@#'), [{ key: erase, wide: 2 }]), 8, 1);
-  place([{ key: shift, wide: 2 }].concat(letters('asdfghjkl,.'), [{ key: enter, wide: 2 }]), 9, 1);
-  place(letters('!zxcvbnm?\'-').concat([
-    { key: arrow(ARROW(-90), 'Previous feed', function () { turnTab(-1); }) },
-    { key: arrow(ARROW(0), 'Up', function () { screen.step(-1, 'pointer'); }) },
-    { key: arrow(ARROW(180), 'Down', function () { screen.step(1, 'pointer'); }) },
-    { key: arrow(ARROW(90), 'Next feed', function () { turnTab(1); }) },
-  ]), 10, 1);
-  device.add(T.createPanel({ text: 'Feed F-1', textStyle: 'title' }), { span: [3, 1], at: [1, 11] });
-  device.add(letter(' '), { span: [9, 1], at: [4, 11] });
-  device.add(T.createPanel({ content: T.createGrille({ holes: 9, fine: true }), inset: 12 }), { span: [3, 1], at: [13, 11] });
+  var device = T.createDevice({ columns: 15, rows: 9, width: 1060, fit: true, finish: 'flat', seams: false, label: 'Feed console' });
+  device.add(T.createPanel({ text: 'Feed F-1', textPlace: 'top' }), { at: [1, 1] });
+  nav.forEach(function (entry, row) { device.add(entry.key, { at: [1, row + 2] }); });
+  device.add(T.createPanel({ content: T.createGrille({ holes: 5, fine: true }), inset: 16 }), { span: [1, 2], at: [1, 8] });
+  device.add(screen, { span: [12, 9], at: [2, 1] });
+  [feedKnob, sortKnob, zoomKnob].forEach(function (knob, index) { device.add(T.createPanel({ content: knob, inset: 8 }), { span: [2, 2], at: [14, 1 + index * 2] }); });
+  device.add(save, { at: [14, 7] });
+  device.add(repost, { at: [15, 7] });
+  device.add(like, { at: [14, 8] });
+  device.add(hide, { at: [15, 8] });
+  device.add(compose, { span: [2, 1], at: [14, 9] });
 
   show(0);
   badges();

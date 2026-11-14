@@ -13,6 +13,7 @@ export interface SelectorOptions extends ControlOptions<string> {
   readonly items: ReadonlyArray<SelectorItem>;
   readonly title?: string;
   readonly body?: TrimBody;
+  readonly legend?: 'names' | 'lamps';
   readonly size?: number;
 }
 
@@ -28,6 +29,7 @@ export function createSelector(options: SelectorOptions): SelectorControl {
   const el = h('div', undefined, { role: 'group' });
   applyBase(el, 'tacto-selector', { label: options.label ?? options.title ?? 'Selector', className: options.className });
 
+  if (options.legend === 'lamps') el.dataset.legend = 'lamps';
   const core = createCore<string>(el, known(options.value ?? items[0]!.value), options.onChange);
   const sound = controlSound(options.sound, el);
   const knob = createTrim({

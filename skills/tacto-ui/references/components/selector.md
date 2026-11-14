@@ -20,13 +20,14 @@ device.add(createPanel({ content: sort, inset: 14 }), { span: [3, 2] });
 | `items` | `ReadonlyArray<{ value, label }>` | required | two to five choices, in the order the knob turns through them |
 | `value` | `string` | the first item | |
 | `title` | `string` | none | printed above the choices in small capitals; also the accessible name |
-| `body` | `'plate' \| 'ink' \| 'accent'` | `'plate'` | the knob cap's colour; alternate `plate` and `ink` down a column of selectors |
+| `body` | `'plate' \| 'ink' \| 'accent'` | `'plate'` | the knob cap's colour; keep a column of selectors on one body so the rail reads as one even set |
+| `legend` | `'names' \| 'lamps'` | `'names'` | `lamps` prints the title and a column of lamps only, one per choice, for a narrow rail where the screen already names the choices (its tabs, its status). Each lamp is still a pointer target and keeps its choice's accessible name |
 | `size` | `number` | `84` | knob diameter in pixels |
 | `label`, `disabled`, `className`, `onChange`, `sound` | | | as every control |
 
 Keyboard: the knob is the one focus stop (`role="slider"` with the choice's name as `aria-valuetext`); arrows step, Home and End go to the ends. The printed choices are pointer targets only.
 
-In a device: put it in a panel spanning 3 × 2 (`inset: 10`); the default `size: 84` draws the knob at about four fifths of a cell, the size of a keycap, which is the right scale on a console (`../products.md`). Natural size about 220 × 96.
+In a device: put it in a panel spanning 3 × 2 (`inset: 10`), or 2 × 2 (`inset: 8`) with `legend: 'lamps'`; the default `size: 84` draws the knob at about four fifths of a cell, the size of a keycap, which is the right scale on a console (`../products.md`). Natural size about 220 × 96.
 
 Styling hooks: `data-value` on the element, `data-state="on|off"` on each `.tacto-selector__choice`.
 

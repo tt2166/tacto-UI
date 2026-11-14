@@ -111,7 +111,7 @@
 .tacto-key__dot{fill:var(--tacto-accent);stroke:none}
 .tacto-key__solid{fill:var(--tacto-ink);stroke:none}
 .tacto-key[data-variant="block"] .tacto-key__pip{position:absolute;top:12%;left:12%}
-.tacto-key[data-variant="block"][data-badge] .tacto-key__pip,.tacto-key[data-variant="block"][data-badge][data-state="on"] .tacto-key__pip{top:14%;left:auto;right:14%;transform:none;background:var(--tacto-lamp-off);box-shadow:var(--tacto-dot-inset);outline:none}
+.tacto-key[data-variant="block"][data-badge] .tacto-key__pip,.tacto-key[data-variant="block"][data-badge][data-state="on"] .tacto-key__pip{top:14%;left:auto;right:14%;transform:none;background:none;box-shadow:none;outline:none}
 .tacto-key[data-variant="block"][data-badge][data-cue] .tacto-key__pip{background:var(--tacto-accent);box-shadow:var(--tacto-glow);outline:none}
 .tacto-key[data-variant="block"][data-mode="latching"][data-state="on"] .tacto-key__ink{stroke:var(--tacto-text)}
 .tacto-key[data-variant="block"][data-mode="latching"][data-state="on"] .tacto-key__solid{fill:var(--tacto-text)}

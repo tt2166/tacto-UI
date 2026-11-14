@@ -23,7 +23,33 @@ export interface ListItem {
   readonly flag?: boolean;
 }
 
+export type ListToolIcon = 'search' | 'plus' | 'more';
+
+export interface ListTool {
+  readonly icon: ListToolIcon;
+  readonly label: string;
+  readonly onPress: () => void;
+}
+
+export interface ListAsideItem {
+  readonly title: string;
+  readonly meta?: string;
+  readonly glyph?: string;
+  readonly action?: string;
+  readonly on?: boolean;
+}
+
+export interface ListAside {
+  readonly title?: string;
+  readonly meter?: ReadonlyArray<number>;
+  readonly items?: ReadonlyArray<ListAsideItem>;
+  readonly onPick?: (index: number) => void;
+  readonly onAction?: (index: number) => void;
+}
+
 export interface ListScreenOptions extends ControlOptions<number> {
+  readonly tools?: ReadonlyArray<ListTool>;
+  readonly asides?: ReadonlyArray<ListAside>;
   readonly items?: ReadonlyArray<ListItem>;
   readonly tabs?: ReadonlyArray<string>;
   readonly tab?: number;
@@ -32,6 +58,7 @@ export interface ListScreenOptions extends ControlOptions<number> {
   readonly empty?: string;
   readonly glass?: ListScreenGlass;
   readonly density?: ListScreenDensity;
+  readonly scale?: number;
   readonly onTab?: (tab: number) => void;
   readonly onOpen?: (index: number) => void;
   readonly onSubmit?: (text: string) => void;
@@ -42,6 +69,7 @@ export type ListScreenControl = TactoControl<number> & {
   readonly tab: number;
   readonly editing: boolean;
   setItems(items: ReadonlyArray<ListItem>, cursor?: number): void;
+  setAside(index: number, aside: ListAside): void;
   patch(index: number, change: Partial<ListItem>): void;
   setTab(tab: number): void;
   setTitle(title: string): void;
@@ -62,6 +90,12 @@ const STAT_GLYPHS: Record<ListStatIcon, string> = {
   view: '<path d="M2.5 12.5v-3M6.2 12.5v-6M9.8 12.5v-4M13.5 12.5v-8"/>',
 };
 const STAT_NAMES: Record<ListStatIcon, string> = { reply: 'replies', repost: 'reposts', like: 'likes', save: 'saved', view: 'views' };
+const TOOL_GLYPHS: Record<ListToolIcon, string> = {
+  search: '<circle cx="7" cy="7" r="4.2"/><path d="M10.2 10.2l3.3 3.3"/>',
+  plus: '<rect x="2.5" y="2.5" width="11" height="11" rx="2.4"/><path d="M8 5.4v5.2M5.4 8h5.2"/>',
+  more: '<circle class="tacto-list-screen__solid" cx="3.5" cy="8" r="1"/><circle class="tacto-list-screen__solid" cx="8" cy="8" r="1"/><circle class="tacto-list-screen__solid" cx="12.5" cy="8" r="1"/>',
+};
+const THUMB_KINDS = 4;
 const THUMB_ANGLES = [24, 78, 132, 206, 258, 312];
 let listScreenCount = 0;
 
@@ -76,17 +110,42 @@ export function createListScreen(options: ListScreenOptions = {}): ListScreenCon
   applyBase(el, 'tacto-list-screen', { label: options.label ?? options.title ?? 'Screen', className: options.className });
   el.dataset.glass = options.glass ?? 'oled';
   el.dataset.density = options.density ?? 'comfort';
+  if (options.scale) el.style.setProperty('--tacto-list-screen-zoom', String(options.scale));
   const tabs = (options.tabs ?? []).map((name, index) => h('button', 'tacto-list-screen__tab', { type: 'button', role: 'tab', 'data-tab': index }, [name]));
   const title = span('tacto-list-screen__title', [options.title ?? '']);
   const status = span('tacto-list-screen__status', [options.status ?? '']);
-  const head = h('div', 'tacto-list-screen__head', undefined, [...(tabs.length ? [h('div', 'tacto-list-screen__tabs', { role: 'tablist' }, tabs)] : []), title, status]);
+  const tools = (options.tools ?? []).map((tool, index) => h('button', 'tacto-list-screen__tool', { type: 'button', 'aria-label': tool.label, 'data-tool': index }, [svgFromMarkup('0 0 16 16', TOOL_GLYPHS[tool.icon])]));
+  const head = h('div', 'tacto-list-screen__head', undefined, [...(tabs.length ? [h('div', 'tacto-list-screen__tabs', { role: 'tablist' }, tabs)] : []), title, status, ...(tools.length ? [h('div', 'tacto-list-screen__tools', undefined, tools)] : [])]);
   const showHead = (): void => { head.dataset.shows = tabs.length && !title.textContent ? 'tabs' : 'title'; };
   showHead();
   const input = h('input', 'tacto-list-screen__input', { type: 'text', autocomplete: 'off', spellcheck: 'false', 'aria-label': 'Write' });
   const editor = h('div', 'tacto-list-screen__editor', { hidden: '' }, [span('tacto-list-screen__caret'), input]);
   const body = h('div', 'tacto-list-screen__body', { role: 'listbox', tabindex: '0', 'aria-label': options.label ?? options.title ?? 'Items' });
   const empty = h('p', 'tacto-list-screen__empty', undefined, [options.empty ?? 'Nothing here']);
-  const glass = h('div', 'tacto-list-screen__glass', undefined, [head, editor, body, span('tacto-list-screen__sheen')]);
+  let asides: ListAside[] = [...(options.asides ?? [])];
+  const renderAside = (aside: ListAside, index: number): HTMLElement => {
+    const parts: HTMLElement[] = [];
+    if (aside.meter) parts.push(h('div', 'tacto-list-screen__meter', { 'aria-hidden': 'true' }, aside.meter.map((level) => { const bar = span('tacto-list-screen__bar'); bar.style.setProperty('--tacto-list-screen-level', String(Math.min(1, Math.max(0.04, level)))); return bar; })));
+    if (aside.title) parts.push(h('h4', 'tacto-list-screen__heading', undefined, [aside.title]));
+    (aside.items ?? []).forEach((item, itemIndex) => {
+      const pick = h('button', 'tacto-list-screen__pick', { type: 'button', 'data-item': itemIndex }, [
+        ...(item.glyph === undefined ? [] : [span('tacto-list-screen__glyph', [item.glyph])]),
+        span('tacto-list-screen__pick-text', [span('tacto-list-screen__name', [item.title]), ...(item.meta ? [span('tacto-list-screen__meta', [item.meta])] : [])]),
+      ]);
+      const cells: HTMLElement[] = [pick];
+      if (item.action) {
+        const action = h('button', 'tacto-list-screen__action', { type: 'button', 'data-item': itemIndex, 'aria-pressed': String(!!item.on) }, [item.action]);
+        if (item.on) action.dataset.state = 'on';
+        cells.push(action);
+      }
+      parts.push(h('div', 'tacto-list-screen__entry', undefined, cells));
+    });
+    return h('section', 'tacto-list-screen__panel', { 'data-aside': index }, parts);
+  };
+  const side = h('div', 'tacto-list-screen__aside', undefined, asides.map(renderAside));
+  const main = h('div', 'tacto-list-screen__main-column', undefined, [editor, body]);
+  const glass = h('div', 'tacto-list-screen__glass', undefined, [head, main, ...(asides.length ? [side] : []), span('tacto-list-screen__sheen')]);
+  if (asides.length) el.dataset.columns = '2';
   el.append(glass);
 
   const core = createCore<number>(el, clamp(options.value ?? 0), options.onChange);
@@ -110,6 +169,7 @@ export function createListScreen(options: ListScreenOptions = {}): ListScreenCon
     ]);
     if (item.flag) row.dataset.flag = '';
     if (item.thumb !== undefined) {
+      row.dataset.thumb = String(Math.abs(item.thumb) % THUMB_KINDS);
       row.style.setProperty('--tacto-list-screen-angle', `${THUMB_ANGLES[Math.abs(item.thumb) % THUMB_ANGLES.length]}deg`);
       row.style.setProperty('--tacto-list-screen-spot', `${18 + (Math.abs(item.thumb) * 37) % 64}%`);
     }
@@ -180,6 +240,24 @@ export function createListScreen(options: ListScreenOptions = {}): ListScreenCon
     if (event.key === 'Enter') { event.preventDefault(); options.onSubmit?.(input.value.trim()); }
     else if (event.key === 'Escape') { event.preventDefault(); closeEditor(); body.focus(); }
   };
+  const onToolClick = (event: MouseEvent): void => {
+    const button = (event.target as Element).closest<HTMLButtonElement>('.tacto-list-screen__tool');
+    if (!button || core.disabled) return;
+    sound.play('tap-up');
+    options.tools?.[Number(button.dataset.tool)]?.onPress();
+  };
+  const onAsideClick = (event: MouseEvent): void => {
+    const target = (event.target as Element).closest<HTMLButtonElement>('.tacto-list-screen__pick, .tacto-list-screen__action');
+    const panel = target?.closest<HTMLElement>('.tacto-list-screen__panel');
+    if (!target || !panel || core.disabled) return;
+    const aside = asides[Number(panel.dataset.aside)];
+    const index = Number(target.dataset.item);
+    sound.play('tap-up');
+    if (target.classList.contains('tacto-list-screen__action')) aside?.onAction?.(index);
+    else aside?.onPick?.(index);
+  };
+  head.addEventListener('click', onToolClick);
+  side.addEventListener('click', onAsideClick);
   body.addEventListener('click', onRowClick);
   body.addEventListener('keydown', onBodyKey);
   head.addEventListener('click', onTabClick);
@@ -188,6 +266,8 @@ export function createListScreen(options: ListScreenOptions = {}): ListScreenCon
     body.removeEventListener('click', onRowClick);
     body.removeEventListener('keydown', onBodyKey);
     head.removeEventListener('click', onTabClick);
+    head.removeEventListener('click', onToolClick);
+    side.removeEventListener('click', onAsideClick);
     input.removeEventListener('keydown', onInputKey);
   });
   renderTabs();
@@ -197,7 +277,7 @@ export function createListScreen(options: ListScreenOptions = {}): ListScreenCon
     el, core,
     render: () => showCursor(true),
     normalise: clamp,
-    applyDisabled: (disabled) => { el.removeAttribute('tabindex'); body.tabIndex = disabled ? -1 : 0; tabs.forEach((button) => { button.disabled = disabled; }); input.disabled = disabled; },
+    applyDisabled: (disabled) => { el.removeAttribute('tabindex'); body.tabIndex = disabled ? -1 : 0; tabs.forEach((button) => { button.disabled = disabled; }); tools.forEach((button) => { button.disabled = disabled; }); input.disabled = disabled; },
   });
   if (options.disabled) control.setDisabled(true);
   const live = Object.defineProperties(control, {
@@ -210,6 +290,11 @@ export function createListScreen(options: ListScreenOptions = {}): ListScreenCon
       items = [...next];
       core.value = clamp(cursor ?? core.value);
       renderRows();
+    },
+    setAside: (index: number, aside: ListAside) => {
+      if (!asides[index]) return;
+      asides[index] = aside;
+      side.children[index]?.replaceWith(renderAside(aside, index));
     },
     patch: (index: number, change: Partial<ListItem>) => {
       const current = items[index];

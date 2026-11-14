@@ -31,10 +31,12 @@ One job, one part. Never two parts for the same job unless they are kept in step
 | Scroll, next, previous | transport keys, a scroll wheel, arrow keys, and the screen's own cursor | block keys with `KEY_ICONS.previous`, `next`; a horizontal `createThumbwheel` set to the cursor; `screen.step(±1)` |
 | Autoplay, slideshow | a latching play key | block key, `KEY_ICONS.play` / `pause` |
 | Acts on the selected item | a row of symbol keys under the screen | block keys: `heart`, `repost`, `bookmark`, `share`, `more`, `cart` |
-| The main call to action | one wide accent key | `createKey({ variant: 'block', finish: 'accent', icon, text })`, spanning 4 × 1 |
+| The main call to action | one wide accent key | `createKey({ variant: 'block', finish: 'accent', icon, text })`, spanning 2 × 1 |
+| A side column (trends, suggestions, a chart) | panels on the glass beside the list | the screen's `asides`, redrawn with `screen.setAside` |
+| Header buttons (search, new, more) | small symbols on the glass | the screen's `tools` |
 | Notification badge | a lamp in the corner of the destination's key, lit only for something unread | `lamp: true, badge: true`, then `key.setCue(true)` |
 | A number that matters (price, total, time left) | a readout or the screen's status | `createReadout`, `screen.setStatus()` |
-| Typing (search, compose) | a QWERTY block of real keys typing on a line on the glass (the computer's keyboard works too) | block keys with `text`; `screen.edit(placeholder)`, `screen.setText()`, `screen.text()`, `onSubmit` |
+| Typing (search, compose) | a line on the glass the computer's keyboard types on; a QWERTY block of real keys when typing is the main act | block keys with `text`; `screen.edit(placeholder)`, `screen.setText()`, `screen.text()`, `onSubmit` |
 | Pictures, avatars | dithered blocks and initials on the glass | `thumb: n`, `glyph: 'a'` on a list item; never a fetched image |
 | Progress, a level | a segment bar, a ruler | `createSegmentBar`, `createProgress` |
 
@@ -44,30 +46,32 @@ If the product needs a part that is not here, build it first with `/tacto-create
 The device must be believable as an object you could hold. Decide its real size first, then let one grid cell be one key.
 
 - **One cell is one key: about 17 mm.** Everything else is measured in keys.
-- **Pick the object:** a tablet-sized desk console is 15 × 11 cells (about 255 × 187 mm, the shape of a tablet); a handheld is 7 × 12; a pocket remote is 4 × 9. Say the size in millimetres in the concept line.
+- **Pick the object:** a tablet-sized desk console is 15 × 9 cells (about 255 × 153 mm); with a keyboard under it, 15 × 11; a handheld is 7 × 12; a pocket remote is 4 × 9. Say the size in millimetres in the concept line.
 - **A knob is the size of a keycap** (a `createSelector` or `createTrim` of `size: 84` in a panel, which draws it at about four fifths of a cell). Never a knob wider than two keys on a console: a big dial belongs to a device whose whole job is that dial.
-- **The screen is the largest part by far:** on a tablet console about 11 × 6 cells, three fifths of the top half.
+- **The screen is the largest part by far:** on a tablet console 12 × 9 cells, four fifths of the face, edge to edge in height.
 - **Keys are square, one cell each.** Only Space, Enter, Shift, Delete and the one main action are wider.
 - **Print is small**, as on real hardware: legends about a seventh of a key, never scaled up to fill a plate.
-- **Anything typed needs a real keyboard**: if the product has search, posting, messaging or forms, the device carries a QWERTY block of real keys that type on the glass. Do not rely on the computer's keyboard alone.
+- **Choose the body** (`devices.md`, `seams`): a product console is a screen with two rails, so it is seamless (`seams: false`, `finish: 'flat'`); a face that is a matrix of equal keys keeps its seams.
+- **Typing:** the glass has a typing line (`screen.edit`) that the computer's keyboard types on. Add a QWERTY block of real keys under the screen (rows 10 and on) only when typing is the product's main act (a messenger, a notes app); a feed that is mostly read does without.
 
-The proven face for an app, 15 × 11:
+The proven face for an app, 15 × 9, seamless:
 
 ```
-15 × 11
- r1-6   [ place | screen × 11 ........................... | selector × 3 ]   three selectors, 3 × 2 each
- r7     [ prev play next | scroll wheel × 4 | act act act act | MAIN × 4 ]
- r8     [ esc  q w e r t y u i o p  @  #  | delete × 2 ]
- r9     [ shift × 2 | a s d f g h j k l  ,  . | enter × 2 ]
- r10    [ !  z x c v b n m  ?  '  - | ◀ ▲ ▼ ▶ ]
- r11    [ name plate × 3 | space × 9 | speaker × 3 ]
+15 × 9
+        c1        c2 ................ c13            c14-15
+ r1   [ name  ] [ screen 12 × 9                  ] [ selector ]   2 × 2 each,
+ r2-7 [ place ] [  header: tabs · status · tools ] [ selector ]   legend: 'lamps'
+      [ × 6   ] [  list          |  asides       ] [ selector ]
+ r7-8 [       ] [                |  meter        ] [ act act  ]   2 × 2 of symbol keys
+ r8-9 [speaker] [                |  topics, people] [ act act  ]
+ r9   [       ] [                                ] [ MAIN × 2 ]
 ```
 
-- Top left, a column of six destination keys, one cell each, symbol only: where you are. The current one stays down with its symbol darker; a lamp in its corner lights only for something unread (`lamp: true, badge: true`, then `setCue`).
-- The screen beside them: what you see. Right of it, the selectors: how you see it.
-- Row 7 is the action row: transport, a horizontal `createThumbwheel` that scrolls the list, the acts on the selected item, and the main action at the right end under the hand.
-- Rows 8 to 11 are the keyboard. Letters open the typing line by themselves (a search line on the Search place, the compose line elsewhere); Enter submits, Esc closes, the arrows move the cursor and change tab. Every key does something.
-- Every row is full. A gap is filled by a part with a job (a wheel, a speaker, the name plate), never by a blank or an oversized control.
+- Left rail, one cell wide: the name, then six destination keys, symbol only: where you are. The current one stays down with its symbol darker; a lamp in its corner appears only for something unread (`lamp: true, badge: true`, then `setCue`). A speaker ends the rail.
+- The screen: what you see. Enrich it as the product does: tabs, a status and `tools` in the header, the list, and `asides` for the product's side column (an activity `meter`, topics that filter, people with a Follow button). Everything on the glass is live state and works by touch.
+- Right rail, two cells wide: the selectors (how you see it) with lamps only, since the tabs and status name the choice; a 2 × 2 of acts on the selected item; the main action, accent, at the bottom under the hand.
+- Keep it even: the three selectors are the same part on the same body, every key is one cell, the rails share the screen's top and bottom edges, and nothing is placed off the grid.
+- Every cell of a rail is used. A gap is filled by a part with a job (a speaker, the name), never by a blank or an oversized control.
 - A product with one place and a few acts (a timer, a player, a calculator) is a small upright device instead; use the ordinary `/tacto-device` layouts.
 
 ## 4. Make it work

@@ -55,7 +55,7 @@ body{min-height:100vh;display:grid;grid-template-rows:auto 1fr;background:var(--
 main{display:grid;place-items:center;padding:24px 16px 56px}
 .tp-card{position:relative;box-sizing:border-box;width:min(560px,100%);display:grid;grid-template-rows:1fr auto;border-radius:24px;background:var(--tacto-bg-surface);box-shadow:var(--tacto-tile-ring)}
 .tp-stage{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:40px;min-height:300px;padding:48px 32px}
-body[data-mode="device"] .tp-card{width:fit-content;min-width:min(720px,100%);max-width:100%}
+body[data-mode="device"] .tp-card{width:min(720px,100%)}
 body[data-mode="device"] .tp-stage{padding:36px 24px}
 .tp-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;height:48px;margin:0 24px;border-top:1px solid color-mix(in srgb,var(--tacto-text) 8%,transparent);font:400 12px/1 var(--tacto-f-mono)}
 .tp-foot span{color:var(--tacto-text)}
@@ -94,6 +94,7 @@ const chrome = `
   soundHolder.append(soundButton.el);
   prefs.append(themeHolder, soundHolder);
   var stage = document.getElementById('tpStage');
+  var card = document.querySelector('.tp-card');
   var output = document.getElementById('tpOutput');
   window.TactoPage = {
     solo: ${scriptPaths.length === 1},
@@ -102,6 +103,7 @@ const chrome = `
     mount: function (part, options) {
       var read = options && options.read;
       stage.append(part.el);
+      if (document.body.dataset.mode === 'device' && part.el.style.maxWidth) { part.el.style.width = '100%'; card.style.width = 'min(100%, calc(' + part.el.style.maxWidth + ' + 64px))'; }
       if (read && typeof part.onChange === 'function') {
         output.textContent = read(part.value);
         part.onChange(function (value) { output.textContent = read(value); });

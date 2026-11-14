@@ -31,7 +31,10 @@ nextKey.onChange(() => screen.step(1));
 | `status` | `string` | none | a few figures at the header's right |
 | `empty` | `string` | `'Nothing here'` | shown when there are no rows |
 | `glass` | `'oled' \| 'lcd'` | `'oled'` | `lcd` is the grey glass with dark print |
-| `density` | `'comfort' \| 'compact' \| 'focus'` | `'comfort'` | `compact`: one line of text, no stats or thumbs; `focus`: only the current row, large |
+| `density` | `'comfort' \| 'compact' \| 'focus'` | `'comfort'` | `compact`: one line of text, no stats or thumbs; `focus`: the current row large with its picture, the others dimmed |
+| `scale` | `number` | `1` | multiplies every size on the glass; raise it (1.2 to 1.4) when the screen spans most of a tablet-sized device |
+| `tools` | `ReadonlyArray<ListTool>` | none | `{ icon: 'search' \| 'plus' \| 'more', label, onPress }`: small symbol buttons at the header's right, after the status |
+| `asides` | `ReadonlyArray<ListAside>` | none | a second column on the glass, right of the list: each aside is `{ title?, meter?: number[], items?: [{ title, meta?, glyph?, action?, on? }], onPick?, onAction? }`. `meter` draws a row of dot bars (levels 0 to 1); an item with `action` gets a pill button (`on` fills it), `onPick(index)` fires when an entry is pressed and `onAction(index)` when its button is |
 | `onTab` | `(tab) => void` | | a tab was pressed |
 | `onOpen` | `(index) => void` | | the current row was pressed again, or Enter |
 | `onSubmit` | `(text) => void` | | Enter on the typing line |
@@ -39,11 +42,11 @@ nextKey.onChange(() => screen.step(1));
 
 `ListStat` is `{ icon: 'reply' | 'repost' | 'like' | 'save' | 'view', value?, on? }`.
 
-Extra API: `setItems(items, cursor?)`, `patch(index, change)` (redraw one row), `setTab(index)` and `tab`, `setTitle(text)` (empty brings the tabs back), `setStatus(text)`, `setDensity(density)`, `step(delta)` (move the cursor; pass `'pointer'` as the second argument when a key did it, so it ticks), `edit(placeholder)` (open the typing line and focus it), `text()`, `setText(text)` (what a device's own letter keys call), `editing`, `closeEditor()`, `glass`.
+Extra API: `setItems(items, cursor?)`, `setAside(index, aside)` (redraw one aside from state), `patch(index, change)` (redraw one row), `setTab(index)` and `tab`, `setTitle(text)` (empty brings the tabs back), `setStatus(text)`, `setDensity(density)`, `step(delta)` (move the cursor; pass `'pointer'` as the second argument when a key did it, so it ticks), `edit(placeholder)` (open the typing line and focus it), `text()`, `setText(text)` (what a device's own letter keys call), `editing`, `closeEditor()`, `glass`.
 
 Keyboard: the list is one focus stop (`role="listbox"`); Up and Down move the cursor, Page Up and Down move three, Home and End go to the ends, Enter opens. Pressing a row moves the cursor to it; pressing the current row opens it. The wheel and touch scroll it. On the typing line, Enter submits and Escape closes.
 
-In a device: it fills its span; 5 × 6 suits a console. On its own, set a width and height on `el` (least 240 × 160). Text is sized from the device's cell.
+In a device: it fills its span; 5 × 6 suits a small console, 12 × 9 with `asides` and `scale: 1.3` a tablet. On a seamless device (`seams: false`) the glass loses its frame and sits straight in the body with rounded corners. On its own, set a width and height on `el` (least 240 × 160). Text is sized from the device's cell.
 
 Styling hooks: `data-glass`, `data-density`, `data-editing`, `data-state="current|idle"` on rows, `data-state="on"` and `data-icon` on stats, `data-flag` on rows.
 
