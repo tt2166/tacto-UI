@@ -18,6 +18,7 @@
 @import "./components/joystick/joystick.css";
 @import "./components/key/key.css";
 @import "./components/key-stepper/key-stepper.css";
+@import "./components/list-screen/list-screen.css";
 @import "./components/mode-switch/mode-switch.css";
 @import "./components/number-field/number-field.css";
 @import "./components/pad-key/pad-key.css";
@@ -32,6 +33,7 @@
 @import "./components/ruler/ruler.css";
 @import "./components/screen/screen.css";
 @import "./components/segment-bar/segment-bar.css";
+@import "./components/selector/selector.css";
 @import "./components/slide-switch/slide-switch.css";
 @import "./components/slot-fader/slot-fader.css";
 @import "./components/switch/switch.css";

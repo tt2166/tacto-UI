@@ -33,7 +33,8 @@ async function ringsAfterPointer(tab) {
   });
   for (let index = 0; index < count; index += 1) {
     const target = tab.locator(`[data-look-ring="${index}"]`);
-    await target.scrollIntoViewIfNeeded();
+    if (!(await target.count()) || !(await target.isVisible())) continue;
+    await target.scrollIntoViewIfNeeded({ timeout: 2000 }).catch(() => undefined);
     const box = await target.boundingBox();
     if (!box) continue;
     const x = box.x + box.width / 2;
@@ -62,7 +63,7 @@ const browser = await playwright.chromium.launch();
 const stem = page.replace(/\.html$/, '');
 const problems = [];
 for (const theme of ['light', 'dark']) {
-  const tab = await browser.newPage({ viewport: { width: 900, height: 700 }, deviceScaleFactor: 2 });
+  const tab = await browser.newPage({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 });
   tab.on('pageerror', (error) => problems.push(`${theme}: ${error.message}`));
   tab.on('console', (message) => { if (message.type() === 'error') problems.push(`${theme}: ${message.text()}`); });
   await tab.goto(`${pathToFileURL(page).href}?theme=${theme}`);

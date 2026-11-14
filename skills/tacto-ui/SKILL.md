@@ -20,6 +20,8 @@ Read the matching file in `references/components/` before writing code: it lists
 |---|---|---|
 | On/off | `createSwitch` (`track`, `lamp`, `ribbed`), `createRocker` (`round`, `square`) | `boolean` |
 | A few named stops | `createSlideSwitch` (3 stops), `createModeSwitch` (radio keys with icons and lamps) | `0 \| 1 \| 2`, `string` |
+| Choose one of a few named options with a knob | `createSelector` (a stepped knob beside its printed choices, a lamp on the current one) |
+| Show an app's content on a device | `createListScreen` (glass with tabs, a cursor, rows of text, counts and dithered thumbs, and a typing line; see `references/products.md` for turning a web product into a device) |
 | Switch between views | `createTabs` (the rocker stepper's keys in a row, or `variant: 'pill'`: a sunken track with the selected option on a raised pill; shows each tab's `panel`) | `string` |
 | Pick one from a longer list | `createDropdown` (a keycap in the pill cut that opens a raised menu) | `string` |
 | An action with a text label | `createButton` (`plain`, `solid`) | `boolean` while held; `onPress` |

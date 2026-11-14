@@ -1,0 +1,50 @@
+# List screen (`createListScreen`)
+
+`createListScreen(options): ListScreenControl` — value: the index of the current row.
+
+A glass display for an app's content: a header (tabs, or a title, and a short status at the right), a scrolling list of rows, and a line you can type on. It is the screen of a device that stands in for a web product (`../products.md`). One row is the cursor, marked with an accent bar. OLED glass by default: black with near-white print in both themes.
+
+A row can carry a round `glyph` (an initial, in place of an avatar), a `title` and `meta` on one line, a `text`, a row of `stats` (a small symbol and a figure, drawn in the accent when `on`), and a `thumb`: a dithered block drawn in code that stands for a picture. Nothing is fetched.
+
+```ts
+import { createListScreen } from 'tacto-ui';
+
+const screen = createListScreen({
+  tabs: ['For you', 'Following'],
+  items: posts.map((post) => ({ title: post.name, meta: '@' + post.handle, text: post.text, glyph: post.name[0], thumb: post.picture,
+    stats: [{ icon: 'reply', value: post.replies }, { icon: 'like', value: post.likes, on: post.liked }] })),
+  onTab: (tab) => showFeed(tab),
+  onOpen: (index) => openPost(index),
+  onChange: (index) => screen.setStatus(`${index + 1} / ${posts.length}`),
+});
+device.add(screen, { span: [5, 6] });
+nextKey.onChange(() => screen.step(1));
+```
+
+| Option | Type | Default | |
+|---|---|---|---|
+| `items` | `ReadonlyArray<ListItem>` | `[]` | `{ title, meta?, text?, glyph?, stats?, thumb?, flag? }`; `flag` prints an accent dot after the title (unread) |
+| `value` | `number` | `0` | the cursor's row |
+| `tabs` | `ReadonlyArray<string>` | none | printed in the header; the current one is underlined in the accent |
+| `tab` | `number` | `0` | |
+| `title` | `string` | none | shown in the header in place of the tabs while it is not empty |
+| `status` | `string` | none | a few figures at the header's right |
+| `empty` | `string` | `'Nothing here'` | shown when there are no rows |
+| `glass` | `'oled' \| 'lcd'` | `'oled'` | `lcd` is the grey glass with dark print |
+| `density` | `'comfort' \| 'compact' \| 'focus'` | `'comfort'` | `compact`: one line of text, no stats or thumbs; `focus`: only the current row, large |
+| `onTab` | `(tab) => void` | | a tab was pressed |
+| `onOpen` | `(index) => void` | | the current row was pressed again, or Enter |
+| `onSubmit` | `(text) => void` | | Enter on the typing line |
+| `label`, `disabled`, `className`, `onChange`, `sound` | | | as every control |
+
+`ListStat` is `{ icon: 'reply' | 'repost' | 'like' | 'save' | 'view', value?, on? }`.
+
+Extra API: `setItems(items, cursor?)`, `patch(index, change)` (redraw one row), `setTab(index)` and `tab`, `setTitle(text)` (empty brings the tabs back), `setStatus(text)`, `setDensity(density)`, `step(delta)` (move the cursor; pass `'pointer'` as the second argument when a key did it, so it ticks), `edit(placeholder)` (open the typing line and focus it), `text()`, `editing`, `closeEditor()`, `glass`.
+
+Keyboard: the list is one focus stop (`role="listbox"`); Up and Down move the cursor, Page Up and Down move three, Home and End go to the ends, Enter opens. Pressing a row moves the cursor to it; pressing the current row opens it. The wheel and touch scroll it. On the typing line, Enter submits and Escape closes.
+
+In a device: it fills its span; 5 × 6 suits a console. On its own, set a width and height on `el` (least 240 × 160). Text is sized from the device's cell.
+
+Styling hooks: `data-glass`, `data-density`, `data-editing`, `data-state="current|idle"` on rows, `data-state="on"` and `data-icon` on stats, `data-flag` on rows.
+
+Sound: a ruler tick as the cursor moves by a user's hand, a tap for tabs and opening. Setting the value from code is silent.

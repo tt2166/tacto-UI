@@ -18,6 +18,7 @@ export interface KeyOptions extends ControlOptions<boolean> {
   readonly caption?: string;
   readonly legend?: KeyLegend;
   readonly lamp?: boolean;
+  readonly align?: 'centre' | 'start';
   readonly tone?: TactoTone;
   readonly finish?: KeyFinish;
   readonly shape?: KeyShape;
@@ -45,6 +46,31 @@ export const KEY_ICONS = {
   reset: '<path class="tacto-key__ink" d="M7.2 10.5a6.6 6.6 0 1 1-.4 5.2"/><path class="tacto-key__ink" d="M6.4 6.2v4.6H11"/>',
   plus: '<path class="tacto-key__ink" d="M13 7v12M7 13h12"/>',
   minus: '<path class="tacto-key__ink" d="M7 13h12"/>',
+  home: '<path class="tacto-key__ink" d="M4.5 12.5L13 5l8.5 7.5"/><path class="tacto-key__ink" d="M7 10.5V20.5h12V10.5"/><path class="tacto-key__ink" d="M11 20.5v-5h4v5"/>',
+  search: '<circle class="tacto-key__ink" cx="11.5" cy="11.5" r="6"/><path class="tacto-key__ink" d="M16 16l5 5"/>',
+  bell: '<path class="tacto-key__ink" d="M8 17.5V12a5 5 0 0 1 10 0v5.5l1.5 2h-13z"/><path class="tacto-key__ink" d="M11.5 22h3"/>',
+  mail: '<rect class="tacto-key__ink" x="4.5" y="7" width="17" height="12" rx="2"/><path class="tacto-key__ink" d="M5 8.5l8 6 8-6"/>',
+  user: '<circle class="tacto-key__ink" cx="13" cy="9.5" r="3.5"/><path class="tacto-key__ink" d="M6 21c0-3.6 3.1-6 7-6s7 2.4 7 6"/>',
+  bookmark: '<path class="tacto-key__ink" d="M8 5h10v16l-5-4-5 4z"/>',
+  heart: '<path class="tacto-key__ink" d="M13 20.5s-7.5-4.4-7.5-9.4A4.1 4.1 0 0 1 13 9a4.1 4.1 0 0 1 7.5 2.1c0 5-7.5 9.4-7.5 9.4z"/>',
+  repost: '<path class="tacto-key__ink" d="M7 15v-4.5A2.5 2.5 0 0 1 9.5 8H18"/><path class="tacto-key__ink" d="M15.5 5.5L18 8l-2.5 2.5"/><path class="tacto-key__ink" d="M19 11v4.5a2.5 2.5 0 0 1-2.5 2.5H8"/><path class="tacto-key__ink" d="M10.5 20.5L8 18l2.5-2.5"/>',
+  reply: '<path class="tacto-key__ink" d="M6 7.5h14A1.5 1.5 0 0 1 21.5 9v8a1.5 1.5 0 0 1-1.5 1.5h-8l-4 3v-3H6A1.5 1.5 0 0 1 4.5 17V9A1.5 1.5 0 0 1 6 7.5z"/>',
+  more: '<circle class="tacto-key__ink tacto-key__solid" cx="7" cy="13" r="1.3"/><circle class="tacto-key__ink tacto-key__solid" cx="13" cy="13" r="1.3"/><circle class="tacto-key__ink tacto-key__solid" cx="19" cy="13" r="1.3"/>',
+  previous: '<path class="tacto-key__ink tacto-key__solid" d="M12.5 7.5v11L5 13z"/><path class="tacto-key__ink tacto-key__solid" d="M21 7.5v11L13.5 13z"/>',
+  next: '<path class="tacto-key__ink tacto-key__solid" d="M13.5 7.5v11L21 13z"/><path class="tacto-key__ink tacto-key__solid" d="M5 7.5v11l7.5-5.5z"/>',
+  compose: '<path class="tacto-key__ink" d="M6 20l1-4L17.5 5.5l3 3L10 19z"/><path class="tacto-key__ink" d="M15.5 7.5l3 3"/>',
+  send: '<path class="tacto-key__ink" d="M5 13l16-7-6 16-3-6.5z"/>',
+  close: '<path class="tacto-key__ink" d="M7 7l12 12M19 7L7 19"/>',
+  check: '<path class="tacto-key__ink" d="M6 13.5l4.5 4.5L20 8"/>',
+  back: '<path class="tacto-key__ink" d="M11 6l-7 7 7 7"/><path class="tacto-key__ink" d="M4.5 13H21"/>',
+  cart: '<path class="tacto-key__ink" d="M4.5 6H7l2 10h10l1.8-7H8"/><circle class="tacto-key__ink tacto-key__solid" cx="10.5" cy="20" r="1.3"/><circle class="tacto-key__ink tacto-key__solid" cx="17.5" cy="20" r="1.3"/>',
+  star: '<path class="tacto-key__ink" d="M13 5l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/>',
+  list: '<path class="tacto-key__ink" d="M10 8h11M10 13h11M10 18h11"/><circle class="tacto-key__ink tacto-key__solid" cx="6" cy="8" r="1"/><circle class="tacto-key__ink tacto-key__solid" cx="6" cy="13" r="1"/><circle class="tacto-key__ink tacto-key__solid" cx="6" cy="18" r="1"/>',
+  image: '<rect class="tacto-key__ink" x="4.5" y="6" width="17" height="14" rx="2"/><path class="tacto-key__ink" d="M5 17.5l5-5 4 4 2.5-2.5 4.5 4"/><circle class="tacto-key__ink" cx="16.5" cy="10.5" r="1.3"/>',
+  clock: '<circle class="tacto-key__ink" cx="13" cy="13" r="8"/><path class="tacto-key__ink" d="M13 8.5V13l3 2"/>',
+  calendar: '<rect class="tacto-key__ink" x="5" y="7" width="16" height="14" rx="2"/><path class="tacto-key__ink" d="M5 11.5h16M9.5 4.5v4M16.5 4.5v4"/>',
+  share: '<path class="tacto-key__ink" d="M13 15V5M9 8.5L13 5l4 3.5"/><path class="tacto-key__ink" d="M6 13v7h14v-7"/>',
+  settings: '<path class="tacto-key__ink" d="M5 9h8M19 9h2M5 17h2M13 17h8"/><circle class="tacto-key__ink" cx="16" cy="9" r="2.2"/><circle class="tacto-key__ink" cx="10" cy="17" r="2.2"/>',
 } as const;
 
 const ICON_VIEWBOX = '0 0 26 26';
@@ -75,9 +101,10 @@ function buildFace(face: KeyFace): HTMLElement[] {
     return [span('tacto-key__cap', [span('tacto-key__disc tacto-key__cap-rim'), span('tacto-key__disc tacto-key__cap-ring'), capFace])];
   }
   if (face.variant === 'block' || face.variant === 'split') {
+    const row = face.variant === 'block' && face.icon && face.text ? [span('tacto-key__row', [icon(face.icon), span('tacto-key__text', [face.text])])] : mark();
     const top = face.variant === 'split'
       ? [span('tacto-key__upper', mark()), span('tacto-key__lower', face.subText ? [span('tacto-key__sub', [face.subText])] : [])]
-      : mark();
+      : row;
     const block = span('tacto-key__block', face.caption ? top : [...pip, ...top]);
     if (!face.caption) return [block];
     return [block, span('tacto-key__caption', [...pip, span('tacto-key__caption-text', [face.caption])])];
@@ -98,6 +125,7 @@ export function createKey(options: KeyOptions = {}): KeyControl {
   const button = h('button', 'tacto-key__button', { type: 'button', 'aria-label': options.label ?? options.text ?? 'Key' });
   button.append(...buildFace({ variant, icon: options.icon, text: options.text, subText: options.subText, caption: options.caption, lamp: options.lamp }));
   if (options.legend === 'corner') el.dataset.legend = 'corner';
+  if (options.align === 'start') el.dataset.align = 'start';
   if (options.caption) el.dataset.captioned = '';
   if (options.tone) el.dataset.tone = String(options.tone);
   if (options.finish && options.finish !== 'plate') el.dataset.finish = options.finish;

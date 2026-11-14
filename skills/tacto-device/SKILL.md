@@ -1,13 +1,21 @@
 ---
 name: tacto-device
-description: Design and build a whole working piece of hardware (a timer, calculator, mixer, sampler, remote, handheld) from Tacto UI controls on the device grid, in the spirit of Dieter Rams and today's small music hardware, with a screen, panels and real behaviour, critiqued until it is calm and exact, handed over as one self-contained HTML page. Use for /tacto-device, "make a Tacto device ...", "build a little machine that ...", or turning a photo of a gadget into a working Tacto one.
+description: Design and build a whole working piece of hardware from Tacto UI controls on the device grid, in the spirit of Dieter Rams and today's small music hardware. Two uses. One, turn an existing web product (a social feed, a shop, a mail or music app, a dashboard) into the physical device it would be if a small hardware studio made it, working like the product on mock data. Two, build a new device from an idea or a photo (a timer, calculator, mixer, sampler, remote, handheld). Either way with a screen, panels and real behaviour, critiqued and scored until it is calm and exact, handed over as one self-contained HTML page. Use for /tacto-device, "what would <product> look like as hardware", "make <app> a physical device", "make a Tacto device ...", "build a little machine that ...", or turning a photo of a gadget into a working Tacto one.
 ---
 
 # /tacto-device
 
-`/tacto-device <idea>` or `/tacto-device <photo>`: one working device on the grid, as `tacto-<name>.html`, which opens from disk and fetches nothing. Inside a tacto-ui checkout it can instead become an example on the index page (`site/<name>.ts`, mounted from `site/main.ts`, in its own card).
+`/tacto-device <web product>`, `/tacto-device <idea>` or `/tacto-device <photo>`: one working device on the grid, as `tacto-<name>.html`, which opens from disk and fetches nothing. Inside a tacto-ui checkout it can instead become an example on the index page (`site/<name>.ts`, mounted from `site/main.ts`, in its own card).
 
-Script and file paths here are relative to this skill's folder (for example `.claude/skills/tacto-device/`); the generated files go in the working directory. Read first, from the sibling skill: `../tacto-ui/references/design.md` (how a Tacto part should feel; the critique pass), `../tacto-ui/references/devices.md` (the grid: cells, spans, panels, keys, screens, fit), `../tacto-ui/references/authoring.md` (the page builder and `TactoPage`), `../tacto-ui/references/lighting.md`, and the references of the controls you will use. The worked example is `examples/kids-timer/` (it uses `../tacto-create/examples/time-disc/`).
+Script and file paths here are relative to this skill's folder (for example `.claude/skills/tacto-device/`); the generated files go in the working directory. Read first, from the sibling skill: `../tacto-ui/references/design.md` (how a Tacto part should feel; the critique pass), `../tacto-ui/references/devices.md` (the grid: cells, spans, panels, keys, screens, fit), `../tacto-ui/references/authoring.md` (the page builder and `TactoPage`), `../tacto-ui/references/lighting.md`, and the references of the controls you will use. For a web product, read `../tacto-ui/references/products.md` first: it is the method for this skill's main use. The worked examples are `examples/feed-console/` (a social feed as a desk console) and `examples/kids-timer/` (a new device; it uses `../tacto-create/examples/time-disc/`).
+
+## 0. If it is a web product
+The person names a product, pastes a link or a screenshot, or says "what would X look like as hardware". The answer must do two things at once: work like the product, and look like a piece of considered hardware. Follow `../tacto-ui/references/products.md`:
+1. Take the product apart: its places, its content, the views of it, the acts on an item, the one main act, how you move, its signals. Keep the five to seven things people do most and say what you dropped.
+2. Give every job one part from the mapping table: destinations become a column of interlocked keys, the content a `createListScreen`, each filter or sort a `createSelector`, acts a row of symbol keys, the main act one wide accent key, a badge a lamp.
+3. Lay it out as a console (places left, screen centre, selectors right, acts along the bottom) or, for a small product, an upright device. Offer the sketch with its hero, accent and signature as in step 1 below.
+4. Build it with real state and mock data, so every flow works. No logos, names or brand colours: give it its own model name and say which product it is modelled on.
+5. Run the parity check (every flow driven by a script and read back from the screen), then the critique and the rubric.
 
 ## 1. Settle the layout
 Name the audience first (`design.md`, who it is for sets the scale). Then offer two or three layouts unless the request settles it, each as a small grid sketch with the size in cells and one line naming its hero, its accent and its signature, for example:
@@ -39,10 +47,11 @@ What makes a good layout (`design.md`): one hero part (the screen, a big knob, t
 2. `node ../tacto-ui/scripts/page.mjs [--script <part>.js] --script <name>.js [--style <part>.css] --style <name>.css --title "<Name>" --kind createDevice --mode device`.
 3. `node ../tacto-ui/scripts/look.mjs tacto-<name>.html`: screenshots in light and dark, no console errors, nothing fetched, and no focus ring left on any control after it is pressed or dragged (a ring belongs to the keyboard only).
 4. **Critique pass** (`design.md`): look at both screenshots beside one of the library's own devices (the calculator or the mixer on the Tacto UI page) and answer: what can be removed, is there one hero and one accent, does every legend fit its key in small capitals, does the screen say only what matters (a caption word, the value; no instructions), is the grid whole. Fix, rebuild, look again until a pass changes nothing, then score the rubric in `design.md`; anything below 2 is fixed and scored again.
-5. Drive it with a short script (Playwright, when it is there): press, turn, wait, and read the screen's text to prove the behaviour, as `examples/kids-timer` was checked (Home then up: 1 minute; a click at three o'clock: 15; a drag round to six: 30; Start, and the key turns to Pause and the wedge shrinks; Reset puts it back).
+5. For a web product, the parity check in `products.md`: every flow in the inventory, driven and read back, as `examples/feed-console` was (each place, tab, sort and zoom; next and previous; like, repost and save with their counts; a saved post under Saved; hide; search by topic; write a post and find it on Home and Profile; the alert lamps).
+6. Drive it with a short script (Playwright, when it is there): press, turn, wait, and read the screen's text to prove the behaviour, as `examples/kids-timer` was checked (Home then up: 1 minute; a click at three o'clock: 15; a drag round to six: 30; Start, and the key turns to Pause and the wedge shrinks; Reset puts it back).
 
 ## 4. Hand over
-Give the file, the rubric table, the grid (columns × rows), what each control does, where the accent is, what the critique removed, which sounds play when, and anything not verified (sound by ear, touch on a phone).
+Give the file, the rubric table, for a web product the parity table (each flow and its proof) and what was left out of the product, the grid (columns × rows), what each control does, where the accent is, what the critique removed, which sounds play when, and anything not verified (sound by ear, touch on a phone).
 
 ## 5. Take changes
 Edit the same script, rebuild the page, and look again.
