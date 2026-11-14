@@ -50,7 +50,7 @@ Score every build before handing it over, each 0 (fails), 1 (weak) or 2 (right),
 | 2 | Accent | exactly one accent part, and it means something. On a product console: the one main action key, plus only the thin marks of what is current (a lamp, a cursor, a tab's underline); never a second accent face or a coloured knob |
 | 3 | Print | one typeface (Geist) throughout; symbols on keys; words are one short word in small capitals that fit with room; figures tabular and readable for the audience |
 | 4 | Materials | only library materials; no metal, texture, extra rings or ornament |
-| 5 | Fit | nothing cramped, clipped or floating in dead space; edges and centres line up |
+| 5 | Fit | nothing cramped, clipped or floating in dead space; edges and centres line up; true to scale: one cell is one key (about 17 mm), a knob on a console is the size of a keycap, and the whole has the proportions of a real object of its kind |
 | 6 | Signature | one deliberate memorable detail, named |
 | 7 | Works | the behaviour is proven by driving it and reading the result (for a web product, every flow of the parity check in `products.md` passes); no focus ring after a click or drag, a ring when tabbed to |
 | 8 | Family | beside library parts it looks like the same designer's work, light and dark |
@@ -64,4 +64,5 @@ Score every build before handing it over, each 0 (fails), 1 (weak) or 2 (right),
 - A word on a key where a symbol exists, or a word that touches its cap's edge.
 - A hero part floating in a panel with more empty plate than part.
 - A device that could be anything: no audience, no signature.
+- Out of scale: a knob as big as a third of a tablet, a key three times its neighbours for no reason, a plate with one small part in it. Ask how many millimetres across it would be.
 - A product device with keys that do nothing, a logo or brand name on its face, or the web page simply shrunk onto the glass with its buttons still on it: the acts belong on keys, the glass only shows.

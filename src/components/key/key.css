@@ -111,11 +111,12 @@
 .tacto-key__dot{fill:var(--tacto-accent);stroke:none}
 .tacto-key__solid{fill:var(--tacto-ink);stroke:none}
 .tacto-key[data-variant="block"] .tacto-key__pip{position:absolute;top:12%;left:12%}
-.tacto-key[data-variant="block"][data-align="start"] .tacto-key__pip,.tacto-key[data-variant="block"][data-align="start"][data-state="on"] .tacto-key__pip{top:20%;left:auto;right:calc(var(--tacto-key-size) * .14);transform:none;background:none;box-shadow:none;outline:none}
-.tacto-key[data-variant="block"][data-align="start"][data-cue] .tacto-key__pip{background:var(--tacto-accent);box-shadow:var(--tacto-glow);outline:none}
+.tacto-key[data-variant="block"][data-badge] .tacto-key__pip,.tacto-key[data-variant="block"][data-badge][data-state="on"] .tacto-key__pip{top:14%;left:auto;right:14%;transform:none;background:var(--tacto-lamp-off);box-shadow:var(--tacto-dot-inset);outline:none}
+.tacto-key[data-variant="block"][data-badge][data-cue] .tacto-key__pip{background:var(--tacto-accent);box-shadow:var(--tacto-glow);outline:none}
+.tacto-key[data-variant="block"][data-mode="latching"][data-state="on"] .tacto-key__ink{stroke:var(--tacto-text)}
+.tacto-key[data-variant="block"][data-mode="latching"][data-state="on"] .tacto-key__solid{fill:var(--tacto-text)}
 .tacto-key[data-variant="block"][data-align="start"] .tacto-key__block::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:calc(var(--tacto-key-size) * .04);border-radius:0 calc(var(--tacto-key-size) * .02) calc(var(--tacto-key-size) * .02) 0;background:var(--tacto-accent);opacity:0;transition:opacity .16s var(--tacto-ease)}
 .tacto-key[data-variant="block"][data-align="start"][data-state="on"] .tacto-key__block::before{opacity:1}
-.tacto-key[data-variant="block"][data-align="start"][data-state="on"] .tacto-key__ink{stroke:var(--tacto-text)}
 .tacto-key[data-variant="block"][data-align="start"][data-state="on"] .tacto-key__text{color:var(--tacto-text)}
 .tacto-device__slot.tacto-key[data-variant="block"] .tacto-key__block{left:calc(2.5px * var(--tacto-device-s,1));right:calc(2.5px * var(--tacto-device-s,1))}
 .tacto-key[data-finish="grey"]{--tacto-key-plate:var(--tacto-key-grey);--tacto-key-on-plate:var(--tacto-on-accent)}

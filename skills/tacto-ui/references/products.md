@@ -22,41 +22,53 @@ One job, one part. Never two parts for the same job unless they are kept in step
 
 | On the web | On the device | Part |
 |---|---|---|
-| Sidebar or tab-bar destinations | a column of interlocked keys, one held down | `createKey({ variant: 'block', mode: 'latching', align: 'start', icon, text })`, spanning 2 × 1; set the others off when one goes on |
+| Sidebar or tab-bar destinations | a column of interlocked keys, one held down | `createKey({ variant: 'block', mode: 'latching', icon, lamp: true, badge: true })`, one cell each; set the others off when one goes on. With room for words, `align: 'start'` and `text` on a 2 × 1 key |
 | The content area | one glass screen, the hero | `createListScreen` (rows, tabs, cursor, typing line); `createScreen` for a single big value |
 | Tabs above the content | tabs printed on the glass | `createListScreen({ tabs })` |
-| A filter, sort or view with 2 to 5 choices | a stepped knob beside its printed choices with a lamp each | `createSelector({ title, items })` in a 3 × 2 panel |
+| A filter, sort or view with 2 to 5 choices | a key-sized stepped knob beside its printed choices with a lamp each | `createSelector({ title, items })` in a 3 × 2 panel |
 | A continuous setting (volume, zoom, price range) | a knob, fader or thumbwheel | `createTrim`, `createFader`, `createThumbwheel` |
 | On/off setting | a switch | `createSwitch`, `createSlideSwitch` |
-| Scroll, next, previous | transport keys, and the screen's own cursor | block keys with `KEY_ICONS.previous`, `next`; `screen.step(±1)` |
+| Scroll, next, previous | transport keys, a scroll wheel, arrow keys, and the screen's own cursor | block keys with `KEY_ICONS.previous`, `next`; a horizontal `createThumbwheel` set to the cursor; `screen.step(±1)` |
 | Autoplay, slideshow | a latching play key | block key, `KEY_ICONS.play` / `pause` |
 | Acts on the selected item | a row of symbol keys under the screen | block keys: `heart`, `repost`, `bookmark`, `share`, `more`, `cart` |
-| The main call to action | one wide accent key | `createKey({ variant: 'block', finish: 'accent', icon, text })`, spanning 3 × 1 |
-| Notification badge | a lamp on the destination's key | `lamp: true`, then `key.setCue(true)` |
+| The main call to action | one wide accent key | `createKey({ variant: 'block', finish: 'accent', icon, text })`, spanning 4 × 1 |
+| Notification badge | a lamp in the corner of the destination's key, lit only for something unread | `lamp: true, badge: true`, then `key.setCue(true)` |
 | A number that matters (price, total, time left) | a readout or the screen's status | `createReadout`, `screen.setStatus()` |
-| Typing (search, compose) | a line on the glass, typed from the computer's keyboard | `screen.edit(placeholder)`, `screen.text()`, `onSubmit` |
+| Typing (search, compose) | a QWERTY block of real keys typing on a line on the glass (the computer's keyboard works too) | block keys with `text`; `screen.edit(placeholder)`, `screen.setText()`, `screen.text()`, `onSubmit` |
 | Pictures, avatars | dithered blocks and initials on the glass | `thumb: n`, `glyph: 'a'` on a list item; never a fetched image |
 | Progress, a level | a segment bar, a ruler | `createSegmentBar`, `createProgress` |
 
 If the product needs a part that is not here, build it first with `/tacto-create`.
 
-## 3. Lay it out as a console
-The proven face for an app is a landscape console, about 10 × 7 cells:
+## 3. Draw it to scale
+The device must be believable as an object you could hold. Decide its real size first, then let one grid cell be one key.
+
+- **One cell is one key: about 17 mm.** Everything else is measured in keys.
+- **Pick the object:** a tablet-sized desk console is 15 × 11 cells (about 255 × 187 mm, the shape of a tablet); a handheld is 7 × 12; a pocket remote is 4 × 9. Say the size in millimetres in the concept line.
+- **A knob is the size of a keycap** (a `createSelector` or `createTrim` of `size: 84` in a panel, which draws it at about four fifths of a cell). Never a knob wider than two keys on a console: a big dial belongs to a device whose whole job is that dial.
+- **The screen is the largest part by far:** on a tablet console about 11 × 6 cells, three fifths of the top half.
+- **Keys are square, one cell each.** Only Space, Enter, Shift, Delete and the one main action are wider.
+- **Print is small**, as on real hardware: legends about a seventh of a key, never scaled up to fill a plate.
+- **Anything typed needs a real keyboard**: if the product has search, posting, messaging or forms, the device carries a QWERTY block of real keys that type on the glass. Do not rely on the computer's keyboard alone.
+
+The proven face for an app, 15 × 11:
 
 ```
-10 × 7  [ nav nav | screen screen screen screen screen | select select select ]
-        [ nav nav | screen screen screen screen screen | select select select ]
-        [ nav nav | screen screen screen screen screen | select select select ]
-        [ nav nav | screen screen screen screen screen | select select select ]
-        [ nav nav | screen screen screen screen screen | select select select ]
-        [ nav nav | screen screen screen screen screen | select select select ]
-        [ act | prev | play | next | act | act | act | MAIN  MAIN  MAIN ]
+15 × 11
+ r1-6   [ place | screen × 11 ........................... | selector × 3 ]   three selectors, 3 × 2 each
+ r7     [ prev play next | scroll wheel × 4 | act act act act | MAIN × 4 ]
+ r8     [ esc  q w e r t y u i o p  @  #  | delete × 2 ]
+ r9     [ shift × 2 | a s d f g h j k l  ,  . | enter × 2 ]
+ r10    [ !  z x c v b n m  ?  '  - | ◀ ▲ ▼ ▶ ]
+ r11    [ name plate × 3 | space × 9 | speaker × 3 ]
 ```
 
-- Left: where you are (destinations). Centre: what you see (the screen, the hero, the largest part by far). Right: how you see it (selectors, 3 × 2 each). Bottom: what you do (transport, item acts, the main act at the right end, under the hand).
-- The same order as reading the product: go somewhere, look, tune the view, act.
+- Top left, a column of six destination keys, one cell each, symbol only: where you are. The current one stays down with its symbol darker; a lamp in its corner lights only for something unread (`lamp: true, badge: true`, then `setCue`).
+- The screen beside them: what you see. Right of it, the selectors: how you see it.
+- Row 7 is the action row: transport, a horizontal `createThumbwheel` that scrolls the list, the acts on the selected item, and the main action at the right end under the hand.
+- Rows 8 to 11 are the keyboard. Letters open the typing line by themselves (a search line on the Search place, the compose line elsewhere); Enter submits, Esc closes, the arrows move the cursor and change tab. Every key does something.
+- Every row is full. A gap is filled by a part with a job (a wheel, a speaker, the name plate), never by a blank or an oversized control.
 - A product with one place and a few acts (a timer, a player, a calculator) is a small upright device instead; use the ordinary `/tacto-device` layouts.
-- A phone-first product can be an upright handheld: screen on top (4 × 5), a row of four destination keys, a row of acts.
 
 ## 4. Make it work
 - Hold real state in the script: the items, which are liked or saved, the current place, filter and sort. Every key changes that state and redraws the screen from it. No key is decoration.

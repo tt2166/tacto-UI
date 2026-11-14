@@ -19,6 +19,7 @@ export interface KeyOptions extends ControlOptions<boolean> {
   readonly legend?: KeyLegend;
   readonly lamp?: boolean;
   readonly align?: 'centre' | 'start';
+  readonly badge?: boolean;
   readonly tone?: TactoTone;
   readonly finish?: KeyFinish;
   readonly shape?: KeyShape;
@@ -126,6 +127,7 @@ export function createKey(options: KeyOptions = {}): KeyControl {
   button.append(...buildFace({ variant, icon: options.icon, text: options.text, subText: options.subText, caption: options.caption, lamp: options.lamp }));
   if (options.legend === 'corner') el.dataset.legend = 'corner';
   if (options.align === 'start') el.dataset.align = 'start';
+  if (options.badge) el.dataset.badge = '';
   if (options.caption) el.dataset.captioned = '';
   if (options.tone) el.dataset.tone = String(options.tone);
   if (options.finish && options.finish !== 'plate') el.dataset.finish = options.finish;

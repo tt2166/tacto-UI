@@ -39,7 +39,7 @@ nextKey.onChange(() => screen.step(1));
 
 `ListStat` is `{ icon: 'reply' | 'repost' | 'like' | 'save' | 'view', value?, on? }`.
 
-Extra API: `setItems(items, cursor?)`, `patch(index, change)` (redraw one row), `setTab(index)` and `tab`, `setTitle(text)` (empty brings the tabs back), `setStatus(text)`, `setDensity(density)`, `step(delta)` (move the cursor; pass `'pointer'` as the second argument when a key did it, so it ticks), `edit(placeholder)` (open the typing line and focus it), `text()`, `editing`, `closeEditor()`, `glass`.
+Extra API: `setItems(items, cursor?)`, `patch(index, change)` (redraw one row), `setTab(index)` and `tab`, `setTitle(text)` (empty brings the tabs back), `setStatus(text)`, `setDensity(density)`, `step(delta)` (move the cursor; pass `'pointer'` as the second argument when a key did it, so it ticks), `edit(placeholder)` (open the typing line and focus it), `text()`, `setText(text)` (what a device's own letter keys call), `editing`, `closeEditor()`, `glass`.
 
 Keyboard: the list is one focus stop (`role="listbox"`); Up and Down move the cursor, Page Up and Down move three, Home and End go to the ends, Enter opens. Pressing a row moves the cursor to it; pressing the current row opens it. The wheel and touch scroll it. On the typing line, Enter submits and Escape closes.
 

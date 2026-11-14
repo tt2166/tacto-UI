@@ -26,7 +26,7 @@ device.add(createPanel({ content: sort, inset: 14 }), { span: [3, 2] });
 
 Keyboard: the knob is the one focus stop (`role="slider"` with the choice's name as `aria-valuetext`); arrows step, Home and End go to the ends. The printed choices are pointer targets only.
 
-In a device: put it in a panel spanning 3 × 2 (`inset: 14`). Natural size about 220 × 96.
+In a device: put it in a panel spanning 3 × 2 (`inset: 10`); the default `size: 84` draws the knob at about four fifths of a cell, the size of a keycap, which is the right scale on a console (`../products.md`). Natural size about 220 × 96.
 
 Styling hooks: `data-value` on the element, `data-state="on|off"` on each `.tacto-selector__choice`.
 

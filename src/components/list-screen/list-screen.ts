@@ -50,6 +50,7 @@ export type ListScreenControl = TactoControl<number> & {
   step(delta: number, source?: ChangeSource): void;
   edit(placeholder?: string): void;
   text(): string;
+  setText(text: string): void;
   closeEditor(): void;
 };
 
@@ -225,6 +226,7 @@ export function createListScreen(options: ListScreenOptions = {}): ListScreenCon
     step: (delta: number, source: ChangeSource = 'api') => move(core.value + delta, source),
     edit: (placeholder = '') => { editor.hidden = false; input.placeholder = placeholder; el.dataset.editing = ''; input.focus({ preventScroll: true }); },
     text: () => input.value.trim(),
+    setText: (next: string) => { input.value = next; },
     closeEditor,
   });
 }
