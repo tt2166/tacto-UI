@@ -47,7 +47,7 @@
   var postItem = function (post) {
     return {
       title: post.name, meta: '@' + post.handle + ' · ' + ago(post.age), text: post.text, glyph: post.name.slice(0, 1), thumb: post.thumb,
-      stats: [{ icon: 'reply', value: count(post.replies) }, { icon: 'repost', value: count(post.reposts), on: !!post.reposted }, { icon: 'like', value: count(post.likes), on: !!post.liked }, { icon: 'save', on: !!post.saved }],
+      stats: [{ icon: 'reply', value: count(post.replies) }, { icon: 'repost', value: count(post.reposts), on: !!post.reposted }, { icon: 'like', value: count(post.likes), on: !!post.liked }, { icon: 'save', on: !!post.saved }, { icon: 'more' }],
     };
   };
   var homePosts = function () {
@@ -110,7 +110,7 @@
   });
   var status = function () {
     var total = shown.length;
-    screen.setStatus(query && view === 'home' ? '#' + query.replace(/[\s-]/g, '') : total ? (screen.value + 1) + ' / ' + total : '');
+    screen.setStatus(query && view === 'home' ? '#' + query.replace(/[\s-]/g, '') : '');
     TactoPage.say((view === 'home' ? FEEDS.filter(function (item) { return item.value === feed; })[0].label : VIEW_TITLES[view]) + ' · ' + total);
   };
   var show = function (cursor) {
@@ -141,7 +141,7 @@
     key.onChange(function (on, detail) { if (detail.source !== 'api') { if (on || view === id) { if (id === 'home') query = ''; go(id); } } });
     return { id: id, key: key };
   };
-  var nav = [navKey('home', I.home, 'Home'), navKey('search', I.search, 'Search'), navKey('alerts', I.bell, 'Alerts'), navKey('messages', I.mail, 'Messages'), navKey('profile', I.user, 'Profile'), navKey('saved', I.list, 'Saved')];
+  var nav = [navKey('home', I.home, 'Home'), navKey('search', I.search, 'Search'), navKey('alerts', I.bell, 'Alerts'), navKey('messages', I.mail, 'Messages'), navKey('profile', I.user, 'Profile'), navKey('saved', I.more, 'Saved')];
   var navOf = function (id) { return nav.filter(function (entry) { return entry.id === id; })[0].key; };
   var badges = function () {
     navOf('alerts').setCue(view !== 'alerts' && alerts.some(function (item) { return item.flag; }));
@@ -194,17 +194,20 @@
     else { closeLine(); openLine('post'); }
   });
 
-  var device = T.createDevice({ columns: 15, rows: 9, width: 1060, fit: true, finish: 'flat', seams: false, label: 'Feed console' });
-  device.add(T.createPanel({ text: 'Feed F-1', textPlace: 'top' }), { at: [1, 1] });
-  nav.forEach(function (entry, row) { device.add(entry.key, { at: [1, row + 3] }); });
-  device.add(T.createPanel({ content: T.createGrille({ holes: 5, fine: true }), inset: 22 }), { at: [1, 9] });
-  device.add(screen, { span: [12, 9], at: [2, 1] });
-  [feedKnob, sortKnob, zoomKnob].forEach(function (knob, index) { device.add(T.createPanel({ content: knob, inset: 8 }), { span: [2, 2], at: [14, 1 + index * 2] }); });
-  device.add(save, { at: [14, 7] });
-  device.add(repost, { at: [15, 7] });
-  device.add(like, { at: [14, 8] });
-  device.add(hide, { at: [15, 8] });
-  device.add(compose, { span: [2, 1], at: [14, 9] });
+  var device = T.createDevice({ columns: 30, rows: 18, unit: 2, width: 1060, fit: true, finish: 'flat', seams: false, label: 'Feed console' });
+  device.el.dataset.tactoAccent = 'orange';
+  var speaker = function () { return T.createPanel({ content: T.createGrille({ holes: 5, rows: 2, fine: true }), inset: 30 }); };
+  device.add(T.createPanel({ text: 'Feed F-1' }), { span: [3, 2], at: [1, 2] });
+  nav.forEach(function (entry, row) { device.add(entry.key, { span: [3, 2], at: [1, 5 + row * 2] }); });
+  device.add(speaker(), { span: [3, 2], at: [1, 17] });
+  device.add(screen, { span: [23, 18], at: [4, 1] });
+  [feedKnob, sortKnob, zoomKnob].forEach(function (knob, index) { device.add(T.createPanel({ content: knob, inset: 6 }), { span: [4, 3], at: [27, 2 + index * 3] }); });
+  device.add(save, { span: [2, 2], at: [27, 11] });
+  device.add(repost, { span: [2, 2], at: [29, 11] });
+  device.add(like, { span: [2, 2], at: [27, 13] });
+  device.add(hide, { span: [2, 2], at: [29, 13] });
+  device.add(compose, { span: [4, 2], at: [27, 15] });
+  device.add(speaker(), { span: [4, 2], at: [27, 17] });
 
   show(0);
   badges();

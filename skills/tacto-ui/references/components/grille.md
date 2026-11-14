@@ -13,6 +13,7 @@ device.add(createPanel({ content: createGrille({ holes: 5 }), tone: 2 }));
 | Option | Type | Default | |
 |---|---|---|---|
 | `holes` | `number` | `5` | holes across and down |
+| `rows` | `number` | none | a strip: `holes` across by `rows` down, all holes punched (a two-row speaker slot on a rail) |
 | `shape` | `'round' \| 'square'` | `'round'` | `round` leaves the corners out |
 | `fine` | `boolean` | `false` | small 3.5px perforations, softly shaded, for a quieter speaker; use more `holes` (9 to 13) |
 | `className` | `string` | | |

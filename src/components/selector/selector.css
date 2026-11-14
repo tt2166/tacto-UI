@@ -13,3 +13,6 @@
 .tacto-selector[data-legend="lamps"] .tacto-selector__title{margin-bottom:calc(6px * var(--tacto-selector-s));font-size:calc(13px * var(--tacto-selector-s))}
 .tacto-selector[data-legend="lamps"] .tacto-selector__lamp{width:calc(8px * var(--tacto-selector-s));height:calc(8px * var(--tacto-selector-s))}
 .tacto-selector[data-legend="lamps"] .tacto-selector__choice{padding:calc(1px * var(--tacto-selector-s)) calc(8px * var(--tacto-selector-s)) calc(1px * var(--tacto-selector-s)) 0}
+.tacto-selector .tacto-trim[data-index="line"] .tacto-trim__mark::after{transform:rotate(calc((var(--a) + 135deg) / var(--tacto-selector-spread,1)))}
+.tacto-selector[data-legend="lamps"]{align-items:start}
+.tacto-selector[data-legend="lamps"] .tacto-selector__legend{padding-top:calc(8px * var(--tacto-selector-s))}

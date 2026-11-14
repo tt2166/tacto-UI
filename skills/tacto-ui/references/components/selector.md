@@ -22,7 +22,7 @@ device.add(createPanel({ content: sort, inset: 14 }), { span: [3, 2] });
 | `title` | `string` | none | printed above the choices in small capitals; also the accessible name |
 | `body` | `'plate' \| 'ink' \| 'accent'` | `'plate'` | the knob cap's colour; keep a column of selectors on one body, or set one apart in `ink` |
 | `legend` | `'names' \| 'lamps'` | `'names'` | `lamps` prints the title and a column of lamps only, one per choice, for a narrow rail where the screen already names the choices (its tabs, its status). Each lamp is still a pointer target and keeps its choice's accessible name |
-| `index` | `'keyhole' \| 'line'` | `'keyhole'` | `line` is a plain cap with a short accent line at its edge |
+| `index` | `'keyhole' \| 'line'` | `'keyhole'` | `line` is a plain cap with a short accent line at its edge; the first choice points straight up and each next one is an eighth of a turn on |
 | `size` | `number` | `84` | knob diameter in pixels; `112` on a tablet's rail |
 | `label`, `disabled`, `className`, `onChange`, `sound` | | | as every control |
 

@@ -3,7 +3,7 @@ import { applyBase, h, span, svgFromMarkup } from '../../core/dom.js';
 import { controlSound } from '../../core/sound/control-sound.js';
 import type { ChangeSource, ControlOptions, TactoControl } from '../../core/types.js';
 
-export type ListStatIcon = 'reply' | 'repost' | 'like' | 'save' | 'view';
+export type ListStatIcon = 'reply' | 'repost' | 'like' | 'save' | 'view' | 'more';
 export type ListScreenGlass = 'oled' | 'lcd';
 export type ListScreenDensity = 'comfort' | 'compact' | 'focus';
 
@@ -90,8 +90,9 @@ const STAT_GLYPHS: Record<ListStatIcon, string> = {
   like: '<path d="M8 13s-5-2.9-5-6.2A2.7 2.7 0 0 1 8 5.4a2.7 2.7 0 0 1 5 1.4C13 10.1 8 13 8 13z"/>',
   save: '<path d="M4.6 2.8h6.8v10.6L8 10.8l-3.4 2.6z"/>',
   view: '<path d="M2.5 12.5v-3M6.2 12.5v-6M9.8 12.5v-4M13.5 12.5v-8"/>',
+  more: '<path d="M3.4 8h.01M8 8h.01M12.6 8h.01"/>',
 };
-const STAT_NAMES: Record<ListStatIcon, string> = { reply: 'replies', repost: 'reposts', like: 'likes', save: 'saved', view: 'views' };
+const STAT_NAMES: Record<ListStatIcon, string> = { reply: 'replies', repost: 'reposts', like: 'likes', save: 'saved', view: 'views', more: 'more' };
 const TOOL_GLYPHS: Record<ListToolIcon, string> = {
   search: '<circle cx="7" cy="7" r="4.2"/><path d="M10.2 10.2l3.3 3.3"/>',
   plus: '<rect x="2.5" y="2.5" width="11" height="11" rx="2.4"/><path d="M8 5.4v5.2M5.4 8h5.2"/>',

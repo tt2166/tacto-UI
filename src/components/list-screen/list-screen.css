@@ -25,7 +25,7 @@
 .tacto-list-screen__body::-webkit-scrollbar{display:none}
 .tacto-list-screen__body:focus-visible{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:calc(-2px * var(--tacto-list-screen-s))}
 .tacto-list-screen__row{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:calc(16px * var(--tacto-list-screen-s));padding:calc(18px * var(--tacto-list-screen-s)) calc(16px * var(--tacto-list-screen-s));box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--tacto-list-screen-ink) 14%,transparent);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.tacto-list-screen__row[data-state="current"]{background:color-mix(in srgb,var(--tacto-list-screen-ink) 8%,transparent)}
+.tacto-list-screen__row[data-state="current"]{background:color-mix(in srgb,var(--tacto-list-screen-ink) 4%,transparent)}
 .tacto-list-screen__row[data-state="current"]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(3px * var(--tacto-list-screen-s));background:var(--tacto-accent)}
 .tacto-list-screen__glyph{display:grid;place-items:center;width:calc(46px * var(--tacto-list-screen-s));height:calc(46px * var(--tacto-list-screen-s));border-radius:50%;background:var(--tacto-list-screen-ink);color:var(--tacto-glass);font:600 calc(15px * var(--tacto-list-screen-s))/1 var(--tacto-f-label);letter-spacing:.04em;text-transform:uppercase}
 .tacto-list-screen__main{grid-column:2;display:grid;gap:calc(8px * var(--tacto-list-screen-s));min-width:0}
@@ -91,3 +91,7 @@
 .tacto-list-screen[data-frame] .tacto-list-screen__row{padding-left:calc(12px * var(--tacto-list-screen-s));padding-right:calc(6px * var(--tacto-list-screen-s))}
 .tacto-list-screen[data-frame][data-columns="2"] .tacto-list-screen__main-column{padding-right:calc(16px * var(--tacto-list-screen-s))}
 .tacto-list-screen[data-frame] .tacto-list-screen__aside{padding-right:calc(6px * var(--tacto-list-screen-s))}
+.tacto-list-screen__stat[data-icon="more"] svg{stroke-width:2.4}
+.tacto-list-screen[data-frame] .tacto-list-screen__tabs{gap:calc(34px * var(--tacto-list-screen-s))}
+.tacto-list-screen[data-frame] .tacto-list-screen__brand{margin-right:calc(26px * var(--tacto-list-screen-s))}
+.tacto-list-screen[data-frame] .tacto-list-screen__tabs{margin-right:auto}

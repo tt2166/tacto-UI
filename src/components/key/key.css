@@ -66,7 +66,7 @@
 .tacto-key[data-finish] .tacto-key__ink{stroke:var(--tacto-key-on-plate)}
 .tacto-key[data-finish] .tacto-key__icon{filter:none}
 .tacto-key[data-finish="accent"][data-state="on"] .tacto-key__pip{background:var(--tacto-on-accent);box-shadow:0 0 6px color-mix(in srgb,var(--tacto-on-accent) 70%,transparent)}
-.tacto-device__slot.tacto-key{--tacto-key-size:var(--tacto-device-cell);display:block;padding:0;border-radius:calc(5px * var(--tacto-device-s,1));background:none;box-shadow:none}
+.tacto-device__slot.tacto-key{--tacto-key-size:calc(96px * var(--tacto-device-s,1));display:block;padding:0;border-radius:calc(5px * var(--tacto-device-s,1));background:none;box-shadow:none}
 .tacto-device__slot.tacto-key .tacto-key__button{width:100%;height:100%;border-radius:inherit}
 .tacto-device__slot.tacto-key .tacto-key__dish,.tacto-device__slot.tacto-key[data-variant="round"] .tacto-key__pill,.tacto-device__slot.tacto-key .tacto-key__cap{width:calc(var(--tacto-key-size) * .66);height:auto;aspect-ratio:1}
 .tacto-key[data-shape="pill"] .tacto-key__disc{top:0;left:0;right:0;bottom:0;width:auto;height:auto;border-radius:999px;transform:none}

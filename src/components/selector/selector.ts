@@ -31,6 +31,7 @@ export function createSelector(options: SelectorOptions): SelectorControl {
   applyBase(el, 'tacto-selector', { label: options.label ?? options.title ?? 'Selector', className: options.className });
 
   if (options.legend === 'lamps') el.dataset.legend = 'lamps';
+  if (options.index === 'line') el.style.setProperty('--tacto-selector-spread', String(270 / (45 * Math.max(1, items.length - 1))));
   const core = createCore<string>(el, known(options.value ?? items[0]!.value), options.onChange);
   const sound = controlSound(options.sound, el);
   const knob = createTrim({

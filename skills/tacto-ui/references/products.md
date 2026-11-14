@@ -54,20 +54,21 @@ The device must be believable as an object you could hold. Decide its real size 
 - **Choose the body** (`devices.md`, `seams`): a product console is a screen with two rails, so it is seamless (`seams: false`, `finish: 'flat'`); a face that is a matrix of equal keys keeps its seams.
 - **Typing:** the glass has a typing line (`screen.edit`) that the computer's keyboard types on. Add a QWERTY block of real keys under the screen (rows 10 and on) only when typing is the product's main act (a messenger, a notes app); a feed that is mostly read does without.
 
-The proven face for an app, 15 × 9, seamless:
+The proven face for an app, seamless, 15 × 9 keys drawn on a half-key grid (`columns: 30, rows: 18, unit: 2`):
 
 ```
-15 × 9
-        c1        c2 ................ c13            c14-15
- r1   [ name  ] [ screen 12 × 9                  ] [ selector ]   2 × 2 each,
- r2-7 [ place ] [  header: tabs · status · tools ] [ selector ]   legend: 'lamps'
-      [ × 6   ] [  list          |  asides       ] [ selector ]
- r7-8 [       ] [                |  meter        ] [ act act  ]   2 × 2 of symbol keys
- r8-9 [speaker] [                |  topics, people] [ act act  ]
- r9   [       ] [                                ] [ MAIN × 2 ]
+30 × 18, unit 2
+        c1-3          c4 ........ c26              c27-30
+ r1                 [ screen 23 × 18           ]
+ r2-3   [ name    ] [  mark · tabs · tools     ] [ selector 4 × 3 ]  r2-4
+ r5-16  [ place   ] [  list        |  asides   ] [ selector 4 × 3 ]  r5-7
+        [ 3 × 2   ] [              |  meter    ] [ selector 4 × 3 ]  r8-10
+        [ × 6     ] [              |  topics   ] [ act act  2 × 2 ]  r11-14
+        [         ] [              |  people   ] [ MAIN     4 × 2 ]  r15-16
+ r17-18 [ speaker ] [                          ] [ speaker  4 × 2 ]
 ```
 
-- Left rail, one cell wide: the name at the top, then six destination keys from row 3, symbol only: where you are. The current one stays down with an accent bar on its left edge (`bar: true`); a lamp in its corner appears only for something unread (`lamp: true, badge: true`, then `setCue`). A speaker ends the rail.
+- Left rail, 1.5 keys wide: the name at the top, then six destination keys, each wider than tall (3 × 2), symbol only: where you are. The current one stays down with an accent bar on its left edge (`bar: true`); a lamp in its corner appears only for something unread (`lamp: true, badge: true`, then `setCue`). A two-row speaker (`createGrille({ holes: 5, rows: 2, fine: true })`) ends each rail.
 - The screen: what you see, framed (`frame: true`) with the device's mark in its header (`brand`), and four or five large posts in view, not a dense table. Enrich it as the product does: tabs, a status and `tools` in the header, the list, and `asides` for the product's side column (an activity `meter`, topics that filter, people with a Follow button). Everything on the glass is live state and works by touch.
 - Right rail, two cells wide: the selectors (how you see it), large plain caps with an accent index line (`index: 'line'`, `size: 112`) and lamps only, since the tabs and status name the choice; a 2 × 2 of acts on the selected item; the main action, accent, at the bottom under the hand.
 - Keep it even: the three selectors are the same part, every key is one cell, the rails share the screen's top and bottom edges, and nothing is placed off the grid.
