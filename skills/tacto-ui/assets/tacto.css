@@ -264,6 +264,9 @@
   --tacto-spring:cubic-bezier(.3,1.35,.45,1);
 }
 :root[data-tacto-input="pointer"]{--tacto-focus-width:0px}
+@supports (color:oklch(from red l c h)){
+:root,[data-tacto-theme],[data-tacto-accent],[data-tacto-size]{--tacto-on-accent:oklch(from var(--tacto-accent) clamp(.2,(.66 - l) * 1000,1) 0 0)}
+}
 .tacto,.tacto *,.tacto *::before,.tacto *::after{box-sizing:border-box}
 .tacto{font-family:var(--tacto-f-ui);color:var(--tacto-text);-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 .tacto,.tacto *{-webkit-tap-highlight-color:transparent}

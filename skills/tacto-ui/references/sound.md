@@ -165,3 +165,13 @@ Use the runtime synth to sketch a voice quickly, then move it into the Earshot k
 - sounds on continuous motion;
 - a sound on API updates;
 - ticks louder than the key they belong to.
+
+## Haptics
+
+Every voice a control plays through `controlSound` also fires its haptic (`src/core/haptics.ts`), so a new control gets touch feedback with no code of its own. `VOICE_HAPTICS` maps voice to feel: key and tap downs are `light` (12 ms), buttons and switches `medium` (22), a latch going on `rigid` (14) and coming off `soft` (18), an end stop `rigid`, and every travel tick (`grain`, `wheel`, `ruler-tick`, `slide-detent`) a `selection` (8). Release voices are silent to the hand.
+
+- Where the browser has `navigator.vibrate` it is used; on iOS 18 and later the system tick is fired through a hidden switch checkbox, only inside a user gesture. Elsewhere nothing happens.
+- Haptics closer than 30 ms collapse into one, and ticks are held to one per 45 ms, so a fast drag buzzes evenly, not continuously.
+- A control built with `sound: false` is silent to the hand too. The page's sound switch does not stop haptics; `setHaptics({ enabled: false })` does.
+- Call `playHaptic(name)` directly only for something with no voice. Never vibrate from a component by hand.
+- Haptics cannot be checked in a desktop browser; say so when reporting.

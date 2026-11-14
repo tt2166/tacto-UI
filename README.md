@@ -157,6 +157,8 @@ createKey({ label: 'Rec', sound: false });
 playSound('latch-on');
 ```
 
+On a phone every voice also has a haptic: a light tap for keys, a firmer one for buttons, switches and latches, a tick for each detent. `setHaptics({ enabled: false })` turns it off.
+
 `skills/tacto-ui/references/sound.md` has the rules, every voice with its character and loudness, and how to retune the kit.
 
 ## Theme, accent, size

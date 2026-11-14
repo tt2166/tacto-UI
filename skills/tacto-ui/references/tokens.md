@@ -28,6 +28,8 @@ The helpers fire a `tacto-theme` event; canvas-drawn controls redraw on it (`onT
 | Plates | `tone-1` to `tone-5` (plate and key shades, darkest to lightest), `plate-sheen` (the top-left light across a plate), `lamp-off` (an unlit lamp or a hole) |
 | Screens | `lcd`, `lcd-ink` (grey LCD glass), `oled`, `oled-ink` (black OLED glass, the same in both themes) |
 | Accent | `accent`, `on-accent` (label and ink on an accent face: white, dark green on the green accent), `track-active`, `indicator`, `glow-color`, `glow` |
+
+`--tacto-on-accent` follows the accent by itself: where the browser supports relative colour it is computed from the accent's lightness (near-black print on a light accent such as orange or green, white on red, purple and blue), so a custom `--tacto-accent` needs no matching print colour.
 | Tracks and marks | `track`, `track-h`, `indicator-off`, `dot-off`, `dot-inset`, `scale-mark`, `scale-mark-major`, `scale-figure` |
 | Bodies | `body` (flat), `body-face` (domed face), `body-rim` (rim), `edge-outer`, `edge-inner`, `face-tilt` |
 | Light and bevel | `light-angle`, `bevel`, `bevel-crisp`, `bevel-deep`, `crest` |

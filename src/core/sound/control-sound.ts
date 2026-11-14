@@ -1,5 +1,6 @@
 import { armSound, playSound, type PlayOptions } from './engine.js';
 import type { SoundName } from './voices.js';
+import { hapticForVoice } from '../haptics.js';
 
 export const VALUE_PITCH_RANGE = 3;
 
@@ -48,7 +49,11 @@ export function controlSound(enabled: boolean | undefined, place?: Element): Con
     }
     return pan;
   };
-  const play = (name: SoundName, options?: PlayOptions): void => { if (on) playSound(name, { ...options, pan: panNow() }); };
+  const play = (name: SoundName, options?: PlayOptions): void => {
+    if (!on) return;
+    playSound(name, { ...options, pan: panNow() });
+    hapticForVoice(name, options?.delay);
+  };
   return {
     enabled: on,
     play,
