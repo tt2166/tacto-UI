@@ -25,6 +25,7 @@ device.add(createPanel({ content: decay, inset: 5 }));
 | `pullRange` | `number` | `160` | pixels of sideways pull for the whole range |
 | `finish` | `'accent' \| 'ink' \| 'plate'` | `'accent'` | the keyhole's colour: red, dark grey, or faint ink |
 | `body` | `'plate' \| 'ink' \| 'accent'` | `'plate'` | the cap's colour: white, the text colour, or the accent |
+| `index` | `'keyhole' \| 'line'` | `'keyhole'` | `line`: a short accent line at the cap's edge in place of the keyhole |
 | `mark` | `boolean` | `true` | `false` hides the keyhole |
 | `size` | `number` | `40` | diameter in pixels |
 | `format` | `(value) => string` | the rounded value | `aria-valuetext` |

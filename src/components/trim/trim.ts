@@ -15,6 +15,7 @@ export interface TrimOptions extends ControlOptions<number> {
   readonly finish?: TrimFinish;
   readonly body?: TrimBody;
   readonly mark?: boolean;
+  readonly index?: 'keyhole' | 'line';
   readonly size?: number;
   readonly format?: (value: number) => string;
 }
@@ -34,6 +35,7 @@ export function createTrim(options: TrimOptions = {}): TrimControl {
   el.dataset.variant = options.finish ?? 'accent';
   if (options.body && options.body !== 'plate') el.dataset.body = options.body;
   if (options.mark === false) el.dataset.mark = 'none';
+  if (options.index === 'line') el.dataset.index = 'line';
   if (options.size) el.style.setProperty('--tacto-trim-size', `${options.size}px`);
   const keyhole = svgFromMarkup('0 0 34 34', KEYHOLE_PATH, 'tacto-trim__keyhole');
   el.append(span('tacto-trim__disc tacto-trim__rim'), span('tacto-trim__disc tacto-trim__ring'), span('tacto-trim__disc tacto-trim__face', [span('tacto-trim__mark', [keyhole])]));

@@ -92,7 +92,7 @@
   posts.forEach(function (post) { post.suggested = !post.following; });
 
   var screen = T.createListScreen({
-    label: 'Feed', scale: 1.3, tabs: FEEDS.map(function (item) { return item.label; }), empty: 'Nothing here yet',
+    label: 'Feed', scale: 1.3, frame: true, brand: 'F—1', tabs: FEEDS.map(function (item) { return item.label; }), empty: 'Nothing here yet',
     tools: [
       { icon: 'search', label: 'Search posts', onPress: function () { go('search'); openLine('search'); } },
       { icon: 'plus', label: 'New post', onPress: function () { closeLine(); openLine('post'); } },
@@ -137,7 +137,7 @@
   };
 
   var navKey = function (id, icon, text) {
-    var key = T.createKey({ variant: 'block', mode: 'latching', lamp: true, badge: true, icon: icon, label: text, value: id === view });
+    var key = T.createKey({ variant: 'block', mode: 'latching', lamp: true, badge: true, bar: true, icon: icon, label: text, value: id === view });
     key.onChange(function (on, detail) { if (detail.source !== 'api') { if (on || view === id) { if (id === 'home') query = ''; go(id); } } });
     return { id: id, key: key };
   };
@@ -155,9 +155,9 @@
     badges();
   };
 
-  var feedKnob = T.createSelector({ title: 'Feed', items: FEEDS, value: feed, legend: 'lamps', onChange: function (value) { feed = value; query = ''; screen.setTab(FEEDS.map(function (item) { return item.value; }).indexOf(value)); if (view !== 'home') go('home'); else show(0); } });
-  var sortKnob = T.createSelector({ title: 'Sort', items: SORTS, value: sort, legend: 'lamps', onChange: function (value) { sort = value; if (view === 'home') show(0); } });
-  var zoomKnob = T.createSelector({ title: 'Zoom', items: ZOOMS, value: 'comfort', legend: 'lamps', onChange: function (value) { screen.setDensity(value); } });
+  var feedKnob = T.createSelector({ title: 'Feed', items: FEEDS, value: feed, legend: 'lamps', index: 'line', size: 112, onChange: function (value) { feed = value; query = ''; screen.setTab(FEEDS.map(function (item) { return item.value; }).indexOf(value)); if (view !== 'home') go('home'); else show(0); } });
+  var sortKnob = T.createSelector({ title: 'Sort', items: SORTS, value: sort, legend: 'lamps', index: 'line', size: 112, onChange: function (value) { sort = value; if (view === 'home') show(0); } });
+  var zoomKnob = T.createSelector({ title: 'Zoom', items: ZOOMS, value: 'comfort', legend: 'lamps', index: 'line', size: 112, body: 'ink', onChange: function (value) { screen.setDensity(value); } });
 
   var block = function (icon, label, press) { return T.createKey({ variant: 'block', icon: icon, label: label, onPress: press }); };
   var save = block(I.bookmark, 'Save', function () { act(function (post) { post.saved = !post.saved; }); });
@@ -196,8 +196,8 @@
 
   var device = T.createDevice({ columns: 15, rows: 9, width: 1060, fit: true, finish: 'flat', seams: false, label: 'Feed console' });
   device.add(T.createPanel({ text: 'Feed F-1', textPlace: 'top' }), { at: [1, 1] });
-  nav.forEach(function (entry, row) { device.add(entry.key, { at: [1, row + 2] }); });
-  device.add(T.createPanel({ content: T.createGrille({ holes: 5, fine: true }), inset: 16 }), { span: [1, 2], at: [1, 8] });
+  nav.forEach(function (entry, row) { device.add(entry.key, { at: [1, row + 3] }); });
+  device.add(T.createPanel({ content: T.createGrille({ holes: 5, fine: true }), inset: 22 }), { at: [1, 9] });
   device.add(screen, { span: [12, 9], at: [2, 1] });
   [feedKnob, sortKnob, zoomKnob].forEach(function (knob, index) { device.add(T.createPanel({ content: knob, inset: 8 }), { span: [2, 2], at: [14, 1 + index * 2] }); });
   device.add(save, { at: [14, 7] });

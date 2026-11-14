@@ -67,10 +67,10 @@ The proven face for an app, 15 × 9, seamless:
  r9   [       ] [                                ] [ MAIN × 2 ]
 ```
 
-- Left rail, one cell wide: the name, then six destination keys, symbol only: where you are. The current one stays down with its symbol darker; a lamp in its corner appears only for something unread (`lamp: true, badge: true`, then `setCue`). A speaker ends the rail.
-- The screen: what you see. Enrich it as the product does: tabs, a status and `tools` in the header, the list, and `asides` for the product's side column (an activity `meter`, topics that filter, people with a Follow button). Everything on the glass is live state and works by touch.
-- Right rail, two cells wide: the selectors (how you see it) with lamps only, since the tabs and status name the choice; a 2 × 2 of acts on the selected item; the main action, accent, at the bottom under the hand.
-- Keep it even: the three selectors are the same part on the same body, every key is one cell, the rails share the screen's top and bottom edges, and nothing is placed off the grid.
+- Left rail, one cell wide: the name at the top, then six destination keys from row 3, symbol only: where you are. The current one stays down with an accent bar on its left edge (`bar: true`); a lamp in its corner appears only for something unread (`lamp: true, badge: true`, then `setCue`). A speaker ends the rail.
+- The screen: what you see, framed (`frame: true`) with the device's mark in its header (`brand`), and four or five large posts in view, not a dense table. Enrich it as the product does: tabs, a status and `tools` in the header, the list, and `asides` for the product's side column (an activity `meter`, topics that filter, people with a Follow button). Everything on the glass is live state and works by touch.
+- Right rail, two cells wide: the selectors (how you see it), large plain caps with an accent index line (`index: 'line'`, `size: 112`) and lamps only, since the tabs and status name the choice; a 2 × 2 of acts on the selected item; the main action, accent, at the bottom under the hand.
+- Keep it even: the three selectors are the same part, every key is one cell, the rails share the screen's top and bottom edges, and nothing is placed off the grid.
 - Every cell of a rail is used. A gap is filled by a part with a job (a speaker, the name), never by a blank or an oversized control.
 - A product with one place and a few acts (a timer, a player, a calculator) is a small upright device instead; use the ordinary `/tacto-device` layouts.
 

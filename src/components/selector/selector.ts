@@ -15,6 +15,7 @@ export interface SelectorOptions extends ControlOptions<string> {
   readonly body?: TrimBody;
   readonly legend?: 'names' | 'lamps';
   readonly size?: number;
+  readonly index?: 'keyhole' | 'line';
 }
 
 export type SelectorControl = TactoControl<string>;
@@ -43,6 +44,7 @@ export function createSelector(options: SelectorOptions): SelectorControl {
     format: (index) => items[Math.round(index)]?.label ?? '',
     finish: options.body === 'ink' ? 'plate' : 'ink',
     ...(options.body ? { body: options.body } : {}),
+    ...(options.index ? { index: options.index } : {}),
     ...(options.sound === undefined ? {} : { sound: options.sound }),
   });
   const choices = items.map((item) => h('button', 'tacto-selector__choice', { type: 'button', tabindex: '-1', 'aria-hidden': 'true', 'data-value': item.value }, [span('tacto-selector__lamp'), span('tacto-selector__text', [item.label])]));

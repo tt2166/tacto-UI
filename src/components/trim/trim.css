@@ -21,3 +21,8 @@
 .tacto-trim[data-body] .tacto-trim__ring{background:linear-gradient(var(--tacto-light-angle),color-mix(in srgb,var(--tacto-trim-body) 80%,rgb(var(--tacto-shadow-rgb))),color-mix(in srgb,var(--tacto-trim-body) 85%,var(--tacto-highlight)))}
 .tacto-trim[data-body] .tacto-trim__face{background:radial-gradient(circle at 36% 32%,color-mix(in srgb,var(--tacto-highlight) 35%,transparent),transparent 60%),var(--tacto-trim-body)}
 .tacto-trim[data-mark="none"] .tacto-trim__mark{display:none}
+.tacto-trim[data-index="line"] .tacto-trim__keyhole{display:none}
+.tacto-trim[data-index="line"] .tacto-trim__mark{filter:none}
+.tacto-trim[data-index="line"] .tacto-trim__mark::after{content:"";position:absolute;left:50%;top:3%;width:4.5%;height:17%;margin-left:-2.25%;border-radius:999px;background:var(--tacto-accent);transform-origin:50% 276.5%;transform:rotate(var(--a))}
+.tacto-trim[data-index="line"][data-gliding] .tacto-trim__mark::after{transition:transform .55s var(--tacto-ease-out)}
+@media (prefers-reduced-motion:reduce){.tacto-trim[data-index="line"][data-gliding] .tacto-trim__mark::after{transition:none}}

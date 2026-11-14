@@ -33,6 +33,8 @@ nextKey.onChange(() => screen.step(1));
 | `glass` | `'oled' \| 'lcd'` | `'oled'` | `lcd` is the grey glass with dark print |
 | `density` | `'comfort' \| 'compact' \| 'focus'` | `'comfort'` | `compact`: one line of text, no stats or thumbs; `focus`: the current row large with its picture, the others dimmed |
 | `scale` | `number` | `1` | multiplies every size on the glass; raise it (1.2 to 1.4) when the screen spans most of a tablet-sized device |
+| `frame` | `boolean` | `false` | insets the content from the glass's edge, so the header rule and row lines stop short of it, like a display behind a black bezel |
+| `brand` | `string` | none | a short mark printed bold at the header's left (the device's own model name, never a real brand) |
 | `tools` | `ReadonlyArray<ListTool>` | none | `{ icon: 'search' \| 'plus' \| 'more', label, onPress }`: small symbol buttons at the header's right, after the status |
 | `asides` | `ReadonlyArray<ListAside>` | none | a second column on the glass, right of the list: each aside is `{ title?, meter?: number[], items?: [{ title, meta?, glyph?, action?, on? }], onPick?, onAction? }`. `meter` draws a row of dot bars (levels 0 to 1); an item with `action` gets a pill button (`on` fills it), `onPick(index)` fires when an entry is pressed and `onAction(index)` when its button is |
 | `onTab` | `(tab) => void` | | a tab was pressed |

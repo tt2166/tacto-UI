@@ -59,6 +59,8 @@ export interface ListScreenOptions extends ControlOptions<number> {
   readonly glass?: ListScreenGlass;
   readonly density?: ListScreenDensity;
   readonly scale?: number;
+  readonly frame?: boolean;
+  readonly brand?: string;
   readonly onTab?: (tab: number) => void;
   readonly onOpen?: (index: number) => void;
   readonly onSubmit?: (text: string) => void;
@@ -110,12 +112,13 @@ export function createListScreen(options: ListScreenOptions = {}): ListScreenCon
   applyBase(el, 'tacto-list-screen', { label: options.label ?? options.title ?? 'Screen', className: options.className });
   el.dataset.glass = options.glass ?? 'oled';
   el.dataset.density = options.density ?? 'comfort';
+  if (options.frame) el.dataset.frame = '';
   if (options.scale) el.style.setProperty('--tacto-list-screen-zoom', String(options.scale));
   const tabs = (options.tabs ?? []).map((name, index) => h('button', 'tacto-list-screen__tab', { type: 'button', role: 'tab', 'data-tab': index }, [name]));
   const title = span('tacto-list-screen__title', [options.title ?? '']);
   const status = span('tacto-list-screen__status', [options.status ?? '']);
   const tools = (options.tools ?? []).map((tool, index) => h('button', 'tacto-list-screen__tool', { type: 'button', 'aria-label': tool.label, 'data-tool': index }, [svgFromMarkup('0 0 16 16', TOOL_GLYPHS[tool.icon])]));
-  const head = h('div', 'tacto-list-screen__head', undefined, [...(tabs.length ? [h('div', 'tacto-list-screen__tabs', { role: 'tablist' }, tabs)] : []), title, status, ...(tools.length ? [h('div', 'tacto-list-screen__tools', undefined, tools)] : [])]);
+  const head = h('div', 'tacto-list-screen__head', undefined, [...(options.brand ? [span('tacto-list-screen__brand', [options.brand])] : []), ...(tabs.length ? [h('div', 'tacto-list-screen__tabs', { role: 'tablist' }, tabs)] : []), title, status, ...(tools.length ? [h('div', 'tacto-list-screen__tools', undefined, tools)] : [])]);
   const showHead = (): void => { head.dataset.shows = tabs.length && !title.textContent ? 'tabs' : 'title'; };
   showHead();
   const input = h('input', 'tacto-list-screen__input', { type: 'text', autocomplete: 'off', spellcheck: 'false', 'aria-label': 'Write' });
