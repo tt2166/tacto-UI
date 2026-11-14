@@ -1,0 +1,4 @@
+.tacto-tooltip{position:fixed;z-index:1100;max-width:min(260px,calc(100vw - 16px));padding:7px 10px;border-radius:8px;background:var(--tacto-oled);color:var(--tacto-oled-ink);box-shadow:var(--tacto-shadow-soft);font:500 12px/1.3 var(--tacto-f-ui);pointer-events:none;animation:tacto-tooltip-in .14s var(--tacto-ease-out) both}
+.tacto-tooltip[data-variant="bottom"]{--tacto-tooltip-from:-3px}
+@keyframes tacto-tooltip-in{from{opacity:0;transform:translateY(var(--tacto-tooltip-from,3px))}}
+@media (prefers-reduced-motion:reduce){.tacto-tooltip{animation:none}}

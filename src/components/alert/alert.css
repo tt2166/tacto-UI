@@ -1,0 +1,9 @@
+.tacto-alert{--tacto-alert-tone:var(--tacto-blue-500);display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:12px;padding:13px 16px;border-radius:12px;background:var(--tacto-bg-surface);box-shadow:var(--tacto-tile-ring),var(--tacto-shadow-soft);user-select:text;-webkit-user-select:text}
+.tacto-alert[data-tone="success"]{--tacto-alert-tone:var(--tacto-green-500)}
+.tacto-alert[data-tone="warning"]{--tacto-alert-tone:var(--tacto-orange-500)}
+.tacto-alert[data-tone="danger"]{--tacto-alert-tone:var(--tacto-red-500)}
+.tacto-alert__lamp{width:9px;height:9px;margin-top:4px;border-radius:50%;background:var(--tacto-alert-tone);box-shadow:0 0 8px -1px var(--tacto-alert-tone)}
+.tacto-alert__words{display:grid;gap:4px;min-width:0}
+.tacto-alert__title{font:600 13px/1.3 var(--tacto-f-ui);color:var(--tacto-text)}
+.tacto-alert__text{font:400 13px/1.45 var(--tacto-f-ui);color:var(--tacto-text-mute)}
+.tacto-alert__text:empty{display:none}

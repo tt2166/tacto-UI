@@ -43,6 +43,7 @@ function systemTick(): void {
     input.tabIndex = -1;
     tickLabel = document.createElement('label');
     tickLabel.setAttribute('aria-hidden', 'true');
+    tickLabel.inert = true;
     Object.assign(tickLabel.style, { position: 'fixed', left: '0', top: '0', width: '1px', height: '1px', overflow: 'hidden', opacity: '0.01', pointerEvents: 'none' });
     tickLabel.append(input);
     document.body.append(tickLabel);

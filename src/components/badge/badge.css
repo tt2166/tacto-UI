@@ -1,0 +1,8 @@
+.tacto-badge{--tacto-badge-tone:var(--tacto-dot-off);display:inline-flex;align-items:center;gap:7px;height:24px;padding:0 10px;border-radius:999px;background:var(--tacto-track);box-shadow:var(--tacto-recess-soft);color:var(--tacto-text-mute);vertical-align:middle;white-space:nowrap}
+.tacto-badge[data-tone="accent"]{--tacto-badge-tone:var(--tacto-accent)}
+.tacto-badge[data-tone="success"]{--tacto-badge-tone:var(--tacto-green-500)}
+.tacto-badge[data-tone="warning"]{--tacto-badge-tone:var(--tacto-orange-500)}
+.tacto-badge[data-tone="info"]{--tacto-badge-tone:var(--tacto-blue-500)}
+.tacto-badge__lamp{width:7px;height:7px;border-radius:50%;background:var(--tacto-badge-tone);box-shadow:var(--tacto-dot-inset)}
+.tacto-badge:not([data-tone="neutral"]) .tacto-badge__lamp{box-shadow:0 0 7px -1px var(--tacto-badge-tone)}
+.tacto-badge__text{font:600 11px/1 var(--tacto-f-label);letter-spacing:.07em;text-transform:uppercase}

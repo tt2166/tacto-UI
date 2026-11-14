@@ -1,0 +1,9 @@
+.tacto-dialog{width:min(400px,calc(100vw - 32px));margin:auto;padding:0;border:0;border-radius:18px;background:var(--tacto-bg-surface);color:var(--tacto-text);box-shadow:var(--tacto-tile-ring),var(--tacto-shadow-raised);user-select:text;-webkit-user-select:text}
+.tacto-dialog::backdrop{background:color-mix(in srgb,var(--tacto-oled) 48%,transparent)}
+.tacto-dialog[open]{animation:tacto-dialog-in .24s var(--tacto-ease-out) both}
+.tacto-dialog__body{display:grid;gap:8px;padding:22px 22px 6px}
+.tacto-dialog__title{margin:0;font:600 17px/1.25 var(--tacto-f-ui)}
+.tacto-dialog__text{margin:0;font:400 14px/1.5 var(--tacto-f-ui);color:var(--tacto-text-mute)}
+.tacto-dialog__keys{display:flex;justify-content:flex-end;gap:10px;padding:16px 22px 20px}
+@keyframes tacto-dialog-in{from{opacity:0;transform:translateY(8px) scale(.985)}}
+@media (prefers-reduced-motion:reduce){.tacto-dialog[open]{animation:none}}

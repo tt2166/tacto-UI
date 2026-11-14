@@ -1,0 +1,17 @@
+.tacto-accordion{display:grid;gap:6px;width:320px;max-width:100%}
+.tacto-accordion__item{border-radius:12px;background:var(--tacto-track);box-shadow:var(--tacto-recess-soft)}
+.tacto-accordion .tacto-accordion__key{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:12px;width:100%;height:46px;margin:0;padding:0 14px;border:0;border-radius:12px;background:var(--tacto-key-face);box-shadow:var(--tacto-key-bevel),var(--tacto-shadow-cap-low);color:var(--tacto-text);text-align:left;cursor:pointer;outline:none;transition:transform .08s var(--tacto-ease),box-shadow .08s var(--tacto-ease)}
+.tacto-accordion .tacto-accordion__key[data-pressed],.tacto-accordion__item[data-state="open"] .tacto-accordion__key{transform:translateY(1px);box-shadow:var(--tacto-key-bevel-down),var(--tacto-shadow-cap-down)}
+.tacto-accordion .tacto-accordion__key:focus-visible{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:3px}
+.tacto-accordion__number{font:500 11px/1 var(--tacto-f-mono);font-variant-numeric:tabular-nums;color:var(--tacto-text-faint)}
+.tacto-accordion__title{font:600 13px/1.2 var(--tacto-f-ui);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tacto-accordion__lamp{width:7px;height:7px;border-radius:50%;background:var(--tacto-dot-off);box-shadow:var(--tacto-dot-inset);transition:background .16s var(--tacto-ease),box-shadow .16s var(--tacto-ease)}
+.tacto-accordion__item[data-state="open"] .tacto-accordion__lamp{background:var(--tacto-indicator);box-shadow:var(--tacto-glow)}
+.tacto-accordion__chevron{width:16px;height:16px;color:var(--tacto-text-mute);transition:transform .24s var(--tacto-ease-out)}
+.tacto-accordion__item[data-state="open"] .tacto-accordion__chevron{transform:rotate(180deg)}
+.tacto-accordion__panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s var(--tacto-ease-out)}
+.tacto-accordion__item[data-state="open"] .tacto-accordion__panel{grid-template-rows:1fr}
+.tacto-accordion__content{min-height:0;overflow:hidden;padding:0 14px;font:400 13px/1.5 var(--tacto-f-ui);color:var(--tacto-text-mute);user-select:text;-webkit-user-select:text}
+.tacto-accordion__item[data-state="open"] .tacto-accordion__content{padding:12px 14px 14px}
+.tacto-accordion[data-disabled]{opacity:.5}
+@media (prefers-reduced-motion:reduce){.tacto-accordion__panel,.tacto-accordion__chevron,.tacto-accordion .tacto-accordion__key{transition:none}}

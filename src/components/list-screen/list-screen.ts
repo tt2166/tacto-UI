@@ -1,6 +1,7 @@
 import { createCore, exposeControl } from '../../core/control.js';
 import { applyBase, h, span, svgFromMarkup } from '../../core/dom.js';
 import { controlSound } from '../../core/sound/control-sound.js';
+import { playTyping } from '../../core/sound/typing.js';
 import type { ChangeSource, ControlOptions, TactoControl } from '../../core/types.js';
 
 export type ListStatIcon = 'reply' | 'repost' | 'like' | 'save' | 'view' | 'more';
@@ -241,8 +242,9 @@ export function createListScreen(options: ListScreenOptions = {}): ListScreenCon
     options.onTab?.(tab);
   };
   const onInputKey = (event: KeyboardEvent): void => {
-    if (event.key === 'Enter') { event.preventDefault(); options.onSubmit?.(input.value.trim()); }
+    if (event.key === 'Enter') { event.preventDefault(); sound.play('tap-down'); options.onSubmit?.(input.value.trim()); }
     else if (event.key === 'Escape') { event.preventDefault(); closeEditor(); body.focus(); }
+    else playTyping(sound, event);
   };
   const onToolClick = (event: MouseEvent): void => {
     const button = (event.target as Element).closest<HTMLButtonElement>('.tacto-list-screen__tool');

@@ -45,6 +45,12 @@ Read the matching file in `references/components/` before writing code: it lists
 | A length split into pieces | `createSegmentBar` (parts, gaps, the rest) | display |
 | A labelled figure | `createReadout` | display |
 | A readout | `createScreen` (caption, value, note on glass) | `string` |
+| Figures on a seven-segment display | `createLcd` (tag, value, ghost segments) | `string` |
+| A one-time code | `createOtpInput` | `string` |
+| Sections that open one at a time | `createAccordion` | `number` |
+| A status label, a notice | `createBadge`, `createAlert` | part |
+| A person or account | `createAvatar` (initials on a dot-matrix disc) | part |
+| A passing message, a question, a name on hover | `notify`, `createDialog`, `createTooltip` | function, part |
 | A whole piece of hardware | `createDevice` with `createPanel`, `createScreen`, `createGrille` and keys: read `references/devices.md` first | layout parts |
 
 ## A page of its own

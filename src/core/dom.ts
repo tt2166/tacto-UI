@@ -6,6 +6,7 @@ type Attrs = Readonly<Record<string, AttrValue>>;
 export function h<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string, attrs?: Attrs, children?: ReadonlyArray<Node | string>): HTMLElementTagNameMap[K] {
   const el = document.createElement(tag);
   if (className) el.className = className;
+  if (tag === 'button') el.tabIndex = 0;
   if (attrs) for (const key of Object.keys(attrs)) el.setAttribute(key, String(attrs[key]));
   if (children) el.append(...children);
   return el;

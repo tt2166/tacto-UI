@@ -2,6 +2,7 @@ import { createCore, exposeControl } from '../../core/control.js';
 import { applyBase, h, span } from '../../core/dom.js';
 import { clamp } from '../../core/math.js';
 import { controlSound } from '../../core/sound/control-sound.js';
+import { playTyping } from '../../core/sound/typing.js';
 import type { ChangeSource, ControlOptions, TactoControl } from '../../core/types.js';
 
 export type NumberFieldVariant = 'well' | 'display';
@@ -22,7 +23,6 @@ export type NumberFieldControl = TactoControl<number> & {
   setRange(min: number, max: number): void;
 };
 
-const TYPING_GAIN = 3;
 const LARGE_STEP = 10;
 
 export function createNumberField(options: NumberFieldOptions = {}): NumberFieldControl {
@@ -83,9 +83,7 @@ export function createNumberField(options: NumberFieldOptions = {}): NumberField
       event.preventDefault();
       field.value = text(core.value);
       field.blur();
-    } else if (event.key.length === 1 || event.key === 'Backspace' || event.key === 'Delete') {
-      sound.play('grain', { gain: TYPING_GAIN, pitch: event.key === 'Backspace' || event.key === 'Delete' ? -2 : 0 });
-    }
+    } else playTyping(sound, event);
   };
   const onFocus = (): void => { el.toggleAttribute('data-editing', true); field.select(); };
   const onPointerDown = (event: PointerEvent): void => {

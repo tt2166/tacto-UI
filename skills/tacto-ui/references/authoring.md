@@ -101,3 +101,5 @@ The worked examples are `../tacto-create/examples/time-disc/` (a kid's time disc
 - A hero sized to its cells: the time disc first floated in its panel with its figures cramped at the edge; it reads as a product once its panel inset is 2 and its scale sits inside the disc's own box.
 - A knob's arrow key moves at least one step, and the pull-turn knobs move a little more: test with `aria-valuenow`, not by counting presses.
 - Leave room for travel: anything that swings or slides needs its whole path inside the element, or it draws over its neighbours.
+
+Before changing anything in `src/core/`, read `engine.md`: it holds the reasons the code cannot carry in comments, and the browser quirks each part handles.

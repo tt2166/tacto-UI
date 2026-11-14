@@ -1,0 +1,12 @@
+.tacto-lcd{--tacto-lcd-height:36px;display:inline-grid;gap:7px;padding:10px 14px;border-radius:10px;background:var(--tacto-lcd);color:var(--tacto-lcd-ink);box-shadow:var(--tacto-recess-soft);line-height:1}
+.tacto-lcd[data-variant="oled"]{background:var(--tacto-oled);color:var(--tacto-oled-ink)}
+.tacto-lcd[data-size="sm"]{--tacto-lcd-height:22px;padding:7px 10px;border-radius:8px}
+.tacto-lcd[data-size="lg"]{--tacto-lcd-height:58px;padding:14px 18px;border-radius:12px}
+.tacto-lcd__tag{font:600 10px/1 var(--tacto-f-label);letter-spacing:.08em;text-transform:uppercase;opacity:.72}
+.tacto-lcd__tag:empty{display:none}
+.tacto-lcd__digits{display:flex;justify-content:flex-end;gap:calc(var(--tacto-lcd-height) * .12);height:var(--tacto-lcd-height);transform:skewX(-5deg);transform-origin:50% 100%}
+.tacto-lcd__digit{display:block;height:100%;aspect-ratio:10 / 18;fill:currentColor}
+.tacto-lcd__mark{display:block;height:100%;aspect-ratio:4 / 18;fill:currentColor}
+.tacto-lcd__segment{opacity:.09}
+.tacto-lcd__segment[data-lit]{opacity:1}
+.tacto-lcd[data-disabled]{opacity:.5}

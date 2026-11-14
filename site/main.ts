@@ -1,7 +1,8 @@
 import {
   createArcRuler, createButton, createChannelFader, createCheckbox, createDial, createDpad, createDropdown, createEncoder, createFader, createFunctionKey, createInput, createJoystick, createKey, createKeyStepper, createModeSwitch, createPadKey, createPlayButton, createRadioGroup, createRocker,
   createRockerStepper, createRuler, createScreen, createSlideSwitch, createSlotFader, createSwitch, createSynthKnob, createTabs, createTextarea, createThumbwheel, createTrim, createVolumeKnob, createWellKnob,
-  formatDegrees, KEY_ICONS, MODE_ICONS, PAD_KEY_GLYPHS, playSound, type JoystickValue, type ModeSwitchItem, type SoundName, type TactoControl,
+  createAccordion, createAlert, createAvatar, createBadge, createDialog, createLcd, createOtpInput, createTooltip, notify,
+  formatDegrees, KEY_ICONS, MODE_ICONS, PAD_KEY_GLYPHS, playSound, type JoystickValue, type ModeSwitchItem, type SoundName, type TactoControl, type TactoPart,
 } from '../src/index.js';
 import { mountCutStation } from './cut-station.js';
 import { mountCalculator } from './calculator.js';
@@ -54,6 +55,59 @@ function demoScreen(): TactoControl<string> {
 
 const stickFigure = (value: number): string => `${value < 0 ? '−' : '+'}${Math.abs(value).toFixed(1)}`;
 const stickText = (value: JoystickValue): string => `${stickFigure(value.x)} ${stickFigure(value.y)}`;
+
+function stillPart(part: TactoPart): TactoControl<string> {
+  return { el: part.el, value: '', set: () => undefined, setDisabled: () => undefined, onChange: () => () => undefined, destroy: () => part.destroy() };
+}
+
+function demoAlert(): TactoControl<string> {
+  const alert = createAlert({ title: 'Firmware 2.1 is ready', text: 'Restart the device to finish.', tone: 'info' });
+  alert.el.style.width = '300px';
+  return stillPart(alert);
+}
+
+function demoBadges(): TactoControl<string> {
+  const row = document.createElement('span');
+  row.style.display = 'inline-flex';
+  row.style.gap = '8px';
+  row.append(createBadge({ text: 'Live', tone: 'success' }).el, createBadge({ text: 'Beta', tone: 'accent' }).el, createBadge({ text: 'Idle' }).el);
+  return stillPart({ el: row, destroy: () => row.remove() });
+}
+
+function demoAvatars(): TactoControl<string> {
+  const row = document.createElement('span');
+  row.style.display = 'inline-flex';
+  row.style.gap = '10px';
+  row.append(createAvatar({ name: 'Low Tide', size: 48 }).el, createAvatar({ name: 'Moss', size: 48 }).el, createAvatar({ name: 'Studio North', size: 48 }).el);
+  return stillPart({ el: row, destroy: () => row.remove() });
+}
+
+const LCD_STEP_MS = 1000;
+
+function demoLcd(): TactoControl<string> {
+  const lcd = createLcd({ tag: 'Timer', value: '12:34', digits: 4, size: 'lg', label: 'Timer' });
+  let seconds = 12 * 60 + 34;
+  window.setInterval(() => {
+    seconds = seconds > 0 ? seconds - 1 : 15 * 60;
+    lcd.set(`${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`);
+  }, LCD_STEP_MS);
+  return lcd;
+}
+
+function demoToastKey(): TactoControl<boolean> {
+  return createButton({ text: 'Save', variant: 'solid', onPress: (presses) => { notify(`Saved take ${presses}`, { tone: 'success' }); } });
+}
+
+function demoDialogKey(): TactoControl<boolean> {
+  const dialog = createDialog({ title: 'Erase this pattern?', text: 'All 16 steps will be cleared.', confirm: 'Erase', onConfirm: () => { notify('Pattern erased', { tone: 'accent' }); } });
+  return createButton({ text: 'Erase', onPress: () => dialog.open() });
+}
+
+function demoTooltipKey(): TactoControl<boolean> {
+  const key = createKey({ variant: 'round', label: 'Repeat', icon: KEY_ICONS.repeat });
+  createTooltip(key.el, { text: 'Repeat the loop' });
+  return key;
+}
 
 function tile<V>(spec: TileSpec<V>): TileSpec<unknown> {
   return spec as unknown as TileSpec<unknown>;
@@ -136,14 +190,23 @@ const GROUPS: ReadonlyArray<TileGroup> = [
     tile({ code: 'DD1', name: 'Dropdown', size: 'wide', make: () => createDropdown({ label: 'Range', items: [{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }, { value: 'month', label: 'Month' }, { value: 'year', label: 'Year' }], value: 'week' }), read: titleCase }),
     tile({ code: 'IN1', name: 'Input field', size: 'wide', make: () => createInput({ label: 'Name', placeholder: 'Your name' }), read: (text: string) => (text ? `${text.length} chars` : 'Empty') }),
     tile({ code: 'TA1', name: 'Text area', size: 'wide', make: () => createTextarea({ label: 'Notes', placeholder: 'Notes for the cut list' }), read: (text: string) => (text ? `${text.length} chars` : 'Empty') }),
+    tile({ code: 'OT1', name: 'Code input', size: 'wide', make: () => createOtpInput({ label: 'Code', value: '204' }), read: (code: string) => code || 'Empty' }),
+    tile({ code: 'AC1', name: 'Accordion', size: 'wide', make: () => createAccordion({ label: 'Settings', value: 0, items: [{ title: 'Sound', text: 'Every control has a voice made in code.' }, { title: 'Haptics', text: 'A tap for keys, a tick for detents.' }, { title: 'Light', text: 'One light, from the top left.' }] }), read: (open: number) => (open < 0 ? 'Closed' : `Section ${open + 1}`) }),
+    tile({ code: 'TS1', name: 'Toast', make: demoToastKey, read: () => 'Press' }),
+    tile({ code: 'DG1', name: 'Dialog', make: demoDialogKey, read: () => 'Press' }),
+    tile({ code: 'TT1', name: 'Tooltip', make: demoTooltipKey, read: () => 'Hover' }),
     ],
   },
   {
     title: 'Readouts',
     tiles: [
+    tile({ code: 'LC1', name: 'LCD', size: 'wide', make: demoLcd, read: (text: string) => text }),
     tile({ code: 'SC1', name: 'Screen', size: 'wide', make: demoScreen, read: (text: string) => text }),
     tile({ code: 'RL1', name: 'Ruler', size: 'wide', fill: true, make: () => createRuler({ label: 'Ruler', value: 100, unit: 'mm' }), read: (value: number) => `${Math.round(value)} mm` }),
     tile({ code: 'RL2', name: 'Arc ruler', size: 'wide', fill: true, make: () => createArcRuler({ label: 'Arc ruler', value: 100, unit: 'mm' }), read: (value: number) => `${Math.round(value)} mm` }),
+    tile({ code: 'AL1', name: 'Alert', size: 'wide', make: demoAlert, read: () => 'Info' }),
+    tile({ code: 'BD1', name: 'Badge', size: 'wide', make: demoBadges, read: () => 'Status' }),
+    tile({ code: 'AV1', name: 'Avatar', make: demoAvatars, read: () => 'Dot matrix' }),
     ],
   },
 ];
