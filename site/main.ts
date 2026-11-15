@@ -344,7 +344,7 @@ const GROUPS: ReadonlyArray<TileGroup> = [
     tile({ code: 'MT1', name: 'Meter', make: demoMeter, read: (value: number) => `${Math.round(value)} dB` }),
     tile({ code: 'BG1', name: 'Bar graph', make: demoBarGraph, read: (levels: ReadonlyArray<number>) => `${levels.length} channels` }),
     tile({ code: 'SK1', name: 'Skeleton', make: () => stillPart(createSkeleton({ lines: 3, avatar: true })), read: () => 'Loading' }),
-    tile({ code: 'IC1', name: 'Icon', make: () => stillEl(rowOf(14, ...(['home', 'search', 'bell', 'heart', 'settings'] as const).map((name) => createIcon({ name, size: 24, label: name }).el))), read: () => '36 symbols' }),
+    tile({ code: 'IC1', name: 'Icon', make: () => stillEl(rowOf(14, ...(['home', 'search', 'bell', 'heart', 'settings'] as const).map((name) => createIcon({ name, size: 24, label: name }).el))), read: () => '40 symbols' }),
     tile({ code: 'CD1', name: 'Card', make: () => { const card = createCard({ title: 'Take 4', caption: '0:42', text: 'Recorded at the workbench, 48 kHz.' }); card.el.style.width = '230px'; return stillPart(card); }, read: () => 'Panel' }),
     tile({ code: 'FD1', name: 'Feed', size: 'wide', make: () => stillPart(createFeed({ items: [{ who: 'Moss', did: 'saved a new take', when: '2m' }, { who: 'Low Tide', did: 'shared Field rain', when: '1h' }, { who: 'Studio North', did: 'joined the session', when: '3h' }] })), read: () => 'Activity' }),
     tile({ code: 'CB1', name: 'Code block', size: 'wide', make: () => { const block = createCodeBlock({ caption: 'TypeScript', code: CODE_SAMPLE }); block.el.style.width = '340px'; return stillPart(block); }, read: () => 'Copy' }),
