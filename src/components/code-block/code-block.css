@@ -1,0 +1,10 @@
+.tacto-code-block{display:grid;width:360px;max-width:100%;border-radius:14px;background:var(--tacto-oled);color:var(--tacto-oled-ink);box-shadow:var(--tacto-recess-soft);overflow:hidden}
+.tacto-code-block__head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 8px 0 16px;box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--tacto-oled-ink) 12%,transparent)}
+.tacto-code-block__caption{font:600 10px/1 var(--tacto-f-label);letter-spacing:.09em;text-transform:uppercase;opacity:.6}
+.tacto-code-block__pre{margin:0;padding:14px 16px 16px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--tacto-oled-ink) 30%,transparent) transparent;outline:none;touch-action:pan-x pan-y;user-select:text;-webkit-user-select:text}
+.tacto-code-block__pre:focus-visible{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:-3px}
+.tacto-code-block__code{font:400 13px/1.6 var(--tacto-f-mono);font-variant-numeric:tabular-nums;white-space:pre;tab-size:2}
+.tacto-code-block__token[data-token="comment"]{opacity:.45}
+.tacto-code-block__token[data-token="string"]{color:var(--tacto-green-500)}
+.tacto-code-block__token[data-token="number"]{color:var(--tacto-orange-500)}
+.tacto-code-block__token[data-token="keyword"]{color:var(--tacto-accent)}

@@ -1,6 +1,6 @@
 # Tacto UI
 
-Tactile hardware controls for the web: switches, rockers, faders, knobs, keys, a ruler, a mode switch, and the web's standard button, checkbox, radio group, tabs, dropdown, input field, text area, code input, accordion and progress bar, an LCD, badges, alerts, avatars, toasts, dialogs and tooltips, all lit by one light from the top-left. Shadows fall the right way, cuts read as cuts, pressed keys sink, and nothing's lighting turns when a knob does.
+Tactile hardware controls for the web: switches, rockers, faders, knobs, keys, a ruler, a mode switch, and the web's standard button, checkbox, radio group, tabs, dropdown, input field, text area, code input, accordion and progress bar, an LCD, badges, alerts, avatars, toasts, dialogs and tooltips, and the parts an app needs round them (menus, a menubar, a command palette, a drawer, popovers, a combobox, a calendar and date picker, a data table, pagination, a toolbar, a navbar and more), all lit by one light from the top-left. Shadows fall the right way, cuts read as cuts, pressed keys sink, and nothing's lighting turns when a knob does.
 
 - **Framework-free TypeScript.** Every control is a typed `createX(options)` that returns its element and a small API. Use it from plain TypeScript, React, Svelte, or a single HTML file.
 - **No dependencies, nothing fetched.** One typeface, Geist, bundled under the SIL Open Font Licence.

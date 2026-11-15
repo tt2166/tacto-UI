@@ -1,0 +1,13 @@
+.tacto-carousel{display:grid;gap:12px;width:300px;max-width:100%}
+.tacto-carousel__glass{border-radius:14px;background:var(--tacto-oled);color:var(--tacto-oled-ink);box-shadow:var(--tacto-recess-soft);overflow:hidden;outline:none;touch-action:pan-y;cursor:grab}
+.tacto-carousel__glass:focus-visible{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:3px}
+.tacto-carousel__reel{--tacto-carousel-at:0;--tacto-carousel-pull:0px;display:flex;transform:translateX(calc(var(--tacto-carousel-at) * -100% + var(--tacto-carousel-pull)));transition:transform .36s var(--tacto-ease-out)}
+.tacto-carousel__reel[data-state="dragging"]{transition:none}
+.tacto-carousel__slide{flex:0 0 100%;display:grid;place-items:center;min-height:130px;padding:18px;font:500 15px/1.4 var(--tacto-f-ui);text-align:center}
+.tacto-carousel__keys{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tacto-carousel__next .tacto-key__icon{transform:scaleX(-1)}
+.tacto-carousel__dots{display:flex;gap:7px}
+.tacto-carousel .tacto-carousel__dot{width:7px;height:7px;margin:0;padding:0;border:0;border-radius:50%;background:var(--tacto-dot-off);box-shadow:var(--tacto-dot-inset);cursor:pointer;outline:none}
+.tacto-carousel .tacto-carousel__dot[data-state="on"]{background:var(--tacto-indicator);box-shadow:var(--tacto-glow)}
+.tacto-carousel[data-disabled]{opacity:.5}
+@media (prefers-reduced-motion:reduce){.tacto-carousel__reel{transition:none}}

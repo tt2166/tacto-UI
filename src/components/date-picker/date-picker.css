@@ -1,0 +1,8 @@
+.tacto-date-picker{display:inline-block;vertical-align:middle}
+.tacto-date-picker .tacto-date-picker__key{display:inline-flex;align-items:center;justify-content:space-between;gap:14px;min-width:170px;height:42px;margin:0;padding:0 12px 0 14px;border:0;border-radius:10px;background:var(--tacto-track);box-shadow:var(--tacto-recess-soft);color:var(--tacto-text);cursor:pointer;outline:none}
+.tacto-date-picker .tacto-date-picker__key[data-pressed]{transform:translateY(1px)}
+.tacto-date-picker .tacto-date-picker__key:focus-visible{box-shadow:var(--tacto-recess-soft),0 0 0 var(--tacto-focus-width) var(--tacto-accent)}
+.tacto-date-picker__text{font:500 14px/1 var(--tacto-f-mono);font-variant-numeric:tabular-nums}
+.tacto-date-picker__icon{width:19px;height:19px;color:var(--tacto-text-mute);overflow:visible}
+.tacto-date-picker__icon .tacto-key__ink{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tacto-date-picker[data-disabled]{opacity:.5}

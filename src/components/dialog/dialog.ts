@@ -8,6 +8,7 @@ export interface DialogOptions {
   readonly content?: HTMLElement;
   readonly confirm?: string;
   readonly cancel?: string | null;
+  readonly alert?: boolean;
   readonly onConfirm?: () => void;
   readonly onCancel?: () => void;
   readonly sound?: boolean;
@@ -25,7 +26,7 @@ let dialogCount = 0;
 export function createDialog(options: DialogOptions): DialogControl {
   dialogCount += 1;
   const titleId = `tacto-dialog-title-${dialogCount}`;
-  const el = h('dialog', undefined, { 'aria-labelledby': titleId });
+  const el = h('dialog', undefined, { 'aria-labelledby': titleId, ...(options.alert ? { role: 'alertdialog' } : {}) });
   applyBase(el, 'tacto-dialog', { className: options.className });
   const close = (): void => { if (el.open) el.close(); };
   const confirm = createButton({ text: options.confirm ?? 'OK', variant: 'solid', sound: options.sound, onPress: () => { close(); options.onConfirm?.(); } });
@@ -36,7 +37,7 @@ export function createDialog(options: DialogOptions): DialogControl {
   el.append(body, h('div', 'tacto-dialog__keys', undefined, cancel ? [cancel.el, confirm.el] : [confirm.el]));
   const onDismiss = (): void => { options.onCancel?.(); };
   const onBackdrop = (event: MouseEvent): void => {
-    if (event.target !== el) return;
+    if (event.target !== el || options.alert) return;
     close();
     options.onCancel?.();
   };
@@ -59,4 +60,8 @@ export function createDialog(options: DialogOptions): DialogControl {
       el.remove();
     },
   };
+}
+
+export function createAlertDialog(options: DialogOptions): DialogControl {
+  return createDialog({ ...options, alert: true });
 }

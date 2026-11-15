@@ -1,0 +1,3 @@
+.tacto-toolbar{display:inline-flex;align-items:center;gap:12px;max-width:100%;padding:8px 12px;border-radius:16px;background:var(--tacto-bg-surface);box-shadow:var(--tacto-tile-ring),var(--tacto-shadow-soft)}
+.tacto-toolbar__group{display:inline-flex;align-items:center;gap:8px}
+.tacto-toolbar__rule{align-self:stretch;width:1px;margin:4px 0;background:var(--tacto-keyline);box-shadow:1px 0 0 var(--tacto-highlight)}

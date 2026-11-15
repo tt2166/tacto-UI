@@ -1,0 +1,9 @@
+.tacto-meter{display:grid;gap:8px;width:220px;max-width:100%}
+.tacto-meter__head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.tacto-meter__label{font:600 10px/1 var(--tacto-f-label);letter-spacing:.09em;text-transform:uppercase;color:var(--tacto-text-mute)}
+.tacto-meter__figure{font:500 13px/1 var(--tacto-f-mono);font-variant-numeric:tabular-nums;color:var(--tacto-text)}
+.tacto-meter__track{display:flex;gap:2px;padding:4px;border-radius:7px;background:var(--tacto-oled);box-shadow:var(--tacto-recess-soft)}
+.tacto-meter__cell{flex:1;height:10px;border-radius:1.5px;background:color-mix(in srgb,var(--tacto-oled-ink) 13%,transparent)}
+.tacto-meter__cell[data-state="on"]{background:var(--tacto-green-500);box-shadow:0 0 5px -1px var(--tacto-green-500)}
+.tacto-meter__cell[data-state="warn"]{background:var(--tacto-accent);box-shadow:0 0 5px -1px var(--tacto-accent)}
+.tacto-meter[data-disabled]{opacity:.5}

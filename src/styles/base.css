@@ -6,3 +6,7 @@
 .tacto-label{font-family:var(--tacto-f-label);font-size:11px;letter-spacing:.04em;color:var(--tacto-text-mute)}
 .tacto-readout{font-family:var(--tacto-f-mono);font-size:11.5px;color:var(--tacto-text);font-variant-numeric:tabular-nums}
 .tacto-key__button,.tacto-key-stepper__key,.tacto-rocker-stepper__key,.tacto-play-button,.tacto-mode-switch__key{touch-action:none}
+.tacto-floating{position:fixed;z-index:1050;margin:0;animation:tacto-floating-in .16s var(--tacto-ease-out) both}
+.tacto-floating[data-placement="top"]{--tacto-floating-from:4px}
+@keyframes tacto-floating-in{from{opacity:0;transform:translateY(var(--tacto-floating-from,-4px))}}
+@media (prefers-reduced-motion:reduce){.tacto-floating{animation:none}}

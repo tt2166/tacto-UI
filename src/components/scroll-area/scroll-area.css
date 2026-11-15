@@ -1,0 +1,9 @@
+.tacto-scroll-area{--tacto-scroll-area-height:180px;position:relative;border-radius:12px;background:var(--tacto-track);box-shadow:var(--tacto-recess-soft);overflow:hidden}
+.tacto-scroll-area__viewport{max-height:var(--tacto-scroll-area-height);overflow-y:auto;overscroll-behavior:contain;padding:12px 14px;font:400 13px/1.6 var(--tacto-f-ui);color:var(--tacto-text-mute);scrollbar-width:thin;scrollbar-color:var(--tacto-text-faint) transparent;outline:none;touch-action:pan-y;user-select:text;-webkit-user-select:text}
+.tacto-scroll-area__viewport::-webkit-scrollbar{width:10px}
+.tacto-scroll-area__viewport::-webkit-scrollbar-thumb{border:3px solid transparent;border-radius:5px;background:var(--tacto-text-faint);background-clip:padding-box}
+.tacto-scroll-area__viewport:focus-visible{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:-2px}
+.tacto-scroll-area::before,.tacto-scroll-area::after{content:"";position:absolute;left:0;right:10px;height:18px;pointer-events:none;opacity:0;transition:opacity .16s var(--tacto-ease);z-index:1}
+.tacto-scroll-area::before{top:0;background:linear-gradient(var(--tacto-track),transparent)}
+.tacto-scroll-area::after{bottom:0;background:linear-gradient(transparent,var(--tacto-track))}
+.tacto-scroll-area[data-more-above]::before,.tacto-scroll-area[data-more-below]::after{opacity:1}

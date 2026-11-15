@@ -1,0 +1,9 @@
+.tacto-bar-graph{display:inline-block;padding:6px;border-radius:14px;background:var(--tacto-oled);color:var(--tacto-oled-ink);box-shadow:var(--tacto-recess-soft)}
+.tacto-bar-graph__glass{display:flex;align-items:flex-end;gap:8px;padding:10px 12px 8px}
+.tacto-bar-graph__channel{display:grid;justify-items:center;gap:7px}
+.tacto-bar-graph__column{display:grid;gap:2px}
+.tacto-bar-graph__cell{width:16px;height:5px;border-radius:1px;background:color-mix(in srgb,var(--tacto-oled-ink) 13%,transparent)}
+.tacto-bar-graph__cell[data-state="on"]{background:var(--tacto-green-500);box-shadow:0 0 5px -1px var(--tacto-green-500)}
+.tacto-bar-graph__cell[data-state="warn"]{background:var(--tacto-accent);box-shadow:0 0 5px -1px var(--tacto-accent)}
+.tacto-bar-graph__name{font:600 9px/1 var(--tacto-f-label);letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.tacto-bar-graph[data-disabled]{opacity:.5}

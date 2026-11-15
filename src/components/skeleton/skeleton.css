@@ -1,0 +1,7 @@
+.tacto-skeleton{display:flex;align-items:center;gap:12px;width:240px;max-width:100%}
+.tacto-skeleton__disc{flex:none;width:40px;height:40px;border-radius:50%}
+.tacto-skeleton__lines{flex:1;display:grid;gap:9px}
+.tacto-skeleton__line{height:10px;border-radius:5px}
+.tacto-skeleton__disc,.tacto-skeleton__line{background:linear-gradient(100deg,var(--tacto-track) 30%,var(--tacto-highlight) 50%,var(--tacto-track) 70%) 0 0 / 300% 100%;box-shadow:var(--tacto-recess-soft);animation:tacto-skeleton-sweep 1.6s linear infinite}
+@keyframes tacto-skeleton-sweep{from{background-position:100% 0}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.tacto-skeleton__disc,.tacto-skeleton__line{animation:none}}

@@ -1,0 +1,4 @@
+.tacto-menubar{display:inline-flex;gap:2px;padding:4px;border-radius:12px;background:var(--tacto-bg-surface);box-shadow:var(--tacto-tile-ring),var(--tacto-shadow-soft)}
+.tacto-menubar .tacto-menubar__title{height:30px;margin:0;padding:0 11px;border:0;border-radius:8px;background:none;color:var(--tacto-text);font:500 13px/1 var(--tacto-f-ui);cursor:pointer;outline:none}
+.tacto-menubar .tacto-menubar__title[data-pressed],.tacto-menubar .tacto-menubar__title[data-state="on"]{background:var(--tacto-track);box-shadow:var(--tacto-recess-soft)}
+.tacto-menubar .tacto-menubar__title:focus-visible{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:1px}

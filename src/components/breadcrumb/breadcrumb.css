@@ -1,0 +1,8 @@
+.tacto-breadcrumb{display:inline-block;max-width:100%;padding:9px 14px;border-radius:10px;background:var(--tacto-oled);color:var(--tacto-oled-ink);box-shadow:var(--tacto-recess-soft)}
+.tacto-breadcrumb__trail{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;padding:0;list-style:none}
+.tacto-breadcrumb__step{display:flex;align-items:center;gap:8px}
+.tacto-breadcrumb .tacto-breadcrumb__link{margin:0;padding:3px 2px;border:0;border-radius:4px;background:none;color:inherit;opacity:.62;font:500 12px/1 var(--tacto-f-label);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;outline:none}
+.tacto-breadcrumb .tacto-breadcrumb__link:hover,.tacto-breadcrumb .tacto-breadcrumb__link[data-pressed]{opacity:1}
+.tacto-breadcrumb .tacto-breadcrumb__link:focus-visible{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:2px;opacity:1}
+.tacto-breadcrumb__mark{opacity:.35;font:500 12px/1 var(--tacto-f-label)}
+.tacto-breadcrumb__here{padding:3px 2px;font:600 12px/1 var(--tacto-f-label);letter-spacing:.06em;text-transform:uppercase}

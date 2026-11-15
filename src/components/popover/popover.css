@@ -1,0 +1,3 @@
+.tacto-popover{display:grid;gap:8px;width:max-content;max-width:min(300px,calc(100vw - 16px));padding:16px;border-radius:14px;background:var(--tacto-bg-surface);color:var(--tacto-text);box-shadow:var(--tacto-tile-ring),var(--tacto-shadow-raised);outline:none;user-select:text;-webkit-user-select:text}
+.tacto-popover__title{margin:0;font:600 14px/1.25 var(--tacto-f-ui)}
+.tacto-popover__text{margin:0;font:400 13px/1.5 var(--tacto-f-ui);color:var(--tacto-text-mute)}

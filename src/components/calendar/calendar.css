@@ -1,0 +1,14 @@
+.tacto-calendar{display:grid;gap:10px;width:266px;padding:12px;border-radius:16px;background:var(--tacto-bg-surface);box-shadow:var(--tacto-tile-ring),var(--tacto-shadow-soft)}
+.tacto-calendar__head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px}
+.tacto-calendar__glass{display:grid;place-items:center;height:32px;border-radius:8px;background:var(--tacto-lcd);color:var(--tacto-lcd-ink);box-shadow:var(--tacto-recess-soft)}
+.tacto-calendar__month{font:600 11px/1 var(--tacto-f-label);letter-spacing:.08em;text-transform:uppercase}
+.tacto-calendar .tacto-calendar__key{display:grid;place-items:center;width:32px;height:32px;margin:0;padding:0;border:0;border-radius:50%;background:var(--tacto-key-face);box-shadow:var(--tacto-key-bevel),var(--tacto-shadow-cap-low);color:var(--tacto-text);cursor:pointer;outline:none}
+.tacto-calendar .tacto-calendar__key:focus-visible,.tacto-calendar .tacto-calendar__day:focus-visible{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:2px}
+.tacto-calendar__arrow{width:16px;height:16px}
+.tacto-calendar__weekdays,.tacto-calendar__grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.tacto-calendar__weekday{text-align:center;font:600 9px/1 var(--tacto-f-label);letter-spacing:.08em;text-transform:uppercase;color:var(--tacto-text-faint)}
+.tacto-calendar .tacto-calendar__day{position:relative;display:grid;place-items:center;aspect-ratio:1;margin:0;padding:0;border:0;border-radius:8px;background:var(--tacto-key-face);box-shadow:var(--tacto-key-bevel),var(--tacto-shadow-cap-low);color:var(--tacto-text);font:500 12px/1 var(--tacto-f-mono);font-variant-numeric:tabular-nums;cursor:pointer;outline:none}
+.tacto-calendar .tacto-calendar__day[data-state="on"]{transform:translateY(1px);background:var(--tacto-accent);color:var(--tacto-on-accent);box-shadow:var(--tacto-key-bevel-down),var(--tacto-shadow-cap-down);font-weight:600}
+.tacto-calendar .tacto-calendar__day[data-today]::after{content:"";position:absolute;bottom:4px;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.6}
+.tacto-calendar .tacto-calendar__day:disabled{opacity:.3;cursor:default}
+.tacto-calendar[data-disabled]{opacity:.5}

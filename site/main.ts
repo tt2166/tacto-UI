@@ -2,6 +2,9 @@ import {
   createArcRuler, createButton, createChannelFader, createCheckbox, createDial, createDpad, createDropdown, createEncoder, createFader, createFunctionKey, createInput, createJoystick, createKey, createKeyStepper, createModeSwitch, createPadKey, createPlayButton, createRadioGroup, createRocker,
   createRockerStepper, createRuler, createScreen, createSlideSwitch, createSlotFader, createSwitch, createSynthKnob, createTabs, createTextarea, createThumbwheel, createTrim, createVolumeKnob, createWellKnob,
   createAccordion, createAlert, createAvatar, createBadge, createDialog, createLcd, createOtpInput, createTooltip, notify,
+  createAlertDialog, createBarGraph, createBreadcrumb, createCalendar, createCard, createCarousel, createCodeBlock, createCollapsible, createCombobox, createCommandPalette,
+  createContextMenu, createDataTable, createDatePicker, createDrawer, createFeed, createFieldset, createHoverCard, createIcon, createMenu, createMenubar, createMeter, createNavbar,
+  createPageWheel, createPagination, createPopover, createResizable, createScrollArea, createSeparator, createSideTabs, createSkeleton, createToggleGroup, createToolbar,
   formatDegrees, KEY_ICONS, MODE_ICONS, PAD_KEY_GLYPHS, playSound, type JoystickValue, type ModeSwitchItem, type SoundName, type TactoControl, type TactoPart,
 } from '../src/index.js';
 import { mountCutStation } from './cut-station.js';
@@ -109,6 +112,135 @@ function demoTooltipKey(): TactoControl<boolean> {
   return key;
 }
 
+function rowOf(gap: number, ...parts: ReadonlyArray<HTMLElement>): HTMLElement {
+  const row = document.createElement('span');
+  row.style.display = 'inline-flex';
+  row.style.alignItems = 'center';
+  row.style.gap = `${gap}px`;
+  row.append(...parts);
+  return row;
+}
+
+function stackOf(width: number, ...parts: ReadonlyArray<HTMLElement>): HTMLElement {
+  const stack = document.createElement('div');
+  stack.style.display = 'grid';
+  stack.style.gap = '14px';
+  stack.style.width = `${width}px`;
+  stack.append(...parts);
+  return stack;
+}
+
+function words(text: string): HTMLElement {
+  const block = document.createElement('div');
+  block.textContent = text;
+  block.style.whiteSpace = 'pre-line';
+  return block;
+}
+
+const stillEl = (el: HTMLElement): TactoControl<string> => stillPart({ el, destroy: () => el.remove() });
+
+const METER_STEP_MS = 900;
+
+function demoMeter(): TactoControl<number> {
+  const meter = createMeter({ label: 'Input', value: 62, unit: 'dB', warnAt: 85 });
+  window.setInterval(() => meter.set(40 + Math.round(Math.random() * 58), { silent: true }), METER_STEP_MS);
+  return meter;
+}
+
+function demoBarGraph(): TactoControl<ReadonlyArray<number>> {
+  const graph = createBarGraph({ label: 'Mix', channels: ['Kick', 'Snr', 'Hat', 'Bass', 'Pad'], value: [70, 52, 38, 81, 44] });
+  window.setInterval(() => graph.set(graph.value.map((level) => Math.max(8, Math.min(100, level + Math.round((Math.random() - 0.5) * 36)))), { silent: true }), METER_STEP_MS / 3);
+  return graph;
+}
+
+function demoMenu(): TactoControl<string> {
+  return stillPart(createMenu({ label: 'Track menu', items: [
+    { label: 'Rename', hint: 'R', onPick: () => notify('Rename') },
+    { label: 'Duplicate', hint: 'D', onPick: () => notify('Duplicated', { tone: 'success' }) },
+    { label: 'Loop', checked: true, onPick: (on) => notify(on ? 'Loop on' : 'Loop off') },
+    { label: 'Delete', danger: true, rule: true, onPick: () => notify('Deleted', { tone: 'accent' }) },
+  ] }));
+}
+
+function demoMenubar(): TactoControl<string> {
+  return stillPart(createMenubar({ menus: [
+    { label: 'File', items: [{ label: 'New', hint: 'N', onPick: () => notify('New file') }, { label: 'Open', hint: 'O', onPick: () => notify('Open') }, { label: 'Export', rule: true, onPick: () => notify('Exported', { tone: 'success' }) }] },
+    { label: 'Edit', items: [{ label: 'Undo', hint: 'Z', onPick: () => notify('Undone') }, { label: 'Redo', onPick: () => notify('Redone') }] },
+    { label: 'View', items: [{ label: 'Grid', checked: true, onPick: (on) => notify(on ? 'Grid on' : 'Grid off') }, { label: 'Rulers', checked: false, onPick: (on) => notify(on ? 'Rulers on' : 'Rulers off') }] },
+  ] }));
+}
+
+function demoContextMenu(): TactoControl<string> {
+  const pad = createCard({ title: 'Take 4', caption: 'Right-click', text: 'Right-click, or press and hold on touch.' });
+  pad.el.style.width = '250px';
+  createContextMenu(pad.el, { items: [{ label: 'Play', onPick: () => notify('Playing') }, { label: 'Keep', checked: false, onPick: (on) => notify(on ? 'Kept' : 'Not kept') }, { label: 'Discard', danger: true, rule: true, onPick: () => notify('Discarded', { tone: 'accent' }) }] });
+  return stillPart(pad);
+}
+
+function demoPopover(): TactoControl<boolean> {
+  const key = createButton({ text: 'Details' });
+  createPopover(key.el, { title: 'Sample rate', text: '48 kHz, 24 bit. Change it in Settings.' });
+  return key;
+}
+
+function demoHoverCard(): TactoControl<string> {
+  const who = createAvatar({ name: 'Low Tide', size: 48 });
+  who.el.tabIndex = 0;
+  createHoverCard(who.el, { title: 'Low Tide', text: 'Field recordings and slow loops. 1,204 followers.' });
+  return stillPart(who);
+}
+
+function demoDrawerKey(): TactoControl<boolean> {
+  const drawer = createDrawer({ title: 'Settings', text: 'These apply to this device only.', content: stackOf(280, createFieldset({ legend: 'Output', content: [createToggleGroup({ label: 'Output', items: [{ value: 'l', label: 'L' }, { value: 'r', label: 'R' }], multiple: true, value: ['l', 'r'] }).el] }).el) });
+  return createButton({ text: 'Settings', onPress: () => drawer.open() });
+}
+
+function demoCommandKey(): TactoControl<boolean> {
+  const palette = createCommandPalette({ hotkey: true, commands: [
+    { group: 'Transport', label: 'Play', hint: 'Space', onRun: () => notify('Playing', { tone: 'success' }) },
+    { group: 'Transport', label: 'Record', hint: 'R', onRun: () => notify('Recording', { tone: 'accent' }) },
+    { group: 'Pattern', label: 'Clear pattern', onRun: () => notify('Pattern cleared') },
+    { group: 'Pattern', label: 'Copy pattern', onRun: () => notify('Pattern copied') },
+    { group: 'View', label: 'Toggle theme', onRun: () => notify('Use the switch at the top right') },
+  ] });
+  return createButton({ text: 'Commands', onPress: () => palette.open() });
+}
+
+function demoAlertDialogKey(): TactoControl<boolean> {
+  const dialog = createAlertDialog({ title: 'Factory reset?', text: 'Every pattern and setting will be erased. This cannot be undone.', confirm: 'Reset', onConfirm: () => notify('Reset', { tone: 'accent' }) });
+  return createButton({ text: 'Reset', onPress: () => dialog.open() });
+}
+
+function demoToolbar(): TactoControl<string> {
+  return stillPart(createToolbar({ label: 'Editing', groups: [
+    [createKey({ variant: 'round', plate: false, size: 36, label: 'Undo', icon: KEY_ICONS.back }).el, createKey({ variant: 'round', plate: false, size: 36, label: 'Repeat', icon: KEY_ICONS.repeat }).el],
+    [createToggleGroup({ label: 'Style', multiple: true, items: [{ value: 'b', label: 'B' }, { value: 'i', label: 'I' }, { value: 'u', label: 'U' }], value: ['b'] }).el],
+    [createKey({ variant: 'round', plate: false, size: 36, label: 'Share', icon: KEY_ICONS.share }).el],
+  ] }));
+}
+
+const TABLE_ROWS = [
+  { name: 'Kick 808', length: 0.42, state: { status: 'Ready', tone: 'success' as const } },
+  { name: 'Snare tight', length: 0.18, state: { status: 'Ready', tone: 'success' as const } },
+  { name: 'Field rain', length: 12.6, state: { status: 'Loading', tone: 'warning' as const } },
+  { name: 'Pad glass', length: 4.05, state: { status: 'Idle' } },
+];
+
+function demoTable(): TactoControl<number> {
+  const table = createDataTable({
+    label: 'Samples', value: 0, rows: TABLE_ROWS,
+    columns: [{ key: 'name', label: 'Name', sortable: true }, { key: 'length', label: 'Sec', align: 'end', sortable: true }, { key: 'state', label: 'State' }],
+    rowMenu: (row) => [{ label: 'Audition', onPick: () => notify(`Playing ${String(row.name)}`) }, { label: 'Remove', danger: true, rule: true, onPick: () => notify(`Removed ${String(row.name)}`, { tone: 'accent' }) }],
+  });
+  table.el.style.width = '380px';
+  return table;
+}
+
+const CODE_SAMPLE = `import { createKey } from 'tacto-ui';
+
+const rec = createKey({ label: 'Record', lamp: true });
+rec.onChange((on) => console.log(on)); // true while held`;
+
 function tile<V>(spec: TileSpec<V>): TileSpec<unknown> {
   return spec as unknown as TileSpec<unknown>;
 }
@@ -207,6 +339,43 @@ const GROUPS: ReadonlyArray<TileGroup> = [
     tile({ code: 'AL1', name: 'Alert', size: 'wide', make: demoAlert, read: () => 'Info' }),
     tile({ code: 'BD1', name: 'Badge', size: 'wide', make: demoBadges, read: () => 'Status' }),
     tile({ code: 'AV1', name: 'Avatar', make: demoAvatars, read: () => 'Dot matrix' }),
+    tile({ code: 'MT1', name: 'Meter', make: demoMeter, read: (value: number) => `${Math.round(value)} dB` }),
+    tile({ code: 'BG1', name: 'Bar graph', make: demoBarGraph, read: (levels: ReadonlyArray<number>) => `${levels.length} channels` }),
+    tile({ code: 'SK1', name: 'Skeleton', make: () => stillPart(createSkeleton({ lines: 3, avatar: true })), read: () => 'Loading' }),
+    tile({ code: 'IC1', name: 'Icon', make: () => stillEl(rowOf(14, ...(['home', 'search', 'bell', 'heart', 'settings'] as const).map((name) => createIcon({ name, size: 24, label: name }).el))), read: () => '35 symbols' }),
+    tile({ code: 'CD1', name: 'Card', make: () => { const card = createCard({ title: 'Take 4', caption: '0:42', text: 'Recorded at the workbench, 48 kHz.' }); card.el.style.width = '230px'; return stillPart(card); }, read: () => 'Panel' }),
+    tile({ code: 'FD1', name: 'Feed', size: 'wide', make: () => stillPart(createFeed({ items: [{ who: 'Moss', did: 'saved a new take', when: '2m' }, { who: 'Low Tide', did: 'shared Field rain', when: '1h' }, { who: 'Studio North', did: 'joined the session', when: '3h' }] })), read: () => 'Activity' }),
+    tile({ code: 'CB1', name: 'Code block', size: 'wide', make: () => stillPart(createCodeBlock({ caption: 'TypeScript', code: CODE_SAMPLE })), read: () => 'Copy' }),
+    tile({ code: 'DT1', name: 'Data table', size: 'wide', make: demoTable, read: (row: number) => (row < 0 ? 'None' : `Row ${row + 1}`) }),
+  ],
+  },
+  {
+    title: 'App parts',
+    tiles: [
+    tile({ code: 'NV1', name: 'Navbar', size: 'wide', fill: true, make: () => createNavbar({ brand: 'T-1', value: 'mix', items: [{ value: 'mix', label: 'Mix' }, { value: 'edit', label: 'Edit' }, { value: 'files', label: 'Files' }] }), read: (page: string) => titleCase(page) }),
+    tile({ code: 'BC1', name: 'Breadcrumb', size: 'wide', make: () => stillPart(createBreadcrumb({ items: [{ label: 'Projects' }, { label: 'Offcut' }, { label: 'Takes' }], onPick: (item) => notify(`Go to ${item.label}`) })), read: () => 'Takes' }),
+    tile({ code: 'MB1', name: 'Menubar', size: 'wide', make: demoMenubar, read: () => 'Menus' }),
+    tile({ code: 'TB1', name: 'Toolbar', size: 'wide', make: demoToolbar, read: () => 'Arrow keys' }),
+    tile({ code: 'TG1', name: 'Toggle group', make: () => createToggleGroup({ label: 'Align', value: ['left'], items: [{ value: 'left', label: 'L' }, { value: 'centre', label: 'C' }, { value: 'right', label: 'R' }] }), read: (held: ReadonlyArray<string>) => (held.length ? held.map(titleCase).join(', ') : 'None') }),
+    tile({ code: 'PG1', name: 'Pagination', size: 'wide', make: () => createPagination({ pages: 12, value: 4 }), read: (page: number) => `Page ${page}` }),
+    tile({ code: 'PW1', name: 'Page wheel', make: () => createPageWheel({ pages: 24, value: 3 }), read: (page: number) => `Page ${page}` }),
+    tile({ code: 'ST1', name: 'Side tabs', size: 'wide', make: () => createSideTabs({ label: 'Settings', items: [{ value: 'sound', label: 'Sound', text: 'Every control has a voice made in code.' }, { value: 'light', label: 'Light', text: 'One light, from the top left.' }, { value: 'type', label: 'Type', text: 'One typeface, with tabular figures.' }] }), read: (tab: string) => titleCase(tab) }),
+    tile({ code: 'CL1', name: 'Collapsible', size: 'wide', make: () => createCollapsible({ title: 'Advanced', text: 'Buffer size, clock source and latency offset.' }), read: onOff }),
+    tile({ code: 'CR1', name: 'Carousel', size: 'wide', make: () => createCarousel({ slides: ['Kick 808', 'Snare tight', 'Field rain', 'Pad glass'] }), read: (slide: number) => `Slide ${slide + 1}` }),
+    tile({ code: 'RS1', name: 'Resizable', size: 'wide', make: () => createResizable({ start: words('Tracks'), end: words('Inspector'), value: 60 }), read: percent }),
+    tile({ code: 'SA1', name: 'Scroll area', make: () => stillPart(createScrollArea({ height: 130, content: words(Array.from({ length: 14 }, (_, line) => `Take ${String(line + 1).padStart(2, '0')}`).join('\n')) })), read: () => 'Scroll' }),
+    tile({ code: 'FS1', name: 'Fieldset', size: 'wide', make: () => stillPart(createFieldset({ legend: 'Output', hint: 'Applies to this device.', content: [createSwitch({ label: 'Limiter', value: true }).el, createSeparator({ vertical: true }).el, createCheckbox({ label: 'Mono', value: false }).el] })), read: () => 'Group' }),
+    tile({ code: 'SP1', name: 'Separator', make: () => stillEl(stackOf(200, createSeparator().el, createSeparator({ label: 'Or' }).el)), read: () => 'Rule' }),
+    tile({ code: 'CM1', name: 'Combobox', make: () => createCombobox({ label: 'Scale', placeholder: 'Scale', items: ['Major', 'Minor', 'Dorian', 'Phrygian', 'Lydian', 'Mixolydian'].map((label) => ({ value: label.toLowerCase(), label })) }), read: (value: string) => (value ? titleCase(value) : 'None') }),
+    tile({ code: 'DP1', name: 'Date picker', make: () => createDatePicker({ label: 'Session date' }), read: (day: string) => day }),
+    tile({ code: 'CA1', name: 'Calendar', size: 'wide', make: () => { const calendar = createCalendar({ label: 'Session date' }); calendar.el.style.scale = '0.78'; calendar.el.style.margin = '-34px 0'; return calendar; }, read: (day: string) => day }),
+    tile({ code: 'MN1', name: 'Menu', make: demoMenu, read: () => 'Press' }),
+    tile({ code: 'CX1', name: 'Context menu', size: 'wide', make: demoContextMenu, read: () => 'Right-click' }),
+    tile({ code: 'PO1', name: 'Popover', make: demoPopover, read: () => 'Press' }),
+    tile({ code: 'HC1', name: 'Hover card', make: demoHoverCard, read: () => 'Hover' }),
+    tile({ code: 'DR1', name: 'Drawer', make: demoDrawerKey, read: () => 'Press' }),
+    tile({ code: 'CP1', name: 'Command palette', make: demoCommandKey, read: () => 'Ctrl K' }),
+    tile({ code: 'AD1', name: 'Alert dialog', make: demoAlertDialogKey, read: () => 'Press' }),
     ],
   },
 ];

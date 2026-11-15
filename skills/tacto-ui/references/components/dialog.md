@@ -22,3 +22,5 @@ eraseKey.onChange(() => erase.open());
 | `sound` | `boolean` | `true` | |
 
 It appends itself to `document.body` on first `open()`. `destroy()` closes it and removes its keys.
+
+`createAlertDialog(options)` is the same with `alert: true`: it is announced as an alert dialog and a press outside the plate does not dismiss it, so the question must be answered. Use it before anything that cannot be undone.

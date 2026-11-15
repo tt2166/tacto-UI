@@ -1,0 +1,5 @@
+.tacto-fieldset{min-width:0;margin:0;padding:16px;border:1px solid var(--tacto-keyline);border-radius:14px}
+.tacto-fieldset__legend{padding:0 8px;margin-left:-4px;font:600 10px/1 var(--tacto-f-label);letter-spacing:.09em;text-transform:uppercase;color:var(--tacto-text-mute)}
+.tacto-fieldset__body{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.tacto-fieldset__hint{margin:12px 0 0;font:400 12px/1.4 var(--tacto-f-ui);color:var(--tacto-text-faint)}
+.tacto-fieldset[data-disabled]{opacity:.5}
