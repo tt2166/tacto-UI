@@ -1,8 +1,10 @@
 import { createCore, exposeControl } from '../../core/control.js';
-import { applyBase, h, span, svgFromMarkup } from '../../core/dom.js';
+import { applyBase, h, span } from '../../core/dom.js';
 import { focusQuietly } from '../../core/focus.js';
+import { trackPressWithin } from '../../core/pointer.js';
 import { controlSound } from '../../core/sound/control-sound.js';
 import type { ChangeSource, ControlOptions, TactoControl } from '../../core/types.js';
+import { createKey, KEY_ICONS } from '../key/key.js';
 
 export interface CalendarOptions extends ControlOptions<string> {
   readonly min?: string;
@@ -15,8 +17,6 @@ export type CalendarControl = TactoControl<string> & {
   focusDay(): void;
 };
 
-const BACK = '<path d="M9.5 3.5 5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>';
-const ON = '<path d="M6.5 3.5 11 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>';
 const DAYS_IN_WEEK = 7;
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -56,11 +56,12 @@ export function createCalendar(options: CalendarOptions = {}): CalendarControl {
   const dayName = new Intl.DateTimeFormat(options.locale, { weekday: 'short' });
   const fullName = new Intl.DateTimeFormat(options.locale, { dateStyle: 'full' });
   const title = span('tacto-calendar__month');
-  const back = h('button', 'tacto-calendar__key', { type: 'button', 'aria-label': 'Previous month' }, [svgFromMarkup('0 0 16 16', BACK, 'tacto-calendar__arrow')]);
-  const on = h('button', 'tacto-calendar__key', { type: 'button', 'aria-label': 'Next month' }, [svgFromMarkup('0 0 16 16', ON, 'tacto-calendar__arrow')]);
+  const back = createKey({ variant: 'round', plate: false, size: 38, label: 'Previous month', icon: KEY_ICONS.back, sound: options.sound, onPress: () => turn(-1) });
+  const on = createKey({ variant: 'round', plate: false, size: 38, label: 'Next month', icon: KEY_ICONS.back, sound: options.sound, onPress: () => turn(1) });
+  on.el.classList.add('tacto-calendar__next');
   const names = Array.from({ length: DAYS_IN_WEEK }, (_, index) => span('tacto-calendar__weekday', [dayName.format(new Date(2024, 0, 7 + weekStart + index)).slice(0, 2)]));
   const grid = h('div', 'tacto-calendar__grid', { role: 'grid' });
-  const el = h('div', undefined, { role: 'group' }, [h('div', 'tacto-calendar__head', undefined, [back, h('div', 'tacto-calendar__glass', { 'aria-live': 'polite' }, [title]), on]), h('div', 'tacto-calendar__weekdays', { 'aria-hidden': 'true' }, names), grid]);
+  const el = h('div', undefined, { role: 'group' }, [h('div', 'tacto-calendar__head', undefined, [back.el, h('div', 'tacto-calendar__glass', { 'aria-live': 'polite' }, [title]), on.el]), h('div', 'tacto-calendar__weekdays', { 'aria-hidden': 'true' }, names), grid]);
   applyBase(el, 'tacto-calendar', { label: options.label ?? 'Date', className: options.className });
   const core = createCore<string>(el, normalise(options.value ?? today), options.onChange);
   const sound = controlSound(options.sound, el);
@@ -80,8 +81,10 @@ export function createCalendar(options: CalendarOptions = {}): CalendarControl {
       key.disabled = core.disabled || !allowed(day);
       cells.push(key);
     }
+    while (cells.length % DAYS_IN_WEEK) cells.push(span('tacto-calendar__blank'));
     grid.replaceChildren(...cells);
   };
+  function turn(months: number): void { look(shiftMonth(cursor, months), false); }
   const focusDay = (): void => { grid.querySelector<HTMLButtonElement>(`[data-day="${cursor}"]`)?.focus(); };
   const look = (day: string, refocus: boolean): void => {
     if (!allowed(day)) { sound.play('stop'); return; }
@@ -101,18 +104,15 @@ export function createCalendar(options: CalendarOptions = {}): CalendarControl {
     if (changed) core.emit(source, true);
   };
   const onPointerDown = (event: PointerEvent): void => {
-    const key = (event.target as Element).closest<HTMLButtonElement>('button');
+    const key = (event.target as Element).closest<HTMLButtonElement>('.tacto-calendar__day');
     if (!key || key.disabled) return;
     event.preventDefault();
     focusQuietly(key);
     sound.play('tap-down');
   };
   const onClick = (event: MouseEvent): void => {
-    const target = event.target as Element;
-    const day = target.closest<HTMLButtonElement>('.tacto-calendar__day');
-    if (day?.dataset.day) { choose(day.dataset.day, event.detail === 0 ? 'keyboard' : 'pointer'); return; }
-    if (target.closest('.tacto-calendar__key') === back) look(shiftMonth(cursor, -1), false);
-    else if (target.closest('.tacto-calendar__key') === on) look(shiftMonth(cursor, 1), false);
+    const day = (event.target as Element).closest<HTMLButtonElement>('.tacto-calendar__day');
+    if (day?.dataset.day) choose(day.dataset.day, event.detail === 0 ? 'keyboard' : 'pointer');
   };
   const onKey = (event: KeyboardEvent): void => {
     if (!(event.target as Element).closest('.tacto-calendar__day')) return;
@@ -125,7 +125,11 @@ export function createCalendar(options: CalendarOptions = {}): CalendarControl {
   el.addEventListener('pointerdown', onPointerDown);
   el.addEventListener('click', onClick);
   el.addEventListener('keydown', onKey);
+  const stopPressing = trackPressWithin(grid, '.tacto-calendar__day');
   core.addCleanup(() => {
+    stopPressing();
+    back.destroy();
+    on.destroy();
     el.removeEventListener('pointerdown', onPointerDown);
     el.removeEventListener('click', onClick);
     el.removeEventListener('keydown', onKey);
@@ -134,7 +138,7 @@ export function createCalendar(options: CalendarOptions = {}): CalendarControl {
   const control = exposeControl({
     el, core, normalise,
     render: () => { cursor = core.value; render(); },
-    applyDisabled: (disabled) => { el.removeAttribute('tabindex'); back.disabled = disabled; on.disabled = disabled; render(); },
+    applyDisabled: (disabled) => { el.removeAttribute('tabindex'); back.setDisabled(disabled); on.setDisabled(disabled); render(); },
   }, { focusDay });
   if (options.disabled) control.setDisabled(true);
   return control;

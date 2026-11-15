@@ -103,3 +103,22 @@ The worked examples are `../tacto-create/examples/time-disc/` (a kid's time disc
 - Leave room for travel: anything that swings or slides needs its whole path inside the element, or it draws over its neighbours.
 
 Before changing anything in `src/core/`, read `engine.md`: it holds the reasons the code cannot carry in comments, and the browser quirks each part handles.
+
+## Recipes: build from these, never from scratch
+
+A part that is drawn by hand with its own shadows will look pasted on beside the others. Every surface in the library is one of six recipes; copy the recipe, and compose real parts (`createKey`, `createButton`) where a part already exists.
+
+| You need | Recipe | Seen in |
+|---|---|---|
+| A key, or keys joined in a row or column | A **cut**: an outer box with `padding: var(--tacto-bevel-ring-w)`, and inside it a well with `border: var(--tacto-keyline-border)`, `border-color: var(--tacto-keyline-tl) var(--tacto-keyline-br) var(--tacto-keyline-br) var(--tacto-keyline-tl)`, `background: var(--tacto-keyline-br)`, `box-shadow: var(--tacto-recess-ring)`, `overflow: hidden` and a 2px gap between keys. Each **keycap** is `background: var(--tacto-key-face)` with `box-shadow: var(--tacto-cap-edge)`; held down it is `var(--tacto-face-tilt)` with `var(--tacto-cap-edge-down)`; under the finger it also shrinks to `scale(.985)` in 70 ms. Inner corners are 3px; the end keys take the well's radius less 2px | button, tabs, dropdown, toggle group, pagination, menubar, side tabs, accordion, calendar, date picker |
+| A round key | `createKey({ variant: 'round', plate: false, size })`. Never a hand-drawn circle | carousel, calendar, page wheel, menu, drawer |
+| Somewhere to type, or a recessed tray | A **well**: `background: var(--tacto-track)`, `box-shadow: var(--tacto-recess-soft)`, radius 12; with focus inside, `var(--tacto-recess), var(--tacto-field-ring)`. Text is 400 16px | input, combobox, code input, command palette, scroll area, resizable |
+| A layer that floats | A **raised surface**: `background: var(--tacto-body-face)`, `box-shadow: var(--tacto-bevel), var(--tacto-shadow-raised)`, radius 18 (24 for a dialog or drawer), 6px padding round rows. A **row** is 38px high, radius 12, 500 14px in `--tacto-text-mute`; the active row is `var(--tacto-hover)` and full `--tacto-text`, pressed `var(--tacto-hover-down)`. Place it with `createFloating` | dropdown, menu, combobox, popover, dialog, drawer, command palette |
+| A panel that stays on the page | A **plate**: the same face and bevel with `var(--tacto-shadow-soft)` | card, alert, toolbar, navbar, data table, calendar |
+| A display | **Glass**: `background: var(--tacto-lcd)` (grey) or `var(--tacto-oled)` (black), `box-shadow: var(--tacto-glass-edge)`, small radius (4 to 8), and a sheen in `::after` (`var(--tacto-glass-sheen)` on grey glass, `var(--tacto-oled-sheen)` on black). A larger display sits in a bezel plate, as the screen does | screen, LCD, meter, bar graph, breadcrumb, carousel, code block |
+
+- Print on a keycap is 500 14px with `text-shadow: .5px .5px 0 var(--tacto-highlight)`, in `--tacto-text-mute` until the key is on. Small capitals are 600 10px with `.09em` tracking.
+- A lamp is 6px, `var(--tacto-dot-off)` with `var(--tacto-dot-inset)`, and when lit `var(--tacto-indicator)` with `var(--tacto-glow)`.
+- A focus ring is `var(--tacto-focus-ring)`, never the accent: inside a cut it is an outline with `outline-offset: -5px`; round a whole part it is `box-shadow: 0 0 0 var(--tacto-focus-width) var(--tacto-focus-ring)`.
+- Keys that are drawn again on every render (page numbers, calendar days, menu rows) get their pressed look from `trackPressWithin(root, selector)`; fixed keys from `trackPress(el)`.
+- Do not use the keybed tokens (`--tacto-key-bevel`, `--tacto-shadow-cap`, `--tacto-key-stand`) outside a dark keybed: on a light tray they read as a different material.

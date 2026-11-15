@@ -2,7 +2,7 @@
 
 `createMeter(options?): MeterControl` — value `number`.
 
-A labelled level as a row of LED segments on black glass, green up to `warnAt` and the accent colour above it, with the figure printed beside the label. A display: no input, no sound.
+A labelled level as a row of LED segments on black glass, lit in the glass's own ink, and in the accent colour from `warnAt` up, with the figure printed beside the label. A display: no input, no sound.
 
 ```ts
 import { createMeter } from 'tacto-ui';

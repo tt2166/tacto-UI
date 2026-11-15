@@ -50,3 +50,15 @@ rgb(var(--tacto-shadow-rgb) / calc(.22 * var(--tacto-shadow-k) / (1 + .22 * (var
 ```
 
 Highlights are `var(--tacto-highlight)` or `color-mix(in srgb, var(--tacto-highlight) 60%, transparent)`.
+
+## Shared recipes
+
+| Token | What it is |
+|---|---|
+| `--tacto-cap-edge`, `--tacto-cap-edge-down`, `--tacto-cap-edge-pressed` | the edge of a keycap in a cut: standing, held down, and under the finger |
+| `--tacto-glass-edge` | the keyline, inner shade and lit lip of a display's glass |
+| `--tacto-glass-sheen`, `--tacto-oled-sheen` | the reflection across grey glass and across black glass |
+| `--tacto-focus-ring` | the colour of every keyboard focus ring |
+| `--tacto-field-ring` | the soft ring round a well that holds the caret |
+| `--tacto-hover`, `--tacto-hover-down` | the active and pressed row on a raised surface |
+| `--tacto-print-rule` | a printed hairline between rows |

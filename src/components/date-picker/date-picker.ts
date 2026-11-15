@@ -21,7 +21,7 @@ export function createDatePicker(options: DatePickerOptions = {}): DatePickerCon
   const shown = new Intl.DateTimeFormat(options.locale, { day: 'numeric', month: 'short', year: 'numeric' });
   const text = span('tacto-date-picker__text');
   const key = h('button', 'tacto-date-picker__key', { type: 'button', 'aria-haspopup': 'dialog', 'aria-expanded': 'false' }, [text, svgFromMarkup('0 0 26 26', KEY_ICONS.calendar, 'tacto-date-picker__icon')]);
-  const el = h('span', undefined, undefined, [key]);
+  const el = h('span', undefined, undefined, [h('span', 'tacto-date-picker__well', undefined, [key])]);
   applyBase(el, 'tacto-date-picker', { className: options.className });
   const sound = controlSound(options.sound, el);
   const calendar = createCalendar({ ...options, className: undefined, onChange: undefined });

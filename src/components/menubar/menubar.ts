@@ -26,7 +26,7 @@ const NONE = -1;
 
 export function createMenubar(options: MenubarOptions): MenubarControl {
   const titles = options.menus.map((menu, index) => h('button', 'tacto-menubar__title', { type: 'button', role: 'menuitem', 'aria-haspopup': 'menu', 'aria-expanded': 'false', 'data-menu': index, tabindex: index === 0 ? 0 : -1 }, [menu.label]));
-  const el = h('div', undefined, { role: 'menubar' }, titles);
+  const el = h('div', undefined, { role: 'menubar' }, [h('span', 'tacto-menubar__well', { role: 'presentation' }, titles)]);
   applyBase(el, 'tacto-menubar', { label: options.label ?? 'Menu bar', className: options.className });
   const sound = controlSound(options.sound, el);
   let openIndex = NONE;

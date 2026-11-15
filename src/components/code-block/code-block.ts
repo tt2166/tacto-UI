@@ -42,13 +42,13 @@ export function createCodeBlock(options: CodeBlockOptions): CodeBlockControl {
   let code = options.code;
   let timer = 0;
   const copy = createKey({
-    variant: 'round', plate: false, size: 34, label: 'Copy code', icon: KEY_ICONS.list, sound: options.sound,
+    variant: 'round', plate: false, size: 34, label: 'Copy code', icon: KEY_ICONS.copy, sound: options.sound,
     onPress: () => {
       options.onCopy?.(code);
       navigator.clipboard?.writeText(code).catch((error: unknown) => { console.warn('tacto-ui: copy failed', error); });
       copy.setIcon(KEY_ICONS.check, 'Copied');
       window.clearTimeout(timer);
-      timer = window.setTimeout(() => copy.setIcon(KEY_ICONS.list, 'Copy code'), COPIED_MS);
+      timer = window.setTimeout(() => copy.setIcon(KEY_ICONS.copy, 'Copy code'), COPIED_MS);
     },
   });
   const setCode = (next: string): void => {

@@ -212,11 +212,13 @@ function demoAlertDialogKey(): TactoControl<boolean> {
 }
 
 function demoToolbar(): TactoControl<string> {
-  return stillPart(createToolbar({ label: 'Editing', groups: [
+  const bar = createToolbar({ label: 'Editing', groups: [
     [createKey({ variant: 'round', plate: false, size: 36, label: 'Undo', icon: KEY_ICONS.back }).el, createKey({ variant: 'round', plate: false, size: 36, label: 'Repeat', icon: KEY_ICONS.repeat }).el],
     [createToggleGroup({ label: 'Style', multiple: true, items: [{ value: 'b', label: 'B' }, { value: 'i', label: 'I' }, { value: 'u', label: 'U' }], value: ['b'] }).el],
     [createKey({ variant: 'round', plate: false, size: 36, label: 'Share', icon: KEY_ICONS.share }).el],
-  ] }));
+  ] });
+  bar.el.style.scale = '0.92';
+  return stillPart(bar);
 }
 
 const TABLE_ROWS = [
@@ -232,7 +234,7 @@ function demoTable(): TactoControl<number> {
     columns: [{ key: 'name', label: 'Name', sortable: true }, { key: 'length', label: 'Sec', align: 'end', sortable: true }, { key: 'state', label: 'State' }],
     rowMenu: (row) => [{ label: 'Audition', onPick: () => notify(`Playing ${String(row.name)}`) }, { label: 'Remove', danger: true, rule: true, onPick: () => notify(`Removed ${String(row.name)}`, { tone: 'accent' }) }],
   });
-  table.el.style.width = '380px';
+  table.el.style.width = '344px';
   return table;
 }
 
@@ -342,10 +344,10 @@ const GROUPS: ReadonlyArray<TileGroup> = [
     tile({ code: 'MT1', name: 'Meter', make: demoMeter, read: (value: number) => `${Math.round(value)} dB` }),
     tile({ code: 'BG1', name: 'Bar graph', make: demoBarGraph, read: (levels: ReadonlyArray<number>) => `${levels.length} channels` }),
     tile({ code: 'SK1', name: 'Skeleton', make: () => stillPart(createSkeleton({ lines: 3, avatar: true })), read: () => 'Loading' }),
-    tile({ code: 'IC1', name: 'Icon', make: () => stillEl(rowOf(14, ...(['home', 'search', 'bell', 'heart', 'settings'] as const).map((name) => createIcon({ name, size: 24, label: name }).el))), read: () => '35 symbols' }),
+    tile({ code: 'IC1', name: 'Icon', make: () => stillEl(rowOf(14, ...(['home', 'search', 'bell', 'heart', 'settings'] as const).map((name) => createIcon({ name, size: 24, label: name }).el))), read: () => '36 symbols' }),
     tile({ code: 'CD1', name: 'Card', make: () => { const card = createCard({ title: 'Take 4', caption: '0:42', text: 'Recorded at the workbench, 48 kHz.' }); card.el.style.width = '230px'; return stillPart(card); }, read: () => 'Panel' }),
     tile({ code: 'FD1', name: 'Feed', size: 'wide', make: () => stillPart(createFeed({ items: [{ who: 'Moss', did: 'saved a new take', when: '2m' }, { who: 'Low Tide', did: 'shared Field rain', when: '1h' }, { who: 'Studio North', did: 'joined the session', when: '3h' }] })), read: () => 'Activity' }),
-    tile({ code: 'CB1', name: 'Code block', size: 'wide', make: () => stillPart(createCodeBlock({ caption: 'TypeScript', code: CODE_SAMPLE })), read: () => 'Copy' }),
+    tile({ code: 'CB1', name: 'Code block', size: 'wide', make: () => { const block = createCodeBlock({ caption: 'TypeScript', code: CODE_SAMPLE }); block.el.style.width = '340px'; return stillPart(block); }, read: () => 'Copy' }),
     tile({ code: 'DT1', name: 'Data table', size: 'wide', make: demoTable, read: (row: number) => (row < 0 ? 'None' : `Row ${row + 1}`) }),
   ],
   },
@@ -368,7 +370,7 @@ const GROUPS: ReadonlyArray<TileGroup> = [
     tile({ code: 'SP1', name: 'Separator', make: () => stillEl(stackOf(200, createSeparator().el, createSeparator({ label: 'Or' }).el)), read: () => 'Rule' }),
     tile({ code: 'CM1', name: 'Combobox', make: () => createCombobox({ label: 'Scale', placeholder: 'Scale', items: ['Major', 'Minor', 'Dorian', 'Phrygian', 'Lydian', 'Mixolydian'].map((label) => ({ value: label.toLowerCase(), label })) }), read: (value: string) => (value ? titleCase(value) : 'None') }),
     tile({ code: 'DP1', name: 'Date picker', make: () => createDatePicker({ label: 'Session date' }), read: (day: string) => day }),
-    tile({ code: 'CA1', name: 'Calendar', size: 'wide', make: () => { const calendar = createCalendar({ label: 'Session date' }); calendar.el.style.scale = '0.78'; calendar.el.style.margin = '-34px 0'; return calendar; }, read: (day: string) => day }),
+    tile({ code: 'CA1', name: 'Calendar', size: 'wide', make: () => { const calendar = createCalendar({ label: 'Session date' }); calendar.el.style.scale = '0.7'; calendar.el.style.margin = '-52px 0'; return calendar; }, read: (day: string) => day }),
     tile({ code: 'MN1', name: 'Menu', make: demoMenu, read: () => 'Press' }),
     tile({ code: 'CX1', name: 'Context menu', size: 'wide', make: demoContextMenu, read: () => 'Right-click' }),
     tile({ code: 'PO1', name: 'Popover', make: demoPopover, read: () => 'Press' }),

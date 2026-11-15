@@ -1,16 +1,17 @@
-.tacto-command-palette{width:min(480px,calc(100vw - 32px));margin:14vh auto auto;padding:8px;border:0;border-radius:18px;background:var(--tacto-bg-surface);color:var(--tacto-text);box-shadow:var(--tacto-tile-ring),var(--tacto-shadow-raised);touch-action:auto}
+.tacto-command-palette{width:min(500px,calc(100vw - 32px));margin:14vh auto auto;padding:10px;border:0;border-radius:24px;touch-action:auto;background:var(--tacto-body-face);color:var(--tacto-text);box-shadow:var(--tacto-bevel),var(--tacto-shadow-raised)}
 .tacto-command-palette::backdrop{background:color-mix(in srgb,var(--tacto-oled) 48%,transparent)}
 .tacto-command-palette[open]{animation:tacto-command-palette-in .2s var(--tacto-ease-out) both}
-.tacto-command-palette__glass{display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;border-radius:11px;background:var(--tacto-oled);color:var(--tacto-oled-ink);box-shadow:var(--tacto-recess-soft)}
-.tacto-command-palette__prompt{font:600 15px/1 var(--tacto-f-mono);color:var(--tacto-accent)}
-.tacto-command-palette__field{flex:1;min-width:0;height:100%;margin:0;padding:0;border:0;background:none;color:inherit;caret-color:var(--tacto-accent);font:500 15px/1 var(--tacto-f-ui);outline:none;user-select:text;-webkit-user-select:text}
-.tacto-command-palette__field::placeholder{color:color-mix(in srgb,var(--tacto-oled-ink) 45%,transparent)}
-.tacto-command-palette__list{display:grid;max-height:min(320px,50vh);overflow-y:auto;padding:8px 0 0;scrollbar-width:thin}
-.tacto-command-palette__group{padding:10px 10px 6px;font:600 10px/1 var(--tacto-f-label);letter-spacing:.09em;text-transform:uppercase;color:var(--tacto-text-faint)}
-.tacto-command-palette__command{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:38px;padding:0 10px;border-radius:9px;cursor:pointer}
-.tacto-command-palette__command[aria-selected="true"]{background:var(--tacto-track);box-shadow:var(--tacto-recess-soft)}
-.tacto-command-palette__label{font:500 14px/1.2 var(--tacto-f-ui)}
-.tacto-command-palette__hint{font:500 11px/1 var(--tacto-f-mono);color:var(--tacto-text-faint)}
-.tacto-command-palette__empty{padding:16px 10px;font:400 13px/1.2 var(--tacto-f-ui);color:var(--tacto-text-faint)}
+.tacto-command-palette__well{display:flex;align-items:center;gap:10px;height:48px;padding:0 16px;border-radius:14px;background:var(--tacto-track);box-shadow:var(--tacto-recess-soft);transition:box-shadow .2s var(--tacto-ease)}
+.tacto-command-palette__well:focus-within{box-shadow:var(--tacto-recess),var(--tacto-field-ring)}
+.tacto-command-palette__prompt{font:500 16px/1 var(--tacto-f-mono);color:var(--tacto-text-faint)}
+.tacto-command-palette__field{flex:1;min-width:0;height:100%;margin:0;padding:0;border:0;background:none;outline:none;appearance:none;-webkit-appearance:none;font:400 16px/1.2 var(--tacto-f-ui);letter-spacing:-.008em;color:var(--tacto-text);caret-color:var(--tacto-accent);user-select:text;-webkit-user-select:text}
+.tacto-command-palette__field::placeholder{color:var(--tacto-text-faint);opacity:1}
+.tacto-command-palette__list{display:grid;max-height:min(330px,50vh);overflow-y:auto;padding:8px 0 0;scrollbar-width:thin}
+.tacto-command-palette__group{padding:12px 14px 8px;font:600 10px/1 var(--tacto-f-label);letter-spacing:.09em;text-transform:uppercase;color:var(--tacto-text-faint)}
+.tacto-command-palette__command{display:flex;align-items:center;gap:10px;min-height:38px;padding:0 12px 0 14px;border-radius:12px;cursor:pointer;font:500 14px/1 var(--tacto-f-ui);letter-spacing:-.005em;white-space:nowrap;color:var(--tacto-text-mute);justify-content:space-between}
+.tacto-command-palette__command[aria-selected="true"]{background:var(--tacto-hover);color:var(--tacto-text)}
+.tacto-command-palette__command[data-pressed]{background:var(--tacto-hover-down)}
+.tacto-command-palette__hint{font:500 12px/1 var(--tacto-f-mono);color:var(--tacto-text-faint)}
+.tacto-command-palette__empty{padding:18px 14px;font:400 14px/1.2 var(--tacto-f-ui);color:var(--tacto-text-faint)}
 @keyframes tacto-command-palette-in{from{opacity:0;transform:translateY(-8px)}}
-@media (prefers-reduced-motion:reduce){.tacto-command-palette[open]{animation:none}}
+@media (prefers-reduced-motion:reduce){.tacto-command-palette[open]{animation:none}.tacto-command-palette__well{transition:none}}

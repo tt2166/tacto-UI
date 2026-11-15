@@ -40,7 +40,7 @@ export function createAccordion(options: AccordionOptions): AccordionControl {
     const panel = h('div', 'tacto-accordion__panel', { id: panelId, role: 'region', 'aria-label': item.title }, [inner]);
     keys.push(key);
     panels.push(panel);
-    el.append(h('div', 'tacto-accordion__item', undefined, [key, panel]));
+    el.append(h('div', 'tacto-accordion__item', undefined, [h('div', 'tacto-accordion__well', undefined, [key]), panel]));
   });
   const normalise = (value: number): number => (Number.isInteger(value) && value >= 0 && value < keys.length ? value : ACCORDION_CLOSED);
   const core = createCore<number>(el, normalise(options.value ?? ACCORDION_CLOSED), options.onChange);
@@ -49,7 +49,7 @@ export function createAccordion(options: AccordionOptions): AccordionControl {
     keys.forEach((key, index) => {
       const open = index === core.value;
       key.setAttribute('aria-expanded', String(open));
-      key.parentElement?.setAttribute('data-state', open ? 'open' : 'closed');
+      key.closest('.tacto-accordion__item')?.setAttribute('data-state', open ? 'open' : 'closed');
       panels[index]?.toggleAttribute('inert', !open);
     });
   };

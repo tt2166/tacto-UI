@@ -2,7 +2,7 @@
 
 `createCodeBlock(options): CodeBlockControl` — a part.
 
-Code on black glass with a caption and a copy key. Strings, numbers, keywords and comments are tinted by a small tokeniser (`tokenise`); it is not a full highlighter. Set in Geist, as everything is.
+Code on black glass with a caption and a copy key. A small tokeniser (`tokenise`) sets keywords in the accent and steps strings, numbers and comments back in tone, so the one-accent rule holds; it is not a full highlighter. The glass sits in a plate that carries the caption and the copy key. Set in Geist, as everything is.
 
 ```ts
 import { createCodeBlock } from 'tacto-ui';

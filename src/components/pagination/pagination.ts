@@ -1,6 +1,7 @@
 import { createCore, exposeControl } from '../../core/control.js';
 import { applyBase, h, span, svgFromMarkup } from '../../core/dom.js';
 import { focusQuietly } from '../../core/focus.js';
+import { trackPressWithin } from '../../core/pointer.js';
 import { controlSound } from '../../core/sound/control-sound.js';
 import type { ChangeSource, ControlOptions, TactoControl } from '../../core/types.js';
 
@@ -30,7 +31,7 @@ export function createPagination(options: PaginationOptions): PaginationControl 
   const list = span('tacto-pagination__pages');
   const back = h('button', 'tacto-pagination__key', { type: 'button', 'aria-label': 'Previous page', 'data-step': -1 }, [svgFromMarkup('0 0 16 16', BACK, 'tacto-pagination__arrow')]);
   const on = h('button', 'tacto-pagination__key', { type: 'button', 'aria-label': 'Next page', 'data-step': 1 }, [svgFromMarkup('0 0 16 16', ON, 'tacto-pagination__arrow')]);
-  const el = h('nav', undefined, undefined, [back, list, on]);
+  const el = h('nav', undefined, undefined, [h('span', 'tacto-pagination__well', undefined, [back, list, on])]);
   applyBase(el, 'tacto-pagination', { label: options.label ?? 'Pages', className: options.className });
   const clamp = (value: number): number => Math.min(pages, Math.max(1, Math.round(value)));
   const core = createCore<number>(el, clamp(options.value ?? 1), options.onChange);
@@ -69,9 +70,11 @@ export function createPagination(options: PaginationOptions): PaginationControl 
     go(key.dataset.step ? core.value + Number(key.dataset.step) : Number(wasPage), source);
     if (source === 'keyboard' && wasPage) list.querySelector<HTMLButtonElement>('[data-state="on"]')?.focus();
   };
+  const stopPressing = trackPressWithin(el, '.tacto-pagination__key');
   el.addEventListener('pointerdown', onPointerDown);
   el.addEventListener('click', onClick);
   core.addCleanup(() => {
+    stopPressing();
     el.removeEventListener('pointerdown', onPointerDown);
     el.removeEventListener('click', onClick);
   });

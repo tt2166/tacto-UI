@@ -28,7 +28,7 @@ export function createSideTabs(options: SideTabsOptions): SideTabsControl {
   const known = (value: string): string => (items.some((item) => item.value === value) ? value : items[0]!.value);
   const tabs = items.map((item, index) => h('button', 'tacto-side-tabs__tab', { type: 'button', role: 'tab', id: `${idBase}-tab-${index}`, 'aria-controls': `${idBase}-panel-${index}`, 'data-value': item.value }, [span('tacto-side-tabs__text', [item.label])]));
   const panels = items.map((item, index) => h('div', 'tacto-side-tabs__panel', { role: 'tabpanel', id: `${idBase}-panel-${index}`, 'aria-labelledby': `${idBase}-tab-${index}`, tabindex: 0 }, item.panel ? [item.panel] : [item.text ?? '']));
-  const el = h('div', undefined, undefined, [h('div', 'tacto-side-tabs__list', { role: 'tablist', 'aria-orientation': 'vertical', 'aria-label': options.label ?? 'Sections' }, tabs), h('div', 'tacto-side-tabs__page', undefined, panels)]);
+  const el = h('div', undefined, undefined, [h('div', 'tacto-side-tabs__rail', undefined, [h('div', 'tacto-side-tabs__list', { role: 'tablist', 'aria-orientation': 'vertical', 'aria-label': options.label ?? 'Sections' }, tabs)]), h('div', 'tacto-side-tabs__page', undefined, panels)]);
   applyBase(el, 'tacto-side-tabs', { className: options.className });
   const core = createCore<string>(el, known(options.value ?? items[0]!.value), options.onChange);
   const sound = controlSound(options.sound, el);

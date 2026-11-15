@@ -134,6 +134,17 @@
   --tacto-shadow-cap-low: .44px .44px .31px -.25px rgb(var(--tacto-shadow-rgb) / calc(.04 * var(--tacto-shadow-k) / (1 + (.04) * (var(--tacto-shadow-k) - 1)))),1.1px 1.1px .8px -.5px rgb(var(--tacto-shadow-rgb) / calc(.043 * var(--tacto-shadow-k) / (1 + (.043) * (var(--tacto-shadow-k) - 1)))),2px 2px 1.6px -.75px rgb(var(--tacto-shadow-rgb) / calc(.05 * var(--tacto-shadow-k) / (1 + (.05) * (var(--tacto-shadow-k) - 1)))),3.6px 3.6px 3px -1px rgb(var(--tacto-shadow-rgb) / calc(.06 * var(--tacto-shadow-k) / (1 + (.06) * (var(--tacto-shadow-k) - 1)))),7px 7px 6px -1.25px rgb(var(--tacto-shadow-rgb) / calc(.08 * var(--tacto-shadow-k) / (1 + (.08) * (var(--tacto-shadow-k) - 1))));
   --tacto-shadow-cap-down: .3px .3px .3px -.25px rgb(var(--tacto-shadow-rgb) / calc(.05 * var(--tacto-shadow-k) / (1 + (.05) * (var(--tacto-shadow-k) - 1)))),.7px .7px .6px -.5px rgb(var(--tacto-shadow-rgb) / calc(.05 * var(--tacto-shadow-k) / (1 + (.05) * (var(--tacto-shadow-k) - 1)))),1.2px 1.2px 1.2px -.75px rgb(var(--tacto-shadow-rgb) / calc(.05 * var(--tacto-shadow-k) / (1 + (.05) * (var(--tacto-shadow-k) - 1)))),2px 2px 2px -1px rgb(var(--tacto-shadow-rgb) / calc(.05 * var(--tacto-shadow-k) / (1 + (.05) * (var(--tacto-shadow-k) - 1)))),3px 3px 3.5px -1.25px rgb(var(--tacto-shadow-rgb) / calc(.05 * var(--tacto-shadow-k) / (1 + (.05) * (var(--tacto-shadow-k) - 1))));
   --tacto-tile-ring:0 0 0 1px rgb(var(--tacto-shadow-rgb) / calc(.03 * var(--tacto-shadow-k) / (1 + (.03) * (var(--tacto-shadow-k) - 1))));
+  --tacto-cap-edge:inset 1px 1px 0 var(--tacto-highlight),inset -1px -1px 0 rgb(var(--tacto-shadow-rgb) / calc(.16 * var(--tacto-shadow-k) / (1 + .16 * (var(--tacto-shadow-k) - 1)))),inset 0 -2px 0 rgb(var(--tacto-shadow-rgb) / calc(.05 * var(--tacto-shadow-k) / (1 + .05 * (var(--tacto-shadow-k) - 1))));
+  --tacto-cap-edge-down:inset 1px 1.5px 2px rgb(var(--tacto-shadow-rgb) / calc(.14 * var(--tacto-shadow-k) / (1 + .14 * (var(--tacto-shadow-k) - 1)))),inset -1px -1px 0 color-mix(in srgb,var(--tacto-highlight) 60%,transparent);
+  --tacto-cap-edge-pressed:inset 1.5px 2px 3px rgb(var(--tacto-shadow-rgb) / calc(.2 * var(--tacto-shadow-k) / (1 + .2 * (var(--tacto-shadow-k) - 1)))),inset -1px -1px 0 color-mix(in srgb,var(--tacto-highlight) 45%,transparent);
+  --tacto-glass-edge:inset 0 0 0 1px var(--tacto-keyline),inset 2px 3px 5px rgb(var(--tacto-shadow-rgb) / calc(.22 * var(--tacto-shadow-k) / (1 + .22 * (var(--tacto-shadow-k) - 1)))),1px 1px 0 color-mix(in srgb,var(--tacto-highlight) 80%,transparent);
+  --tacto-glass-sheen:linear-gradient(var(--tacto-light-angle),color-mix(in srgb,var(--tacto-highlight) 26%,transparent),transparent 38%);
+  --tacto-oled-sheen:linear-gradient(var(--tacto-light-angle),color-mix(in srgb,var(--tacto-oled-ink) 11%,transparent),transparent 38%);
+  --tacto-focus-ring:color-mix(in srgb,var(--tacto-text) 40%,transparent);
+  --tacto-field-ring:0 0 0 3px color-mix(in srgb,var(--tacto-text) 9%,transparent);
+  --tacto-hover:color-mix(in srgb,var(--tacto-text) 6%,transparent);
+  --tacto-hover-down:color-mix(in srgb,var(--tacto-text) 10%,transparent);
+  --tacto-print-rule:color-mix(in srgb,var(--tacto-text) 10%,transparent);
 }
 :root,[data-tacto-theme],[data-tacto-size]{--tacto-track-h:calc(4px / var(--tacto-s))}
 

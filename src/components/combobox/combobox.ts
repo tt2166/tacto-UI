@@ -1,6 +1,7 @@
 import { createCore, exposeControl } from '../../core/control.js';
 import { applyBase, h, span } from '../../core/dom.js';
 import { createFloating } from '../../core/floating.js';
+import { trackPressWithin } from '../../core/pointer.js';
 import { controlSound } from '../../core/sound/control-sound.js';
 import { playTyping } from '../../core/sound/typing.js';
 import type { ChangeSource, ControlOptions, TactoControl } from '../../core/types.js';
@@ -30,7 +31,7 @@ export function createCombobox(options: ComboboxOptions): ComboboxControl {
   const labelOf = (value: string): string => items.find((item) => item.value === value)?.label ?? '';
   const field = h('input', 'tacto-combobox__field', { type: 'text', role: 'combobox', autocomplete: 'off', spellcheck: 'false', 'aria-autocomplete': 'list', 'aria-expanded': 'false', 'aria-controls': listId, 'aria-label': options.label ?? 'Choose', placeholder: options.placeholder ?? 'Search' });
   const list = h('div', 'tacto-combobox__list', { role: 'listbox', id: listId });
-  const el = h('span', undefined, undefined, [field]);
+  const el = h('span', undefined, undefined, [h('span', 'tacto-combobox__well', undefined, [field])]);
   applyBase(el, 'tacto-combobox', { className: options.className });
   const core = createCore<string>(el, known(options.value ?? ''), options.onChange);
   const sound = controlSound(options.sound, el);
@@ -103,7 +104,9 @@ export function createCombobox(options: ComboboxOptions): ComboboxControl {
   field.addEventListener('blur', onBlur);
   list.addEventListener('click', onPick);
   list.addEventListener('pointerdown', keepFocus);
+  const stopPressing = trackPressWithin(list, '.tacto-combobox__option');
   core.addCleanup(() => {
+    stopPressing();
     floating.destroy();
     field.removeEventListener('input', onInput);
     field.removeEventListener('keydown', onKey);

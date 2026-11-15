@@ -110,3 +110,30 @@ export function trackPress(el: HTMLElement, onPress?: (pressed: boolean) => void
   };
 }
 
+
+export function trackPressWithin(root: HTMLElement, selector: string): () => void {
+  let held: Element | null = null;
+  const release = (): void => {
+    held?.removeAttribute('data-pressed');
+    held = null;
+  };
+  const down = (event: PointerEvent): void => {
+    if (event.button > 0 || !(event.target instanceof Element)) return;
+    const target = event.target.closest(selector);
+    if (!target || !root.contains(target) || target.matches(':disabled')) return;
+    release();
+    held = target;
+    target.setAttribute('data-pressed', '');
+  };
+  root.addEventListener('pointerdown', down);
+  root.addEventListener('pointerup', release);
+  root.addEventListener('pointercancel', release);
+  root.addEventListener('pointerleave', release);
+  return () => {
+    release();
+    root.removeEventListener('pointerdown', down);
+    root.removeEventListener('pointerup', release);
+    root.removeEventListener('pointercancel', release);
+    root.removeEventListener('pointerleave', release);
+  };
+}

@@ -1,14 +1,21 @@
-.tacto-toggle-group{display:inline-flex;gap:2px;padding:4px;border-radius:13px;background:var(--tacto-track);box-shadow:var(--tacto-recess-soft)}
-.tacto-toggle-group .tacto-toggle-group__key{position:relative;display:grid;place-items:center;min-width:44px;height:40px;margin:0;padding:0 12px 5px;border:0;border-radius:4px;background:var(--tacto-key-face);box-shadow:var(--tacto-key-bevel),var(--tacto-shadow-cap-low);color:var(--tacto-text-mute);cursor:pointer;outline:none;transition:transform .08s var(--tacto-ease),box-shadow .08s var(--tacto-ease)}
-.tacto-toggle-group .tacto-toggle-group__key:first-child{border-radius:9px 4px 4px 9px}
-.tacto-toggle-group .tacto-toggle-group__key:last-child{border-radius:4px 9px 9px 4px}
-.tacto-toggle-group .tacto-toggle-group__key[data-pressed],.tacto-toggle-group .tacto-toggle-group__key[data-state="on"]{transform:translateY(1px);box-shadow:var(--tacto-key-bevel-down),var(--tacto-shadow-cap-down)}
-.tacto-toggle-group .tacto-toggle-group__key[data-state="on"]{color:var(--tacto-text)}
-.tacto-toggle-group .tacto-toggle-group__key:focus-visible{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:2px;z-index:1}
-.tacto-toggle-group__text{font:600 12px/1 var(--tacto-f-ui)}
-.tacto-toggle-group__icon{width:20px;height:20px;overflow:visible}
-.tacto-toggle-group__icon .tacto-key__ink{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tacto-toggle-group{position:relative;display:inline-block;box-sizing:border-box;max-width:100%;height:54px;padding:var(--tacto-bevel-ring-w);border-radius:27px}
+.tacto-toggle-group__well{box-sizing:border-box;border:var(--tacto-keyline-border);border-color:var(--tacto-keyline-tl) var(--tacto-keyline-br) var(--tacto-keyline-br) var(--tacto-keyline-tl);border-radius:24.5px;overflow:hidden;background:var(--tacto-keyline-br);box-shadow:var(--tacto-recess-ring)}
+.tacto-toggle-group__well{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;height:100%}
+.tacto-toggle-group .tacto-toggle-group__key{position:relative;display:grid;place-items:center;min-width:52px;padding:0 18px 6px;border-radius:3px;border:0;margin:0;cursor:pointer;outline:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;background:var(--tacto-key-face);box-shadow:var(--tacto-cap-edge);transition:box-shadow .16s var(--tacto-ease),transform .16s var(--tacto-ease)}
+.tacto-toggle-group .tacto-toggle-group__key:first-child{border-top-left-radius:22.5px;border-bottom-left-radius:22.5px;padding-left:22px}
+.tacto-toggle-group .tacto-toggle-group__key:last-child{border-top-right-radius:22.5px;border-bottom-right-radius:22.5px;padding-right:22px}
+.tacto-toggle-group .tacto-toggle-group__key[data-state="on"]{background:var(--tacto-face-tilt);box-shadow:var(--tacto-cap-edge-down)}
+.tacto-toggle-group .tacto-toggle-group__key[data-pressed]{transition-duration:.07s;transform:scale(.985)}
+.tacto-toggle-group .tacto-toggle-group__key[data-state="on"][data-pressed]{box-shadow:var(--tacto-cap-edge-pressed)}
+.tacto-toggle-group .tacto-toggle-group__key:focus-visible{outline:var(--tacto-focus-width) solid var(--tacto-focus-ring);outline-offset:-5px}
+.tacto-toggle-group__text{font:500 14px/1.2 var(--tacto-f-ui);letter-spacing:-.005em;color:var(--tacto-text-mute);text-shadow:.5px .5px 0 var(--tacto-highlight);transition:color .16s var(--tacto-ease)}
+.tacto-toggle-group__key[data-state="on"] .tacto-toggle-group__text{color:var(--tacto-text)}
+.tacto-toggle-group__icon{width:20px;height:20px;overflow:visible;color:var(--tacto-ink)}
+.tacto-toggle-group__icon .tacto-key__ink{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .tacto-toggle-group__icon .tacto-key__solid{fill:currentColor;stroke:none}
-.tacto-toggle-group__lamp{position:absolute;left:50%;bottom:5px;width:10px;height:2.5px;margin-left:-5px;border-radius:2px;background:var(--tacto-dot-off)}
+.tacto-toggle-group__key[data-state="on"] .tacto-toggle-group__icon{color:var(--tacto-text)}
+.tacto-toggle-group__lamp{position:absolute;left:50%;bottom:9px;width:12px;height:3px;margin-left:-6px;border-radius:1.5px;background:var(--tacto-dot-off);box-shadow:var(--tacto-dot-inset);transition:background .16s var(--tacto-ease),box-shadow .16s var(--tacto-ease)}
 .tacto-toggle-group__key[data-state="on"] .tacto-toggle-group__lamp{background:var(--tacto-indicator);box-shadow:var(--tacto-glow)}
 .tacto-toggle-group[data-disabled]{opacity:.5}
+.tacto-toggle-group[data-disabled] .tacto-toggle-group__key{cursor:default}
+@media (prefers-reduced-motion:reduce){.tacto-toggle-group__key,.tacto-toggle-group__text,.tacto-toggle-group__lamp{transition:none}}

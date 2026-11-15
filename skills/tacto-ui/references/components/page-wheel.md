@@ -2,7 +2,7 @@
 
 `createPageWheel(options): PageWheelControl` — value `number`, the page from 1.
 
-Pagination as a thumb wheel: the page number on a small glass window between a previous and a next key. Drag the window, scroll it, use the arrow keys, or hold a key to run.
+Pagination as a thumb wheel: the page number on a small glass window between a previous and a next key. Drag the window, scroll it, use the arrow keys, or press a key.
 
 ```ts
 import { createPageWheel } from 'tacto-ui';

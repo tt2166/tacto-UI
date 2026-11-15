@@ -1,4 +1,5 @@
 import { h, span, svgFromMarkup } from '../../core/dom.js';
+import { trackPressWithin } from '../../core/pointer.js';
 import type { ControlSound } from '../../core/sound/control-sound.js';
 
 export interface MenuItem {
@@ -30,11 +31,10 @@ export function createMenuList(items: ReadonlyArray<MenuItem>, label: string, so
     ]);
     if (checkable) row.setAttribute('aria-checked', String(checks[index]));
     if (item.danger) row.dataset.variant = 'danger';
-    if (item.rule) row.dataset.rule = '';
     row.disabled = item.disabled === true;
     return row;
   });
-  const el = h('div', 'tacto-menu__list', { role: 'menu', 'aria-label': label }, rows);
+  const el = h('div', 'tacto-menu__list', { role: 'menu', 'aria-label': label }, rows.flatMap((row, index) => (items[index]?.rule ? [h('span', 'tacto-menu__rule', { role: 'separator' }), row] : [row])));
   const live = (): HTMLButtonElement[] => rows.filter((row) => !row.disabled);
   const onClick = (event: MouseEvent): void => {
     const row = (event.target as Element).closest<HTMLButtonElement>('.tacto-menu__item');
@@ -65,6 +65,7 @@ export function createMenuList(items: ReadonlyArray<MenuItem>, label: string, so
     const row = (event.target as Element).closest<HTMLButtonElement>('.tacto-menu__item:not(:disabled)');
     if (row && event.pointerType === 'mouse') row.focus({ preventScroll: true });
   };
+  const stopPressing = trackPressWithin(el, '.tacto-menu__item');
   el.addEventListener('click', onClick);
   el.addEventListener('pointerdown', onPointerDown);
   el.addEventListener('keydown', onKey);
@@ -73,6 +74,7 @@ export function createMenuList(items: ReadonlyArray<MenuItem>, label: string, so
     el,
     focusFirst() { live()[0]?.focus({ preventScroll: true }); },
     destroy() {
+      stopPressing();
       el.removeEventListener('click', onClick);
       el.removeEventListener('pointerdown', onPointerDown);
       el.removeEventListener('keydown', onKey);

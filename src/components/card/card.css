@@ -1,7 +1,7 @@
-.tacto-card{display:grid;gap:12px;width:300px;max-width:100%;padding:18px;border-radius:16px;background:var(--tacto-bg-surface);box-shadow:var(--tacto-tile-ring),var(--tacto-shadow-soft);user-select:text;-webkit-user-select:text}
+.tacto-card{box-sizing:border-box;display:grid;gap:10px;width:300px;max-width:100%;padding:20px;border-radius:20px;user-select:text;-webkit-user-select:text;background:var(--tacto-body-face);color:var(--tacto-text);box-shadow:var(--tacto-bevel),var(--tacto-shadow-soft)}
 .tacto-card__head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.tacto-card__title{margin:0;font:600 15px/1.25 var(--tacto-f-ui);color:var(--tacto-text)}
-.tacto-card__caption{font:600 10px/1 var(--tacto-f-label);letter-spacing:.08em;text-transform:uppercase;color:var(--tacto-text-faint)}
-.tacto-card__text{margin:0;font:400 13px/1.5 var(--tacto-f-ui);color:var(--tacto-text-mute)}
+.tacto-card__title{margin:0;font:600 16px/1.25 var(--tacto-f-ui);letter-spacing:-.01em;color:var(--tacto-text)}
+.tacto-card__caption{font:600 10px/1 var(--tacto-f-label);letter-spacing:.09em;text-transform:uppercase;color:var(--tacto-text-faint);white-space:nowrap}
+.tacto-card__text{margin:0;font:400 14px/1.5 var(--tacto-f-ui);letter-spacing:-.005em;color:var(--tacto-text-mute)}
 .tacto-card__body:empty{display:none}
-.tacto-card__foot{display:flex;justify-content:flex-end;gap:10px}
+.tacto-card__foot{display:flex;justify-content:flex-end;gap:10px;padding-top:6px}

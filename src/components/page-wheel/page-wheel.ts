@@ -1,9 +1,10 @@
 import { createCore, exposeControl } from '../../core/control.js';
-import { applyBase, h, span, svgFromMarkup } from '../../core/dom.js';
+import { applyBase, h, span } from '../../core/dom.js';
 import { focusQuietly } from '../../core/focus.js';
-import { holdToRepeat, onDrag } from '../../core/pointer.js';
+import { onDrag } from '../../core/pointer.js';
 import { controlSound } from '../../core/sound/control-sound.js';
 import type { ChangeSource, ControlOptions, TactoControl } from '../../core/types.js';
+import { createKey, KEY_ICONS } from '../key/key.js';
 
 export interface PageWheelOptions extends ControlOptions<number> {
   readonly pages: number;
@@ -11,8 +12,6 @@ export interface PageWheelOptions extends ControlOptions<number> {
 
 export type PageWheelControl = TactoControl<number>;
 
-const BACK = '<path d="M9.5 3.5 5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>';
-const ON = '<path d="M6.5 3.5 11 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>';
 const PIXELS_PER_PAGE = 18;
 const WHEEL_PER_PAGE = 60;
 
@@ -24,9 +23,10 @@ export function createPageWheel(options: PageWheelOptions): PageWheelControl {
   const after = span('tacto-page-wheel__figure');
   const reel = span('tacto-page-wheel__reel', [before, here, after]);
   const wheel = h('div', 'tacto-page-wheel__window', { role: 'spinbutton', tabindex: 0, 'aria-valuemin': 1, 'aria-valuemax': pages }, [reel, span('tacto-page-wheel__ribs')]);
-  const back = h('button', 'tacto-page-wheel__key', { type: 'button', 'aria-label': 'Previous page', tabindex: -1 }, [svgFromMarkup('0 0 16 16', BACK, 'tacto-page-wheel__arrow')]);
-  const on = h('button', 'tacto-page-wheel__key', { type: 'button', 'aria-label': 'Next page', tabindex: -1 }, [svgFromMarkup('0 0 16 16', ON, 'tacto-page-wheel__arrow')]);
-  const el = h('div', undefined, undefined, [back, wheel, span('tacto-page-wheel__of', [`of ${pages}`]), on]);
+  const back = createKey({ variant: 'round', plate: false, size: 40, label: 'Previous page', icon: KEY_ICONS.back, sound: options.sound, onPress: () => step(-1, 'pointer') });
+  const on = createKey({ variant: 'round', plate: false, size: 40, label: 'Next page', icon: KEY_ICONS.back, sound: options.sound, onPress: () => step(1, 'pointer') });
+  on.el.classList.add('tacto-page-wheel__next');
+  const el = h('div', undefined, undefined, [back.el, wheel, span('tacto-page-wheel__of', [`of ${pages}`]), on.el]);
   applyBase(el, 'tacto-page-wheel', { className: options.className });
   wheel.setAttribute('aria-label', options.label ?? 'Page');
   const clamp = (value: number): number => Math.min(pages, Math.max(1, Math.round(value)));
@@ -38,10 +38,10 @@ export function createPageWheel(options: PageWheelOptions): PageWheelControl {
     here.textContent = figure(core.value);
     after.textContent = figure(core.value + 1);
     wheel.setAttribute('aria-valuenow', String(core.value));
-    back.disabled = core.disabled || core.value <= 1;
-    on.disabled = core.disabled || core.value >= pages;
+    back.setDisabled(core.disabled || core.value <= 1);
+    on.setDisabled(core.disabled || core.value >= pages);
   };
-  const step = (delta: number, source: ChangeSource, committed = true): void => {
+  function step(delta: number, source: ChangeSource, committed = true): void {
     const next = clamp(core.value + delta);
     if (core.disabled) return;
     if (next === core.value) { sound.play('stop'); return; }
@@ -49,7 +49,7 @@ export function createPageWheel(options: PageWheelOptions): PageWheelControl {
     sound.play('wheel');
     render();
     core.emit(source, committed);
-  };
+  }
   let dragFrom = 0;
   let wheelSum = 0;
   const stopDrag = onDrag(wheel, {
@@ -76,14 +76,12 @@ export function createPageWheel(options: PageWheelOptions): PageWheelControl {
     event.preventDefault();
     step(delta, 'keyboard');
   };
-  const stopBack = holdToRepeat(back, () => { sound.play('tap-down'); step(-1, 'pointer'); });
-  const stopOn = holdToRepeat(on, () => { sound.play('tap-down'); step(1, 'pointer'); });
   wheel.addEventListener('wheel', onWheel, { passive: false });
   wheel.addEventListener('keydown', onKey);
   core.addCleanup(() => {
     stopDrag();
-    stopBack();
-    stopOn();
+    back.destroy();
+    on.destroy();
     wheel.removeEventListener('wheel', onWheel);
     wheel.removeEventListener('keydown', onKey);
   });

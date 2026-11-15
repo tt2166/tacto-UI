@@ -27,7 +27,7 @@ export function createToggleGroup(options: ToggleGroupOptions): ToggleGroupContr
     item.icon ? svgFromMarkup(ICON_BOX, item.icon, 'tacto-toggle-group__icon') : span('tacto-toggle-group__text', [item.label]),
     span('tacto-toggle-group__lamp'),
   ]));
-  const el = h('div', undefined, { role: 'group' }, keys);
+  const el = h('div', undefined, { role: 'group' }, [h('span', 'tacto-toggle-group__well', undefined, keys)]);
   applyBase(el, 'tacto-toggle-group', { label: options.label, className: options.className });
   const normalise = (values: ReadonlyArray<string>): ReadonlyArray<string> => {
     const kept = items.map((item) => item.value).filter((value) => values.includes(value));

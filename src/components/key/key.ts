@@ -72,6 +72,7 @@ export const KEY_ICONS = {
   clock: '<circle class="tacto-key__ink" cx="13" cy="13" r="8"/><path class="tacto-key__ink" d="M13 8.5V13l3 2"/>',
   calendar: '<rect class="tacto-key__ink" x="5" y="7" width="16" height="14" rx="2"/><path class="tacto-key__ink" d="M5 11.5h16M9.5 4.5v4M16.5 4.5v4"/>',
   share: '<path class="tacto-key__ink" d="M13 15V5M9 8.5L13 5l4 3.5"/><path class="tacto-key__ink" d="M6 13v7h14v-7"/>',
+  copy: '<rect class="tacto-key__ink" x="9.5" y="9.5" width="11" height="12" rx="2.5"/><path class="tacto-key__ink" d="M6 16.5V7a2.5 2.5 0 0 1 2.5-2.5H16"/>',
   settings: '<path class="tacto-key__ink" d="M5 9h8M19 9h2M5 17h2M13 17h8"/><circle class="tacto-key__ink" cx="16" cy="9" r="2.2"/><circle class="tacto-key__ink" cx="10" cy="17" r="2.2"/>',
 } as const;
 
