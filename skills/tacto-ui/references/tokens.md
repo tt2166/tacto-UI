@@ -5,7 +5,7 @@ All tokens live in `src/styles/tokens.css` (shipped in `dist/tacto.css`) and are
 | Attribute | Values | Helper |
 |---|---|---|
 | `data-tacto-theme` | `light`, `dark` (absent: follow the system) | `setTheme('auto' \| 'light' \| 'dark', el?)` |
-| `data-tacto-accent` | `orange`, `purple`, `green`, `blue` (absent: red) | `setAccent(...)` |
+| `data-tacto-accent` | `orange`, `purple`, `green`, `blue` (absent: red); on any element it gives that part its own accent and keeps the theme around it | `setAccent(...)` |
 | `data-tacto-size` | `compact` (.65), `ios` (.775, default), `large` (1) | `setSize(...)` |
 
 The helpers fire a `tacto-theme` event; canvas-drawn controls redraw on it (`onThemeChange`).

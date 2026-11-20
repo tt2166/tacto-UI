@@ -14,6 +14,8 @@ export interface EncoderOptions extends ControlOptions<number> {
   readonly keyDegrees?: number;
   readonly wheelDegrees?: number;
   readonly format?: (value: number) => string;
+  readonly onTurn?: (steps: number, source: ChangeSource) => void;
+  readonly onPress?: () => void;
 }
 
 export type EncoderControl = TactoControl<number> & { readonly angle: number };
@@ -53,6 +55,7 @@ export function createEncoder(options: EncoderOptions = {}): EncoderControl {
     if (stepsTurned) {
       remainder -= stepsTurned * degreesPerStep;
       core.value = clamp(core.value + stepsTurned, min, max);
+      options.onTurn?.(stepsTurned, source);
     }
     if (source === 'keyboard') travel.step(fractionOf(core.value));
     else travel.move(fractionOf(core.value), source !== 'api');
@@ -72,6 +75,11 @@ export function createEncoder(options: EncoderOptions = {}): EncoderControl {
     nudge = tween(from, from + degrees, 200, (at) => { angle = at; show(); }, easeOutCubic);
   };
 
+  const press = (): void => {
+    if (!options.onPress || core.disabled) return;
+    sound.play('tap-up');
+    options.onPress();
+  };
   let lastPointerAngle = 0;
   let moved = false;
   core.addCleanup(onDrag(el, {
@@ -81,17 +89,20 @@ export function createEncoder(options: EncoderOptions = {}): EncoderControl {
       moved = false;
       lastPointerAngle = angleFromCentre(el, event);
       el.setAttribute('data-turning', '');
+      if (options.onPress) el.setAttribute('data-pressed', '');
     },
     move: (event) => {
       const pointerAngle = angleFromCentre(el, event);
       const delta = wrapDegrees(pointerAngle - lastPointerAngle);
       lastPointerAngle = pointerAngle;
-      if (delta !== 0) moved = true;
+      if (delta !== 0) { moved = true; el.removeAttribute('data-pressed'); }
       turn(delta, 'pointer', false);
     },
     end: () => {
       el.removeAttribute('data-turning');
+      el.removeAttribute('data-pressed');
       if (moved) core.emit('pointer', true);
+      else press();
     },
   }));
 
@@ -105,6 +116,7 @@ export function createEncoder(options: EncoderOptions = {}): EncoderControl {
     const degrees = event.shiftKey ? keyDegrees * 5 : keyDegrees;
     if (event.key === 'ArrowRight' || event.key === 'ArrowUp') { event.preventDefault(); glideBy(degrees, 'keyboard'); }
     else if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') { event.preventDefault(); glideBy(-degrees, 'keyboard'); }
+    else if ((event.key === 'Enter' || event.key === ' ') && options.onPress) { event.preventDefault(); sound.play('tap-down'); press(); }
   };
   el.addEventListener('wheel', wheel, { passive: false });
   el.addEventListener('keydown', keydown);

@@ -137,7 +137,7 @@
 }
 :root,[data-tacto-theme],[data-tacto-size]{--tacto-track-h:calc(4px / var(--tacto-s))}
 
-@media (prefers-color-scheme:dark){ :root:not([data-tacto-theme="light"]){
+@media (prefers-color-scheme:dark){ :root:not([data-tacto-theme="light"]),:where(:root:not([data-tacto-theme="light"])) :where([data-tacto-accent],[data-tacto-size]):not([data-tacto-theme]){
   color-scheme:dark;
   --tacto-grey-0:#707070;
   --tacto-grey-50:#3B3B3B;
@@ -176,7 +176,7 @@
   --tacto-cast-deep-side:linear-gradient(90deg,rgb(var(--tacto-shadow-rgb) / .36),rgb(var(--tacto-shadow-rgb) / .1) 6%,transparent 14%),
               linear-gradient(rgb(var(--tacto-shadow-rgb) / .18),transparent 16%);
   } }
-[data-tacto-theme="dark"]{
+[data-tacto-theme="dark"],[data-tacto-theme="dark"] :where([data-tacto-accent],[data-tacto-size]):not([data-tacto-theme]){
   color-scheme:dark;
   --tacto-grey-0:#707070;
   --tacto-grey-50:#3B3B3B;
@@ -223,7 +223,7 @@
 [data-tacto-size="compact"]{--tacto-s:.65}
 [data-tacto-size="ios"]{--tacto-s:.775}
 [data-tacto-size="large"]{--tacto-s:1}
-[data-tacto-theme="light"]{
+[data-tacto-theme="light"],[data-tacto-theme="light"] :where([data-tacto-accent],[data-tacto-size]):not([data-tacto-theme]){
   color-scheme: light;
   --tacto-filter-well-slide:url(#tacto-well-slide);
   --tacto-red-500:#E5372A;

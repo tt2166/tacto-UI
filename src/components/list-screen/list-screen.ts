@@ -61,6 +61,8 @@ export interface ListScreenOptions extends ControlOptions<number> {
   readonly scale?: number;
   readonly frame?: boolean;
   readonly brand?: string;
+  readonly softkeys?: ReadonlyArray<string>;
+  readonly gauge?: boolean;
   readonly onTab?: (tab: number) => void;
   readonly onOpen?: (index: number) => void;
   readonly onSubmit?: (text: string) => void;
@@ -82,6 +84,7 @@ export type ListScreenControl = TactoControl<number> & {
   text(): string;
   setText(text: string): void;
   closeEditor(): void;
+  setSoftkeys(labels: ReadonlyArray<string>, lit?: ReadonlyArray<number>): void;
 };
 
 const STAT_GLYPHS: Record<ListStatIcon, string> = {
@@ -147,9 +150,21 @@ export function createListScreen(options: ListScreenOptions = {}): ListScreenCon
     return h('section', 'tacto-list-screen__panel', { 'data-aside': index }, parts);
   };
   const side = h('div', 'tacto-list-screen__aside', undefined, asides.map(renderAside));
-  const main = h('div', 'tacto-list-screen__main-column', undefined, [editor, body]);
-  const glass = h('div', 'tacto-list-screen__glass', undefined, [head, main, ...(asides.length ? [side] : []), span('tacto-list-screen__sheen')]);
+  const gaugeThumb = span('tacto-list-screen__gauge-thumb');
+  const gauge = h('span', 'tacto-list-screen__gauge', { 'aria-hidden': 'true' }, [gaugeThumb]);
+  const main = h('div', 'tacto-list-screen__main-column', undefined, [editor, body, ...(options.gauge ? [gauge] : [])]);
+  const softkeys = h('div', 'tacto-list-screen__softkeys', { 'aria-hidden': 'true' });
+  const setSoftkeys = (labels: ReadonlyArray<string>, lit: ReadonlyArray<number> = []): void => {
+    softkeys.style.setProperty('--tacto-list-screen-keys', String(Math.max(1, labels.length)));
+    softkeys.replaceChildren(...labels.map((label, index) => {
+      const cell = span('tacto-list-screen__softkey', [label]);
+      cell.dataset.state = !label ? 'empty' : lit.includes(index) ? 'on' : 'off';
+      return cell;
+    }));
+  };
+  const glass = h('div', 'tacto-list-screen__glass', undefined, [head, main, ...(asides.length ? [side] : []), ...(options.softkeys ? [softkeys] : []), span('tacto-list-screen__sheen')]);
   if (asides.length) el.dataset.columns = '2';
+  if (options.softkeys) { el.dataset.softkeys = ''; setSoftkeys(options.softkeys); }
   el.append(glass);
 
   const core = createCore<number>(el, clamp(options.value ?? 0), options.onChange);
@@ -187,6 +202,9 @@ export function createListScreen(options: ListScreenOptions = {}): ListScreenCon
       row.setAttribute('aria-selected', String(current));
     });
     const current = rows[core.value];
+    gauge.style.setProperty('--tacto-list-screen-share', String(1 / Math.max(1, rows.length)));
+    gauge.style.setProperty('--tacto-list-screen-at', String(rows.length > 1 ? core.value / (rows.length - 1) : 0));
+    gauge.toggleAttribute('hidden', rows.length < 2);
     if (current) body.setAttribute('aria-activedescendant', current.id);
     else body.removeAttribute('aria-activedescendant');
     if (!current || !reveal) return;
@@ -317,5 +335,6 @@ export function createListScreen(options: ListScreenOptions = {}): ListScreenCon
     text: () => input.value.trim(),
     setText: (next: string) => { input.value = next; },
     closeEditor,
+    setSoftkeys,
   });
 }

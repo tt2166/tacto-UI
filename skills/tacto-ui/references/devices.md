@@ -1,6 +1,6 @@
 # Devices: the grid system
 
-A device is a piece of hardware drawn from the library: a chassis, a dark bezel cut into it, and a grid of square cells inside the bezel. Every plate, screen and control sits in whole cells, so a device always lines up. Read this before building one; each part has its own page in `components/`.
+A device is a piece of hardware drawn from the library: a chassis, a dark bezel cut into it, and a grid of square cells inside the bezel. Every plate, screen and control sits in whole cells, so a device always lines up. Read this before building one; each part has its own page in `components/`. What the parts should be, how big, and where they line up comes first, in `hardware.md`.
 
 ## The parts
 
