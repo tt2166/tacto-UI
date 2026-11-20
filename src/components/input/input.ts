@@ -1,7 +1,6 @@
 import { createCore, exposeControl } from '../../core/control.js';
 import { h, span } from '../../core/dom.js';
 import { controlSound } from '../../core/sound/control-sound.js';
-import { playTyping } from '../../core/sound/typing.js';
 import type { ControlOptions, TactoControl } from '../../core/types.js';
 
 export type InputType = 'text' | 'email' | 'search' | 'url' | 'tel' | 'number';
@@ -15,6 +14,7 @@ export interface InputOptions extends ControlOptions<string> {
 
 export type InputControl = TactoControl<string> & { focus(): void; readonly field: HTMLInputElement };
 
+const TYPING_GAIN = 3;
 
 export function createInput(options: InputOptions = {}): InputControl {
   const field = h('input', 'tacto-input__field', { type: options.type ?? 'text', 'aria-label': options.label ?? 'Text', autocomplete: 'off', spellcheck: 'false' });
@@ -37,7 +37,10 @@ export function createInput(options: InputOptions = {}): InputControl {
     core.emit('keyboard', false);
   };
   const onCommit = (): void => core.emit('keyboard', true);
-  const onKey = (event: KeyboardEvent): void => { playTyping(sound, event); };
+  const onKey = (event: KeyboardEvent): void => {
+    if (event.key === 'Enter') sound.play('tap-down');
+    else if (event.key.length === 1 || event.key === 'Backspace' || event.key === 'Delete') sound.play('grain', { gain: TYPING_GAIN, pitch: event.key === 'Backspace' || event.key === 'Delete' ? -2 : 0 });
+  };
   field.addEventListener('input', onInput);
   field.addEventListener('change', onCommit);
   field.addEventListener('keydown', onKey);

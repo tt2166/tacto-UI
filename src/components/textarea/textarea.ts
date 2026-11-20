@@ -1,7 +1,6 @@
 import { createCore, exposeControl } from '../../core/control.js';
 import { h, span } from '../../core/dom.js';
 import { controlSound } from '../../core/sound/control-sound.js';
-import { playTyping } from '../../core/sound/typing.js';
 import type { ControlOptions, TactoControl } from '../../core/types.js';
 
 export interface TextareaOptions extends ControlOptions<string> {
@@ -13,6 +12,7 @@ export interface TextareaOptions extends ControlOptions<string> {
 
 export type TextareaControl = TactoControl<string> & { focus(): void; readonly field: HTMLTextAreaElement };
 
+const TYPING_GAIN = 3;
 
 export function createTextarea(options: TextareaOptions = {}): TextareaControl {
   const field = h('textarea', 'tacto-textarea__field', { rows: options.rows ?? 3, 'aria-label': options.label ?? 'Text', autocomplete: 'off', spellcheck: 'false' });
@@ -35,7 +35,10 @@ export function createTextarea(options: TextareaOptions = {}): TextareaControl {
     core.emit('keyboard', false);
   };
   const onCommit = (): void => core.emit('keyboard', true);
-  const onKey = (event: KeyboardEvent): void => { playTyping(sound, event); };
+  const onKey = (event: KeyboardEvent): void => {
+    if (event.key === 'Enter') sound.play('tap-down');
+    else if (event.key.length === 1 || event.key === 'Backspace' || event.key === 'Delete') sound.play('grain', { gain: TYPING_GAIN, pitch: event.key === 'Backspace' || event.key === 'Delete' ? -2 : 0 });
+  };
   field.addEventListener('input', onInput);
   field.addEventListener('change', onCommit);
   field.addEventListener('keydown', onKey);

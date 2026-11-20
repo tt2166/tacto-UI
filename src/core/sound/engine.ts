@@ -207,7 +207,6 @@ export function armSound(): void {
   armed = true;
   const options: AddEventListenerOptions = { capture: true, passive: true };
   ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach((type) => document.addEventListener(type, unlock, options));
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && context && settings.enabled) resume(context); });
 }
 
 export function playSound(name: SoundName, options: PlayOptions = {}): void {

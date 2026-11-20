@@ -45,25 +45,6 @@ Read the matching file in `references/components/` before writing code: it lists
 | A length split into pieces | `createSegmentBar` (parts, gaps, the rest) | display |
 | A labelled figure | `createReadout` | display |
 | A readout | `createScreen` (caption, value, note on glass) | `string` |
-| Figures on a seven-segment display | `createLcd` (tag, value, ghost segments) | `string` |
-| A one-time code | `createOtpInput` | `string` |
-| Sections that open one at a time | `createAccordion` | `number` |
-| A status label, a notice | `createBadge`, `createAlert` | part |
-| A person or account | `createAvatar` (initials on a dot-matrix disc) | part |
-| A passing message, a question, a name on hover | `notify`, `createDialog`, `createTooltip` | function, part |
-| A question that must be answered | `createAlertDialog` | part |
-| A panel from the page's edge, a panel from a key | `createDrawer`, `createPopover`, `createHoverCard` | part |
-| Actions behind a key, a right-click, a bar of menus | `createMenu`, `createContextMenu`, `createMenubar` | part |
-| Find and run a command | `createCommandPalette` | part |
-| Pick from a long list by typing | `createCombobox` | `string` |
-| A date | `createCalendar`, `createDatePicker` | `string` (`YYYY-MM-DD`) |
-| Pages | `createPagination`, `createPageWheel` | `number` |
-| Settings that latch, one or several | `createToggleGroup` | `ReadonlyArray<string>` |
-| Sections down the side, one section that folds | `createSideTabs`, `createCollapsible` | `string`, `boolean` |
-| Slides, two panes with a grip | `createCarousel`, `createResizable` | `number` |
-| Rows with sorting, selection and a menu | `createDataTable` | `number` |
-| A level, levels per channel | `createMeter`, `createBarGraph` | `number`, array |
-| Page furniture | `createNavbar`, `createBreadcrumb`, `createToolbar`, `createCard`, `createFieldset`, `createSeparator`, `createScrollArea`, `createSkeleton`, `createFeed`, `createCodeBlock`, `createIcon` | parts |
 | A whole piece of hardware | `createDevice` with `createPanel`, `createScreen`, `createGrille` and keys: read `references/devices.md` first | layout parts |
 
 ## A page of its own

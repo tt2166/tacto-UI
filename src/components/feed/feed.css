@@ -1,6 +1,0 @@
-.tacto-feed{display:grid;width:320px;max-width:100%;margin:0;padding:0;list-style:none;user-select:text;-webkit-user-select:text}
-.tacto-feed__item{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:9px 0}
-.tacto-feed__item:not(:last-child)::before{content:"";position:absolute;left:13.5px;top:39px;bottom:-9px;width:1px;background:var(--tacto-print-rule)}
-.tacto-feed__words{font:400 14px/1.35 var(--tacto-f-ui);letter-spacing:-.005em;color:var(--tacto-text-mute)}
-.tacto-feed__who{font-weight:600;color:var(--tacto-text)}
-.tacto-feed__when{font:500 12px/1 var(--tacto-f-mono);font-variant-numeric:tabular-nums;color:var(--tacto-text-faint);white-space:nowrap}

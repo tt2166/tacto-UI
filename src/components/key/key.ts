@@ -72,11 +72,6 @@ export const KEY_ICONS = {
   clock: '<circle class="tacto-key__ink" cx="13" cy="13" r="8"/><path class="tacto-key__ink" d="M13 8.5V13l3 2"/>',
   calendar: '<rect class="tacto-key__ink" x="5" y="7" width="16" height="14" rx="2"/><path class="tacto-key__ink" d="M5 11.5h16M9.5 4.5v4M16.5 4.5v4"/>',
   share: '<path class="tacto-key__ink" d="M13 15V5M9 8.5L13 5l4 3.5"/><path class="tacto-key__ink" d="M6 13v7h14v-7"/>',
-  copy: '<rect class="tacto-key__ink" x="9.5" y="9.5" width="11" height="12" rx="2.5"/><path class="tacto-key__ink" d="M6 16.5V7a2.5 2.5 0 0 1 2.5-2.5H16"/>',
-  phone: '<path class="tacto-key__ink" d="M8.4 4.6l2.5 3.6-1.7 2.1a11.5 11.5 0 0 0 6.5 6.5l2.1-1.7 3.6 2.5-.8 2.6a2 2 0 0 1-2.2 1.4C11.3 20.7 5.3 14.7 4.4 7.6a2 2 0 0 1 1.4-2.2z"/>',
-  spark: '<path class="tacto-key__ink" d="M13 4l2.2 6.8L22 13l-6.8 2.2L13 22l-2.2-6.8L4 13l6.8-2.2z"/>',
-  rocket: '<path class="tacto-key__ink" d="M14.5 17.5l-6-6C10 7 13.5 4.5 20.5 5.5c1 7-1.5 10.5-6 12z"/><path class="tacto-key__ink" d="M9.5 12.5L6 13l2.2-3.6M13.5 16.5L13 20l3.6-2.2M7.5 18.5l2-2"/><circle class="tacto-key__ink" cx="16" cy="10" r="1.6"/>',
-  verified: '<path class="tacto-key__ink" d="M13 3.5l2.3 1.8 2.9-.2 1 2.8 2.4 1.6-.9 2.8.9 2.8-2.4 1.6-1 2.8-2.9-.2L13 22.5l-2.3-1.8-2.9.2-1-2.8-2.4-1.6.9-2.8-.9-2.8 2.4-1.6 1-2.8 2.9.2z"/><path class="tacto-key__ink" d="M9.5 13.2l2.4 2.4 4.6-5"/>',
   settings: '<path class="tacto-key__ink" d="M5 9h8M19 9h2M5 17h2M13 17h8"/><circle class="tacto-key__ink" cx="16" cy="9" r="2.2"/><circle class="tacto-key__ink" cx="10" cy="17" r="2.2"/>',
 } as const;
 

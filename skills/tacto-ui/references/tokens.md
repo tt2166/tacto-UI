@@ -28,8 +28,6 @@ The helpers fire a `tacto-theme` event; canvas-drawn controls redraw on it (`onT
 | Plates | `tone-1` to `tone-5` (plate and key shades, darkest to lightest), `plate-sheen` (the top-left light across a plate), `lamp-off` (an unlit lamp or a hole) |
 | Screens | `lcd`, `lcd-ink` (grey LCD glass), `oled`, `oled-ink` (black OLED glass, the same in both themes) |
 | Accent | `accent`, `on-accent` (label and ink on an accent face: white, dark green on the green accent), `track-active`, `indicator`, `glow-color`, `glow` |
-
-`--tacto-on-accent` follows the accent by itself: where the browser supports relative colour it is computed from the accent's lightness (near-black print on a light accent such as orange or green, white on red, purple and blue), so a custom `--tacto-accent` needs no matching print colour.
 | Tracks and marks | `track`, `track-h`, `indicator-off`, `dot-off`, `dot-inset`, `scale-mark`, `scale-mark-major`, `scale-figure` |
 | Bodies | `body` (flat), `body-face` (domed face), `body-rim` (rim), `edge-outer`, `edge-inner`, `face-tilt` |
 | Light and bevel | `light-angle`, `bevel`, `bevel-crisp`, `bevel-deep`, `crest` |
@@ -50,15 +48,3 @@ rgb(var(--tacto-shadow-rgb) / calc(.22 * var(--tacto-shadow-k) / (1 + .22 * (var
 ```
 
 Highlights are `var(--tacto-highlight)` or `color-mix(in srgb, var(--tacto-highlight) 60%, transparent)`.
-
-## Shared recipes
-
-| Token | What it is |
-|---|---|
-| `--tacto-cap-edge`, `--tacto-cap-edge-down`, `--tacto-cap-edge-pressed` | the edge of a keycap in a cut: standing, held down, and under the finger |
-| `--tacto-glass-edge` | the keyline, inner shade and lit lip of a display's glass |
-| `--tacto-glass-sheen`, `--tacto-oled-sheen` | the reflection across grey glass and across black glass |
-| `--tacto-focus-ring` | the colour of every keyboard focus ring |
-| `--tacto-field-ring` | the soft ring round a well that holds the caret |
-| `--tacto-hover`, `--tacto-hover-down` | the active and pressed row on a raised surface |
-| `--tacto-print-rule` | a printed hairline between rows |

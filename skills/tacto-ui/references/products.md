@@ -58,21 +58,20 @@ The proven face for an app, seamless, 15 × 9 keys drawn on a half-key grid (`co
 
 ```
 30 × 18, unit 2
-        c1-4            c5 ........ c26               c27-30
- r1                   [ screen 22 × 18            ]
- r2-3   [ name      ] [  mark · tabs · tool       ] [ selector 4 × 3 ]  r2-4
- r5-16  [ place ×12 ] [  composer                 ] [ selector 4 × 3 ]  r5-7
-        [ 2 × 2 each] [  posts      |  search     ] [ selector 4 × 3 ]  r8-10
-        [ two columns] [             |  notice     ] [ act act  2 × 2 ]  r11-14
-        [           ] [             |  news, trends] [ MAIN     4 × 2 ]  r15-16
- r17-18 [ speaker   ] [                           ] [ speaker  4 × 2 ]
+        c1-3          c4 ........ c26              c27-30
+ r1                 [ screen 23 × 18           ]
+ r2-3   [ name    ] [  mark · tabs · tools     ] [ selector 4 × 3 ]  r2-4
+ r5-16  [ place   ] [  list        |  asides   ] [ selector 4 × 3 ]  r5-7
+        [ 3 × 2   ] [              |  meter    ] [ selector 4 × 3 ]  r8-10
+        [ × 6     ] [              |  topics   ] [ act act  2 × 2 ]  r11-14
+        [         ] [              |  people   ] [ MAIN     4 × 2 ]  r15-16
+ r17-18 [ speaker ] [                          ] [ speaker  4 × 2 ]
 ```
 
-- **Count the product's navigation first, and give every destination a key.** A page with eleven places and an account switcher gets twelve keys, two columns of six, each one key square, symbol only. The current one stays down with an accent bar (`bar: true`); a lamp in its corner appears only for something unread (`lamp: true, badge: true`, then `setCue`). Every key must open a working view, even a small one (a list that opens, toggles or answers). A two-row speaker (`createGrille({ holes: 5, rows: 2, fine: true })`) ends each rail.
-- **The screen carries the page's content, part for part.** List what the page shows and map each to the glass: tabs for its feeds, the composer with its tools (`composer`), posts with their tick, note, media and quoted post, every count tappable (`onStat`), and the side column as `asides` (search field, notice with a button, dismissible news, trends with a menu each). Frame it (`frame: true`) with the device's own mark (`brand`).
-- **Two ways to do each act:** on the glass where the page has it (tap the heart), and on a key for the selected row (the Like key). The main action is on the glass (the composer's button) and under the hand (the accent key, which sends what is written or puts the caret in the composer).
-- Right rail, two keys wide: the selectors (how you see it), large plain caps with an accent index line (`index: 'line'`, `size: 112`) and lamps only; a 2 × 2 of acts on the selected row; the main action, accent, at the bottom.
-- Keep it even: the selectors are the same part, every key is one key square, the rails share the screen's top and bottom edges, and nothing is placed off the grid.
+- Left rail, 1.5 keys wide: the name at the top, then six destination keys, each wider than tall (3 × 2), symbol only: where you are. The current one stays down with an accent bar on its left edge (`bar: true`); a lamp in its corner appears only for something unread (`lamp: true, badge: true`, then `setCue`). A two-row speaker (`createGrille({ holes: 5, rows: 2, fine: true })`) ends each rail.
+- The screen: what you see, framed (`frame: true`) with the device's mark in its header (`brand`), and four or five large posts in view, not a dense table. Enrich it as the product does: tabs, a status and `tools` in the header, the list, and `asides` for the product's side column (an activity `meter`, topics that filter, people with a Follow button). Everything on the glass is live state and works by touch.
+- Right rail, two cells wide: the selectors (how you see it), large plain caps with an accent index line (`index: 'line'`, `size: 112`) and lamps only, since the tabs and status name the choice; a 2 × 2 of acts on the selected item; the main action, accent, at the bottom under the hand.
+- Keep it even: the three selectors are the same part, every key is one cell, the rails share the screen's top and bottom edges, and nothing is placed off the grid.
 - Every cell of a rail is used. A gap is filled by a part with a job (a speaker, the name), never by a blank or an oversized control.
 - A product with one place and a few acts (a timer, a player, a calculator) is a small upright device instead; use the ordinary `/tacto-device` layouts.
 
