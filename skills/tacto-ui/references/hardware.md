@@ -79,8 +79,8 @@ Before the critique pass in `design.md`, answer each of these for the device as 
 | How many controls? | about twenty or fewer; one keycap family; one wheel; one accent part |
 | Can you tell the state with the screen off? | the current place and anything unread show on the keys |
 
-## Worked example: Feed F-1
-`../../tacto-device/examples/feed-console/`: a social feed as a desk console, 26 × 13 cells on a half-key grid (`unit: 2`), a face of about 256 × 130 mm.
+## A part list, written out
+A social feed as a desk console (`products.md`), 26 × 13 cells on a half-key grid (`unit: 2`), a face of about 256 × 130 mm. This is the list to write before any layout; the library ships no built example of it.
 
 | Part | Count | Cells | Size | Job |
 |---|---|---|---|---|

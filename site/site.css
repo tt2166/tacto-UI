@@ -245,11 +245,6 @@ h2{font-size:clamp(28px,3vw,36px);line-height:1.1;letter-spacing:-.032em}
 .skill-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-top:24px}
 .skill-card{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:var(--tacto-bg-surface);box-shadow:var(--tacto-tile-ring)}
 .skill-card__stage{display:grid;place-items:center;min-height:520px;padding:32px 24px}
-.skill-card--wide{grid-column:1 / -1}
-.skill-card.skill-card--wide .skill__ask{min-height:0;align-self:flex-start}
-.skill-card--wide .skill-card__stage{min-height:0;padding:40px 28px 48px}
-.skill-card--wide .tacto-device{width:100%}
-.skill-card--wide .skill-card__stage{grid-template-columns:minmax(0,1fr);overflow-x:auto;justify-items:safe center}
 .skill-card__text{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:26px 28px 28px}
 .skill-card .skill__line{margin:10px 0 18px;font-size:15px;line-height:1.5}
 .skill-card .skill__ask{align-self:stretch;font-size:12.5px;min-height:calc(2 * 1.75em + 32px);white-space:pre-wrap}

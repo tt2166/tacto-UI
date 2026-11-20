@@ -1,7 +1,6 @@
 import './skill-runtime.js';
 import '../skills/tacto-create/examples/time-disc/time-disc.js';
 import '../skills/tacto-device/examples/kids-timer/kids-timer.js';
-import '../skills/tacto-device/examples/feed-console/feed-console.js';
 
 interface TimeDiscFactory {
   (options: { label: string; value: number }): { readonly el: HTMLElement };
@@ -17,5 +16,4 @@ export function mountSkillDemos(): void {
     if (stage && device) stage.append(device.el);
   };
   mountDevice('skillDemoDevice', 'Kid’s timer');
-  mountDevice('skillDemoProduct', 'Feed console');
 }

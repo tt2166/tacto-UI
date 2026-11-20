@@ -11,7 +11,6 @@ const device = 'skills/tacto-device/examples';
 const examples = [
   { out: 'time-disc', title: 'Time disc', kind: 'createTimeDisc', mode: 'control', scripts: [`${create}/time-disc/time-disc.js`], styles: [`${create}/time-disc/time-disc.css`] },
   { out: 'lamp-button', title: 'Lamp button', kind: 'createLampButton', mode: 'control', scripts: [`${create}/lamp-button/lamp-button.js`], styles: [`${create}/lamp-button/lamp-button.css`] },
-  { out: 'feed-console', title: 'Feed console', kind: 'createDevice', mode: 'device', scripts: [`${device}/feed-console/feed-console.js`], styles: [] },
   { out: 'kids-timer', title: 'Kid\u2019s timer', kind: 'createDevice', mode: 'device', scripts: [`${create}/time-disc/time-disc.js`, `${device}/kids-timer/kids-timer.js`], styles: [`${create}/time-disc/time-disc.css`] },
 ];
 for (const example of examples) {

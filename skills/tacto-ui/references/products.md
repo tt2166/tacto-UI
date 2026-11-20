@@ -53,7 +53,7 @@ The device must be believable as an object you could build. Decide its real size
 - **Choose the body** (`devices.md`, `seams`): a product console is a display with keys round it, so it is seamless (`seams: false`, `finish: 'flat'`); a face that is a matrix of equal keys keeps its seams.
 - **Count the parts:** about twenty controls or fewer, one accent part.
 
-The proven face for an app, seamless, on a half-key grid (`columns: 26, rows: 13, unit: 2`):
+A face for an app, seamless, on a half-key grid (`columns: 26, rows: 13, unit: 2`):
 
 ```
 26 × 13, unit 2
@@ -86,7 +86,7 @@ The proven face for an app, seamless, on a half-key grid (`columns: 26, rows: 13
 The device is yours, not theirs. No logos, wordmarks, brand colours or product names on the face or in the file name. Name it for its job with a model number (Feed F-1, Shop S-2), and say in the hand-over which product it is modelled on. The accent stays the page's accent.
 
 ## 6. Parity check
-Before the rubric, list the flows from the inventory and drive each one with a script, reading the screen to prove it (see `../../tacto-device/examples/feed-console/`):
+Before the rubric, list the flows from the inventory and drive each one with a script, reading the screen to prove it:
 
 | Flow | Proof |
 |---|---|

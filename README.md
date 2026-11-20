@@ -181,7 +181,7 @@ One command adds all three (or copy the three folders in `skills/` into your pro
 | Skill | Ask | You get |
 |---|---|---|
 | `tacto-create` | `/tacto-create a timer dial with a red wedge showing the time remaining`, or a photo of hardware | a new control as one HTML file that opens from disk; inside a tacto-ui checkout, a new component in `src/components/` |
-| `tacto-device` | `/tacto-device a social feed app as a desk console` | an existing web product rebuilt as the working device it would be as hardware, starting from a part list a hardware team could build from: its places on keys, its content on a display, its views on soft keys named on the glass, a scroll wheel under the hand, on mock data, with every main flow working |
+| `tacto-device` | `/tacto-device a kids' timer with a countdown dial, start and reset buttons, and an alarm` | a whole working device on the grid, from an idea or a photo; or an existing web product rebuilt as the device it would be as hardware, starting from a part list a hardware team could build from, on mock data, with every main flow working |
 | `tacto-device` | `/tacto-device a kids’ timer with a countdown dial, start and reset buttons, and an alarm` | a working device on the grid as one HTML file |
 | `tacto-ui` | picked up when a request mentions Tacto or a tactile control | the right control, wired with the typed API and tokens, checked against the lighting rules |
 
