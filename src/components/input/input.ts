@@ -27,7 +27,7 @@ export function createInput(options: InputOptions = {}): InputControl {
   if (options.maxLength) field.maxLength = options.maxLength;
   const el = h('div', undefined, undefined, [span('tacto-input__well', [field])]);
   el.classList.add('tacto', 'tacto-input');
-  el.dataset.variant = options.glass ?? 'oled';
+  el.dataset.variant = options.glass ?? 'lcd';
   if (options.className) el.classList.add(...options.className.split(/\s+/).filter(Boolean));
 
   const core = createCore<string>(el, options.value ?? '', options.onChange);

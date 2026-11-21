@@ -581,22 +581,17 @@
 .tacto-grille[data-size="fine"]{grid-template-columns:repeat(var(--tacto-grille-holes,5),3.5px);grid-auto-rows:3.5px;gap:4.5px}
 .tacto-grille[data-size="fine"] .tacto-grille__hole{background:color-mix(in srgb,var(--tacto-lamp-off) 55%,var(--tacto-body));box-shadow:inset .5px .75px .75px rgb(var(--tacto-shadow-rgb) / calc(.3 * var(--tacto-shadow-k) / (1 + .3 * (var(--tacto-shadow-k) - 1)))),.5px .5px 0 color-mix(in srgb,var(--tacto-highlight) 60%,transparent)}
 .tacto-input{display:inline-block;vertical-align:middle;width:240px;touch-action:auto}
-.tacto-input__well{--tacto-glass:var(--tacto-oled);--tacto-input-ink:var(--tacto-oled-ink);position:relative;display:block;box-sizing:border-box;height:54px;padding:5px;border-radius:12px;
-  background:var(--tacto-plate-sheen),var(--tacto-grey-200);
-  box-shadow:inset 1px 1px 0 color-mix(in srgb,var(--tacto-highlight) 75%,transparent),inset -1px -1px 0 rgb(var(--tacto-shadow-rgb) / calc(.1 * var(--tacto-shadow-k) / (1 + .1 * (var(--tacto-shadow-k) - 1)))),0 0 0 .5px var(--tacto-keyline)}
-.tacto-input__well::after{content:"";position:absolute;inset:5px;border-radius:7px;pointer-events:none;background:linear-gradient(var(--tacto-light-angle),color-mix(in srgb,var(--tacto-input-ink) 8%,transparent),transparent 42%)}
-.tacto-input__field{display:block;box-sizing:border-box;width:100%;margin:0;border:0;border-radius:7px;outline:none;appearance:none;-webkit-appearance:none;height:100%;padding:0 14px;background:none;
-  background:var(--tacto-glass);box-shadow:inset 0 0 0 1px var(--tacto-keyline),1px 1px 0 color-mix(in srgb,var(--tacto-highlight) 80%,transparent);transition:background-color .25s var(--tacto-ease),color .25s var(--tacto-ease);
-  font:500 16px/1.2 var(--tacto-f-mono);letter-spacing:.01em;font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--tacto-input-ink) 86%,var(--tacto-glass));caret-color:var(--tacto-accent);user-select:text;-webkit-user-select:text}
-.tacto-input__field:focus{color:var(--tacto-input-ink);background-color:color-mix(in srgb,var(--tacto-input-ink) 4%,var(--tacto-glass))}
-.tacto-input__field::placeholder{color:color-mix(in srgb,var(--tacto-input-ink) 36%,var(--tacto-glass));opacity:1}
-.tacto-input__field::selection{background:color-mix(in srgb,var(--tacto-accent) 45%,transparent);color:var(--tacto-input-ink)}
+.tacto-input__well{--tacto-glass:var(--tacto-lcd);--tacto-input-ink:var(--tacto-lcd-ink);position:relative;display:block;box-sizing:border-box;height:44px;border-radius:10px;background:var(--tacto-glass);
+  box-shadow:inset 0 0 0 1px var(--tacto-keyline),inset 1.5px 2px 3px rgb(var(--tacto-shadow-rgb) / calc(.2 * var(--tacto-shadow-k) / (1 + .2 * (var(--tacto-shadow-k) - 1)))),1px 1px 0 color-mix(in srgb,var(--tacto-highlight) 80%,transparent);transition:box-shadow .2s var(--tacto-ease)}
+.tacto-input__field{display:block;box-sizing:border-box;width:100%;margin:0;border:0;border-radius:inherit;background:none;outline:none;appearance:none;-webkit-appearance:none;height:100%;padding:0 14px;
+  font:500 16px/1.2 var(--tacto-f-mono);letter-spacing:0;font-variant-numeric:tabular-nums;color:var(--tacto-input-ink);caret-color:var(--tacto-accent);user-select:text;-webkit-user-select:text}
+.tacto-input__field::placeholder{color:color-mix(in srgb,var(--tacto-input-ink) 45%,var(--tacto-glass));opacity:1}
+.tacto-input__field::selection{background:color-mix(in srgb,var(--tacto-accent) 30%,transparent)}
 .tacto-input__field:focus,.tacto-input__field:focus-visible{outline:none}
+.tacto-input__well:focus-within{box-shadow:inset 0 0 0 1px var(--tacto-keyline),inset 2px 2.5px 4px rgb(var(--tacto-shadow-rgb) / calc(.28 * var(--tacto-shadow-k) / (1 + .28 * (var(--tacto-shadow-k) - 1)))),1px 1px 0 color-mix(in srgb,var(--tacto-highlight) 80%,transparent)}
 .tacto-input[data-focus="keyboard"] .tacto-input__well{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:3px}
-.tacto-input[data-variant="lcd"] .tacto-input__well{--tacto-glass:var(--tacto-lcd);--tacto-input-ink:var(--tacto-lcd-ink)}
-.tacto-input[data-variant="lcd"] .tacto-input__field{box-shadow:inset 0 0 0 1px var(--tacto-keyline),inset 2px 3px 5px rgb(var(--tacto-shadow-rgb) / calc(.22 * var(--tacto-shadow-k) / (1 + .22 * (var(--tacto-shadow-k) - 1)))),1px 1px 0 color-mix(in srgb,var(--tacto-highlight) 80%,transparent)}
+.tacto-input[data-variant="oled"] .tacto-input__well{--tacto-glass:var(--tacto-oled);--tacto-input-ink:var(--tacto-oled-ink)}
 .tacto-input[data-disabled]{opacity:.5}
-.tacto-input[data-disabled] .tacto-input__field{color:color-mix(in srgb,var(--tacto-input-ink) 20%,var(--tacto-glass))}
 @property --tacto-joystick-x{syntax:"<number>";inherits:true;initial-value:0}
 @property --tacto-joystick-y{syntax:"<number>";inherits:true;initial-value:0}
 @property --tacto-joystick-light{syntax:"<number>";inherits:true;initial-value:.5}
@@ -1348,22 +1343,17 @@
 .tacto-tabs[data-variant="pill"] .tacto-tabs__key[data-state="selected"][data-pressed]{transform:scale(.985);box-shadow:inset 1px 1px 0 color-mix(in srgb,var(--tacto-highlight) 35%,transparent),inset -1px -1px 1px rgb(var(--tacto-shadow-rgb) / calc(.1 * var(--tacto-shadow-k) / (1 + .1 * (var(--tacto-shadow-k) - 1)))),.3px .5px .5px rgb(var(--tacto-shadow-rgb) / calc(.2 * var(--tacto-shadow-k) / (1 + .2 * (var(--tacto-shadow-k) - 1)))),.8px 1.2px 1.5px rgb(var(--tacto-shadow-rgb) / calc(.12 * var(--tacto-shadow-k) / (1 + .12 * (var(--tacto-shadow-k) - 1))))}
 @media (prefers-reduced-motion:reduce){.tacto-tabs__key,.tacto-tabs__text{transition:none}}
 .tacto-textarea{display:inline-block;vertical-align:middle;width:280px;max-width:100%;touch-action:auto}
-.tacto-textarea__well{--tacto-glass:var(--tacto-oled);--tacto-textarea-ink:var(--tacto-oled-ink);position:relative;display:block;box-sizing:border-box;padding:5px;border-radius:12px;
-  background:var(--tacto-plate-sheen),var(--tacto-grey-200);
-  box-shadow:inset 1px 1px 0 color-mix(in srgb,var(--tacto-highlight) 75%,transparent),inset -1px -1px 0 rgb(var(--tacto-shadow-rgb) / calc(.1 * var(--tacto-shadow-k) / (1 + .1 * (var(--tacto-shadow-k) - 1)))),0 0 0 .5px var(--tacto-keyline)}
-.tacto-textarea__well::after{content:"";position:absolute;inset:5px;border-radius:7px;pointer-events:none;background:linear-gradient(var(--tacto-light-angle),color-mix(in srgb,var(--tacto-textarea-ink) 8%,transparent),transparent 42%)}
-.tacto-textarea__field{display:block;box-sizing:border-box;width:100%;margin:0;border:0;border-radius:7px;outline:none;appearance:none;-webkit-appearance:none;padding:12px 14px;resize:none;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--tacto-textarea-ink) 28%,transparent) transparent;
-  background:var(--tacto-glass);box-shadow:inset 0 0 0 1px var(--tacto-keyline),1px 1px 0 color-mix(in srgb,var(--tacto-highlight) 80%,transparent);transition:background-color .25s var(--tacto-ease),color .25s var(--tacto-ease);
-  font:500 16px/1.45 var(--tacto-f-mono);letter-spacing:.01em;font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--tacto-textarea-ink) 86%,var(--tacto-glass));caret-color:var(--tacto-accent);user-select:text;-webkit-user-select:text}
-.tacto-textarea__field:focus{color:var(--tacto-textarea-ink);background-color:color-mix(in srgb,var(--tacto-textarea-ink) 4%,var(--tacto-glass))}
-.tacto-textarea__field::placeholder{color:color-mix(in srgb,var(--tacto-textarea-ink) 36%,var(--tacto-glass));opacity:1}
-.tacto-textarea__field::selection{background:color-mix(in srgb,var(--tacto-accent) 45%,transparent);color:var(--tacto-textarea-ink)}
+.tacto-textarea__well{--tacto-glass:var(--tacto-lcd);--tacto-textarea-ink:var(--tacto-lcd-ink);position:relative;display:block;box-sizing:border-box;border-radius:10px;background:var(--tacto-glass);
+  box-shadow:inset 0 0 0 1px var(--tacto-keyline),inset 1.5px 2px 3px rgb(var(--tacto-shadow-rgb) / calc(.2 * var(--tacto-shadow-k) / (1 + .2 * (var(--tacto-shadow-k) - 1)))),1px 1px 0 color-mix(in srgb,var(--tacto-highlight) 80%,transparent);transition:box-shadow .2s var(--tacto-ease)}
+.tacto-textarea__field{display:block;box-sizing:border-box;width:100%;margin:0;border:0;border-radius:inherit;background:none;outline:none;appearance:none;-webkit-appearance:none;padding:11px 14px;resize:none;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--tacto-textarea-ink) 28%,transparent) transparent;
+  font:500 16px/1.45 var(--tacto-f-mono);letter-spacing:0;font-variant-numeric:tabular-nums;color:var(--tacto-textarea-ink);caret-color:var(--tacto-accent);user-select:text;-webkit-user-select:text}
+.tacto-textarea__field::placeholder{color:color-mix(in srgb,var(--tacto-textarea-ink) 45%,var(--tacto-glass));opacity:1}
+.tacto-textarea__field::selection{background:color-mix(in srgb,var(--tacto-accent) 30%,transparent)}
 .tacto-textarea__field:focus,.tacto-textarea__field:focus-visible{outline:none}
+.tacto-textarea__well:focus-within{box-shadow:inset 0 0 0 1px var(--tacto-keyline),inset 2px 2.5px 4px rgb(var(--tacto-shadow-rgb) / calc(.28 * var(--tacto-shadow-k) / (1 + .28 * (var(--tacto-shadow-k) - 1)))),1px 1px 0 color-mix(in srgb,var(--tacto-highlight) 80%,transparent)}
 .tacto-textarea[data-focus="keyboard"] .tacto-textarea__well{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:3px}
-.tacto-textarea[data-variant="lcd"] .tacto-textarea__well{--tacto-glass:var(--tacto-lcd);--tacto-textarea-ink:var(--tacto-lcd-ink)}
-.tacto-textarea[data-variant="lcd"] .tacto-textarea__field{box-shadow:inset 0 0 0 1px var(--tacto-keyline),inset 2px 3px 5px rgb(var(--tacto-shadow-rgb) / calc(.22 * var(--tacto-shadow-k) / (1 + .22 * (var(--tacto-shadow-k) - 1)))),1px 1px 0 color-mix(in srgb,var(--tacto-highlight) 80%,transparent)}
+.tacto-textarea[data-variant="oled"] .tacto-textarea__well{--tacto-glass:var(--tacto-oled);--tacto-textarea-ink:var(--tacto-oled-ink)}
 .tacto-textarea[data-disabled]{opacity:.5}
-.tacto-textarea[data-disabled] .tacto-textarea__field{color:color-mix(in srgb,var(--tacto-textarea-ink) 20%,var(--tacto-glass))}
 .tacto-thumbwheel{position:relative;display:block;box-sizing:border-box;width:36px;height:130px;border-radius:5.5px;touch-action:none;cursor:ns-resize;
   border:var(--tacto-keyline-border);border-color:var(--tacto-keyline-tl) var(--tacto-keyline-br) var(--tacto-keyline-br) var(--tacto-keyline-tl);
   background:var(--tacto-sunk-deep);

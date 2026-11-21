@@ -25,7 +25,7 @@ export function createTextarea(options: TextareaOptions = {}): TextareaControl {
   if (options.maxLength) field.maxLength = options.maxLength;
   const el = h('div', undefined, undefined, [span('tacto-textarea__well', [field])]);
   el.classList.add('tacto', 'tacto-textarea');
-  el.dataset.variant = options.glass ?? 'oled';
+  el.dataset.variant = options.glass ?? 'lcd';
   if (options.className) el.classList.add(...options.className.split(/\s+/).filter(Boolean));
 
   const core = createCore<string>(el, options.value ?? '', options.onChange);

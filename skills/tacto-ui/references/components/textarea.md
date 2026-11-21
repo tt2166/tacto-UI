@@ -2,7 +2,7 @@
 
 `createTextarea(options): TextareaControl` — value `string`.
 
-The input field's display, several lines tall: a real `<textarea>` on a strip of glass in a raised bezel, with the same focus (the glass wakes and the caret takes the accent colour; a ring only when reached with Tab) and a thin scrollbar in the glass's print colour. It does not resize by hand; set `rows`, or a width on the root.
+The input field's display, several lines tall: a real `<textarea>` behind a sunken window of grey LCD glass, with the same focus (the window sinks deeper and the caret takes the accent colour; a ring only when reached with Tab) and a thin scrollbar in the print colour. It does not resize by hand; set `rows`, or a width on the root.
 
 ```ts
 import { createTextarea } from 'tacto-ui';
@@ -17,7 +17,7 @@ form.append(notes.el);
 | `value` | `string` | `''` | |
 | `placeholder` | `string` | none | |
 | `rows` | `number` | `3` | visible lines |
-| `glass` | `'oled' \| 'lcd'` | `'oled'` | as the input field |
+| `glass` | `'lcd' \| 'oled'` | `'lcd'` | as the input field |
 | `name`, `maxLength` | | | passed to the field |
 | `label` | `string` | `'Text'` | accessible name |
 | `sound`, `disabled`, `className`, `onChange` | | | as every control |
