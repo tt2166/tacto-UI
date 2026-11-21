@@ -2,6 +2,7 @@ import { createCore, exposeControl } from '../../core/control.js';
 import { applyBase, h, span } from '../../core/dom.js';
 import { clamp } from '../../core/math.js';
 import { controlSound } from '../../core/sound/control-sound.js';
+import { typingSound } from '../../core/sound/typing-sound.js';
 import type { ChangeSource, ControlOptions, TactoControl } from '../../core/types.js';
 
 export type NumberFieldVariant = 'well' | 'display';
@@ -21,8 +22,6 @@ export type NumberFieldControl = TactoControl<number> & {
   readonly field: HTMLInputElement;
   setRange(min: number, max: number): void;
 };
-
-const TYPING_GAIN = 3;
 const LARGE_STEP = 10;
 
 export function createNumberField(options: NumberFieldOptions = {}): NumberFieldControl {
@@ -69,6 +68,7 @@ export function createNumberField(options: NumberFieldOptions = {}): NumberField
     field.select();
     sound.playAt('grain', fraction(core.value));
   };
+  const typing = typingSound(sound);
   const onKey = (event: KeyboardEvent): void => {
     if (core.disabled) return;
     if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
@@ -78,15 +78,14 @@ export function createNumberField(options: NumberFieldOptions = {}): NumberField
       event.preventDefault();
       commit(field.value.trim() === '' ? core.value : typed(), 'keyboard');
       field.select();
-      sound.play('tap-down');
+      typing.press(event);
     } else if (event.key === 'Escape') {
       event.preventDefault();
       field.value = text(core.value);
       field.blur();
-    } else if (event.key.length === 1 || event.key === 'Backspace' || event.key === 'Delete') {
-      sound.play('grain', { gain: TYPING_GAIN, pitch: event.key === 'Backspace' || event.key === 'Delete' ? -2 : 0 });
-    }
+    } else typing.press(event);
   };
+  const onKeyUp = (event: KeyboardEvent): void => typing.release(event);
   const onFocus = (): void => { el.toggleAttribute('data-editing', true); field.select(); };
   const onPointerDown = (event: PointerEvent): void => {
     if (core.disabled || document.activeElement === field) return;
@@ -95,6 +94,7 @@ export function createNumberField(options: NumberFieldOptions = {}): NumberField
   };
   const onInput = (): void => { if (variant === 'display') field.style.setProperty('--tacto-number-field-chars', String(Math.max(1, field.value.length))); };
   const onBlur = (): void => {
+    typing.reset();
     el.removeAttribute('data-editing');
     if (field.value.trim() !== '' && field.value !== text(core.value)) commit(typed(), 'keyboard');
     else field.value = text(core.value);
@@ -105,6 +105,7 @@ export function createNumberField(options: NumberFieldOptions = {}): NumberField
     nudge(event.deltaY < 0 ? 1 : -1, event.shiftKey);
   };
   field.addEventListener('keydown', onKey);
+  field.addEventListener('keyup', onKeyUp);
   field.addEventListener('input', onInput);
   field.addEventListener('focus', onFocus);
   field.addEventListener('pointerdown', onPointerDown);
@@ -112,6 +113,7 @@ export function createNumberField(options: NumberFieldOptions = {}): NumberField
   field.addEventListener('wheel', onWheel, { passive: false });
   core.addCleanup(() => {
     field.removeEventListener('keydown', onKey);
+    field.removeEventListener('keyup', onKeyUp);
     field.removeEventListener('input', onInput);
     field.removeEventListener('focus', onFocus);
     field.removeEventListener('pointerdown', onPointerDown);

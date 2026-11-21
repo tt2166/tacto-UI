@@ -20,4 +20,4 @@ Extra: `focus()`, and `field`, the `HTMLInputElement`, for form wiring.
 
 It is 240 px wide and 44 px tall by default; set `width` on `.tacto-input` to change it. The text is 16 px so iOS does not zoom the page on focus; keep it at 16 px or more.
 
-Sound: a faint `grain` tick on each character typed (a little lower for Backspace and Delete), and a `tap-down` on Enter. Pass `sound: false` to mute it; see `../sound.md`.
+Sound: typing sounds like a muffled mechanical keyboard, 5 dB under a panel key (`typingSound`, `../sound.md`). Each key is a `key-down` thock as it goes down and its `key-up` top-out as it comes back up, pitched a little by where the key sits on the board, so the same letter always sounds the same and a word never machine-guns. Space and Enter are the deeper stabilised `button-down`, Enter a little lower and 1 dB up; Backspace and Delete sit lower, the arrows higher and quieter. A held key's auto-repeat, shortcuts with Ctrl or Cmd, and IME composition make no sound. Pass `sound: false` to mute it; see `../sound.md`.

@@ -2,6 +2,7 @@ import { createCore, exposeControl } from '../../core/control.js';
 import { h, span } from '../../core/dom.js';
 import { watchInputMode } from '../../core/focus.js';
 import { controlSound } from '../../core/sound/control-sound.js';
+import { typingSound } from '../../core/sound/typing-sound.js';
 import type { ControlOptions, TactoControl } from '../../core/types.js';
 
 export type InputType = 'text' | 'email' | 'search' | 'url' | 'tel' | 'number';
@@ -17,8 +18,6 @@ export interface InputOptions extends ControlOptions<string> {
 export type InputGlass = 'oled' | 'lcd';
 
 export type InputControl = TactoControl<string> & { focus(): void; readonly field: HTMLInputElement };
-
-const TYPING_GAIN = 3;
 
 export function createInput(options: InputOptions = {}): InputControl {
   const field = h('input', 'tacto-input__field', { type: options.type ?? 'text', 'aria-label': options.label ?? 'Text', autocomplete: 'off', spellcheck: 'false' });
@@ -42,12 +41,11 @@ export function createInput(options: InputOptions = {}): InputControl {
     core.emit('keyboard', false);
   };
   const onCommit = (): void => core.emit('keyboard', true);
-  const onKey = (event: KeyboardEvent): void => {
-    if (event.key === 'Enter') sound.play('tap-down');
-    else if (event.key.length === 1 || event.key === 'Backspace' || event.key === 'Delete') sound.play('grain', { gain: TYPING_GAIN, pitch: event.key === 'Backspace' || event.key === 'Delete' ? -2 : 0 });
-  };
+  const typing = typingSound(sound);
+  const onKey = (event: KeyboardEvent): void => typing.press(event);
+  const onKeyUp = (event: KeyboardEvent): void => typing.release(event);
   const onFocus = (): void => { if (document.documentElement.dataset.tactoInput === 'keyboard') el.dataset.focus = 'keyboard'; };
-  const onBlur = (): void => { delete el.dataset.focus; };
+  const onBlur = (): void => { delete el.dataset.focus; typing.reset(); };
   const onPointerDown = (): void => { delete el.dataset.focus; };
   watchInputMode();
   field.addEventListener('focus', onFocus);
@@ -56,7 +54,8 @@ export function createInput(options: InputOptions = {}): InputControl {
   field.addEventListener('input', onInput);
   field.addEventListener('change', onCommit);
   field.addEventListener('keydown', onKey);
-  core.addCleanup(() => { field.removeEventListener('focus', onFocus); field.removeEventListener('blur', onBlur); field.removeEventListener('pointerdown', onPointerDown); field.removeEventListener('input', onInput); field.removeEventListener('change', onCommit); field.removeEventListener('keydown', onKey); });
+  field.addEventListener('keyup', onKeyUp);
+  core.addCleanup(() => { field.removeEventListener('focus', onFocus); field.removeEventListener('blur', onBlur); field.removeEventListener('pointerdown', onPointerDown); field.removeEventListener('input', onInput); field.removeEventListener('change', onCommit); field.removeEventListener('keydown', onKey); field.removeEventListener('keyup', onKeyUp); });
   render();
 
   const control = exposeControl({

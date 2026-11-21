@@ -54,8 +54,8 @@ Loudness is the target at full volume (K-weighted, active part only). The kit's 
 
 | Voice | Loudness | Character | Used by |
 |---|---|---|---|
-| `button-down` / `button-up` | -18.5 / -26 | thock-space press / release | play button, mode switch, rocker |
-| `key-down` / `key-up` | -18.5 / -26 | thock press / release | key, steppers' release |
+| `button-down` / `button-up` | -18.5 / -26 | thock-space press / release | play button, mode switch, rocker; Space and Enter when typing in a field |
+| `key-down` / `key-up` | -18.5 / -26 | thock press / release | key, steppers' release; typing in a field, 5 dB down (below) |
 | `tap-down` / `tap-up` | -22 / -30 | ipod: a tiny dry click, 22 ms long, falling 20 dB in 3 ms, almost nothing under 250 Hz / 1.15× | button, checkbox, radio group, tabs, dropdown, rocker stepper, key stepper: press (±0.7 st by direction), each repeat and arrow key (pitched by value), release |
 | `switch-leave` | -27 | switch 0.9×, light | switch and slide switch: the knob leaving its notch, at the flick |
 | `switch-on` / `switch-off` | -21 / -21.5 | switch 0.62× / 0.57×, heavy body (deep landing) | switch (every variant): the knob arriving, timed to the animation |
@@ -65,6 +65,12 @@ Loudness is the target at full volume (K-weighted, active part only). The kit's 
 | `ruler-major` / `ruler-tick` | -26 / -31 | grain 0.82× with a small body / grain 1.2× | ruler (glides tick down as they slow) |
 | `wheel` | -33 | grain 0.9×: the knobs' tick, a touch lower and 1 dB up | thumbwheel, one tick per rib |
 | `grain` | -34 | grain | every dial and fader: 31 points across the travel (`GRAIN_NOTCHES`), or each step of a stepped dial |
+
+**Typing.** The input field, text area and number field sound like a muffled mechanical keyboard (`src/core/sound/typing-sound.ts`), from the same keys as the panel:
+- each key plays `key-down` as it goes down and `key-up` as it comes back up, so a word has the down-and-up rhythm of a real board, `TYPING_GAIN` (5 dB) under a panel key;
+- each letter is pitched by its place on the board (`event.code`): ±0.2 semitones across a row, the number row 0.25 up and the bottom row 0.2 down. The pitch is fixed per key, not random, so the same letter always sounds the same, as on a real keyboard, and a run of different letters never sounds like one take repeated;
+- Space is the stabilised `button-down`; Enter the same 1.2 semitones lower and 1 dB up; Backspace and Delete `key-down` 0.7 lower; the arrows 0.5 higher and 2 dB down;
+- no sound for a held key's auto-repeat, for Ctrl or Cmd shortcuts, or while an IME is composing. A phone keyboard that reports `Unidentified` keys still gets a plain thock.
 
 ## Using it
 

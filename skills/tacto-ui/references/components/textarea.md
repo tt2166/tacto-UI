@@ -24,4 +24,4 @@ form.append(notes.el);
 
 Extra API: `focus()`, `field` (the native element). `onChange` fires on every keystroke with `committed: false` and once with `committed: true` when the field loses focus after a change.
 
-Sound: as the input field, a soft `grain` tick per key (lower for delete) and `tap-down` on Enter. Pass `sound: false` to mute it; see `../sound.md`.
+Sound: as the input field, a muffled mechanical keyboard: each key's thock on the way down and its top-out on the way up, Space and Enter deeper. Pass `sound: false` to mute it; see `../sound.md`.

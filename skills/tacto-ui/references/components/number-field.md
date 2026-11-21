@@ -29,4 +29,4 @@ Behaviour: a click or Tab focuses it with the whole number selected, so typing r
 
 Element: a native `input` with `role="spinbutton"` and `aria-valuenow`, `-min`, `-max` and `-text`. Styling hooks: `data-variant`, `data-editing`; `--tacto-number-field-size` sets the figure size (17px in a well, 56px on display).
 
-Sound: as the input field, a soft `grain` tick per key (lower for delete) and `tap-down` on Enter; the arrow keys tick at a pitch that climbs with the value. Pass `sound: false` to mute it; see `../sound.md`.
+Sound: as the input field, a muffled mechanical keyboard as you type, Enter deeper; the Up and Down arrows instead tick a `grain` at a pitch that climbs with the value. Pass `sound: false` to mute it; see `../sound.md`.
