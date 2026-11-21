@@ -18,7 +18,7 @@ export { createSelector, type SelectorOptions, type SelectorControl, type Select
 export { createListScreen, type ListScreenOptions, type ListScreenControl, type ListItem, type ListStat, type ListStatIcon, type ListTool, type ListToolIcon, type ListAside, type ListAsideItem, type ListScreenGlass, type ListScreenDensity } from './components/list-screen/list-screen.js';
 export { createDropdown, type DropdownOptions, type DropdownControl, type DropdownItem } from './components/dropdown/dropdown.js';
 export { createButton, type ButtonOptions, type ButtonControl, type ButtonVariant, type ButtonType } from './components/button/button.js';
-export { createTextarea, type TextareaOptions, type TextareaControl } from './components/textarea/textarea.js';
+export { createTextarea, type TextareaOptions, type TextareaControl, type TextareaGlass } from './components/textarea/textarea.js';
 export { createProgress, type ProgressOptions, type ProgressControl } from './components/progress/progress.js';
 export { createDevice, DEVICE_BASE_CELL, type DeviceOptions, type DeviceControl, type DeviceSlot, type DevicePlacement, type DeviceSpan, type DevicePosition, type DeviceTheme, type DeviceFinish } from './components/device/device.js';
 export { createPanel, type PanelOptions, type PanelControl, type PanelTone, type PanelTextPlace, type PanelTextStyle } from './components/panel/panel.js';
@@ -37,7 +37,7 @@ export { createNumberField, type NumberFieldOptions, type NumberFieldControl, ty
 export { createSegmentBar, type SegmentBarOptions, type SegmentBarControl, type SegmentBarState, type SegmentBarFrom } from './components/segment-bar/segment-bar.js';
 export { createReadout, type ReadoutOptions, type ReadoutControl } from './components/readout/readout.js';
 export { createRadioGroup, type RadioGroupOptions, type RadioGroupControl, type RadioItem, type RadioOrientation } from './components/radio/radio.js';
-export { createInput, type InputOptions, type InputControl, type InputType } from './components/input/input.js';
+export { createInput, type InputOptions, type InputControl, type InputType, type InputGlass } from './components/input/input.js';
 export { createSwitch, type SwitchOptions, type SwitchControl, type SwitchVariant } from './components/switch/switch.js';
 export { createSlideSwitch, type SlideSwitchOptions, type SlideSwitchControl, type SlidePosition } from './components/slide-switch/slide-switch.js';
 export { createRocker, type RockerOptions, type RockerControl, type RockerVariant } from './components/rocker/rocker.js';

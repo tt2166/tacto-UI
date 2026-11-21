@@ -1,5 +1,6 @@
 import { createCore, exposeControl } from '../../core/control.js';
 import { h, span } from '../../core/dom.js';
+import { watchInputMode } from '../../core/focus.js';
 import { controlSound } from '../../core/sound/control-sound.js';
 import type { ControlOptions, TactoControl } from '../../core/types.js';
 
@@ -8,7 +9,10 @@ export interface TextareaOptions extends ControlOptions<string> {
   readonly rows?: number;
   readonly name?: string;
   readonly maxLength?: number;
+  readonly glass?: TextareaGlass;
 }
+
+export type TextareaGlass = 'oled' | 'lcd';
 
 export type TextareaControl = TactoControl<string> & { focus(): void; readonly field: HTMLTextAreaElement };
 
@@ -21,6 +25,7 @@ export function createTextarea(options: TextareaOptions = {}): TextareaControl {
   if (options.maxLength) field.maxLength = options.maxLength;
   const el = h('div', undefined, undefined, [span('tacto-textarea__well', [field])]);
   el.classList.add('tacto', 'tacto-textarea');
+  el.dataset.variant = options.glass ?? 'oled';
   if (options.className) el.classList.add(...options.className.split(/\s+/).filter(Boolean));
 
   const core = createCore<string>(el, options.value ?? '', options.onChange);
@@ -39,10 +44,17 @@ export function createTextarea(options: TextareaOptions = {}): TextareaControl {
     if (event.key === 'Enter') sound.play('tap-down');
     else if (event.key.length === 1 || event.key === 'Backspace' || event.key === 'Delete') sound.play('grain', { gain: TYPING_GAIN, pitch: event.key === 'Backspace' || event.key === 'Delete' ? -2 : 0 });
   };
+  const onFocus = (): void => { if (document.documentElement.dataset.tactoInput === 'keyboard') el.dataset.focus = 'keyboard'; };
+  const onBlur = (): void => { delete el.dataset.focus; };
+  const onPointerDown = (): void => { delete el.dataset.focus; };
+  watchInputMode();
+  field.addEventListener('focus', onFocus);
+  field.addEventListener('blur', onBlur);
+  field.addEventListener('pointerdown', onPointerDown);
   field.addEventListener('input', onInput);
   field.addEventListener('change', onCommit);
   field.addEventListener('keydown', onKey);
-  core.addCleanup(() => { field.removeEventListener('input', onInput); field.removeEventListener('change', onCommit); field.removeEventListener('keydown', onKey); });
+  core.addCleanup(() => { field.removeEventListener('focus', onFocus); field.removeEventListener('blur', onBlur); field.removeEventListener('pointerdown', onPointerDown); field.removeEventListener('input', onInput); field.removeEventListener('change', onCommit); field.removeEventListener('keydown', onKey); });
   render();
 
   const control = exposeControl({

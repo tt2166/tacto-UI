@@ -1,9 +1,17 @@
 .tacto-textarea{display:inline-block;vertical-align:middle;width:280px;max-width:100%;touch-action:auto}
-.tacto-textarea__well{display:block;border-radius:12px;background:var(--tacto-track);box-shadow:var(--tacto-recess-soft);transition:box-shadow .2s var(--tacto-ease)}
-.tacto-textarea__field{display:block;box-sizing:border-box;width:100%;margin:0;padding:11px 14px;border:0;border-radius:inherit;background:none;outline:none;appearance:none;-webkit-appearance:none;resize:none;
-  font:400 16px/1.45 var(--tacto-f-ui);letter-spacing:-.008em;color:var(--tacto-text);caret-color:var(--tacto-accent);user-select:text;-webkit-user-select:text}
-.tacto-textarea__field::placeholder{color:var(--tacto-text-faint);opacity:1}
-.tacto-textarea__field::selection{background:color-mix(in srgb,var(--tacto-accent) 28%,transparent)}
+.tacto-textarea__well{--tacto-glass:var(--tacto-oled);--tacto-textarea-ink:var(--tacto-oled-ink);position:relative;display:block;box-sizing:border-box;padding:5px;border-radius:12px;
+  background:var(--tacto-plate-sheen),var(--tacto-grey-200);
+  box-shadow:inset 1px 1px 0 color-mix(in srgb,var(--tacto-highlight) 75%,transparent),inset -1px -1px 0 rgb(var(--tacto-shadow-rgb) / calc(.1 * var(--tacto-shadow-k) / (1 + .1 * (var(--tacto-shadow-k) - 1)))),0 0 0 .5px var(--tacto-keyline)}
+.tacto-textarea__well::after{content:"";position:absolute;inset:5px;border-radius:7px;pointer-events:none;background:linear-gradient(var(--tacto-light-angle),color-mix(in srgb,var(--tacto-textarea-ink) 8%,transparent),transparent 42%)}
+.tacto-textarea__field{display:block;box-sizing:border-box;width:100%;margin:0;border:0;border-radius:7px;outline:none;appearance:none;-webkit-appearance:none;padding:12px 14px;resize:none;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--tacto-textarea-ink) 28%,transparent) transparent;
+  background:var(--tacto-glass);box-shadow:inset 0 0 0 1px var(--tacto-keyline),1px 1px 0 color-mix(in srgb,var(--tacto-highlight) 80%,transparent);transition:background-color .25s var(--tacto-ease),color .25s var(--tacto-ease);
+  font:500 16px/1.45 var(--tacto-f-mono);letter-spacing:.01em;font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--tacto-textarea-ink) 86%,var(--tacto-glass));caret-color:var(--tacto-accent);user-select:text;-webkit-user-select:text}
+.tacto-textarea__field:focus{color:var(--tacto-textarea-ink);background-color:color-mix(in srgb,var(--tacto-textarea-ink) 4%,var(--tacto-glass))}
+.tacto-textarea__field::placeholder{color:color-mix(in srgb,var(--tacto-textarea-ink) 36%,var(--tacto-glass));opacity:1}
+.tacto-textarea__field::selection{background:color-mix(in srgb,var(--tacto-accent) 45%,transparent);color:var(--tacto-textarea-ink)}
 .tacto-textarea__field:focus,.tacto-textarea__field:focus-visible{outline:none}
-.tacto-textarea__well:focus-within{box-shadow:var(--tacto-recess),0 0 0 3px color-mix(in srgb,var(--tacto-text) 9%,transparent)}
+.tacto-textarea[data-focus="keyboard"] .tacto-textarea__well{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:3px}
+.tacto-textarea[data-variant="lcd"] .tacto-textarea__well{--tacto-glass:var(--tacto-lcd);--tacto-textarea-ink:var(--tacto-lcd-ink)}
+.tacto-textarea[data-variant="lcd"] .tacto-textarea__field{box-shadow:inset 0 0 0 1px var(--tacto-keyline),inset 2px 3px 5px rgb(var(--tacto-shadow-rgb) / calc(.22 * var(--tacto-shadow-k) / (1 + .22 * (var(--tacto-shadow-k) - 1)))),1px 1px 0 color-mix(in srgb,var(--tacto-highlight) 80%,transparent)}
 .tacto-textarea[data-disabled]{opacity:.5}
+.tacto-textarea[data-disabled] .tacto-textarea__field{color:color-mix(in srgb,var(--tacto-textarea-ink) 20%,var(--tacto-glass))}

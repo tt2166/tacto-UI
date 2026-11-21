@@ -1,9 +1,17 @@
 .tacto-input{display:inline-block;vertical-align:middle;width:240px;touch-action:auto}
-.tacto-input__well{display:block;height:44px;border-radius:12px;background:var(--tacto-track);box-shadow:var(--tacto-recess-soft);transition:box-shadow .2s var(--tacto-ease)}
-.tacto-input__field{display:block;width:100%;height:100%;margin:0;padding:0 14px;border:0;border-radius:inherit;background:none;outline:none;appearance:none;-webkit-appearance:none;
-  font:400 16px/1.2 var(--tacto-f-ui);letter-spacing:-.008em;color:var(--tacto-text);caret-color:var(--tacto-accent);user-select:text;-webkit-user-select:text}
-.tacto-input__field::placeholder{color:var(--tacto-text-faint);opacity:1}
-.tacto-input__field::selection{background:color-mix(in srgb,var(--tacto-accent) 28%,transparent)}
+.tacto-input__well{--tacto-glass:var(--tacto-oled);--tacto-input-ink:var(--tacto-oled-ink);position:relative;display:block;box-sizing:border-box;height:54px;padding:5px;border-radius:12px;
+  background:var(--tacto-plate-sheen),var(--tacto-grey-200);
+  box-shadow:inset 1px 1px 0 color-mix(in srgb,var(--tacto-highlight) 75%,transparent),inset -1px -1px 0 rgb(var(--tacto-shadow-rgb) / calc(.1 * var(--tacto-shadow-k) / (1 + .1 * (var(--tacto-shadow-k) - 1)))),0 0 0 .5px var(--tacto-keyline)}
+.tacto-input__well::after{content:"";position:absolute;inset:5px;border-radius:7px;pointer-events:none;background:linear-gradient(var(--tacto-light-angle),color-mix(in srgb,var(--tacto-input-ink) 8%,transparent),transparent 42%)}
+.tacto-input__field{display:block;box-sizing:border-box;width:100%;margin:0;border:0;border-radius:7px;outline:none;appearance:none;-webkit-appearance:none;height:100%;padding:0 14px;background:none;
+  background:var(--tacto-glass);box-shadow:inset 0 0 0 1px var(--tacto-keyline),1px 1px 0 color-mix(in srgb,var(--tacto-highlight) 80%,transparent);transition:background-color .25s var(--tacto-ease),color .25s var(--tacto-ease);
+  font:500 16px/1.2 var(--tacto-f-mono);letter-spacing:.01em;font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--tacto-input-ink) 86%,var(--tacto-glass));caret-color:var(--tacto-accent);user-select:text;-webkit-user-select:text}
+.tacto-input__field:focus{color:var(--tacto-input-ink);background-color:color-mix(in srgb,var(--tacto-input-ink) 4%,var(--tacto-glass))}
+.tacto-input__field::placeholder{color:color-mix(in srgb,var(--tacto-input-ink) 36%,var(--tacto-glass));opacity:1}
+.tacto-input__field::selection{background:color-mix(in srgb,var(--tacto-accent) 45%,transparent);color:var(--tacto-input-ink)}
 .tacto-input__field:focus,.tacto-input__field:focus-visible{outline:none}
-.tacto-input__well:focus-within{box-shadow:var(--tacto-recess),0 0 0 3px color-mix(in srgb,var(--tacto-text) 9%,transparent)}
+.tacto-input[data-focus="keyboard"] .tacto-input__well{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:3px}
+.tacto-input[data-variant="lcd"] .tacto-input__well{--tacto-glass:var(--tacto-lcd);--tacto-input-ink:var(--tacto-lcd-ink)}
+.tacto-input[data-variant="lcd"] .tacto-input__field{box-shadow:inset 0 0 0 1px var(--tacto-keyline),inset 2px 3px 5px rgb(var(--tacto-shadow-rgb) / calc(.22 * var(--tacto-shadow-k) / (1 + .22 * (var(--tacto-shadow-k) - 1)))),1px 1px 0 color-mix(in srgb,var(--tacto-highlight) 80%,transparent)}
 .tacto-input[data-disabled]{opacity:.5}
+.tacto-input[data-disabled] .tacto-input__field{color:color-mix(in srgb,var(--tacto-input-ink) 20%,var(--tacto-glass))}
