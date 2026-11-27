@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tacto skills</title>
+<meta name="description" content="Claude skills that design tactile controls and working devices, one HTML file each.">
+<link rel="stylesheet" href="../src/tacto.css">
+<link rel="stylesheet" href="./site.css">
+<link rel="stylesheet" href="../skills/tacto-create/examples/time-disc/time-disc.css">
+</head>
+<body>
+<div class="prefs fab" aria-label="Display">
+  <div class="accent-picker" id="accentSeg" data-state="closed"></div>
+  <span class="pref-theme" id="themePref"></span>
+  <span class="pref-sound" id="soundPref"></span>
+  <span class="pref-sound pref-github" id="githubPref"></span>
+</div>
+
+<main id="top" class="skills-page">
+  <section class="hero skills-hero">
+    <div class="hero-copy">
+      <a class="hero-back" href="./index.html">Tacto UI</a>
+      <h1 class="hero-title"><span class="hero-title__name">Skills</span><span class="hero-title__ver">for Claude</span></h1>
+      <div data-install="npx skills add tt2166/tacto-ui"></div>
+    </div>
+    <p class="skills-lede">One command adds three skills. Ask for a control or a machine and get back one HTML file that opens from disk: lit from one light, with sound, keys and touch.</p>
+  </section>
+
+  <section class="skill" id="create" aria-labelledby="createTitle">
+    <div class="skill__text">
+      <p class="kicker"><b>01</b><span>New control</span></p>
+      <h2 id="createTitle"><code>/tacto-create</code></h2>
+      <p class="skill__line">Build a tactile control from a description or hardware photo.</p>
+      <h3>How to use it</h3>
+      <pre class="skill__ask"><code>/tacto-create a timer dial with a red wedge showing the time remaining
+/tacto-create &lt;photo of a cassette deck&gt; the eject key</code></pre>
+      <h3>How it works</h3>
+      <ol class="skill__steps">
+        <li>Offers two or three objects, each in one line: its material, what moves, what shows its state, where the one accent goes.</li>
+        <li>Builds only that object from the library's own materials: plate, keycap, keybed, glass, print. No metal, no ornament.</li>
+        <li>Checks it, then sets it beside library parts and critiques it in light and dark: what to remove, does it belong. Fixes, looks again.</li>
+        <li>Scores itself on an eight-point rubric, fixes anything short, then hands over.</li>
+        <li>Takes changes on the same files.</li>
+      </ol>
+      <p class="skill__note">Inside a tacto-ui checkout it adds a component instead: <code>src/components/&lt;name&gt;</code>, exported, with a tile.</p>
+    </div>
+    <figure class="skill__demo">
+      <div class="skill-card__stage" id="skillDemoCreate"></div>
+      <figcaption><span><b>Time disc</b> <code>/tacto-create a timer dial with a red wedge showing the time remaining</code></span><a href="./examples/tacto-time-disc.html" target="_blank" rel="noopener">Open</a></figcaption>
+    </figure>
+  </section>
+
+  <section class="skill" id="device" aria-labelledby="deviceTitle">
+    <div class="skill__text">
+      <p class="kicker"><b>02</b><span>Complete device</span></p>
+      <h2 id="deviceTitle"><code>/tacto-device</code></h2>
+      <p class="skill__line">Build a complete device with working controls, layout and behaviour.</p>
+      <h3>How to use it</h3>
+      <pre class="skill__ask"><code>/tacto-device a kids’ timer with a countdown dial, start and reset buttons, and an alarm
+/tacto-device a pocket metronome with a tap key</code></pre>
+      <h3>How it works</h3>
+      <ol class="skill__steps">
+        <li>Names who it is for, then sketches two or three layouts as grids of cells, each with its hero, accent and signature.</li>
+        <li>Lays the parts out in whole cells and makes it work: it counts, plays, calculates.</li>
+        <li>Checks the script, builds the page and screenshots both themes.</li>
+        <li>Drives it with a script and reads the screen to prove it works.</li>
+        <li>Scores itself on an eight-point rubric, fixes anything short, then hands over.</li>
+      </ol>
+    </div>
+    <figure class="skill__demo skill__demo--device">
+      <div class="skill-card__stage" id="skillDemoDevice"></div>
+      <figcaption><span><b>Kids’ timer</b> <code>/tacto-device a kids’ timer with a countdown dial, start and reset buttons, and an alarm</code></span><a href="./examples/tacto-kids-timer.html" target="_blank" rel="noopener">Open</a></figcaption>
+    </figure>
+  </section>
+</main>
+
+<footer class="foot">
+  <nav class="foot__notes" aria-label="Notices">
+    <a href="https://github.com/tt2166/tacto-ui#licence">MIT License</a>
+  </nav>
+  <span class="foot__by">Designed and built by <a href="https://github.com/tt2166">tt2166<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a></span>
+</footer>
+<script type="module" src="./skills.ts"></script>
+</body>
+</html>

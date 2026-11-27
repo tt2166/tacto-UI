@@ -1,0 +1,23 @@
+.tacto-knob{position:relative;width:140px;height:140px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;--a:0deg;--lx:1;--ca:1;--sa:0;--ly:1;border-radius:50%;outline:none}
+.tacto-knob[data-turning]{cursor:grabbing}
+.tacto-knob[data-disabled]{cursor:default;opacity:.5}
+.tacto-knob:focus{outline:none}
+.tacto-knob__scale{position:absolute;inset:0;width:140px;height:140px;overflow:visible;pointer-events:none}
+.tacto-knob__scale line{stroke:var(--tacto-scale-mark);stroke-width:1.4;stroke-linecap:round;transition:stroke .15s}
+.tacto-knob__scale line[data-state="on"]{stroke:var(--tacto-scale-mark-major)}
+.tacto-knob__scale line[data-state="selected"]{stroke:var(--tacto-accent)}
+.tacto-knob__scale text{fill:var(--tacto-scale-figure);font:500 9.5px var(--tacto-f-ui);font-variant-numeric:tabular-nums;transition:fill .15s}
+.tacto-knob__scale text[data-state="selected"]{fill:var(--tacto-accent)}
+.tacto-knob__rotor{position:absolute;inset:0;transform:rotate(var(--a));transition:transform .2s var(--tacto-ease);pointer-events:none}
+.tacto-knob[data-turning]:not([data-stepped]) .tacto-knob__rotor,.tacto-knob[data-gliding] .tacto-knob__rotor{transition:none}
+.tacto-knob[data-turning][data-stepped]:not([data-gliding]) .tacto-knob__rotor{transition:transform .1s var(--tacto-ease)}
+
+.tacto-dome__layer{position:absolute;inset:0;pointer-events:none}
+.tacto-dome__disc{position:absolute;top:50%;left:50%;border-radius:500px;transform:translate(-50%,-50%)}
+.tacto-dome__base-edge{width:113px;height:113px;background:var(--tacto-edge-outer);box-shadow:var(--tacto-shadow-soft)}
+.tacto-dome__base-bevel{width:107px;height:107px;background:var(--tacto-edge-inner);transform:translate(-50%,-50%) rotate(32deg)}
+.tacto-dome__base-face{width:112px;height:112px;background:var(--tacto-body-face)}
+.tacto-dome__cap-edge{width:103px;height:103px;background:var(--tacto-edge-outer);box-shadow:var(--tacto-shadow-cap)}
+.tacto-dome__cap-bevel{width:97px;height:97px;background:var(--tacto-edge-inner);transform:translate(-50%,-50%) rotate(32deg)}
+.tacto-dome__cap-face{width:99px;height:99px;background:var(--tacto-body-face)}
+.tacto-dome__rotor{position:absolute;width:98px;height:98px;top:25px;left:25px;transform:rotate(var(--a));transition:transform .2s var(--tacto-ease);pointer-events:none}

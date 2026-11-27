@@ -1,0 +1,29 @@
+.tacto-dpad{--tacto-dpad-size:132px;--tacto-dpad-arm:calc(var(--tacto-dpad-size) * .34);--tacto-dpad-lip:calc(var(--tacto-dpad-size) * .024);--tacto-dpad-round:calc(var(--tacto-dpad-size) * .075);--tacto-dpad-face:var(--tacto-body);--tacto-dpad-light:var(--tacto-highlight);--tacto-dpad-tx:0;--tacto-dpad-ty:0;
+  position:relative;display:inline-block;vertical-align:middle;width:var(--tacto-dpad-size);height:var(--tacto-dpad-size);touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
+.tacto-dpad[data-variant="ink"]{--tacto-dpad-face:var(--tacto-text);--tacto-dpad-light:color-mix(in srgb,var(--tacto-bg-surface) 30%,transparent)}
+.tacto-dpad[data-variant="accent"]{--tacto-dpad-face:var(--tacto-accent);--tacto-dpad-light:color-mix(in srgb,var(--tacto-on-accent) 45%,transparent)}
+.tacto-dpad__well,.tacto-dpad__cap{position:absolute;inset:0}
+.tacto-dpad__arm{position:absolute;border-radius:var(--tacto-dpad-round)}
+.tacto-dpad__arm[data-axis="y"]{left:calc(50% - var(--tacto-dpad-arm) / 2);width:var(--tacto-dpad-arm);top:0;bottom:0}
+.tacto-dpad__arm[data-axis="x"]{top:calc(50% - var(--tacto-dpad-arm) / 2);height:var(--tacto-dpad-arm);left:0;right:0}
+.tacto-dpad__well{filter:drop-shadow(1px 1px 0 color-mix(in srgb,var(--tacto-highlight) 70%,transparent))}
+.tacto-dpad__well .tacto-dpad__arm{background:var(--tacto-keybed)}
+.tacto-dpad__cap{inset:var(--tacto-dpad-lip);--tacto-dpad-span:calc(var(--tacto-dpad-size) - var(--tacto-dpad-lip) * 2);--tacto-dpad-cap-arm:calc(var(--tacto-dpad-arm) - var(--tacto-dpad-lip) * 2);--tacto-dpad-offset:calc((var(--tacto-dpad-span) - var(--tacto-dpad-cap-arm)) / 2);
+  transform:perspective(calc(var(--tacto-dpad-size) * 3)) rotateX(calc(var(--tacto-dpad-ty) * 7deg)) rotateY(calc(var(--tacto-dpad-tx) * 7deg));transition:transform .3s var(--tacto-spring);
+  filter:drop-shadow(1px 1.5px 1px rgb(var(--tacto-shadow-rgb) / calc(.3 * var(--tacto-shadow-k) / (1 + .3 * (var(--tacto-shadow-k) - 1))))) drop-shadow(4px 6px 6px rgb(var(--tacto-shadow-rgb) / calc(.22 * var(--tacto-shadow-k) / (1 + .22 * (var(--tacto-shadow-k) - 1)))))}
+.tacto-dpad__cap .tacto-dpad__arm,.tacto-dpad__hub{background:linear-gradient(var(--tacto-light-angle),color-mix(in srgb,var(--tacto-dpad-light) 55%,transparent),transparent 58%),var(--tacto-dpad-face);background-size:var(--tacto-dpad-span) var(--tacto-dpad-span);background-repeat:no-repeat}
+.tacto-dpad__cap .tacto-dpad__arm{border-radius:calc(var(--tacto-dpad-round) - var(--tacto-dpad-lip) / 2);box-shadow:inset 1px 1px 0 color-mix(in srgb,var(--tacto-dpad-light) 90%,transparent),inset -1px -1.5px 0 rgb(var(--tacto-shadow-rgb) / calc(.16 * var(--tacto-shadow-k) / (1 + .16 * (var(--tacto-shadow-k) - 1)))),inset -2px -3px 4px -1px rgb(var(--tacto-shadow-rgb) / calc(.1 * var(--tacto-shadow-k) / (1 + .1 * (var(--tacto-shadow-k) - 1))))}
+.tacto-dpad__cap .tacto-dpad__arm[data-axis="y"]{left:var(--tacto-dpad-offset);width:var(--tacto-dpad-cap-arm);background-position:calc(var(--tacto-dpad-offset) * -1) 0,0 0}
+.tacto-dpad__cap .tacto-dpad__arm[data-axis="x"]{top:var(--tacto-dpad-offset);height:var(--tacto-dpad-cap-arm);background-position:0 calc(var(--tacto-dpad-offset) * -1),0 0}
+.tacto-dpad__hub{position:absolute;left:var(--tacto-dpad-offset);top:var(--tacto-dpad-offset);width:var(--tacto-dpad-cap-arm);height:var(--tacto-dpad-cap-arm);background-position:calc(var(--tacto-dpad-offset) * -1) calc(var(--tacto-dpad-offset) * -1),0 0;display:grid;place-items:center}
+.tacto-dpad__dimple{width:46%;height:46%;border-radius:50%;box-shadow:inset 1.5px 2px 2.5px rgb(var(--tacto-shadow-rgb) / calc(.2 * var(--tacto-shadow-k) / (1 + .2 * (var(--tacto-shadow-k) - 1)))),inset -1px -1px 0 color-mix(in srgb,var(--tacto-dpad-light) 80%,transparent)}
+.tacto-dpad[data-state="up"]{--tacto-dpad-ty:1}
+.tacto-dpad[data-state="down"]{--tacto-dpad-ty:-1}
+.tacto-dpad[data-state="right"]{--tacto-dpad-tx:1}
+.tacto-dpad[data-state="left"]{--tacto-dpad-tx:-1}
+.tacto-dpad:not([data-state="rest"]) .tacto-dpad__cap{transition-duration:.06s}
+.tacto-dpad:focus{outline:none}
+.tacto-dpad:focus-visible:not([data-state="rest"]){outline:none}
+.tacto-dpad:focus-visible{outline:var(--tacto-focus-width) solid color-mix(in srgb,var(--tacto-text) 45%,transparent);outline-offset:3px;border-radius:var(--tacto-dpad-round)}
+.tacto-dpad[data-disabled]{opacity:.5;cursor:default}
+@media (prefers-reduced-motion:reduce){.tacto-dpad__cap{transition:none}}

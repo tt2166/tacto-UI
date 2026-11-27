@@ -1,0 +1,14 @@
+.tacto-checkbox{display:inline-flex;align-items:center;gap:12px;padding:0;margin:0;border:0;background:none;cursor:pointer;text-align:left}
+.tacto-checkbox__well{position:relative;flex:none;width:34px;height:34px;border-radius:10px;background:var(--tacto-track);box-shadow:var(--tacto-recess-soft)}
+.tacto-checkbox__cap{position:absolute;inset:3px;display:grid;place-items:center;border-radius:7px;background:var(--tacto-body-face);box-shadow:var(--tacto-bevel),var(--tacto-shadow-knob);
+  transition:box-shadow .2s var(--tacto-ease),transform .2s var(--tacto-ease)}
+.tacto-checkbox__cap svg{width:20px;height:20px;overflow:visible}
+.tacto-checkbox__mark{fill:none;stroke:var(--tacto-accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .22s var(--tacto-ease-out)}
+.tacto-checkbox[data-state="on"] .tacto-checkbox__cap{box-shadow:var(--tacto-bevel),var(--tacto-shadow-soft);transform:scale(.97)}
+.tacto-checkbox[data-state="on"] .tacto-checkbox__mark{stroke-dashoffset:0}
+.tacto-checkbox[data-pressed] .tacto-checkbox__cap{box-shadow:var(--tacto-bevel);transform:scale(.94);transition-duration:.07s}
+.tacto-checkbox__text{font:500 15px/1.2 var(--tacto-f-ui);letter-spacing:-.01em;color:var(--tacto-text)}
+.tacto-checkbox:focus{outline:none}
+.tacto-checkbox:focus-visible .tacto-checkbox__well{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:4px}
+.tacto-checkbox[data-disabled]{cursor:default;opacity:.5}
+@media (prefers-reduced-motion:reduce){.tacto-checkbox__cap,.tacto-checkbox__mark{transition:none}}

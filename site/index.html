@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tacto UI</title>
+<meta name="description" content="Tactile UI components and Claude skills. Open source. Inspired by Teenage Engineering and early iOS.">
+<link rel="stylesheet" href="../src/tacto.css">
+<link rel="stylesheet" href="./site.css">
+<link rel="stylesheet" href="../skills/tacto-create/examples/time-disc/time-disc.css">
+</head>
+<body>
+<div class="prefs fab" aria-label="Display">
+  <div class="accent-picker" id="accentSeg" data-state="closed"></div>
+  <span class="pref-theme" id="themePref"></span>
+  <span class="pref-sound" id="soundPref"></span>
+  <span class="pref-sound pref-github" id="githubPref"></span>
+</div>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <h1 class="hero-title"><span class="hero-title__name">Tacto UI</span><span class="hero-title__ver">v0.1.0</span></h1>
+      <p class="hero-sub"><span>Tactile UI components and Claude skills. Open source.</span> <span>Inspired by Teenage Engineering and early iOS.</span></p>
+      <div class="hero-actions">
+        <div data-install="npm i github:tt2166/tacto-ui"></div>
+        <span id="skillsKey"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section examples" id="examples" aria-label="Devices">
+    <article class="example">
+      <div class="tile example-card">
+        <div class="example-device" id="cutStation"></div>
+        <footer><span class="name">Cut station<em>createDevice</em></span><output>4 × 6</output></footer>
+      </div>
+      <div class="tile example-card">
+        <div class="example-device" id="calculator"></div>
+        <footer><span class="name">Calculator<em>createDevice</em></span><output>4 × 6</output></footer>
+      </div>
+      <div class="tile example-card">
+        <div class="example-device" id="handheld"></div>
+        <footer><span class="name">Handheld<em>createDevice</em></span><output>4 × 6</output></footer>
+      </div>
+      <div class="tile example-card">
+        <div class="example-device" id="musicPlayer"></div>
+        <footer><span class="name">Music player<em>createDevice</em></span><output>4 × 5</output></footer>
+      </div>
+      <div class="tile example-card">
+        <div class="example-device" id="mixer"></div>
+        <footer><span class="name">Mixer<em>createDevice</em></span><output>4 × 6</output></footer>
+      </div>
+      <div class="tile example-card">
+        <div class="example-device" id="padMachine"></div>
+        <footer><span class="name">Drum machine<em>createDevice</em></span><output>4 × 6</output></footer>
+      </div>
+    </article>
+  </section>
+
+  <section class="section skills-home" id="skill">
+    <div class="section-head">
+      <div><p class="kicker"><b>01</b><span>Agents</span></p><h2>Skills</h2></div>
+      <div data-install="npx skills add tt2166/tacto-ui"></div>
+    </div>
+    <div class="skill-cards">
+      <article class="skill-card" id="home-create" aria-labelledby="homeCreateTitle">
+        <div class="skill-card__stage" id="skillDemoCreate"></div>
+        <div class="skill-card__text">
+          <p class="skill__tag">New control</p>
+          <h3 class="skill__name" id="homeCreateTitle"><code>/tacto-create</code></h3>
+          <p class="skill__line">Build a tactile control from a description or hardware photo.</p>
+          <pre class="skill__ask"><code>/tacto-create a timer dial with a red wedge showing the time remaining</code></pre>
+        </div>
+      </article>
+      <article class="skill-card" id="home-device" aria-labelledby="homeDeviceTitle">
+        <div class="skill-card__stage" id="skillDemoDevice"></div>
+        <div class="skill-card__text">
+          <p class="skill__tag">Complete device</p>
+          <h3 class="skill__name" id="homeDeviceTitle"><code>/tacto-device</code></h3>
+          <p class="skill__line">Build a complete device with working controls, layout and behaviour.</p>
+          <pre class="skill__ask"><code>/tacto-device a kids’ timer with a countdown dial, start and reset buttons, and an alarm</code></pre>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="components">
+    <div class="section-head">
+      <div><p class="kicker"><b>02</b><span>Library</span></p><h2>Components</h2></div>
+      <span class="size-pref" id="sizePref"></span>
+    </div>
+    <div class="tile-groups" id="grid"></div>
+  </section>
+
+
+  <section class="section" id="design-tokens">
+    <div class="section-head">
+      <div><p class="kicker"><b>03</b><span>System</span></p><h2>Tokens</h2></div>
+    </div>
+    <div class="tokens" id="tokens"></div>
+  </section>
+
+  <section class="section sound" id="sound">
+    <div class="section-head">
+      <div><p class="kicker"><b>04</b><span>Feedback</span></p><h2>Sound</h2></div>
+    </div>
+    <div class="voices" id="voices"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <nav class="foot__notes" aria-label="Notices">
+    <a href="https://github.com/tt2166/tacto-ui#licence">MIT License</a>
+  </nav>
+  <span class="foot__by">Designed and built by <a href="https://github.com/tt2166">tt2166<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a></span>
+</footer>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>

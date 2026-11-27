@@ -1,0 +1,22 @@
+.tacto-switch{position:relative;width:79px;height:40px;padding:0;margin:0;border:0;background:none;cursor:pointer;display:block;-webkit-tap-highlight-color:transparent}
+.tacto-switch__track{position:absolute;inset:0;border-radius:500px;background-color:var(--tacto-track);box-shadow:var(--tacto-recess-soft);transition:background-color .3s var(--tacto-ease)}
+.tacto-switch__knob{position:absolute;width:34px;height:34px;top:calc(50% - 17px);left:3px;transition:transform .45s var(--tacto-spring)}
+.tacto-switch__rim{position:absolute;inset:0;border-radius:500px;background:var(--tacto-body-rim);box-shadow:var(--tacto-shadow-knob)}
+.tacto-switch__face{position:absolute;width:32px;height:32px;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:500px;background:var(--tacto-body-face)}
+.tacto-switch[data-state="on"] .tacto-switch__track{background-color:var(--tacto-track-active)}
+.tacto-switch[data-state="on"] .tacto-switch__knob{transform:translateX(39px)}
+.tacto-switch:focus{outline:none}
+.tacto-switch:focus-visible{outline:var(--tacto-focus-width) solid var(--tacto-accent);outline-offset:6px;border-radius:500px}
+.tacto-switch[data-disabled]{cursor:default;opacity:.5}
+
+.tacto-switch[data-variant="lamp"][data-state="on"] .tacto-switch__track{background-color:var(--tacto-track)}
+.tacto-switch[data-variant="lamp"] .tacto-switch__face::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--tacto-dot-off);box-shadow:var(--tacto-dot-inset);transition:background-color .3s var(--tacto-ease),box-shadow .3s var(--tacto-ease)}
+.tacto-switch[data-variant="lamp"][data-state="on"] .tacto-switch__face::after{background:var(--tacto-accent);box-shadow:var(--tacto-dot-inset),var(--tacto-glow)}
+
+.tacto-switch[data-variant="ribbed"]{--tacto-switch-corner:calc(34px * .2)}
+.tacto-switch[data-variant="ribbed"] .tacto-switch__track{border-radius:calc(var(--tacto-switch-corner) + 3px)}
+.tacto-switch[data-variant="ribbed"] .tacto-switch__rim{border-radius:var(--tacto-switch-corner);background:linear-gradient(var(--tacto-light-angle),color-mix(in srgb,var(--tacto-grey-0) 45%,var(--tacto-grey-50)),var(--tacto-grey-150));
+  box-shadow:inset 1px 1px 0 var(--tacto-highlight),inset -1px -1.5px 1.5px rgb(var(--tacto-shadow-rgb) / calc(.12 * var(--tacto-shadow-k) / (1 + .12 * (var(--tacto-shadow-k) - 1)))),var(--tacto-shadow-knob)}
+.tacto-switch[data-variant="ribbed"] .tacto-switch__face{width:auto;height:16px;background:none;border-radius:0;display:flex;gap:3px}
+.tacto-switch[data-variant="ribbed"] .tacto-switch__face i{width:3px;height:100%;border-radius:20px;background:var(--tacto-body);box-shadow:var(--tacto-bevel)}
+.tacto-switch[data-variant="ribbed"]:focus-visible{border-radius:calc(var(--tacto-switch-corner) + 3px)}
