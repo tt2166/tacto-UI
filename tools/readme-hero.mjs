@@ -1,72 +1,79 @@
 import { createRequire } from 'node:module';
-import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createServer } from 'node:http';
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { dirname, extname, join, normalize, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const site = join(root, 'dist-site');
 const outDir = join(root, 'docs');
-const pagePath = join(root, 'dist', 'readme-hero.html');
 const playwright = createRequire(join(root, 'noop.js'))('playwright');
 
+const TILES = ['KY1', 'SW1', 'RK1', 'BT1', 'MS1', 'KN1', 'KN3', 'KN4', 'KY7', 'FD4', 'JS1', 'KN6'];
+const COLUMNS = 4;
 const WIDTH = 1280;
-const HEIGHT = 460;
+const GAP = 16;
+const MARGIN = 32;
 
-const page = `<!doctype html>
-<html data-tacto-size="large">
-<head>
-<meta charset="utf-8">
-<link rel="stylesheet" href="tacto.css">
-<link rel="stylesheet" href="tacto-fonts.css">
-<style>
-html,body{margin:0;width:${WIDTH}px;height:${HEIGHT}px}
-body{display:grid;place-items:center;background:var(--tacto-bg-page);overflow:hidden}
-.hero{width:1040px}
-</style>
-</head>
-<body>
-<div class="hero" id="hero"></div>
-<script src="tacto.iife.js"></script>
-<script>
-const T = window.Tacto;
-T.setTheme(new URLSearchParams(location.search).get('theme') || 'light');
-T.setSound({ enabled: false });
-const device = T.createDevice({ columns: 8, rows: 3, width: 1040, fit: true, label: 'Tacto UI' });
-const screen = T.createScreen({ label: 'Display', caption: 'Tempo', value: '112', note: 'BPM' });
-device.add(screen, { span: [3, 2], at: [1, 1] });
-device.add(T.createPanel({ content: T.createVolumeKnob({ label: 'Volume', value: 62 }) }), { span: [2, 2], at: [4, 1] });
-device.add(T.createPanel({ content: T.createChannelFader({ label: 'Level', value: 72, length: 250 }), inset: 6 }), { span: [1, 3], at: [6, 1] });
-const power = T.createSwitch({ variant: 'lamp', label: 'Power', value: true });
-device.add(T.createPanel({ content: power, text: 'Power', textPlace: 'top' }), { span: [2, 1], at: [7, 1] });
-device.add(T.createPanel({ content: T.createJoystick({ label: 'Stick' }) }), { span: [2, 2], at: [7, 2] });
-const rec = T.createKey({ variant: 'raised', mode: 'latching', icon: T.KEY_ICONS.play, label: 'Play', lamp: true, finish: 'accent' });
-rec.set(true);
-device.add(rec, { at: [1, 3] });
-device.add(T.createKey({ variant: 'raised', icon: T.KEY_ICONS.stop, label: 'Stop' }), { at: [2, 3] });
-device.add(T.createKey({ variant: 'raised', icon: T.KEY_ICONS.repeat, label: 'Loop' }), { at: [3, 3] });
-device.add(T.createKey({ variant: 'raised', icon: T.KEY_ICONS.star, label: 'Favourite', finish: 'ink' }), { at: [4, 3] });
-device.add(T.createPanel({ content: T.createEncoder({ label: 'Tempo', value: 112 }) }), { at: [5, 3] });
-document.getElementById('hero').append(device.el);
-</script>
-</body>
-</html>`;
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' };
 
-writeFileSync(pagePath, page);
+if (!existsSync(join(site, 'index.html'))) {
+  console.error('build the site first: npm run build');
+  process.exit(1);
+}
+
+const server = createServer((request, response) => {
+  const path = normalize(decodeURIComponent(new URL(request.url ?? '/', 'http://localhost').pathname)).replace(/^([/\\])+/, '');
+  const file = join(site, path || 'index.html');
+  if (!file.startsWith(site) || !existsSync(file)) {
+    response.writeHead(404);
+    response.end();
+    return;
+  }
+  response.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' });
+  response.end(readFileSync(file));
+});
+await new Promise((done) => server.listen(0, '127.0.0.1', done));
+const address = server.address();
+const port = typeof address === 'object' && address ? address.port : 0;
+
 mkdirSync(outDir, { recursive: true });
 const browser = await playwright.chromium.launch();
 try {
   for (const theme of ['light', 'dark']) {
-    const tab = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT }, deviceScaleFactor: 2, colorScheme: theme });
+    const tab = await browser.newPage({ viewport: { width: WIDTH, height: 1000 }, deviceScaleFactor: 2, colorScheme: theme });
     const errors = [];
     tab.on('pageerror', (error) => errors.push(error.message));
-    await tab.goto(`${pathToFileURL(pagePath).href}?theme=${theme}`);
+    await tab.goto(`http://127.0.0.1:${port}/index.html`);
+    await tab.waitForSelector('#grid .tile');
+    await tab.evaluate(({ theme, codes, columns, gap, margin }) => {
+      window.Tacto?.setSound?.({ enabled: false });
+      document.documentElement.dataset.tactoTheme = theme;
+      const tiles = [...document.querySelectorAll('#grid .tile')];
+      const byCode = new Map(tiles.map((tile) => [tile.querySelector('footer em')?.textContent?.trim() ?? '', tile]));
+      const picture = document.createElement('div');
+      picture.id = 'readme-hero';
+      picture.style.cssText = `display:grid;grid-template-columns:repeat(${columns},minmax(0,1fr));gap:${gap}px;padding:${margin}px;background:var(--tacto-bg-page);box-sizing:border-box;width:100%`;
+      codes.forEach((code) => {
+        const tile = byCode.get(code);
+        if (!tile) throw new Error(`no tile ${code}`);
+        tile.classList.remove('wide');
+        tile.style.gridColumn = 'auto';
+        picture.append(tile);
+      });
+      document.body.replaceChildren(picture);
+      document.body.style.margin = '0';
+      document.body.style.background = 'var(--tacto-bg-page)';
+    }, { theme, codes: TILES, columns: COLUMNS, gap: GAP, margin: MARGIN });
     await tab.evaluate(() => document.fonts.ready);
-    await tab.waitForTimeout(600);
+    await tab.mouse.move(0, 0);
+    await tab.waitForTimeout(700);
     if (errors.length) throw new Error(errors.join('\n'));
-    await tab.screenshot({ path: join(outDir, `hero-${theme}.png`) });
+    await tab.locator('#readme-hero').screenshot({ path: join(outDir, `hero-${theme}.png`) });
     await tab.close();
     console.log(`docs/hero-${theme}.png`);
   }
 } finally {
   await browser.close();
-  rmSync(pagePath, { force: true });
+  server.close();
 }

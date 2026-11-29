@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.png">
-  <img alt="A Tacto UI device: an LCD screen reading Tempo 112, a volume knob, an upright fader, a power switch, a joystick, play, stop, loop and star keys, and a small encoder" src="docs/hero-light.png">
+  <img alt="Twelve Tacto UI components in a grid: a raised key, a switch, a rocker, a play button, a mode switch, a volume knob, a synth knob, a trim, a grey pad key, a channel fader, a joystick and a gauge dial" src="docs/hero-light.png">
 </picture>
 
 # Tacto UI
@@ -92,7 +92,7 @@ npm ci
 npm run dev       # the index page
 npm run check     # strict TypeScript
 npm run build     # dist/ and dist-site/
-node tools/readme-hero.mjs   # this page's picture, after a build
+node tools/readme-hero.mjs   # the picture above, from the built site
 ```
 
 No comments in code; explanations live in the skill references. The Offcut vendors the build: [`offcut.md`](skills/tacto-ui/references/offcut.md).
