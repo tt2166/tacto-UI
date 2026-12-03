@@ -99,4 +99,6 @@ No comments in code; explanations live in the skill references. The Offcut vendo
 
 ## Licence
 
-MIT. Geist: SIL Open Font Licence 1.1 (`src/fonts/`).
+MIT, see [`LICENSE`](LICENSE). Geist: SIL Open Font Licence 1.1 (`src/fonts/`). The sound kit is rendered with [Earshot](https://github.com/Leonxlnx/earshot), whose rendered sounds are free for any use.
+
+Inspired by Teenage Engineering and early iOS. Not affiliated with Teenage Engineering or Apple.
